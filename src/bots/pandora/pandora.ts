@@ -13,8 +13,8 @@ export default {
     pace: 4,
     look: { bg: '#3b2a4f', skin: '#ee8c2e', hair: '#b85a12', style: 'cat' },
     bio: {
-        pt: 'Um gatinho laranja. Só quer brincar. Não abra a caixa.',
-        en: 'A little orange cat. Just wants to play. Do not open the box.',
+        pt: 'Um gato laranja. Ou algo antigo que escolheu essa forma. Só quer brincar. Não abra a caixa.',
+        en: 'An orange cat. Or something ancient that chose the shape. Only wants to play. Do not open the box.',
     },
     profile: {
         ...base,
