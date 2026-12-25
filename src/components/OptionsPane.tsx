@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { setLanguage, setSound, toggleAnalysis } from '../app/actions';
 import { toast } from '../app/board-model';
-import { getBot } from '../app/bots';
+import { getBot } from '../bots';
 import { cfg, setCfg, type Config } from '../app/config';
 import { startGame } from '../app/game';
 import { S } from '../app/state';

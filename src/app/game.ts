@@ -3,8 +3,8 @@ import { errorText, loc, t, type Text } from '../i18n';
 import { animate, board, clearPieces, clearSelection, flip, resetBoard, setController, show, toast } from './board-model';
 import * as coach from './coach';
 import { cfg, setCfg, TCS } from './config';
-import { getBot } from './bots';
-import { bubble, greet, reactToMove, reactToVerdict } from './chat';
+import { getBot } from '../bots';
+import { bubble, context, greet, reactToMove, reactToThinking, reactToVerdict } from './chat';
 import { createWorker, type EngineWorker } from './engine-client';
 import { thinkTime } from './pace';
 import { focus, judge, liveEnabled, stopLive } from './live';
@@ -92,16 +92,21 @@ async function afterMove(n: number, byHuman: boolean, ply: Ply) {
 
 function requestEngine() {
   const id = ++S.searchId, t0 = performance.now(), gid = S.gameId;
-  S.thinking = true; emit();
+  S.thinking = true; reactToThinking(); emit();
   if (!playW) playW = createWorker();
   const bot = getBot(S.botId), n = S.plies.length, last = S.plies[n - 1], legal = legalMoves();
   const clock = S.tc.base ? S.clocks[S.pos.turn] : 0;
   /* o tempo que o bot "leva" inclui o cálculo; o relógio dele corre enquanto isso */
-  const wait = (book: boolean) => thinkTime({
-    pace: bot.pace, legal: legal.length, book, plies: n, clock, inc: S.tc.inc, inCheck: S.pos.inCheck(),
-    recapture: !!last?.cap && legal.some((m) => ((m >> 6) & 63) === ((last.m >> 6) & 63)),
-  });
-  playW.run({ type: 'play', startFen: S.startFen, moves: S.plies.map((p) => p.m), bot: bot.profile, clock }).promise.then((res) => {
+  const wait = (book: boolean) => {
+    const ms = thinkTime({
+      pace: bot.pace, legal: legal.length, book, plies: n, clock, inc: S.tc.inc, inCheck: S.pos.inCheck(),
+      recapture: !!last?.cap && legal.some((m) => ((m >> 6) & 63) === ((last.m >> 6) & 63)),
+    });
+    return bot.hooks?.pace?.(ms, context()) ?? ms;
+  };
+  /* o bot pode mudar de jeito conforme a situação (ver hooks em src/bots) */
+  const profile = bot.hooks?.profile?.({ ...bot.profile }, context()) ?? bot.profile;
+  playW.run({ type: 'play', startFen: S.startFen, moves: S.plies.map((p) => p.m), bot: profile, clock }).promise.then((res) => {
     if (id !== S.searchId || gid !== S.gameId) return;
     setTimeout(() => {
       if (id !== S.searchId || gid !== S.gameId || S.over) return;

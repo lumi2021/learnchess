@@ -14,7 +14,7 @@ index.html  package.json  tsconfig.json  vite.config.ts
 src/
   main.tsx  App.tsx  chess.d.ts  load-engine.js
   app/         types store config state sound cls opening actions
-               engine-client bots chat pace board-model game live coach coach-text review puzzle read train router  (.ts)
+               engine-client chat pace board-model game live coach coach-text review puzzle read train router  (.ts)
   components/  Board Players EvalBar Panel MovesPane CoachPane CoachCard
                ReviewPane NewGamePane OptionsPane PuzzlePane ReadPane OpeningPane BotsPane BotSpeech Avatar controls icons pieces  (.tsx)
   i18n/        index.ts  pt.ts  en.ts
@@ -56,7 +56,10 @@ node scripts/stockfish/match.mjs ../../src sf:2400 0 1 10
 ```
 
 ## Bots
-Cada adversário (`src/app/bots.ts`) é um perfil que muda como o motor **enxerga** o jogo (`src/engine/bot.js`):
+Cada adversário é um arquivo em `src/bots/`: perfil de jogo, aparência, ritmo, biografia, categoria e falas em pt/en.
+Para **criar um bot**, copie `src/bots/_modelo.ts` para um nome sem `_`; ele entra na aba Bots sozinho.
+`hooks` permite comportamento próprio (`profile`, `pace` e `say`); os tipos estão em `src/bots/types.ts`.
+O perfil muda como o motor **enxerga** o jogo (`src/engine/bot.js`):
 
 | Característica | Efeito |
 | --- | --- |

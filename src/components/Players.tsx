@@ -1,7 +1,7 @@
 /* Cartões dos jogadores, relógios e peças capturadas. */
 import { useSyncExternalStore } from 'react';
 import { fmtClock, isLive } from '../app/game';
-import { getBot } from '../app/bots';
+import { getBot } from '../bots';
 import { S } from '../app/state';
 import { clockStore, useGame } from '../app/store';
 import { t as tx } from '../i18n';
@@ -43,7 +43,7 @@ export function Player({ position }: { position: 'top' | 'bottom' }) {
 
   return (
     <div className={'player ' + position + (turn ? ' turn' : '')}>
-      {bot ? <Avatar look={bot.look} mood={S.thinking ? 'thinking' : S.chat?.mood} /> : <div className="avatar"><Icon name="user" /></div>}
+      {bot ? <Avatar look={bot.look} mood={S.chat?.mood ?? (S.thinking ? 'thinking' : 'neutral')} /> : <div className="avatar"><Icon name="user" /></div>}
       <div className="pw">
         <div className="pname"><span className="dot" />{name}</div>
         <div className="psub">{sub}</div>

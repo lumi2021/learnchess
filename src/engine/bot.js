@@ -183,7 +183,7 @@ function choose(pos, p, ctx) {
   }
   if (legal.length === 1) return { move: legal[0], score: 0, depth: 0, forced: true };
   if (p.depth >= 8) {   // força máxima: o motor de análise
-    var r = C.search(pos, { depth: 12, timeMs: ctx.clock && ctx.clock < 30000 ? 400 : 3000 });
+    var r = C.search(pos, { depth: p.engineDepth || 12, timeMs: ctx.clock && ctx.clock < 30000 ? 400 : 3000 });
     return { move: r.move, score: r.score, depth: r.depth };
   }
   var us = pos.turn;

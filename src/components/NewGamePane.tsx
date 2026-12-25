@@ -1,5 +1,5 @@
 import { t as tx } from '../i18n';
-import { getBot } from '../app/bots';
+import { getBot } from '../bots';
 import { cfg, setCfg, TCS, type Config } from '../app/config';
 import { navigate } from '../app/router';
 import { Avatar } from './Avatar';

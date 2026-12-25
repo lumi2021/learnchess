@@ -1,6 +1,6 @@
 /* Estado da partida e da interface. */
 import type { Text } from '../i18n';
-import type { Mood } from './bots';
+import type { Mood } from '../bots';
 import { storage, TCS } from './config';
 import type { Analysis, Arrow, Card, FeedItem, MoveClass, Ply, PuzzleState, TrainState, Retry, ReviewState, Tab, View } from './types';
 
@@ -15,7 +15,7 @@ export const S = {
   view: 0,                      // posição exibida (0 = inicial)
   names: null as null | [string, string],   // nomes vindos de um PGN
   mode: 'ai' as 'ai' | 'pvp', human: 0, botId: 'lia', tc: TCS[0],
-  chat: null as null | { text: Text; mood: Mood; n: number },
+  chat: null as null | { text: Text | null; mood: Mood; n: number },
   clocks: [0, 0], lastTick: 0,
   over: null as null | { winner: number; kind: string; result: string },
   flipped: false,

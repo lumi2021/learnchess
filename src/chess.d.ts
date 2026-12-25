@@ -19,6 +19,7 @@ declare namespace ChessNS {
     depth: number; discipline: number; precision: number; tunnel: number; longSight: number;
     aggression: number; greed: number; trades: number; checks: number; tilt: number; composure: number; endgame: number;
     openings: { moves: string; weight: number }[]; bookDepth: number;
+    engineDepth?: number;   // com depth 8: limita a profundidade do motor completo
   }
   interface Status { over: boolean; type: string; winner: number }
   interface MoveFacts {

@@ -1,5 +1,5 @@
 /* Retrato desenhado dos bots, com expressões. */
-import type { Look, Mood } from '../app/bots';
+import type { Look, Mood } from '../bots';
 
 const INK = '#2a1f18';
 /* sobrancelhas e boca de cada expressão */
