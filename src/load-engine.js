@@ -3,6 +3,8 @@
 import './engine/constants.js';
 import './engine/zobrist.js';
 import './engine/position.js';
+import './engine/evaluate-basic.js';
+import './engine/eval-weights.js';
 import './engine/evaluate.js';
 import './engine/search.js';
 import './engine/book.js';

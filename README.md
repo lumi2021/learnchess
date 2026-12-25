@@ -34,6 +34,27 @@ Português e inglês, escolhidos em Opções (na primeira visita, segue o idioma
 ## Treinador
 O critério do que vale um aviso fica em `src/engine/coach.js` (limiares em `STYLES`).
 
+## Motor de análise e Stockfish
+A busca (`src/engine/search.js`) e a avaliação (`evaluate.js`) usadas nas dicas, na revisão e no bot Turbina foram medidas
+contra o Stockfish 16 (os demais bots continuam com a avaliação simples, `evaluate-basic.js`, com que foram calibrados).
+
+| Medida | antes | depois |
+| --- | --- | --- |
+| Mesmo lance que o Stockfish (1 s, 155 posições) | 55,5% | 61,3% (66,5% com 3,5 s) |
+| Lance praticamente equivalente (perde < 2 pontos de chance de vitória) | 85,2% | 89,7% |
+| Revisão: mesmo grupo (bom / imprecisão / erro), 741 lances | 83,7% | 86,2% |
+| Revisão: erros que passaram despercebidos | 17 | 3 |
+| Contra Stockfish limitado a 2400, 0,5 s/lance, 20 jogos | 6,5 pts | 18,5 pts |
+
+Os pesos (`eval-weights.js`) são gerados a partir de posições avaliadas pelo Stockfish. Para repetir (com o Stockfish no
+PATH ou em `STOCKFISH=/caminho`):
+
+```
+node scripts/stockfish/data.mjs 33 20          # posições avaliadas -> data-33.txt
+node scripts/tune-eval.mjs data-33.txt         # reescreve src/engine/eval-weights.js
+node scripts/stockfish/match.mjs ../../src sf:2400 0 1 10
+```
+
 ## Bots
 Cada adversário (`src/app/bots.ts`) é um perfil que muda como o motor **enxerga** o jogo (`src/engine/bot.js`):
 

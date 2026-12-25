@@ -14,7 +14,7 @@ function survey(pos) {
   return pos.legalMoves().map(function (m) {
     var king = (pos.board[m & 63] & 7) === C.K && !((m >> 16) & C.CASTLE);
     pos.make(m);
-    var out = { move: m, king: king && !inCheck, look: -C.evaluate(pos), safe: -E.qsearchMaterial(pos, -C.INF, C.INF, 0) };
+    var out = { move: m, king: king && !inCheck, look: -C.evaluateBasic(pos), safe: -E.qsearchMaterial(pos, -C.INF, C.INF, 0) };
     var st = pos.status();
     out.mate = st.over && st.type === 'checkmate';
     pos.unmake();

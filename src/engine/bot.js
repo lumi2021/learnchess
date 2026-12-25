@@ -99,7 +99,7 @@ function searcher(pos, p, blind, us) {
   for (var i = 0; i < 64; i++) lists.push(new Int32Array(256));
 
   function evaluate() {
-    var v = C.evaluate(pos);
+    var v = C.evaluateBasic(pos);
     if (a > 0) {   // quem ataca dá menos valor ao próprio material e mais à proximidade do rei inimigo
       var k = pos.king[us ^ 1], own = 0, near = 0;
       for (var s = 0; s < 64; s++) {
