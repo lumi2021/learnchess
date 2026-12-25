@@ -4,10 +4,13 @@ import { readdirSync } from 'node:fs';
 import '../src/load-engine.js';
 
 const C = globalThis.Chess;
-const files = readdirSync(new URL('../src/bots/', import.meta.url)).filter((f) => !['index.ts', 'types.ts', 'shared.ts', '_modelo.ts'].includes(f));
+const root = new URL('../src/bots/', import.meta.url);
+const files = readdirSync(root, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
+  .flatMap((d) => readdirSync(new URL(d.name + '/', root)).filter((f) => !/^(lines[.]|openings[.])/.test(f)).map((f) => d.name + '/' + f));
 /* os arquivos só importam tipos e shared (sem extensão): resolve isso para o Node */
 import { register } from 'node:module';
-register('data:text/javascript,export const resolve = (s, c, next) => next(s === "./shared" ? "./shared.ts" : s, c);');
+register('data:text/javascript,export const resolve = (s, c, next) => next(s.startsWith(".") && !/[.](ts|js|mjs|json)$/.test(s) && c.parentURL.includes("/src/bots/") ? s + ".ts" : s, c);');
 const bots = await Promise.all(files.map(async (f) => (await import('../src/bots/' + f)).default));
 
 test('ids únicos e falas iguais nas duas línguas', () => {

@@ -1,5 +1,5 @@
-/* Como descrever um bot. Cada arquivo desta pasta (menos index, types, shared e os que começam com "_")
-   exporta um BotDef como default e entra no jogo sozinho. Para criar um, copie _modelo.ts. */
+/* Como descrever um bot. Cada bot tem uma pasta aqui: <id>/<id>.ts exporta um BotDef como default,
+   e as falas ficam em <id>/lines.pt.ts e <id>/lines.en.ts. Para criar um, veja _model.ts. */
 import type { Lang } from '../i18n';
 
 export type Category = 'beginner' | 'intermediate' | 'advanced' | 'master' | 'grandmaster';

@@ -1,4 +1,5 @@
-/* Modelo de bot: copie para um arquivo sem "_" no nome e edite. Ele aparece na aba Bots sozinho.
+/* Modelo de bot: copie para <id>/<id>.ts (trocando './shared' e './types' por '../shared' e '../types'),
+   separe as falas em <id>/lines.pt.ts e <id>/lines.en.ts, e ele aparece na aba Bots sozinho.
    Veja em types.ts o que cada momento (Event) e cada gancho (Hooks) faz. */
 import { base, op } from './shared';
 import type { BotDef } from './types';

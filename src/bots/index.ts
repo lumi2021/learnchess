@@ -6,12 +6,11 @@ import type { BotDef, Category } from './types';
 export type * from './types';
 export type Bot = Omit<BotDef, 'category'> & { category: Category | 'custom' };
 
-/* todo arquivo da pasta que exporta um BotDef entra sozinho */
+/* cada bot fica numa pasta (bots/<id>/<id>.ts, com as falas em lines.pt.ts e lines.en.ts) e entra sozinho */
 const files = import.meta.glob<BotDef>(
     [
         './**/*.ts',
         '!./**/lines.*.ts',
-        
         '!./*.ts',
         '!./index.ts',
         '!./types.ts',
@@ -20,7 +19,9 @@ const files = import.meta.glob<BotDef>(
     ],
     { eager: true, import: 'default'},
 );
-export const BOTS: BotDef[] = Object.values(files).sort((a, b) => a.rating - b.rating);
+/* rating em texto ("????") fica depois dos numéricos */
+const order = (b: BotDef) => (typeof b.rating === 'number' ? b.rating : Infinity);
+export const BOTS: BotDef[] = Object.values(files).sort((a, b) => order(a) - order(b) || 0);
 export const CATEGORIES: Category[] = [
     'beginner',
     'intermediate',
@@ -93,7 +94,7 @@ const customBot: Bot = {
     look: { bg: '#769656', skin: '#aeb8c4', hair: '#6b7280', style: 'bald', robot: true },
     bio: { pt: 'Do seu jeito: ajuste cada característica.', en: 'Your way: tune every trait.' },
     profile: custom.profile,
-    lines: BOTS[BOTS.length - 1].lines,
+    lines: (BOTS.find((b) => b.category === 'grandmaster') ?? BOTS[0]).lines,
 };
 export function saveCustom() {
     customBot.profile = {

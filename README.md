@@ -56,8 +56,8 @@ node scripts/stockfish/match.mjs ../../src sf:2400 0 1 10
 ```
 
 ## Bots
-Cada adversário é um arquivo em `src/bots/`: perfil de jogo, aparência, ritmo, biografia, categoria e falas em pt/en.
-Para **criar um bot**, copie `src/bots/_modelo.ts` para um nome sem `_`; ele entra na aba Bots sozinho.
+Cada adversário tem uma pasta em `src/bots/`: `<id>/<id>.ts` (perfil, aparência, ritmo, biografia, categoria) e as falas em
+`lines.pt.ts` e `lines.en.ts`. Para **criar um bot**, siga `src/bots/_model.ts`; ele entra na aba Bots sozinho.
 `hooks` permite comportamento próprio (`profile`, `pace` e `say`); os tipos estão em `src/bots/types.ts`.
 O perfil muda como o motor **enxerga** o jogo (`src/engine/bot.js`):
 

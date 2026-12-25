@@ -54,6 +54,7 @@ export const LINES_EN = {
     opening: [
         'Opening identified: {opening}. I have opinions.',
         '{opening}. Loading 16 half-moves of theory.',
+        'Searching for "defences against {opening}"... 357,325 results found.',
     ],
     userBlunder: [
         'My sensors beeped. Did you hear?',
