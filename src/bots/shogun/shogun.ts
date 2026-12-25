@@ -9,7 +9,7 @@ export default {
     id: 'shogun',
     name: 'Shogun Nakamura',
     rating: 2420,
-    category: 'personality',
+    category: 'grandmaster',
     pace: 2,
     look: { bg: '#a3302a', skin: '#e8b88f', hair: '#14100f', style: 'short' },
     bio: {

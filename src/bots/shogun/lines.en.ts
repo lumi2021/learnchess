@@ -35,6 +35,7 @@ export const LINES_EN: Lines = {
             "I need something. Anything.",
             "There has to be a trick here.",
             "We're still playing. We're still playing.",
+            inARow(meme, { lastOnMove: true }),
         ],
         winning: [
             "The siege is closed.",
@@ -43,6 +44,7 @@ export const LINES_EN: Lines = {
             "I'm not even trying that hard.",
             "This is getting out of hand for you.",
             "Where's the resistance?",
+            inARow(meme, { lastOnMove: true }),
         ],
         deep: [
             "Okay, if I take, you take, I take...",
@@ -50,6 +52,7 @@ export const LINES_EN: Lines = {
             "Wait, wait. Let me cook.",
             "I see the whole sequence.",
             "This is getting complicated.",
+            inARow(meme, { lastOnMove: true }),
         ],
         default: [
             "Every piece has a purpose.",

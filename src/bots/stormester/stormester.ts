@@ -9,7 +9,7 @@ export default {
     id: 'stormester',
     name: 'Magnus Stormester',
     rating: 2450,
-    category: 'personality',
+    category: 'grandmaster',
     pace: 5,
     look: { bg: '#2c4a6e', skin: '#f1c7a0', hair: '#6b4a2b', style: 'short' },
     bio: {

@@ -4,7 +4,7 @@ import type { Lang } from "../i18n";
 import type { Line } from "./cues";
 
 export type Category =
-    "beginner" | "intermediate" | "advanced" | "master" | "grandmaster" | "personality" | "special";
+    "special" | "beginner" | "intermediate" | "advanced" | "master" | "grandmaster";
 export type Mood = "neutral" | "happy" | "sad" | "surprised" | "thinking" | "smug" | "angry";
 
 /* ---------- falas: uma árvore ----------

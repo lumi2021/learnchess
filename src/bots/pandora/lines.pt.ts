@@ -7,6 +7,7 @@ export const LINES_PT: Lines = {
         "abra com o que quiser. todos os começos ronronam igual no fim.",
         "você chama de partida. eu chamo de um verso curto.",
         "a caixa está fechada. por enquanto, você ainda é livre. prrr.",
+        "essa partida já foi encerrada.",
     ],
     opening: {
         "d4 d5 c4": ["um gambito de dama. a rainha sabe que foi apostada?"],
@@ -27,6 +28,7 @@ export const LINES_PT: Lines = {
         ],
         default: [
             "o silêncio entre dois lances é onde eu moro.",
+            "consigo ouvir os gritos da sua mente perturbada.",
             "*lambe a pata enquanto impérios caem*",
             "vejo mil tabuleiros. em um deles você sorri.",
             "o tempo é um novelo. puxo um fio.",

@@ -35,6 +35,7 @@ export const LINES_PT: Lines = {
             "Preciso de alguma coisa. Qualquer coisa.",
             "Tem que haver algum truque aqui.",
             "Ainda estamos jogando. Ainda estamos jogando.",
+            inARow(meme, { lastOnMove: true }),
         ],
         winning: [
             "Cerco fechado.",
@@ -43,6 +44,7 @@ export const LINES_PT: Lines = {
             "Nem estou me esforçando tanto.",
             "Isso está ficando complicado pra você.",
             "Cadê a resistência?",
+            inARow(meme, { lastOnMove: true }),
         ],
         deep: [
             "Tá, se eu capturo, você captura, eu capturo...",
@@ -50,6 +52,7 @@ export const LINES_PT: Lines = {
             "Calma, calma. Deixa eu cozinhar.",
             "Estou vendo a sequência inteira.",
             "Isso está ficando complicado.",
+            inARow(meme, { lastOnMove: true }),
         ],
         default: [
             "Cada peça tem seu propósito.",

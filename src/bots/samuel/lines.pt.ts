@@ -42,42 +42,39 @@ export const LINES_PT: Lines = {
     },
     thinking: {
         losing: [
-            "Estou te deixando confiante. Fase 1.",
+            "Estou te deixando confiante.",
             "No meu estilo, quem está perdendo está ganhando.",
         ],
         winning: [
             "Estou vendo o cheque em {check_in} lances...",
             "Já pode abandonar. Por educação.",
-            "ué, já acabou?",
         ],
         default: [
-            inARow([
-                "hm...",
-                "hmm...",
-                "hmmm...",
-                "hmmmm...",
-                "hmmmmm...",
-                "hmmmmmm...",
-                "hmmmmmmm...",
-                "hmmmmmmmm...",
-                "hmmmmmmmmm...",
-                "hmmmmmmmmmm...",
-                "hmmmm... posição clássica de 1847.",
-                "Calculando 40 lances. Já estou no 2.",
-                "*apoia o queixo na mão igual nos filmes*",
-                "Isso aqui é teoria. Qual teoria? A boa.",
-                "Como eu expliquei no meu livro (ainda não escrito)...",
-                "O cavalo anda em... calma, é uma pergunta retórica.",
-                "Vou fingir que estou olhando a ala da dama.",
-            ]),
+            "hm...",
+            "hmm...",
+            "hmmm...",
+            "hmmmm...",
+            "hmmmmm...",
+            "hmmmmmm...",
+            "hmmmmmmm...",
+            "hmmmmmmmm...",
+            "hmmmmmmmmm...",
+            "hmmmmmmmmmm...",
+            "hmmmm... posição clássica de 1847.",
+            "Calculando 40 lances. Já estou no 2.",
+            "*apoia o queixo na mão igual nos filmes*",
+            "Isso aqui é teoria. Qual teoria? A boa.",
+            "Como eu expliquei no meu livro (ainda não escrito)...",
+            "O cavalo anda em... calma, é uma pergunta retórica.",
+            "Vou fingir que estou olhando a ala da dama.",
+            song,
         ],
     },
     idle: {
         waiting: [
-            inARow([
-                "Pode pensar. Eu também finjo que penso.",
-                "Demorando assim parece até que você sabe jogar.",
-            ]),
+            "Pode pensar. Eu também finjo que penso.",
+            "Demorando assim parece até que você sabe jogar.",
+            song,
         ],
         default: [
             "acordei ontem, vi um peão. Hoje sou mestre internacional",
@@ -113,17 +110,17 @@ export const LINES_PT: Lines = {
             ],
         },
         fork: {
-            royal: ["GARFO REAL!! Real de realeza, e de que aconteceu de verdade."],
+            royal: ["hihihi"],
             "3+": ["{n} peças! Meu recorde pessoal. Meu recorde era zero."],
             default: [
                 "GARFO. Também conhecido como Tridente do Samuel.",
-                "🎵 um garfo, dois alvos, e eu nem vi que era garfo 🎵",
+                "um garfo, dois alvos, e eu nem vi que era garfo",
             ],
         },
         pin: ["Cravada. Falo isso com sotaque russo pra ficar oficial."],
         sacrifice: [
             "Sacrifício brilhante!! (por favor, que seja brilhante)",
-            "🎵 joguei a peça fora, chamei de arte, e a plateia sou eu 🎵",
+            "joguei a peça fora, chamei de arte. E a plateia sou eu",
         ],
         trap: ["Não repara nesse lance. Sério. Não repara."],
         default: [
@@ -149,6 +146,7 @@ export const LINES_PT: Lines = {
             discovered: ["Peça escondida é contra as regras do cavalheirismo."],
             default: [
                 "Eu permiti esse xeque.",
+                "Eu já tinha previsto isso, 245 jogadas atrás",
                 "Meu rei está apenas caminhando estrategicamente. Chorando, mas estrategicamente.",
                 "Interessante. Errado, mas interessante. (Não é errado.)",
             ],
@@ -162,12 +160,15 @@ export const LINES_PT: Lines = {
             "3+": ["{n} peças atacadas. Todas sacrifício. Todas."],
             default: ["Isso é um garfo? Na minha terra chamam de colher."],
         },
-        pin: ["Minha peça não está cravada. Está descansando."],
+        pin: [
+            "Minha peça não está cravada. Está descansando.",
+            "Quem disse que eu ia mover essa peça?",
+        ],
         sacrifice: ["Sacrificar contra um mestre é coragem. Ou você viu que eu não sou."],
-        trap: ["Caiu na Armadilha do Samuel! Eu armei… de propósito? SIM."],
+        trap: ["Caiu na Armadilha do Samuel! Armei sem querer..."],
         unexpected: ["O QUEEEE????", "eu nem vi"],
-        brilliant: ["...Ok. Quem é você. Cadê a câmera."],
-        great: ["Esse lance é meu. Você copiou.", "Muito bom. Eu te ensinei bem."],
+        brilliant: ["Esse lance é meu. Você copiou.", "Ei! Eu que ia jogar isso."],
+        great: ["Muito bom. Eu te ensinei bem."],
         blunder: [
             "Sabia que você ia errar. Escrevi aqui antes (não vai ver).",
             "Armadilha do Samuel! Eu armei sem perceber.",
@@ -188,18 +189,16 @@ export const LINES_PT: Lines = {
     end: {
         win: {
             resign: ["Sábia escolha. Ninguém resiste ao método Samuel."],
-            default: ["EU VENCI"],
+            default: ["ué, já acabou?", "EU VENCI"],
         },
         lose: [
             "Não valeu, vamos de novo",
             "Eu estava testando uma linha experimental. O experimento foi perder.",
         ],
-        draw: {
-            stalemate: ["Afogamento: a jogada secreta que eu estava preparando o tempo todo."],
-            default: [
-                "Não valeu, vamos de novo",
-                "Empate. Contra o meu nível, parabéns pra você. Ou pra mim.",
-            ],
-        },
+        draw: [
+            "Não valeu, vamos de novo",
+            "Empate. Contra o meu nível, parabéns pra você. Ou pra mim.",
+            "ué, já acabou?",
+        ],
     },
 };

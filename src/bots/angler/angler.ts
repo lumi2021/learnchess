@@ -9,7 +9,7 @@ export default {
     id: 'angler',
     name: 'Bobby Angler',
     rating: 2400,
-    category: 'personality',
+    category: 'grandmaster',
     pace: 4,
     look: { bg: '#2f5d62', skin: '#eec39a', hair: '#5a3b22', style: 'short' },
     bio: {

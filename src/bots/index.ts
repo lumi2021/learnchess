@@ -24,13 +24,12 @@ const files = import.meta.glob<BotDef>(
 const order = (b: BotDef) => (typeof b.rating === 'number' ? b.rating : Infinity);
 export const BOTS: BotDef[] = Object.values(files).sort((a, b) => order(a) - order(b) || 0);
 export const CATEGORIES: Category[] = [
+    'special',
     'beginner',
     'intermediate',
     'advanced',
     'master',
     'grandmaster',
-    'personality',
-    'special',
 ];
 
 /* ---------- bot personalizado ---------- */
