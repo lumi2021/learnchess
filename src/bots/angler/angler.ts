@@ -19,7 +19,7 @@ export default {
     profile: {
         ...base,
         depth: 8,
-        engineDepth: 8,
+        engineDepth: 12,
         discipline: 1,
         precision: 1,
         tunnel: 0,

@@ -148,10 +148,13 @@ function features(pos, m, best, score, before) {
 
 /* os melhores lances do motor, com a nota de cada um */
 function candidates(pos, opts) {
-  var out = [], exclude = [], best = null, k = opts.k || 5, margin = opts.margin === undefined ? 40 : opts.margin;
+  var out = [], exclude = [], best = null, reached = 1, k = opts.k || 5, margin = opts.margin === undefined ? 40 : opts.margin;
   for (var i = 0; i < k; i++) {
-    var r = C.search(pos, { depth: opts.depth || 8, timeMs: opts.timeMs || 600, exclude: exclude, analyze: false });
+    /* o primeiro é o melhor lance com força total; as alternativas precisam ser calculadas quase tão fundo quanto ele */
+    var r = C.search(pos, { depth: i ? reached : opts.depth || 8, timeMs: i ? opts.nextMs || opts.timeMs || 600 : opts.timeMs || 600, exclude: exclude, analyze: false });
     if (!r.move || r.score === null) break;
+    if (!i) reached = r.depth || 1;
+    else if (r.depth < reached - 1) break;
     if (r.forced) { out.push({ move: r.move, score: 0 }); break; }
     if (best !== null && r.score < best - margin) break;
     if (best === null) best = r.score;
@@ -164,7 +167,7 @@ function candidates(pos, opts) {
 /* escolhe entre os candidatos pelo estilo */
 function choose(pos, p, ctx) {
   var fast = ctx.clock && ctx.clock < 30000;
-  var list = candidates(pos, { depth: fast ? 6 : p.engineDepth || 8, timeMs: fast ? 80 : 600, k: p.candidates || 5, margin: p.margin });
+  var list = candidates(pos, { depth: fast ? 7 : p.engineDepth || 12, timeMs: fast ? 250 : 3000, nextMs: fast ? 80 : 900, k: p.candidates || 5, margin: p.margin });
   if (!list.length) return null;
   var best = list[0].score, before = survey(pos), top = -Infinity, pick = list[0];
   if (list.length > 1) list.forEach(function (c) {
