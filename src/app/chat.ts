@@ -1,22 +1,24 @@
 /* O que o bot diz e a cara que faz. As falas ficam em src/bots/. */
-import { getBot, type Ctx, type Event, type Mood } from '../bots';
+import { getBot, type Ctx, type Mood } from '../bots';
+import { holdTime, type InARow, type Line } from '../bots/cues';
+import { pick } from '../bots/pick';
+import type { Piece } from '../bots/types';
 import type { Lang } from '../i18n';
 import { storage } from './config';
 import { S } from './state';
 import { emit } from './store';
 import type { MoveClass, Ply } from './types';
 
-const MOOD: Record<Event, Mood> = {
-  start: 'happy', thinking: 'thinking', moved: 'neutral', take: 'smug', takeQueen: 'happy', lost: 'sad', lostQueen: 'sad',
-  check: 'smug', checked: 'surprised', castle: 'neutral', opening: 'happy', userBlunder: 'smug', userGreat: 'surprised',
-  winning: 'happy', losing: 'sad', idle: 'neutral', waiting: 'neutral', promote: 'happy', userPromote: 'surprised',
-  win: 'happy', lose: 'sad', draw: 'neutral', promoteOther: 'smug', userPromoteOther: 'surprised', trade: 'neutral', queenTrade: 'neutral',
-  fork: 'smug', userFork: 'surprised', pin: 'smug', userPin: 'sad', discovered: 'smug', userDiscovered: 'surprised', sacrifice: 'smug',
-  userSacrifice: 'surprised', enPassant: 'happy', userBrilliant: 'surprised', stalemate: 'surprised', userResign: 'happy',
+/* a cara que acompanha cada momento (o caminho na árvore de falas) */
+const MOOD: Record<string, Mood> = {
+  start: 'happy', opening: 'happy', thinking: 'thinking', 'thinking.winning': 'happy', 'thinking.losing': 'sad', 'thinking.desperate': 'sad',
+  idle: 'neutral', 'me.default': 'neutral', 'me.capture': 'smug', 'me.check': 'smug', 'me.promotion': 'happy', 'me.fork': 'smug', 'me.pin': 'smug',
+  'me.sacrifice': 'smug', 'me.trap': 'smug', 'me.brilliant': 'happy', 'me.mistake': 'sad', 'you.capture': 'sad', 'you.check': 'surprised',
+  'you.promotion': 'surprised', 'you.fork': 'surprised', 'you.pin': 'sad', 'you.sacrifice': 'surprised', 'you.trap': 'happy',
+  'you.unexpected': 'surprised', 'you.brilliant': 'surprised', 'you.great': 'surprised', 'you.blunder': 'smug', 'both.castle': 'neutral',
+  'both.trade': 'neutral', 'both.enPassant': 'happy', 'end.win': 'happy', 'end.lose': 'sad', 'end.draw': 'neutral',
 };
-const FALLBACK: Partial<Record<Event, Event>> = {
-  takeQueen: 'take', lostQueen: 'lost', userBrilliant: 'userGreat', stalemate: 'draw', userResign: 'win',
-};
+const PIECES: Piece[] = ['pawn', 'pawn', 'knight', 'bishop', 'rook', 'queen'];
 /* {a}, {de}, {por} em cada língua, na ordem P N B R Q */
 const PIECE: Record<Lang, Record<'a' | 'de' | 'por', string[]>> = {
   pt: {
@@ -29,10 +31,14 @@ const PIECE: Record<Lang, Record<'a' | 'de' | 'por', string[]>> = {
   },
 };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const fill = (s: string, lang: Lang, piece: number) => s
+interface Fill { piece?: number; n?: number }
+const fill = (s: string, lang: Lang, { piece = 1, n = 2 }: Fill) => s
   .replace(/\{(a|A|de|por)\}/g, (_, k: string) => (k === 'A' ? cap(PIECE[lang].a[piece]) : PIECE[lang][k as 'a' | 'de' | 'por'][piece]))
-  .replace('{opening}', Chess.Book.name(S.plies.map((p) => p.san.replace(/[+#]/g, '')), lang) ?? '')
+  .replace('{opening}', Chess.Book.name(sans(), lang) ?? '')
+  .replace('{move}', [...S.plies].reverse().find((p) => p.color !== S.human)?.san ?? '')
+  .replace('{n}', String(n))
   .replace('{check_in}', '2');
+const sans = () => S.plies.map((p) => p.san.replace(/[+#]/g, ''));
 
 /* sorteio sem repetir: só volta a uma fala depois de usar todas as outras (lembra entre partidas) */
 const said = storage.get<Record<string, number[]>>('botSaid', {});
@@ -64,91 +70,221 @@ export function context(): Ctx {
 }
 
 let timers: ReturnType<typeof setTimeout>[] = [];
-const stopTimers = () => { timers.forEach(clearTimeout); timers = []; };
-const later = (ms: number, fn: () => void) => {
+const stopTimers = () => { timers.forEach(clearTimeout); timers = []; stopChain(); };
+const later = (ms: number, fn: () => void, list = timers) => {
   const game = S.gameId, plies = S.plies.length;
-  timers.push(setTimeout(() => { if (S.gameId === game && S.plies.length === plies && !S.over && S.mode === 'ai') fn(); }, ms));
+  list.push(setTimeout(() => { if (S.gameId === game && S.plies.length === plies && !S.over && S.mode === 'ai') fn(); }, ms));
 };
 
-/* fala sobre um momento; devolve false se o bot não tinha o que dizer */
-export function bubble(event: Event, piece = 1): boolean {
-  if (S.mode !== 'ai') return false;
-  const bot = getBot(S.botId), mood: Mood = event === 'lost' && bot.profile.tilt > .6 ? 'angry' : MOOD[event];
-  let text = bot.hooks?.say?.(event, context());
-  if (text === null) return false;
-  if (!text) {
-    const from = bot.lines.pt[event] ? event : FALLBACK[event];
-    const pt = from && bot.lines.pt[from], en = from && bot.lines.en[from];
-    if (!pt?.length || !en?.length) return false;
-    const i = draw(bot.id + ':' + from, pt.length);
-    text = { pt: fill(pt[i], 'pt', piece), en: fill(en[i % en.length], 'en', piece) };
-  }
+/* ---------- falas em sequência (inARow) ---------- */
+let chain: ReturnType<typeof setTimeout>[] = [];
+let holdUntil = 0;                                        // o bot só move depois disto
+let finale: { text: Record<Lang, string>; mood: Mood } | null = null;   // linha que sai junto com o lance
+const played = new Set<string>();                          // as sequências com final saem uma vez por partida
+const stopChain = () => { chain.forEach(clearTimeout); chain = []; holdUntil = 0; };
+/* quanto o bot ainda precisa esperar antes de mover, em ms */
+export const holdLeft = () => (chain.length ? Math.max(0, holdUntil - performance.now()) : 0);
+
+/* ordem das linhas "em ordem": lembrada entre partidas */
+const next = storage.get<Record<string, number>>('botNext', {});
+
+function show(text: Record<Lang, string>, mood: Mood) {
   S.chat = { text, mood, n: S.plies.length };
   spokeAt = performance.now();
   emit();
+}
+const both = (pt: string, en: string, v: Fill) => ({ pt: fill(pt, 'pt', v), en: fill(en, 'en', v) });
+
+/* mostra uma linha da lista (texto, "em ordem" ou "em sequência"); false = não deu para usar esta */
+function play(botId: string, pt: Line, en: Line, mood: Mood, v: Fill): boolean {
+  if (typeof pt === 'string') { show(both(pt, typeof en === 'string' ? en : pt, v), mood); return true; }
+  const english = typeof en === 'string' || en.kind !== pt.kind ? pt.lines : en.lines;
+  const key = botId + ':' + pt.lines[0];
+  if (pt.kind === 'inOrder') {
+    const i = (next[key] ?? 0) % pt.lines.length;
+    next[key] = i + 1;
+    storage.set('botNext', next);
+    show(both(pt.lines[i], english[i % english.length], v), mood);
+    return true;
+  }
+  return playRow(key, pt, english, mood, v);
+}
+
+function playRow(key: string, row: InARow, english: string[], mood: Mood, v: Fill): boolean {
+  const count = row.lines.length - (row.lastOnMove ? 1 : 0);
+  if (count < 1) return false;
+  let total = 0;
+  const times = row.lines.slice(0, count).map((l) => { const at = total; total += holdTime(l, row.msPerChar); return at; });
+  if (row.lastOnMove) {
+    /* só faz sentido com o bot pensando, e não pode custar o relógio dele */
+    if (!S.thinking || played.has(key) || (S.tc.base && S.clocks[S.pos.turn] < total * 3)) return false;
+    played.add(key);
+  }
+  stopChain();
+  times.forEach((at, i) => {
+    const say = () => show(both(row.lines[i], english[i % english.length], v), mood);
+    if (i) later(at, say, chain); else say();
+  });
+  if (row.lastOnMove) {
+    holdUntil = performance.now() + total;
+    const last = row.lines.length - 1;
+    finale = { get text() { return both(row.lines[last], english[english.length - 1], v); }, mood: 'smug' };
+    later(total, stopChain, chain);
+  }
   return true;
+}
+
+interface Said extends Fill { cases?: string[] }
+/* fala sobre um momento; devolve false se o bot não tinha o que dizer */
+export function bubble(moment: string, { cases = [], ...v }: Said = {}): boolean {
+  if (S.mode !== 'ai') return false;
+  if (holdLeft() > 0 && !moment.startsWith('end')) return false;   // não interrompe uma sequência que segura o lance
+  const bot = getBot(S.botId);
+  const moodOf = (path: string): Mood => {
+    if (moment === 'you.capture' && bot.profile.tilt > .6) return 'angry';
+    const parts = path.split('.');
+    while (parts.length && !MOOD[parts.join('.')]) parts.pop();
+    return MOOD[parts.join('.')] ?? 'neutral';
+  };
+  const own = bot.hooks?.say?.(moment, context());
+  if (own === null) return false;
+  if (own) { stopChain(); show(own, moodOf(moment)); return true; }
+  const pt = pick(bot.lines.pt, moment, [...cases]), en = pick(bot.lines.en, moment, [...cases]);
+  if (!pt || !en) return false;
+  const i = draw(bot.id + ':' + pt.path, pt.list.length), line = pt.list[i], other = en.list[i % en.list.length];
+  if (typeof line === 'string' || line.kind === 'inOrder') stopChain();
+  return play(bot.id, line, other, moodOf(pt.path), v);
 }
 const hush = () => { if (S.chat) { S.chat = { text: null, mood: 'neutral', n: S.plies.length }; emit(); } };
 
-let openingSaid = false, balanceSaid = -99, spokeAt = 0;
+let openingSaid = new Set<string>(), balanceSaid = -99, spokeAt = 0;
+let expected: { score: number; plies: number } | null = null;
 export function greet() {
-  stopTimers(); openingSaid = false; balanceSaid = -99; S.chat = null;
+  stopTimers(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.chat = null;
   if (S.mode === 'ai') bubble('start');
+}
+
+/* aberturas: as chaves específicas da árvore, da mais longa para a mais curta */
+function openingCases() {
+  const tree = getBot(S.botId).lines.pt.opening;
+  if (!tree || Array.isArray(tree)) return [];
+  const line = sans().join(' ') + ' ';
+  return Object.keys(tree).filter((k) => k !== 'default' && line.startsWith(k + ' ')).sort((a, b) => b.length - a.length);
+}
+function sayOpening(ctx: Ctx) {
+  const cases = openingCases(), key = cases[0] ?? 'default';
+  if (openingSaid.has(key) || (!cases.length && (openingSaid.size || !ctx.opening || ctx.plies < 3))) return false;
+  if (!bubble('opening', { cases })) return false;
+  openingSaid.add(key);
+  return true;
+}
+/* muita captura possível no tabuleiro */
+const tense = () => S.pos.legalMoves().filter((m) => (m >> 16) & Chess.CAP).length >= 4;
+
+/* uma sequência com final (lastOnMove) começa junto com o cálculo, sem esperar o sorteio: bots rápidos moveriam antes.
+   Uma vez por partida, depois da abertura */
+function startFinale() {
+  if (S.plies.length < 10 || Math.random() > .15) return false;
+  const bot = getBot(S.botId), pt = pick(bot.lines.pt, 'thinking'), en = pick(bot.lines.en, 'thinking');
+  const i = pt?.list.findIndex((l) => typeof l !== 'string' && l.kind === 'inARow' && l.lastOnMove) ?? -1;
+  return i >= 0 && play(bot.id, pt!.list[i], en!.list[i], 'thinking', {});
 }
 
 /* o bot começou a calcular: depois de um instante, comenta alguma coisa */
 export function reactToThinking() {
-  stopTimers();
+  stopTimers(); finale = null;
+  if (startFinale()) return;
   const talk = () => {
     if (!S.thinking) return;
     if (performance.now() - spokeAt < 3000) { later(1500, talk); return; }   // dá tempo de ler o que acabou de dizer
     const ctx = context(), roll = Math.random();
-    if (!openingSaid && ctx.plies >= 3 && ctx.opening && roll < .5 && bubble('opening')) { openingSaid = true; return; }
-    if (Math.abs(ctx.material) >= 300 && ctx.plies - balanceSaid > 12 && roll < .4 && bubble(ctx.material > 0 ? 'winning' : 'losing')) { balanceSaid = ctx.plies; return; }
-    if (ctx.plies > 6 && roll > .85 && bubble('idle')) return;
-    if (roll < .08 || !bubble('thinking')) hush();    // às vezes pensa calado
+    if (roll < .5 && sayOpening(ctx)) return;
+    const cases: string[] = [];
+    if (Math.abs(ctx.material) >= 300 && ctx.plies - balanceSaid > 12 && roll < .4) {
+      if (ctx.material <= -700) cases.push('desperate');
+      cases.push(ctx.material > 0 ? 'winning' : 'losing');
+      balanceSaid = ctx.plies;
+    }
+    if (ctx.pieces <= 4 && Math.random() < .5) cases.push('endgame');
+    if (tense() && Math.random() < .5) cases.push('deep');
+    if (!cases.length && ctx.plies > 6 && roll > .85 && bubble('idle')) return;
+    if (roll < .08 && !cases.length) hush();                  // às vezes pensa calado
+    else if (!bubble('thinking', { cases })) hush();
   };
   /* se acabou de reagir ao seu lance, deixa dar tempo de ler */
   const fresh = !!S.chat?.text && S.chat.n === S.plies.length;
   later(fresh ? 3800 : 700, talk);
 }
 
+/* a conta do motor do bot chegou: se piorou muito desde o último lance dele, você o surpreendeu (ou ele errou) */
+export function reactToScore(score: number) {
+  const before = expected;
+  expected = { score, plies: S.plies.length };
+  /* só compara com a conta do lance anterior (depois de desfazer, não vale) */
+  if (!before || before.plies !== S.plies.length - 2 || before.score - score < 150 || holdLeft() > 0) return;
+  const lost = !!S.plies[S.plies.length - 1]?.cap;
+  const order = lost ? ['me.mistake', 'you.unexpected'] : ['you.unexpected', 'me.mistake'];
+  if (bubble(order[0]) || bubble(order[1])) stopTimersKeepChain();
+}
+const stopTimersKeepChain = () => { timers.forEach(clearTimeout); timers = []; };
+
+function forkCases(ply: Ply) {
+  const t = (ply.forked ?? []).map((p) => p & 7), king = t.includes(Chess.K), queen = t.includes(Chess.Q);
+  return {
+    cases: [...(king && queen ? ['royal'] : []), t.length >= 3 ? '3+' : '2', ...(king ? ['king'] : []), ...(queen ? ['queen'] : [])],
+    n: Math.max(2, t.length),
+  };
+}
+
 export function reactToMove(ply: Ply) {
   if (S.mode !== 'ai') return;
-  if (!S.thinking || S.over) stopTimers();   // a confirmação pode chegar com o bot já pensando
   const bot = ply.color !== S.human, taken = ply.cap & 7, big = Chess.VALUE[taken] >= 300;
+  if (!S.thinking || S.over) stopTimers();   // a confirmação pode chegar com o bot já pensando
   if (S.over) {
     const w = S.over.winner, stuck = w === -1 && !S.pos.inCheck() && !S.pos.legalMoves().length;
-    bubble(stuck ? 'stalemate' : w === -1 ? 'draw' : w === S.human ? 'lose' : 'win');
+    if (w === -1) bubble('end.draw', { cases: stuck ? ['stalemate'] : [] });
+    else bubble(w === S.human ? 'end.lose' : 'end.win');
+    return;
+  }
+  /* a última linha de uma sequência sai junto com o lance, no lugar de qualquer outro comentário */
+  if (bot && finale) {
+    show(finale.text, finale.mood);
+    finale = null;
+    later(45000, () => bubble('idle.waiting'));
     return;
   }
   let spoke = false;
   const has = (name: string) => !!ply.motifs?.includes(name);
-  const tactic = (mine: Event, yours: Event, piece = 1) => !spoke && (spoke = bubble(bot ? mine : yours, piece));
+  const side = bot ? 'me' : 'you';
+  const say = (moment: string, extra?: Said) => !spoke && (spoke = bubble(moment, extra));
+  const mine = (what: string, extra?: Said) => say(side + '.' + what, extra);
+  const piece = (p: number): Said => ({ piece: p, cases: [PIECES[p]] });
   const promo = (ply.m >> 12) & 15;
   /* do mais raro para o mais comum; momento sem fala passa para o próximo */
-  if (promo) tactic(promo === Chess.Q ? 'promote' : 'promoteOther', promo === Chess.Q ? 'userPromote' : 'userPromoteOther', promo);
-  if (has('enPassant')) tactic('enPassant', 'enPassant');
-  if (has('discovered')) tactic('discovered', 'userDiscovered');
-  if (has('fork')) tactic('fork', 'userFork');
-  if (has('sacrifice')) tactic('sacrifice', 'userSacrifice');
-  if (has('queenTrade')) tactic('queenTrade', 'queenTrade');
-  if (has('pin') && Math.random() < .7) tactic('pin', 'userPin');
-  if (has('trade') && Math.random() < .6) tactic('trade', 'trade', taken);
-  if (ply.san.includes('+')) tactic('check', 'checked');
-  else if (big) tactic(taken === Chess.Q ? 'takeQueen' : 'take', taken === Chess.Q ? 'lostQueen' : 'lost', taken);
-  else if (ply.san.startsWith('O-O') && Math.random() < .5) tactic('castle', 'castle');
+  if (ply.fell) say('you.trap');
+  if (bot && ply.trap) say('me.trap');
+  if (promo) mine('promotion', piece(promo));
+  if (has('enPassant')) say('both.enPassant');
+  if (has('discovered')) mine('check', { cases: ['discovered'] });
+  if (has('fork')) mine('fork', forkCases(ply));
+  if (has('sacrifice')) { if (bot && Math.random() < .6) mine('brilliant'); mine('sacrifice'); }
+  if (has('queenTrade')) say('both.trade', piece(Chess.Q));
+  if (has('pin') && Math.random() < .7) mine('pin');
+  if (has('trade') && Math.random() < .6) say('both.trade', piece(taken));
+  if (ply.san.includes('+')) mine('check');
+  else if (big) mine('capture', piece(taken));
+  else if (ply.san.startsWith('O-O') && Math.random() < .5) say('both.castle', { cases: [ply.san.startsWith('O-O-O') ? 'long' : 'short'] });
   if (bot) {
-    if (!spoke && Math.random() < .3) spoke = bubble('moved');
+    if (!spoke && Math.random() < .3) spoke = bubble('me.default');
     if (!spoke) later(2500, hush);          // o que ele dizia enquanto pensava já passou
-    later(45000, () => bubble('waiting'));
+    later(45000, () => bubble('idle.waiting'));
   }
 }
 /* a análise (quando ligada) conta se o seu lance foi muito bom ou muito ruim */
 export function reactToVerdict(n: number, cls: MoveClass) {
   if (S.over || n !== S.plies.length) return;
   /* um lance brilhante ou um erro grave valem mais que o comentário que já estava na tela */
-  if (cls.cls === 'brilliant') bubble('userBrilliant');
-  else if (cls.cls === 'blunder') bubble('userBlunder');
-  else if (cls.cls === 'great' && !(S.chat?.text && S.chat.n === n && S.chat.mood !== 'thinking')) bubble('userGreat');
+  if (cls.cls === 'brilliant') bubble('you.brilliant');
+  else if (cls.cls === 'blunder') bubble('you.blunder');
+  else if (cls.cls === 'great' && !(S.chat?.text && S.chat.n === n && S.chat.mood !== 'thinking')) bubble('you.great');
 }

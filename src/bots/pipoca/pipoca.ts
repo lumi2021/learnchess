@@ -36,8 +36,8 @@ export default {
     },
     hooks: {
         // conta os próprios xeques, muito orgulhoso
-        say: (event, ctx) =>
-            event === 'check' && ctx.checksGiven >= 3
+        say: (moment, ctx) =>
+            moment === 'me.check' && ctx.checksGiven >= 3
                 ? {
                       pt: 'xeque número ' + ctx.checksGiven + '!! tô contando',
                       en: 'check number ' + ctx.checksGiven + '!! i’m counting',

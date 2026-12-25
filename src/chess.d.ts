@@ -33,9 +33,10 @@ declare namespace ChessNS {
   interface ReadItem extends Rel { via?: number }
   interface Line { move: number; score: number; depth: number }
   interface Info { id: number; type: 'info'; depth: number; score: number; pv: number[]; nodes: number; time: number }
+  type Motifs = string[] & { targets?: number[] };   // targets: peças atacadas no garfo
   interface Result {
     id: number; type: 'result'; error?: string;
-    move?: number; best?: number; score: number; depth: number; pv?: number[]; second?: Line | null; book?: boolean; motifs?: string[];
+    move?: number; best?: number; score: number; depth: number; pv?: number[]; second?: Line | null; book?: boolean; motifs?: string[]; trap?: number;
   }
   type Task =
     | { id?: number; type: 'motifs'; startFen: string; moves: number[] }
@@ -58,7 +59,7 @@ declare const Chess: {
   CAP: number; EP: number; CASTLE: number; MATE: number;
   START_FEN: string;
   VALUE: number[];
-  motifs(pos: ChessNS.Position, move: number, prev?: { m: number; cap: number }): string[];
+  motifs(pos: ChessNS.Position, move: number, prev?: { m: number; cap: number }): ChessNS.Motifs;
   confirmMotifs(pos: ChessNS.Position, move: number, list: string[]): string[];
   UNSURE: string[];
   sqName(s: number): string;

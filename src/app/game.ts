@@ -4,7 +4,7 @@ import { animate, board, clearPieces, clearSelection, flip, resetBoard, setContr
 import * as coach from './coach';
 import { cfg, setCfg, TCS } from './config';
 import { getBot } from '../bots';
-import { bubble, context, greet, reactToMove, reactToThinking, reactToVerdict } from './chat';
+import { bubble, context, greet, holdLeft, reactToMove, reactToScore, reactToThinking, reactToVerdict } from './chat';
 import { createWorker, type EngineWorker } from './engine-client';
 import { thinkTime } from './pace';
 import { focus, judge, liveEnabled, stopLive } from './live';
@@ -49,15 +49,19 @@ export function refreshBoard() {
 }
 export function refresh() { refreshBoard(); emit(); }
 
-function commitMove(m: number, byEngine: boolean) {
+function commitMove(m: number, byEngine: boolean, bait = 0) {
   const pos = S.pos, us = pos.turn, to = (m >> 6) & 63, fl = m >> 16;
   const cap = (fl & Chess.EP) ? Chess.P | ((us ^ 1) << 3) : pos.board[to];
   const san = pos.san(m);
-  const motifs = S.mode === 'ai' ? Chess.motifs(pos, m, S.plies[S.plies.length - 1]) : [];
+  const prev = S.plies[S.plies.length - 1];
+  const motifs = S.mode === 'ai' ? Chess.motifs(pos, m, prev) : [];
   replayId++; board.anim = 0;
   if (!S.puzzle && !S.train) animate(m, us);
   pos.make(m); cache = null;
   const ply: Ply = { m, san, color: us, cap, motifs };
+  if (motifs.includes('fork')) ply.forked = (motifs as ChessNS.Motifs).targets;
+  if (bait) ply.trap = bait;                                  // a resposta tentadora que o bot deixou
+  if (!byEngine && prev?.trap === m) { ply.fell = true; }
   S.plies.push(ply); S.views.push(makeView(m));
   S.view = S.plies.length; S.hint = { level: 0, k: -1 }; S.arrowsExtra = []; S.hintMark = null;
   if (S.tc.base && S.plies.length > 1) S.clocks[us] += S.tc.inc * 1000;
@@ -122,15 +126,18 @@ function requestEngine() {
   const profile = bot.hooks?.profile?.({ ...bot.profile }, context()) ?? bot.profile;
   playW.run({ type: 'play', startFen: S.startFen, moves: S.plies.map((p) => p.m), bot: profile, clock }).promise.then((res) => {
     if (id !== S.searchId || gid !== S.gameId) return;
-    setTimeout(() => {
+    if (res && !res.book && res.depth > 0) reactToScore(res.score);
+    const move = () => {
       if (id !== S.searchId || gid !== S.gameId || S.over) return;
+      if (holdLeft() > 0) { setTimeout(move, holdLeft() + 50); return; }   // está no meio de uma fala em sequência
       S.thinking = false;
       if (S.puzzle || S.train) return;   // o computador espera você sair dos puzzles e do treino
       const legal = S.pos.legalMoves();
       let m = res?.move;
       if (!m || legal.indexOf(m) < 0) m = legal[0];
-      if (m) commitMove(m, true);
-    }, Math.max(0, wait(!!res?.book) - (performance.now() - t0)));
+      if (m) commitMove(m, true, m === res?.move ? res?.trap : 0);
+    };
+    setTimeout(move, Math.max(0, wait(!!res?.book) - (performance.now() - t0)));
   });
 }
 function cancelEngine() {
@@ -177,7 +184,8 @@ function finish(winner: number, kind: string) {
     sub: loc(() => t().game.result(winner, kind)),
   };
   /* mate e afins chegam por reactToMove; desistência, tempo e acordo, por aqui */
-  if (S.mode === 'ai' && ['resign', 'timeout', 'timeinsuf', 'agreement'].includes(kind)) bubble(winner === -1 ? 'draw' : winner === S.human ? 'lose' : kind === 'resign' ? 'userResign' : 'win');
+  if (S.mode === 'ai' && ['resign', 'timeout', 'timeinsuf', 'agreement'].includes(kind))
+    bubble(winner === -1 ? 'end.draw' : winner === S.human ? 'end.lose' : 'end.win', { cases: kind === 'resign' ? ['resign'] : [] });
   refresh();
   sfx('end');
 }

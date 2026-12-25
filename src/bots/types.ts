@@ -1,54 +1,75 @@
 /* Como descrever um bot. Cada bot tem uma pasta aqui: <id>/<id>.ts exporta um BotDef como default,
    e as falas ficam em <id>/lines.pt.ts e <id>/lines.en.ts. Para criar um, veja _model.ts. */
-import type { Lang } from '../i18n';
+import type { Lang } from "../i18n";
+import type { Line } from "./cues";
 
-export type Category = 'beginner' | 'intermediate' | 'advanced' | 'master' | 'grandmaster' | 'personality' | 'special';
-export type Mood = 'neutral' | 'happy' | 'sad' | 'surprised' | 'thinking' | 'smug' | 'angry';
+export type Category =
+    "beginner" | "intermediate" | "advanced" | "master" | "grandmaster" | "personality" | "special";
+export type Mood = "neutral" | "happy" | "sad" | "surprised" | "thinking" | "smug" | "angry";
 
-/* Momentos em que um bot pode falar. Momento sem falas = o bot fica quieto. */
-export type Event =
-    | 'start' // começo da partida
-    | 'thinking' // enquanto calcula
-    | 'moved' // logo depois de jogar (nem sempre)
-    | 'take'
-    | 'takeQueen' // capturou uma peça / a sua dama
-    | 'lost'
-    | 'lostQueen' // perdeu uma peça / a própria dama
-    | 'check'
-    | 'checked' // deu / levou xeque
-    | 'castle' // alguém rocou
-    | 'opening' // reconheceu a abertura
-    | 'userBlunder'
-    | 'userGreat' // seu lance foi muito ruim / muito bom (com a análise ligada)
-    | 'winning'
-    | 'losing' // muito à frente / atrás em material
-    | 'idle' // conversa fiada
-    | 'waiting' // você está demorando
-    | 'promote'
-    | 'userPromote' // promoveu a dama
-    | 'promoteOther'
-    | 'userPromoteOther' // promoveu a torre, bispo ou cavalo ({a} = a peça escolhida)
-    | 'trade'
-    | 'queenTrade' // uma troca acabou de se completar
-    | 'fork'
-    | 'userFork' // garfo
-    | 'pin'
-    | 'userPin' // cravada
-    | 'discovered'
-    | 'userDiscovered' // xeque descoberto ou duplo
-    | 'sacrifice'
-    | 'userSacrifice'
-    | 'enPassant'
-    | 'userBrilliant' // lance brilhante (com a análise ligada)
-    | 'stalemate' // afogamento
-    | 'userResign'
-    | 'win'
-    | 'lose'
-    | 'draw';
+/* ---------- falas: uma árvore ----------
+   Cada ramo é uma lista simples OU um "switch": casos + "default". Qualquer lista pode virar um switch.
+   O bot usa o primeiro caso que bater; sem nenhum, o "default"; sem "default", fica quieto.
+   Ex.: fork: { royal: [...], '3+': [...], default: [...] }
 
-/* Nas falas: {a} = "o cavalo" / "a torre", {de} = "do cavalo" / "da torre", {por} = "pelo cavalo" / "pela torre"
-   (em inglês: "the knight", "of the knight", "for the knight"). Com inicial maiúscula: {A}. {opening} = nome da abertura. */
-export type Lines = Partial<Record<Event, string[]>>;
+   Dentro de uma lista também cabem inOrder(...) e inARow(...) (ver cues.ts).
+
+   Nas falas: {move} = o lance que o bot acabou de fazer; {a} = "o cavalo" / "a torre", {de} = "do cavalo", {por} = "pelo cavalo" (em inglês "the knight",
+   "of the knight", "for the knight"); {A} com maiúscula; {n} = peças atacadas no garfo; {opening} = nome da abertura. */
+export type Say<Case extends string = never> = Line[] | { [K in Case | "default"]?: Say<Case> };
+
+export type Piece = "pawn" | "knight" | "bishop" | "rook" | "queen";
+/* garfo: royal = rei e dama; 3+ e 2 = quantas peças; king e queen = uma delas está entre as atacadas */
+export type ForkCase = "royal" | "3+" | "2" | "king" | "queen";
+
+/* o que se comenta sobre um lance (do bot em "me", seu em "you") */
+export interface MoveLines {
+    capture?: Say<Piece>; // peça capturada (só cavalo para cima)
+    check?: Say<"discovered">;
+    promotion?: Say<Piece>; // peça escolhida
+    fork?: Say<ForkCase>;
+    pin?: Line[];
+    sacrifice?: Line[];
+    trap?: Line[]; // me: armou uma armadilha; you: caiu numa
+}
+
+export interface Lines {
+    start?: Line[];
+    /* a chave é a sequência de lances ('e4 c5'); vale a mais longa que bater */
+    opening?: Line[] | { [moves: string]: Line[] };
+    /* desperate: muito atrás; endgame: poucas peças; deep: posição cheia de capturas */
+    thinking?:
+        | Line[]
+        | {
+              desperate?: Line[];
+              losing?: Line[];
+              winning?: Line[];
+              endgame?: Line[];
+              deep?: Line[];
+              default?: Line[];
+          };
+    idle?: Line[] | { waiting?: Line[]; default?: Line[] };
+    /* brilliant: sacrifício confirmado ou armadilha que deu certo; mistake: viu que perdeu algo;
+       default: lance sem nada de especial */
+    me?: MoveLines & { brilliant?: Line[]; mistake?: Line[]; default?: Line[] };
+    /* unexpected: seu lance piorou a conta do bot; os três seguintes pedem a análise ligada */
+    you?: MoveLines & {
+        unexpected?: Line[];
+        brilliant?: Line[];
+        great?: Line[];
+        blunder?: Line[];
+    };
+    both?: {
+        castle?: Say<"long" | "short">;
+        trade?: Say<Piece>; // troca completada
+        enPassant?: Line[];
+    };
+    end?: {
+        win?: Say<"resign">; // o bot venceu
+        lose?: Line[];
+        draw?: Say<"stalemate">;
+    };
+}
 
 /* o que um comportamento especial pode saber sobre a partida */
 export interface Ctx {
@@ -66,15 +87,16 @@ export interface Hooks {
     profile?(profile: ChessNS.BotProfile, ctx: Ctx): ChessNS.BotProfile;
     /* muda quanto o bot demora, em ms */
     pace?(ms: number, ctx: Ctx): number;
-    /* fala própria: devolva o texto, null para ficar quieto, ou undefined para usar as falas normais */
-    say?(event: Event, ctx: Ctx): Record<Lang, string> | null | undefined;
+    /* fala própria para um momento ("me.check", "you.fork"...): devolva o texto, null para ficar quieto,
+       ou undefined para usar a árvore de falas */
+    say?(moment: string, ctx: Ctx): Record<Lang, string> | null | undefined;
 }
 
 export interface Look {
     bg: string;
     skin: string;
     hair: string;
-    style: 'short' | 'long' | 'curly' | 'bald' | 'bun' | 'cap' | 'cat';
+    style: "short" | "long" | "curly" | "bald" | "bun" | "cap" | "cat";
     glasses?: boolean;
     beard?: boolean;
     robot?: boolean;

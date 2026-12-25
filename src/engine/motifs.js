@@ -42,7 +42,7 @@ C.motifs = function (pos, m, prev) {
       var p = pos.board[s];
       return p && (p >> 3) !== us && (p & 7) !== P && (worth(p & 7) > VALUE[now] || !pos.isAttacked(s, us ^ 1));
     });
-    if (targets.length >= 2) out.push('fork');
+    if (targets.length >= 2) { out.push('fork'); out.targets = targets.map(function (s) { return pos.board[s]; }); }
   }
   /* cravada: peça de longo alcance mira uma peça que esconde outra mais valiosa */
   if (safe && (now === B || now === R || now === Q)) {

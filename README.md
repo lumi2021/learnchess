@@ -59,6 +59,13 @@ node scripts/stockfish/match.mjs ../../src sf:2400 0 1 10
 Cada adversário tem uma pasta em `src/bots/`: `<id>/<id>.ts` (perfil, aparência, ritmo, biografia, categoria) e as falas em
 `lines.pt.ts` e `lines.en.ts`. Para **criar um bot**, siga `src/bots/_model.ts`; ele entra na aba Bots sozinho.
 `hooks` permite comportamento próprio (`profile`, `pace` e `say`); os tipos estão em `src/bots/types.ts`.
+
+**Falas.** São uma árvore: cada ramo é uma lista ou um "switch" com casos e `default`
+(`fork: { royal: [...], '3+': [...], default: [...] }`). Dentro de qualquer lista cabem (`src/bots/cues.ts`):
+
+- `inOrder(linhas)`: cada vez que é sorteado, diz a próxima linha, em ordem;
+- `inARow(linhas, { msPerChar })`: diz todas em sequência; cada uma fica na tela por tamanho × `msPerChar`;
+- `inARow(linhas, { lastOnMove: true })`: a última sai quando o bot joga, e ele espera as outras terminarem.
 O perfil muda como o motor **enxerga** o jogo (`src/engine/bot.js`):
 
 ### Estilo (personalidades e Pandora)
