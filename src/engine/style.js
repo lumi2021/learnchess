@@ -179,5 +179,5 @@ function choose(pos, p, ctx) {
   return { move: pick.move, score: pick.score, depth: p.engineDepth || 8 };
 }
 
-C.Style = { FEATURES: FEATURES, survey: survey, features: features, candidates: candidates, choose: choose };
+C.Style = { attacks: attacks, FEATURES: FEATURES, survey: survey, features: features, candidates: candidates, choose: choose };
 })(typeof self !== 'undefined' ? self : globalThis);

@@ -53,10 +53,11 @@ function commitMove(m: number, byEngine: boolean) {
   const pos = S.pos, us = pos.turn, to = (m >> 6) & 63, fl = m >> 16;
   const cap = (fl & Chess.EP) ? Chess.P | ((us ^ 1) << 3) : pos.board[to];
   const san = pos.san(m);
+  const motifs = S.mode === 'ai' ? Chess.motifs(pos, m, S.plies[S.plies.length - 1]) : [];
   replayId++; board.anim = 0;
   if (!S.puzzle && !S.train) animate(m, us);
   pos.make(m); cache = null;
-  const ply: Ply = { m, san, color: us, cap };
+  const ply: Ply = { m, san, color: us, cap, motifs };
   S.plies.push(ply); S.views.push(makeView(m));
   S.view = S.plies.length; S.hint = { level: 0, k: -1 }; S.arrowsExtra = []; S.hintMark = null;
   if (S.tc.base && S.plies.length > 1) S.clocks[us] += S.tc.inc * 1000;
@@ -163,7 +164,7 @@ function finish(winner: number, kind: string) {
     sub: loc(() => t().game.result(winner, kind)),
   };
   /* mate e afins chegam por reactToMove; desistência, tempo e acordo, por aqui */
-  if (S.mode === 'ai' && ['resign', 'timeout', 'timeinsuf', 'agreement'].includes(kind)) bubble(winner === -1 ? 'draw' : winner === S.human ? 'lose' : 'win');
+  if (S.mode === 'ai' && ['resign', 'timeout', 'timeinsuf', 'agreement'].includes(kind)) bubble(winner === -1 ? 'draw' : winner === S.human ? 'lose' : kind === 'resign' ? 'userResign' : 'win');
   refresh();
   sfx('end');
 }

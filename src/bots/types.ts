@@ -25,7 +25,23 @@ export type Event =
     | 'idle' // conversa fiada
     | 'waiting' // você está demorando
     | 'promote'
-    | 'userPromote'
+    | 'userPromote' // promoveu a dama
+    | 'promoteOther'
+    | 'userPromoteOther' // promoveu a torre, bispo ou cavalo ({a} = a peça escolhida)
+    | 'trade'
+    | 'queenTrade' // uma troca acabou de se completar
+    | 'fork'
+    | 'userFork' // garfo
+    | 'pin'
+    | 'userPin' // cravada
+    | 'discovered'
+    | 'userDiscovered' // xeque descoberto ou duplo
+    | 'sacrifice'
+    | 'userSacrifice'
+    | 'enPassant'
+    | 'userBrilliant' // lance brilhante (com a análise ligada)
+    | 'stalemate' // afogamento
+    | 'userResign'
     | 'win'
     | 'lose'
     | 'draw';

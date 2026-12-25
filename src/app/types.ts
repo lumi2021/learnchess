@@ -1,7 +1,7 @@
 import type { Text } from '../i18n';
 
 export type Who = 'you' | 'cpu' | 'white' | 'black';   // para conjugar as frases
-export interface Ply { m: number; san: string; color: number; cap: number }
+export interface Ply { m: number; san: string; color: number; cap: number; motifs?: string[] }
 export interface View { board: Int8Array; from: number; to: number; check: number }
 export interface Analysis {
   score: number; depth: number; best: number; pv: number[];

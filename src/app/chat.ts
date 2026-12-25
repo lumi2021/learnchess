@@ -10,9 +10,13 @@ const MOOD: Record<Event, Mood> = {
   start: 'happy', thinking: 'thinking', moved: 'neutral', take: 'smug', takeQueen: 'happy', lost: 'sad', lostQueen: 'sad',
   check: 'smug', checked: 'surprised', castle: 'neutral', opening: 'happy', userBlunder: 'smug', userGreat: 'surprised',
   winning: 'happy', losing: 'sad', idle: 'neutral', waiting: 'neutral', promote: 'happy', userPromote: 'surprised',
-  win: 'happy', lose: 'sad', draw: 'neutral',
+  win: 'happy', lose: 'sad', draw: 'neutral', promoteOther: 'smug', userPromoteOther: 'surprised', trade: 'neutral', queenTrade: 'neutral',
+  fork: 'smug', userFork: 'surprised', pin: 'smug', userPin: 'sad', discovered: 'smug', userDiscovered: 'surprised', sacrifice: 'smug',
+  userSacrifice: 'surprised', enPassant: 'happy', userBrilliant: 'surprised', stalemate: 'surprised', userResign: 'happy',
 };
-const FALLBACK: Partial<Record<Event, Event>> = { takeQueen: 'take', lostQueen: 'lost' };
+const FALLBACK: Partial<Record<Event, Event>> = {
+  takeQueen: 'take', lostQueen: 'lost', userBrilliant: 'userGreat', stalemate: 'draw', userResign: 'win',
+};
 /* {a}, {de}, {por} em cada língua, na ordem P N B R Q */
 const PIECE: Record<Lang, Record<'a' | 'de' | 'por', string[]>> = {
   pt: {
@@ -112,15 +116,26 @@ export function reactToMove(ply: Ply) {
   stopTimers();
   const bot = ply.color !== S.human, taken = ply.cap & 7, big = Chess.VALUE[taken] >= 300;
   if (S.over) {
-    const w = S.over.winner;
-    bubble(w === -1 ? 'draw' : w === S.human ? 'lose' : 'win');
+    const w = S.over.winner, stuck = w === -1 && !S.pos.inCheck() && !S.pos.legalMoves().length;
+    bubble(stuck ? 'stalemate' : w === -1 ? 'draw' : w === S.human ? 'lose' : 'win');
     return;
   }
   let spoke = false;
-  if (ply.san.includes('=')) spoke = bubble(bot ? 'promote' : 'userPromote');
-  else if (ply.san.includes('+')) spoke = bubble(bot ? 'check' : 'checked');
-  else if (big) spoke = bubble(bot ? (taken === Chess.Q ? 'takeQueen' : 'take') : (taken === Chess.Q ? 'lostQueen' : 'lost'), taken);
-  else if (ply.san.startsWith('O-O') && Math.random() < .5) spoke = bubble('castle');
+  const has = (name: string) => !!ply.motifs?.includes(name);
+  const tactic = (mine: Event, yours: Event, piece = 1) => !spoke && (spoke = bubble(bot ? mine : yours, piece));
+  const promo = (ply.m >> 12) & 15;
+  /* do mais raro para o mais comum; momento sem fala passa para o próximo */
+  if (promo) tactic(promo === Chess.Q ? 'promote' : 'promoteOther', promo === Chess.Q ? 'userPromote' : 'userPromoteOther', promo);
+  if (has('enPassant')) tactic('enPassant', 'enPassant');
+  if (has('discovered')) tactic('discovered', 'userDiscovered');
+  if (has('fork')) tactic('fork', 'userFork');
+  if (has('sacrifice')) tactic('sacrifice', 'userSacrifice');
+  if (has('queenTrade')) tactic('queenTrade', 'queenTrade');
+  if (has('pin') && Math.random() < .7) tactic('pin', 'userPin');
+  if (has('trade') && Math.random() < .6) tactic('trade', 'trade', taken);
+  if (ply.san.includes('+')) tactic('check', 'checked');
+  else if (big) tactic(taken === Chess.Q ? 'takeQueen' : 'take', taken === Chess.Q ? 'lostQueen' : 'lost', taken);
+  else if (ply.san.startsWith('O-O') && Math.random() < .5) tactic('castle', 'castle');
   if (bot) {
     if (!spoke && Math.random() < .3) spoke = bubble('moved');
     if (!spoke) later(2500, hush);          // o que ele dizia enquanto pensava já passou
@@ -129,7 +144,9 @@ export function reactToMove(ply: Ply) {
 }
 /* a análise (quando ligada) conta se o seu lance foi muito bom ou muito ruim */
 export function reactToVerdict(n: number, cls: MoveClass) {
-  if (S.over || n !== S.plies.length || (S.chat?.text && S.chat.n === n && S.chat.mood !== 'thinking')) return;
-  if (cls.cls === 'blunder') bubble('userBlunder');
-  else if (cls.cls === 'brilliant' || cls.cls === 'great') bubble('userGreat');
+  if (S.over || n !== S.plies.length) return;
+  /* um lance brilhante ou um erro grave valem mais que o comentário que já estava na tela */
+  if (cls.cls === 'brilliant') bubble('userBrilliant');
+  else if (cls.cls === 'blunder') bubble('userBlunder');
+  else if (cls.cls === 'great' && !(S.chat?.text && S.chat.n === n && S.chat.mood !== 'thinking')) bubble('userGreat');
 }

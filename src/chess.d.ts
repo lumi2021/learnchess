@@ -57,6 +57,7 @@ declare const Chess: {
   CAP: number; EP: number; CASTLE: number; MATE: number;
   START_FEN: string;
   VALUE: number[];
+  motifs(pos: ChessNS.Position, move: number, prev?: { m: number; cap: number }): string[];
   sqName(s: number): string;
   Position: { fromFen(fen: string): ChessNS.Position };
   Book: { LINES: { seq: string[]; name: { pt: string; en: string }; theory: boolean }[]; name(sans: string[], lang?: 'pt' | 'en'): string | null; isBook(sans: string[]): boolean };
