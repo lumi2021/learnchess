@@ -27,7 +27,8 @@ const PIECE: Record<Lang, Record<'a' | 'de' | 'por', string[]>> = {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const fill = (s: string, lang: Lang, piece: number) => s
   .replace(/\{(a|A|de|por)\}/g, (_, k: string) => (k === 'A' ? cap(PIECE[lang].a[piece]) : PIECE[lang][k as 'a' | 'de' | 'por'][piece]))
-  .replace('{opening}', Chess.Book.name(S.plies.map((p) => p.san.replace(/[+#]/g, '')), lang) ?? '');
+  .replace('{opening}', Chess.Book.name(S.plies.map((p) => p.san.replace(/[+#]/g, '')), lang) ?? '')
+  .replace('{check_in}', '2');
 
 /* sorteio sem repetir: só volta a uma fala depois de usar todas as outras (lembra entre partidas) */
 const said = storage.get<Record<string, number[]>>('botSaid', {});
