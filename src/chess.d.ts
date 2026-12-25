@@ -18,7 +18,8 @@ declare namespace ChessNS {
   interface BotProfile {
     depth: number; discipline: number; precision: number; tunnel: number; longSight: number;
     aggression: number; greed: number; trades: number; checks: number; tilt: number; composure: number; endgame: number;
-    openings: { moves: string; weight: number }[]; bookDepth: number;
+    openings: { moves: string; weight: number; side?: 0 | 1 }[]; bookDepth: number;
+    style?: Partial<Record<string, number>>; margin?: number; candidates?: number;   // ver engine/style.js
     engineDepth?: number;   // com depth 8: limita a profundidade do motor completo
   }
   interface Status { over: boolean; type: string; winner: number }

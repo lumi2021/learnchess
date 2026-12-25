@@ -35,6 +35,7 @@ function openingMove(pos, sans, p, rand) {
   var played = sans.map(strip), n = played.length, weights = {}, total = 0;
   function add(san, w) { weights[san] = (weights[san] || 0) + w; total += w; }
   (p.openings || []).forEach(function (o) {
+    if (o.side !== undefined && o.side !== pos.turn) return;   // repertório de uma cor só
     var seq = o.moves.split(' ');
     if (seq.length > n && played.every(function (x, i) { return seq[i] === x; })) add(seq[n], o.weight);
   });
@@ -182,6 +183,10 @@ function choose(pos, p, ctx) {
     if (book) return { move: book, score: 0, depth: 0, book: true };
   }
   if (legal.length === 1) return { move: legal[0], score: 0, depth: 0, forced: true };
+  if (p.style) {        // força alta, com preferências: ver style.js
+    var styled = C.Style.choose(pos, p, ctx);
+    if (styled) return styled;
+  }
   if (p.depth >= 8) {   // força máxima: o motor de análise
     var r = C.search(pos, { depth: p.engineDepth || 12, timeMs: ctx.clock && ctx.clock < 30000 ? 400 : 3000 });
     return { move: r.move, score: r.score, depth: r.depth };

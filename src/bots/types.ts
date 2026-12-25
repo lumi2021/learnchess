@@ -2,7 +2,7 @@
    e as falas ficam em <id>/lines.pt.ts e <id>/lines.en.ts. Para criar um, veja _model.ts. */
 import type { Lang } from '../i18n';
 
-export type Category = 'beginner' | 'intermediate' | 'advanced' | 'master' | 'grandmaster';
+export type Category = 'beginner' | 'intermediate' | 'advanced' | 'master' | 'grandmaster' | 'personality';
 export type Mood = 'neutral' | 'happy' | 'sad' | 'surprised' | 'thinking' | 'smug' | 'angry';
 
 /* Momentos em que um bot pode falar. Momento sem falas = o bot fica quieto. */

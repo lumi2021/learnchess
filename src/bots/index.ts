@@ -11,6 +11,7 @@ const files = import.meta.glob<BotDef>(
     [
         './**/*.ts',
         '!./**/lines.*.ts',
+        '!./**/openings.ts',
         '!./*.ts',
         '!./index.ts',
         '!./types.ts',
@@ -28,6 +29,7 @@ export const CATEGORIES: Category[] = [
     'advanced',
     'master',
     'grandmaster',
+    'personality',
 ];
 
 /* ---------- bot personalizado ---------- */
