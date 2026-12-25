@@ -5,6 +5,7 @@
                         { startFen, moves, level }      -> idem, com os níveis simples (puzzle de leitura)
    task.type 'analyze': { startFen, moves, depth, timeMs, second, secondTimeMs }
                         -> { best, score, depth, pv, second:{move,score,depth}|null }
+   task.type 'motifs':  { startFen, moves } -> { motifs }   o que o ÚLTIMO lance fez, confirmado pelo motor
    "moves" é a lista de lances (inteiros) a partir de startFen; os scores são de quem joga na posição final. */
 (function (root) {
 'use strict';
@@ -70,7 +71,19 @@ function analyze(task, emit) {
   return out;
 }
 
+function motifs(task) {
+  var moves = task.moves.slice(), m = moves.pop(), prev = null, pos = replay({ startFen: task.startFen, moves: moves });
+  if (moves.length) {
+    var last = moves[moves.length - 1];
+    pos.unmake();
+    prev = { m: last, cap: (last >> 16) & C.EP ? C.P : pos.board[(last >> 6) & 63] };
+    pos.make(last);
+  }
+  return { id: task.id, type: 'result', motifs: C.confirmMotifs(pos, m, C.motifs(pos, m, prev)) };
+}
+
 C.runTask = function (task, emit) {
+  if (task.type === 'motifs') return motifs(task);
   if (task.type === 'play') return play(task);
   if (task.type === 'analyze') return analyze(task, emit);
   return { id: task.id, type: 'result', error: 'tarefa desconhecida: ' + task.type };

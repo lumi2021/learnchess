@@ -84,12 +84,13 @@ export function bubble(event: Event, piece = 1): boolean {
     text = { pt: fill(pt[i], 'pt', piece), en: fill(en[i % en.length], 'en', piece) };
   }
   S.chat = { text, mood, n: S.plies.length };
+  spokeAt = performance.now();
   emit();
   return true;
 }
 const hush = () => { if (S.chat) { S.chat = { text: null, mood: 'neutral', n: S.plies.length }; emit(); } };
 
-let openingSaid = false, balanceSaid = -99;
+let openingSaid = false, balanceSaid = -99, spokeAt = 0;
 export function greet() {
   stopTimers(); openingSaid = false; balanceSaid = -99; S.chat = null;
   if (S.mode === 'ai') bubble('start');
@@ -100,6 +101,7 @@ export function reactToThinking() {
   stopTimers();
   const talk = () => {
     if (!S.thinking) return;
+    if (performance.now() - spokeAt < 3000) { later(1500, talk); return; }   // dá tempo de ler o que acabou de dizer
     const ctx = context(), roll = Math.random();
     if (!openingSaid && ctx.plies >= 3 && ctx.opening && roll < .5 && bubble('opening')) { openingSaid = true; return; }
     if (Math.abs(ctx.material) >= 300 && ctx.plies - balanceSaid > 12 && roll < .4 && bubble(ctx.material > 0 ? 'winning' : 'losing')) { balanceSaid = ctx.plies; return; }
@@ -113,7 +115,7 @@ export function reactToThinking() {
 
 export function reactToMove(ply: Ply) {
   if (S.mode !== 'ai') return;
-  stopTimers();
+  if (!S.thinking || S.over) stopTimers();   // a confirmação pode chegar com o bot já pensando
   const bot = ply.color !== S.human, taken = ply.cap & 7, big = Chess.VALUE[taken] >= 300;
   if (S.over) {
     const w = S.over.winner, stuck = w === -1 && !S.pos.inCheck() && !S.pos.legalMoves().length;

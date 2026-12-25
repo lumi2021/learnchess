@@ -1,5 +1,7 @@
 /* Reconhece o que um lance fez (garfo, cravada, sacrifício, troca...), para os bots comentarem.
-   Recebe a posição ANTES do lance. prev = lance anterior { m, cap } (para saber se foi uma troca). */
+   Recebe a posição ANTES do lance. prev = lance anterior { m, cap } (para saber se foi uma troca).
+   C.motifs olha só a geometria (instantâneo). Garfo, cravada e sacrifício são apenas suspeitas até
+   C.confirmMotifs calcular a linha com o motor (roda no Web Worker). */
 (function (root) {
 'use strict';
 var C = root.Chess, P = C.P, B = C.B, R = C.R, Q = C.Q, K = C.K, CAP = C.CAP, EP = C.EP, VALUE = C.VALUE;
@@ -61,5 +63,41 @@ C.motifs = function (pos, m, prev) {
   }
   pos.unmake();
   return out;
+};
+C.UNSURE = ['fork', 'pin', 'sacrifice'];
+
+var balance = function (pos, c) {
+  return pos.board.reduce(function (sum, p) { return p ? sum + ((p >> 3) === c ? 1 : -1) * VALUE[p & 7] : sum; }, 0);
+};
+var find = function (pos, depth, timeMs) { return C.search(pos, { depth: depth, timeMs: timeMs, analyze: true }); };   // analyze: dá nota mesmo com lance único
+
+/* joga a linha que o motor espera até a poeira baixar; devolve o material ganho pelo autor do lance */
+function playOut(pos, us, before) {
+  var made = 0, mate = false;
+  for (var i = 0; i < 8; i++) {
+    if (!pos.legalMoves().length) { mate = pos.inCheck() && pos.turn !== us; break; }
+    var r = find(pos, 6, 200), loud = (r.move >> 16) & CAP;
+    pos.make(r.move); made++;
+    if (i >= 3 && !loud && !pos.inCheck()) break;
+  }
+  var gain = balance(pos, us) - before;
+  while (made--) pos.unmake();
+  return { gain: gain, mate: mate };
+}
+
+/* das suspeitas em "list", fica só com as que o motor confirma */
+C.confirmMotifs = function (pos, m, list) {
+  if (!list.some(function (x) { return C.UNSURE.indexOf(x) >= 0; })) return list;
+  var us = pos.turn, before = balance(pos, us), best = find(pos, 8, 700).score;
+  pos.make(m);
+  var after = pos.legalMoves().length ? -find(pos, 7, 500).score : pos.inCheck() ? C.MATE : 0;
+  var loss = best - after, line = playOut(pos, us, before);
+  pos.unmake();
+  return list.filter(function (x) {
+    if (x === 'fork') return loss <= 80 && (line.mate || line.gain >= 150);   // o garfo tem de render material
+    if (x === 'sacrifice') return loss <= 60;                                 // entregar material e ainda ser um bom lance
+    if (x === 'pin') return loss <= 80;                                       // cravada que não custa nada
+    return true;
+  });
 };
 })(typeof self !== 'undefined' ? self : globalThis);

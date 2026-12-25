@@ -35,9 +35,10 @@ declare namespace ChessNS {
   interface Info { id: number; type: 'info'; depth: number; score: number; pv: number[]; nodes: number; time: number }
   interface Result {
     id: number; type: 'result'; error?: string;
-    move?: number; best?: number; score: number; depth: number; pv?: number[]; second?: Line | null; book?: boolean;
+    move?: number; best?: number; score: number; depth: number; pv?: number[]; second?: Line | null; book?: boolean; motifs?: string[];
   }
   type Task =
+    | { id?: number; type: 'motifs'; startFen: string; moves: number[] }
     | { id?: number; type: 'play'; startFen: string; moves: number[]; level: number; bot?: undefined }
     | { id?: number; type: 'play'; startFen: string; moves: number[]; bot: BotProfile; clock?: number; level?: undefined }
     | { id?: number; type: 'analyze'; startFen: string; moves: number[]; depth: number; timeMs: number; second?: boolean; secondTimeMs?: number };
@@ -58,6 +59,8 @@ declare const Chess: {
   START_FEN: string;
   VALUE: number[];
   motifs(pos: ChessNS.Position, move: number, prev?: { m: number; cap: number }): string[];
+  confirmMotifs(pos: ChessNS.Position, move: number, list: string[]): string[];
+  UNSURE: string[];
   sqName(s: number): string;
   Position: { fromFen(fen: string): ChessNS.Position };
   Book: { LINES: { seq: string[]; name: { pt: string; en: string }; theory: boolean }[]; name(sans: string[], lang?: 'pt' | 'en'): string | null; isBook(sans: string[]): boolean };

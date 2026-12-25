@@ -65,8 +65,21 @@ function commitMove(m: number, byEngine: boolean) {
   const n = S.plies.length, st = pos.status();
   sfx(st.over ? 'end' : pos.inCheck() ? 'check' : (fl & Chess.CASTLE) ? 'castle' : cap ? 'capture' : 'move');
   if (st.over) finishFromStatus(st); else refresh();
-  reactToMove(ply);
+  comment(ply);
   afterMove(n, !byEngine, ply);
+}
+
+/* o bot comenta o lance. Se há suspeita de garfo, cravada ou sacrifício, o motor confirma antes (num worker à parte) */
+let motifW: EngineWorker | null = null;
+function comment(ply: Ply) {
+  if (S.over || !ply.motifs?.some((x) => Chess.UNSURE.includes(x))) { reactToMove(ply); return; }
+  const gid = S.gameId, n = S.plies.length;
+  if (!motifW) motifW = createWorker();
+  motifW.run({ type: 'motifs', startFen: S.startFen, moves: S.plies.map((p) => p.m) }).promise.then((res) => {
+    if (gid !== S.gameId || S.plies[n - 1] !== ply || S.plies.length !== n || S.over) return;
+    ply.motifs = res?.motifs ?? ply.motifs!.filter((x) => !Chess.UNSURE.includes(x));
+    reactToMove(ply);
+  });
 }
 
 /* depois de cada lance: julgamento, treinador e vez do computador */

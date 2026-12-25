@@ -21,3 +21,30 @@ test('troca de damas', () => {
   const prev = { m: C.enc(3, C.sqFromName('d5'), 0, C.CAP), cap: C.Q };
   assert.ok(motifs('4k3/8/4p3/3Q4/8/8/8/4K3 b - - 0 1', 'exd5', prev).includes('queenTrade'));
 });
+
+/* com o motor: só sobrevive o que funciona de verdade */
+function confirmed(fen, san) {
+  const p = C.Position.fromFen(fen);
+  const m = p.legalMoves().find((x) => p.san(x).replace(/[+#]/g, '') === san);
+  assert.ok(m, san);
+  const suspects = C.motifs(p, m);
+  const out = C.confirmMotifs(p, m, suspects);
+  assert.equal(p.toFen(), fen, 'a posição não muda');
+  return { suspects, out };
+}
+test('motor confirma um garfo que ganha material', () => assert.ok(confirmed('r3k3/8/8/3N4/8/8/4P3/4K3 w - - 0 1', 'Nc7').out.includes('fork')));
+test('motor descarta um garfo que deixa a dama pendurada em outro lugar', () => {
+  const bad = confirmed('q3k3/8/8/1r3r2/8/8/2N5/Q3K3 w - - 0 1', 'Nd4');
+  assert.ok(bad.suspects.includes('fork') && !bad.out.includes('fork'), bad.suspects.join() + ' / ' + bad.out.join());
+});
+test('motor confirma um sacrifício correto', () => {
+  const r = confirmed('3r2k1/5ppp/8/8/8/4Q3/5PPP/4R1K1 w - - 0 1', 'Qe8');
+  assert.ok(r.suspects.includes('sacrifice'), r.suspects.join());
+  assert.ok(r.out.includes('sacrifice'));
+});
+test('entregar a dama à toa não é sacrifício', () => {
+  const r = confirmed('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2', 'Qh4');
+  assert.ok(r.suspects.includes('sacrifice') === false || !r.out.includes('sacrifice'));
+  const s = confirmed('rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2', 'Qh4');
+  assert.ok(s.suspects.includes('sacrifice') && !s.out.includes('sacrifice'));
+});
