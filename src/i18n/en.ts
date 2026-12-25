@@ -89,7 +89,7 @@ export const en: Messages = {
     engine: (depth) => 'Engine · depth ' + depth,
   },
   moves: {
-    empty: 'No moves yet.', emptyHint: 'Drag a piece, or tap it and then the destination square.', list: 'Move list',
+    empty: 'No moves yet.', emptyHint: 'Drag a piece, or tap it and then the destination square.', list: 'Move list', trap: 'That was a trap',
     drawn: 'Draw', won: (white) => color(white) + ' won', timeInsufficient: 'on time (insufficient material)',
     retry: 'Try again · find a better move', drawnGame: 'Game drawn', gameOver: (r) => 'Game over · ' + r,
     reviewing: (k, n) => 'Viewing move ' + k + ' of ' + n, choose: 'Choose: try again or carry on',

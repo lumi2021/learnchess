@@ -92,7 +92,7 @@ export const pt = {
     engine: (depth: number) => 'Motor · profundidade ' + depth,
   },
   moves: {
-    empty: 'Nenhum lance ainda.', emptyHint: 'Arraste uma peça ou toque nela e depois na casa de destino.', list: 'Lista de lances',
+    empty: 'Nenhum lance ainda.', emptyHint: 'Arraste uma peça ou toque nela e depois na casa de destino.', list: 'Lista de lances', trap: 'Era uma armadilha',
     drawn: 'Empate', won: (white: boolean) => (white ? 'Brancas' : 'Pretas') + ' venceram', timeInsufficient: 'por tempo (material insuficiente)',
     retry: 'Tentar de novo · encontre um lance melhor', drawnGame: 'Partida empatada', gameOver: (r: string) => 'Fim de jogo · ' + r,
     reviewing: (k: number, n: number) => 'Revisando o lance ' + k + ' de ' + n, choose: 'Escolha: tentar de novo ou continuar',

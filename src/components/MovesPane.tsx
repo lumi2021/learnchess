@@ -18,6 +18,8 @@ function Ply({ idx }: { idx: number }) {
   return (
     <button className={'ply' + (S.view === idx ? ' cur' : '')} onClick={() => nav(idx)}>
       {mm ? <><Figurine type={FIG[mm[1]]} /><span>{mm[2]}</span></> : <span>{p.san}</span>}
+      {/* a armadilha só é revelada depois da sua resposta */}
+      {p.trap !== undefined && idx < S.plies.length && <span className="trap-mark" title={t().moves.trap}>🪤</span>}
       {liveEnabled() && c && c.cls !== 'forced' && badgeVisible(idx) && isAnalyzed(idx) && <Badge cls={c.cls} />}
     </button>
   );

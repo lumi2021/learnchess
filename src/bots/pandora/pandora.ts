@@ -1,5 +1,6 @@
 /* Um gato laranja. Motor no máximo, com gosto por armadilhas: entre os lances quase tão bons quanto o melhor,
-   prefere o que parece ruim de cara (tricky) e o que deixa você com uma única resposta (demanding). */
+   prefere o que arma uma armadilha (trap), o que parece ruim de cara (tricky) e o que deixa você com uma única
+   resposta (demanding). */
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -42,7 +43,7 @@ export default {
         bookDepth: 6,
         margin: 20,
         candidates: 5,
-        style: { tricky: 30, demanding: 25 },
+        style: { trap: 60, tricky: 25, demanding: 20 },
     },
     lines: { pt: LINES_PT, en: LINES_EN },
 } satisfies BotDef;

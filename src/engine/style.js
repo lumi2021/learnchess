@@ -101,7 +101,27 @@ function demanding(pos) {
   return 1 / scores.filter(function (s) { return s >= best - 60; }).length;
 }
 
-var FEATURES = ['restriction', 'space', 'weakSquares', 'coordination', 'preparedCheck', 'looseCheck', 'activity', 'tactics', 'counter', 'activeDefense', 'demanding', 'worstPiece', 'squeeze', 'prophylaxis', 'drawSense', 'exploit', 'trade', 'kingAttack', 'tricky'];
+var FEATURES = ['restriction', 'space', 'weakSquares', 'coordination', 'preparedCheck', 'looseCheck', 'activity', 'tactics', 'counter', 'activeDefense', 'demanding', 'worstPiece', 'squeeze', 'prophylaxis', 'drawSense', 'exploit', 'trade', 'kingAttack', 'tricky', 'trap'];
+
+/* armadilha: depois de m, existe uma captura tentadora que perde. Devolve a isca e quanto ela custa (cp) */
+function trap(pos, m) {
+  var out = null;
+  pos.make(m);
+  var tempting = pos.legalMoves().filter(function (t) { return ((t >> 16) & CAP) && C.see(pos, t) >= 100; });
+  if (tempting.length) {
+    var best = C.search(pos, { depth: 7, timeMs: 400, analyze: true }).score;
+    tempting.forEach(function (t) {
+      pos.make(t);
+      var after = pos.legalMoves().length ? -C.search(pos, { depth: 6, timeMs: 300, analyze: true }).score : pos.inCheck() ? MATE : 0;
+      pos.unmake();
+      var loss = best - after;
+      /* a isca tem de deixar você pior de verdade, não só perder uma chance melhor */
+      if (loss >= 150 && after <= -100 && best < MATE - 500 && (!out || loss > out.loss)) out = { bait: t, loss: loss };
+    });
+  }
+  pos.unmake();
+  return out;
+}
 
 /* características do lance m (positivas = mais daquele estilo). best = nota do melhor lance; score = a deste */
 function features(pos, m, best, score, before) {
@@ -172,12 +192,13 @@ function choose(pos, p, ctx) {
   var best = list[0].score, before = survey(pos), top = -Infinity, pick = list[0];
   if (list.length > 1) list.forEach(function (c) {
     var f = features(pos, c.move, best, c.score, before), total = c.score;
+    if (p.style.trap) { var t = trap(pos, c.move); f.trap = t ? Math.min(4, t.loss / 100) : 0; if (t) c.bait = t.bait; }
     for (var key in p.style) total += p.style[key] * f[key];
     total += (ctx.random || Math.random)() * 6;   // não repete sempre a mesma partida
     if (total > top) { top = total; pick = c; }
   });
-  return { move: pick.move, score: pick.score, depth: p.engineDepth || 8 };
+  return { move: pick.move, score: pick.score, depth: p.engineDepth || 8, trap: pick.bait || 0 };
 }
 
-C.Style = { attacks: attacks, FEATURES: FEATURES, survey: survey, features: features, candidates: candidates, choose: choose };
+C.Style = { attacks: attacks, FEATURES: FEATURES, survey: survey, features: features, candidates: candidates, choose: choose, trap: trap };
 })(typeof self !== 'undefined' ? self : globalThis);

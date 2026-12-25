@@ -33,7 +33,7 @@ function playBot(task) {
   var r = C.Bot.choose(pos, task.bot, {
     sans: sans, startpos: task.startFen === C.START_FEN, lastMove: task.moves[task.moves.length - 1] || 0, clock: task.clock || 0
   });
-  return { id: task.id, type: 'result', move: r.move, score: r.score, depth: r.depth, book: !!r.book };
+  return { id: task.id, type: 'result', move: r.move, score: r.score, depth: r.depth, book: !!r.book, trap: r.trap || 0 };
 }
 
 function play(task) {

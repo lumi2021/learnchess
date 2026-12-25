@@ -24,6 +24,7 @@
 .ply { display: flex; align-items: center; gap: 4px; padding: 6px 8px; border-radius: 4px; font-weight: 700; font-size: 15px; text-align: left; }
 .ply:hover { background: rgba(255, 255, 255, .07); }
 .ply.cur { background: #6a5a4a; color: #fff; }
+.ply .trap-mark { font-size: 12px; }
 .ply .bdg { margin-left: auto; width: 18px; height: 18px; font-size: 10px; }
 .mv.res { grid-template-columns: 1fr; padding: 12px 18px; color: var(--ink-dim); font-weight: 700; }
 .mv.res b { color: var(--ink); }
