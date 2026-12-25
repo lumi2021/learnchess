@@ -7,7 +7,7 @@ import openings from './openings';
 
 export default {
     id: 'shogun',
-    name: 'Hikaru Shogun',
+    name: 'Shogun Nakamura',
     rating: 2420,
     category: 'personality',
     pace: 2,

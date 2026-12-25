@@ -8,7 +8,7 @@ export default {
     name: 'samuel',
     rating: "????",
     category: 'advanced',
-    pace: 15,
+    pace: 200,
     look: { bg: '#33597f', skin: '#eec39a', hair: '#15151a', style: 'short', glasses: true },
     bio: {
         pt: 'Um larper completo. Surpreendentemente, aprendeu a jogar xadrez ontem.',
