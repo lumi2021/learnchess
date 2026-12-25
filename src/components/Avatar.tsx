@@ -18,6 +18,7 @@ export function Avatar({ look: l, mood = 'neutral', size = 46 }: { look: Look; m
   return (
     <svg className="face" width={size} height={size} viewBox="0 0 50 50" aria-hidden="true">
       <rect width="50" height="50" rx="8" fill={l.bg} />
+      {l.style === 'cat' ? <Cat look={l} mood={mood} /> : <>
       {l.style === 'long' && <path d="M9 24q0-19 16-19t16 19v21H9z" fill={l.hair} />}
       {l.style === 'bun' && <circle cx="25" cy="8" r="7" fill={l.hair} />}
       <path d="M11 50q2-9 14-9t14 9z" fill="rgba(0,0,0,.3)" />
@@ -33,6 +34,31 @@ export function Avatar({ look: l, mood = 'neutral', size = 46 }: { look: Look; m
       {l.glasses && <path d="M13.5 27a5.5 5 0 1 0 11 0a5.5 5 0 1 0-11 0M25.500 27a5.5 5 0 1 0 11 0a5.5 5 0 1 0-11 0M24.500 26h1" fill="none" stroke={INK} strokeWidth="1.2" />}
       <path d={f.brows} fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
       <path d={f.mouth} fill={f.open ? '#7a2c28' : 'none'} stroke={l.beard ? '#1c120c' : INK} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </>}
     </svg>
+  );
+}
+
+/* gato: orelhas, listras e olhos de fenda; quanto mais "satisfeito", mais fechados */
+function Cat({ look: l, mood }: { look: Look; mood: Mood }) {
+  const f = FACE[mood], wide = mood === 'surprised' || mood === 'happy', narrow = mood === 'smug' || mood === 'angry';
+  return (
+    <>
+      <path d="M9 22L11 4l12 9zM41 22L39 4l-12 9z" fill={l.skin} />
+      <path d="M12.500 16L13.500 9l5 4zM37.500 16l-1-7-5 4z" fill="#f4a6a0" />
+      <ellipse cx="25" cy="29" rx="18" ry="16" fill={l.skin} />
+      <path d="M25 13v7M19 14l2 6M31 14l-2 6M7.500 27h5M42.500 27h-5" stroke={l.hair} strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx="25" cy="36" rx="9" ry="6.500" fill="#fbe3c4" />
+      {[18, 32].map((x) => (
+        <g key={x}>
+          <ellipse cx={x} cy="27" rx="4.500" ry={narrow ? 2 : wide ? 4.800 : 3.600} fill="#c8e05a" />
+          <ellipse cx={x} cy="27" rx={wide ? 2.600 : 1} ry={narrow ? 1.900 : wide ? 3.600 : 3.200} fill={INK} />
+        </g>
+      ))}
+      <path d="M22.500 32h5L25 35z" fill="#d9707a" />
+      <path d="M25 35q-1 3-5 2M25 35q1 3 5 2" fill="none" stroke={INK} strokeWidth="1.200" strokeLinecap="round" />
+      <path d="M15 34L5 32M15 37L6 39M35 34l10-2M35 37l9 2" stroke="#fff6e6" strokeWidth=".8" strokeLinecap="round" />
+      <path d={f.brows} fill="none" stroke={l.hair} strokeWidth="1.400" strokeLinecap="round" transform="translate(0 -1)" />
+    </>
   );
 }

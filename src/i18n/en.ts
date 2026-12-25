@@ -48,7 +48,7 @@ export const en: Messages = {
     hint: 'Hint', restart: 'Restart', next: 'Another line',
   },
   bots: {
-    category: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', master: 'Master', grandmaster: 'Grandmaster', personality: 'Personalities', custom: 'Custom' },
+    category: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', master: 'Master', grandmaster: 'Grandmaster', personality: 'Personalities', special: 'Special', custom: 'Custom' },
     custom: 'My bot', play: (n) => 'Play ' + n, openings: 'Favourite openings',
     openingsHint: 'Weight of each opening in the draw (0 = not used).',
     note: 'Ratings compare the bots with each other; they are not an official Elo. Hints, analysis and coach always use the full engine.',

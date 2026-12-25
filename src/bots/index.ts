@@ -30,6 +30,7 @@ export const CATEGORIES: Category[] = [
     'master',
     'grandmaster',
     'personality',
+    'special',
 ];
 
 /* ---------- bot personalizado ---------- */

@@ -51,7 +51,7 @@ export const pt = {
     hint: 'Dica', restart: 'Recomeçar', next: 'Outra linha',
   },
   bots: {
-    category: { beginner: 'Iniciante', intermediate: 'Intermediário', advanced: 'Avançado', master: 'Mestre', grandmaster: 'Grande mestre', personality: 'Personalidades', custom: 'Personalizado' },
+    category: { beginner: 'Iniciante', intermediate: 'Intermediário', advanced: 'Avançado', master: 'Mestre', grandmaster: 'Grande mestre', personality: 'Personalidades', special: 'Especial', custom: 'Personalizado' },
     custom: 'Meu bot', play: (n: string) => 'Jogar contra ' + n, openings: 'Aberturas preferidas',
     openingsHint: 'Peso de cada abertura no sorteio (0 = não usa).',
     note: 'Os ratings comparam os bots entre si; não são um Elo oficial. Dicas, análise e treinador usam sempre o motor completo.',

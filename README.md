@@ -61,6 +61,18 @@ Cada adversário tem uma pasta em `src/bots/`: `<id>/<id>.ts` (perfil, aparênci
 `hooks` permite comportamento próprio (`profile`, `pace` e `say`); os tipos estão em `src/bots/types.ts`.
 O perfil muda como o motor **enxerga** o jogo (`src/engine/bot.js`):
 
+### Estilo (personalidades e Pandora)
+Com `profile.style`, o motor joga com força total para achar o melhor lance e o estilo (`src/engine/style.js`) escolhe entre
+os lances até `margin` centipeões piores. Para os bots inspirados em jogadores, repertório e pesos saem de partidas reais:
+
+```sh
+node scripts/style/openings.mjs partidas.pgn Sobrenome > src/bots/<id>/openings.ts
+node scripts/style/fit.mjs partidas.pgn Sobrenome restriction,space,weakSquares
+```
+
+O `fit.mjs` também mede quantas vezes o lance do bot é o mesmo do jogador, em partidas que não entraram no ajuste.
+Os PGNs não ficam no repositório.
+
 | Característica | Efeito |
 | --- | --- |
 | Profundidade | meios-lances calculados (1 = não vê a resposta; 8 = motor completo) |
