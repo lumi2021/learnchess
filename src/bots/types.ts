@@ -92,6 +92,17 @@ export interface Hooks {
     say?(moment: string, ctx: Ctx): Record<Lang, string> | null | undefined;
 }
 
+export type Extra =
+    | 'freckles'
+    | 'blush'
+    | 'earrings'
+    | 'mustache'
+    | 'headset'
+    | 'headband'
+    | 'bucketHat'
+    | 'scarf'
+    | 'bowtie';
+
 export interface Look {
     bg: string;
     skin: string;
@@ -100,6 +111,11 @@ export interface Look {
     glasses?: boolean;
     beard?: boolean;
     robot?: boolean;
+    eyes?: string; // cor da íris
+    outfit?: 'tee' | 'hoodie' | 'suit' | 'sweater' | 'turtleneck' | 'jacket' | 'kimono';
+    shirt?: string; // cor da roupa
+    accent?: string; // cor do detalhe (gravata, cachecol, boné, coleira)
+    extras?: Extra[];
 }
 
 export interface BotDef {

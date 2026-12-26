@@ -65,28 +65,42 @@ svg { display: block; }
 }
 .board-col { container-type: size; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
 .board-stack {
-  --ev: 26px; --side: 180px; --gap: 14px; --talk: 0px;
-  --bs: min(calc(100cqw - var(--ev) - var(--side) - var(--gap)), calc(100cqh - var(--talk)));
+  --ev: 26px; --side: clamp(200px, 22cqw, 270px); --gap: 14px;
+  --bs: min(calc(100cqw - var(--ev) - var(--side) - var(--gap)), 100cqh);
   display: grid; grid-template-columns: var(--side) calc(var(--bs) + var(--ev)); column-gap: var(--gap);
-  grid-template-areas: ". say-top" "p-top board" "p-bottom board" ". say-bottom";
-  grid-template-rows: auto auto auto auto;
+  grid-template-areas: "p-top board" "p-bottom board";
+  grid-template-rows: auto auto;
 }
-.board-stack.talking { --talk: 86px; }
+/* com um bot falando, o cartão dele fica com o que sobrar da altura: as falas não empurram nada */
+.board-stack.talking { height: var(--bs); }
+.board-stack.bot-top { grid-template-rows: minmax(0, 1fr) auto; }
+.board-stack.bot-bottom { grid-template-rows: auto minmax(0, 1fr); }
 .board-stack.solo { --side: 0px; --gap: 0px; }
 .board-stack.solo > .player { display: none; }
 .board-row { grid-area: board; display: flex; gap: 8px; }
-.speech { display: flex; gap: 12px; align-items: center; height: 76px; margin-left: var(--ev); min-width: 0; }
-.speech.top { grid-area: say-top; margin-bottom: 10px; }
-.speech.bottom { grid-area: say-bottom; margin-top: 10px; }
-.speech .face { flex: none; }
-.bubble { position: relative; margin: 0; max-height: 72px; overflow-y: auto; padding: 10px 14px; border-radius: 10px; background: #f4efe4; color: #2b241c; font-weight: 700; font-size: 13.5px; line-height: 1.4; }
-.bubble::before { content: ''; position: absolute; left: -7px; top: calc(50% - 7px); border: 7px solid transparent; border-left: 0; border-right-color: #f4efe4; }
+.speech { display: none; }
+.bubbles { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bubble { position: relative; margin: 0; padding: 10px 14px; border-radius: 10px; background: #f4efe4; color: #2b241c; font-weight: 700; font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.bubble.old { background: #cfc7b8; font-size: 12px; opacity: .72; }
 
 /* cartões dos jogadores */
 .player { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 .player.top { grid-area: p-top; align-self: start; }
 .player.bottom { grid-area: p-bottom; align-self: end; flex-direction: column-reverse; }
 .face { display: block; flex: none; }
+/* o bot: retrato grande, com as falas do lado de dentro (abaixo se ele está em cima, acima se está embaixo) */
+.player.bot { align-self: stretch; min-height: 0; }
+.player.bot > .face { width: min(100%, 30cqh); height: auto; aspect-ratio: 1; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35)); }
+.player.bot > .bubbles { flex: 1; min-height: 0; overflow-y: auto; align-self: stretch; scrollbar-width: thin; }
+.player.bot.bottom > .bubbles { justify-content: safe flex-end; }
+.player.bot .bubbles .bubble:first-child::before, .player.bot .bubbles > [role="status"] > .bubble::before { content: ''; position: absolute; left: 22px; border: 7px solid transparent; }
+.player.bot.top .bubbles > [role="status"] > .bubble::before { top: -7px; border-top: 0; border-bottom-color: #f4efe4; }
+.player.bot.top .bubbles > [role="status"] { padding-top: 7px; }
+.player.bot.bottom .bubbles > [role="status"] > .bubble::before { display: none; }
+.player.bot.bottom .bubbles > :last-child { margin-bottom: 8px; }
+.player.bot.bottom .bubbles > :last-child::after, .player.bot.bottom .bubbles > [role="status"]:last-child > .bubble::after { content: ''; position: absolute; left: 22px; bottom: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: #cfc7b8; }
+.player.bot.bottom .bubbles > [role="status"]:last-child::after { display: none; }
+.player.bot.bottom .bubbles > [role="status"]:last-child > .bubble::after { border-top-color: #f4efe4; }
 .avatar { width: 46px; height: 46px; flex: none; border-radius: 5px; display: grid; place-items: center; background: #5c4b39; color: #e6d6bb; }
 .pw { min-width: 0; max-width: 100%; }
 .pname { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 15px; }
@@ -116,7 +130,7 @@ svg { display: block; }
 /* janelas médias: coluna lateral e painel mais estreitos, para o tabuleiro não encolher demais */
 @media (min-width: 961px) and (max-width: 1200px) {
   .stage { grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
-  .board-stack { --side: 124px; --gap: 10px; }
+  .board-stack { --side: 164px; --gap: 10px; }
   .clock { min-width: 0; font-size: 20px; }
 }
 
@@ -136,8 +150,17 @@ svg { display: block; }
   /* sem largura para a coluna lateral: os jogadores voltam para cima e para baixo */
   .board-stack { --ev: 16px; --bs: calc(100cqw - var(--ev)); grid-template-columns: minmax(0, 1fr); row-gap: 8px;
     grid-template-areas: "say-top" "p-top" "board" "p-bottom" "say-bottom"; grid-template-rows: auto; }
-  .speech { margin: 0; }
-  .speech.top, .speech.bottom { margin: 0; }
+  .board-stack.talking { height: auto; grid-template-rows: auto; }
+  .speech { display: flex; gap: 12px; align-items: flex-start; height: 112px; min-width: 0; }
+  .speech.top { grid-area: say-top; }
+  .speech.bottom { grid-area: say-bottom; }
+  .speech .face { flex: none; }
+  .speech .bubbles { flex: 1; max-height: 100%; overflow-y: auto; align-items: flex-start; }
+  .speech .bubble.old { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-block: 6px; }
+  .speech [role="status"] > .bubble::before { content: ''; position: absolute; left: -7px; top: 14px; border: 7px solid transparent; border-left: 0; border-right-color: #f4efe4; }
+  .player.bot { align-self: stretch; }
+  .player.bot > .face { width: 38px; filter: none; }
+  .player.bot > .bubbles { display: none; }
   .player, .player.bottom { flex-direction: row; align-items: center; align-self: stretch; padding-left: var(--ev); }
   .clock { margin-left: auto; }
   .board-row { gap: 6px; }

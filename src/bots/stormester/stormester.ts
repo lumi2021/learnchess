@@ -11,7 +11,7 @@ export default {
     rating: 2450,
     category: 'grandmaster',
     pace: 5,
-    look: { bg: '#2c4a6e', skin: '#f1c7a0', hair: '#6b4a2b', style: 'short' },
+    look: { bg: '#2c4a6e', skin: '#f1c7a0', hair: '#6b4a2b', style: 'short', outfit: 'sweater', shirt: '#394b63', accent: '#b9d8ea', eyes: '#3d6b8a', extras: ['scarf'] },
     bio: {
         pt: 'Grande mestre das geadas: melhora a pior peça, previne as suas ideias e aperta devagar até sobrar um erro.',
         en: 'The frost grandmaster: improves his worst piece, prevents your ideas and squeezes slowly until a mistake is left over.',

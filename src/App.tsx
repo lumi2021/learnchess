@@ -10,7 +10,7 @@ import { trainHint } from './app/train';
 import { t } from './i18n';
 import { useGame } from './app/store';
 import { Board } from './components/Board';
-import { BotSpeech, showSpeech } from './components/BotSpeech';
+import { BotSpeech, botOnTop, showSpeech } from './components/BotSpeech';
 import { EvalBar } from './components/EvalBar';
 import { Icon } from './components/icons';
 import { Palette } from './components/Palette';
@@ -87,7 +87,7 @@ export function App() {
         <Rail />
         <main className="stage">
           <section className="board-col" aria-label={t().app.board}>
-            <div className={'board-stack' + (S.puzzle?.read ? ' marking' : '') + (showSpeech() ? ' talking' : '') + (S.puzzle || S.train ? ' solo' : '')}>
+            <div className={'board-stack' + (S.puzzle?.read ? ' marking' : '') + (showSpeech() ? (botOnTop() ? ' talking bot-top' : ' talking bot-bottom') : '') + (S.puzzle || S.train ? ' solo' : '')}>
               <Player position="top" />
               {showSpeech() && <BotSpeech />}
               <div className="board-row">

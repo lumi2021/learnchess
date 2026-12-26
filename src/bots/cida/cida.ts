@@ -9,7 +9,7 @@ export default {
     rating: 750,
     category: 'beginner',
     pace: 4,
-    look: { bg: '#b86b8f', skin: '#e5b08a', hair: '#cfcfcf', style: 'bun', glasses: true },
+    look: { bg: '#b86b8f', skin: '#e5b08a', hair: '#cfcfcf', style: 'bun', glasses: true, outfit: 'sweater', shirt: '#7a5a9e', extras: ['earrings', 'blush'] },
     bio: {
         pt: 'Joga para proteger a família inteira de peças. Não gosta de trocar e raramente ataca.',
         en: 'Plays to keep her whole family of pieces safe. Dislikes trading and seldom attacks.',

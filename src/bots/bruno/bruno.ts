@@ -9,7 +9,7 @@ export default {
     rating: 550,
     category: 'beginner',
     pace: 2,
-    look: { bg: '#c2463b', skin: '#c98d65', hair: '#1f1a17', style: 'cap' },
+    look: { bg: '#c2463b', skin: '#c98d65', hair: '#1f1a17', style: 'cap', outfit: 'jacket', shirt: '#2f3b55', accent: '#e8e4dc' },
     bio: {
         pt: 'Só conhece uma direção: para a frente. Sacrifica primeiro e pensa depois.',
         en: 'Knows only one direction: forward. Sacrifices first, thinks later.',
