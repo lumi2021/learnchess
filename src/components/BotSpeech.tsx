@@ -10,6 +10,9 @@ export const botOnTop = () => (S.human ^ 1) !== (S.flipped ? 1 : 0);
 export const showSpeech = () => S.mode === 'ai' && !S.puzzle && !S.train;
 export const botMood = () => S.chat?.mood ?? (S.thinking ? 'thinking' : 'neutral');
 
+/* olhos acesos: do seu erro até o seu lance seguinte */
+export const botGlow = () => !!getBot(S.botId).look.blunderGlow && S.blunderAt > 0 && S.plies.length >= S.blunderAt && S.plies.length <= S.blunderAt + 1;
+
 /* a fala atual (ou os três pontinhos) e, logo abaixo, a anterior */
 export function Bubbles() {
   const text = S.chat?.text, prev = S.prevChat;
@@ -27,7 +30,7 @@ export function BotSpeech() {
   useGame();
   return (
     <div className={'speech ' + (botOnTop() ? 'top' : 'bottom')}>
-      <Avatar look={getBot(S.botId).look} mood={botMood()} size={58} />
+      <Avatar look={getBot(S.botId).look} mood={botMood()} glow={botGlow()} size={58} />
       <Bubbles />
     </div>
   );

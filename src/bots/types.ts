@@ -103,8 +103,7 @@ export type Extra =
     | 'scarf'
     | 'bowtie'
     | 'muttonchops'
-    | 'sunglasses'
-    | "glitch";
+    | 'sunglasses';
 
 export type FaceShape = 'oval' | 'round' | 'long' | 'square' | 'heart' | 'wide' | 'diamond';
 
@@ -112,8 +111,9 @@ export interface Look {
     bg: string;
     skin: string;
     hair: string;
-    style: "short" | "long" | "curly" | "bald" | "bun" | "cap" | "cat" | "afro" | "spiky" | "quiff";
+    style: "short" | "long" | "curly" | "bald" | "bun" | "cap" | "cat" | "afro" | "spiky" | "quiff" | "coach";
     glasses?: boolean;
+    blunderGlow?: boolean; // os olhos acendem quando você comete um erro grave
     face?: FaceShape; // formato do rosto
     beard?: boolean | 'short' | 'goatee' | 'stubble'; // true: barba cheia
     beardColor?: string; // se diferente do cabelo

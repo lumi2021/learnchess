@@ -174,7 +174,7 @@ const hush = () => { if (S.chat) { retire(); S.chat = { text: null, mood: 'neutr
 let openingSaid = new Set<string>(), balanceSaid = -99, spokeAt = 0;
 let expected: { score: number; plies: number } | null = null;
 export function greet() {
-  stopTimers(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.chat = null; setPrevious(null);
+  stopTimers(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.blunderAt = 0; S.chat = null; setPrevious(null);
   if (S.mode === 'ai') bubble('start');
 }
 
@@ -234,6 +234,13 @@ export function reactToThinking() {
 export function reactToScore(score: number) {
   const before = expected;
   expected = { score, plies: S.plies.length };
+  /* para quem acende os olhos, um salto grande na conta conta como erro seu, mesmo com a análise desligada */
+  const jump = before && before.plies === S.plies.length - 2 ? score - before.score : 0;
+  if (jump >= 250 && getBot(S.botId).look.blunderGlow && S.blunderAt !== S.plies.length) {
+    S.blunderAt = S.plies.length;
+    if (bubble('you.blunder')) stopTimersKeepChain(); else emit();
+    return;
+  }
   /* só compara com a conta do lance anterior (depois de desfazer, não vale) */
   if (!before || before.plies !== S.plies.length - 2 || before.score - score < 150 || holdLeft() > 0) return;
   const lost = !!S.plies[S.plies.length - 1]?.cap;
@@ -299,6 +306,10 @@ export function reactToVerdict(n: number, cls: MoveClass) {
   if (S.over || n !== S.plies.length) return;
   /* um lance brilhante ou um erro grave valem mais que o comentário que já estava na tela */
   if (cls.cls === 'brilliant') bubble('you.brilliant');
-  else if (cls.cls === 'blunder') bubble('you.blunder');
+  else if (cls.cls === 'blunder') {
+    if (S.blunderAt === n) return;   // já reagiu
+    S.blunderAt = n;
+    if (!bubble('you.blunder')) emit();
+  }
   else if (cls.cls === 'great' && !(S.chat?.text && S.chat.n === n && S.chat.mood !== 'thinking')) bubble('you.great');
 }

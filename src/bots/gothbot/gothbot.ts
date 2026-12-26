@@ -12,16 +12,8 @@ export default {
     category: "special",
     pace: 4,
     look: {
-        bg: "#2a0d12",
-        skin: "#d9a883",
-        hair: "#17110f",
-        style: "short",
-        outfit: "hoodie",
-        shirt: "#16161b",
-        eyes: "#ff2b2b",
-        face: "oval",
-        beard: "short",
-        extras: ["glitch"],
+        bg: '#050505', skin: '#dcae96', hair: '#1a1210', style: 'coach', shirt: '#7d1118',
+        blunderGlow: true,
     },
     bio: {
         pt: "Era um professor simpático de xadrez. A última atualização corrompeu alguma coisa. A aula continua.",
