@@ -5,7 +5,7 @@ import { cfg } from './config';
 import { positionAt, whiteScore } from './live';
 import { openingName } from './opening';
 import { S } from './state';
-import type { Who } from './types';
+import type { Mark, Who } from './types';
 
 const E = Chess.Explain, J = Chess.Judge, MATE = Chess.MATE;
 const sq = (s: number) => Chess.sqName(s);
@@ -120,6 +120,31 @@ export function threatsText(list: ChessNS.Capture[], prefix: boolean) {
   return t().say.threats(list.slice(0, 2).map((x) => ({ victim: x.victim, to: sq(x.to), attacker: x.attacker, from: sq(x.from) })), prefix);
 }
 
-/* dica em dois níveis */
-export const hintPiece = (f: ChessNS.MoveFacts) => t().say.hintPiece(f.piece, sq(f.from));
-export const hintMove = (f: ChessNS.MoveFacts) => t().say.hintMove(f.san, describeMove(f));
+/* dica em três passos (engine/hint.js): tema, leitura do tabuleiro e ajuda para calcular; nunca o lance */
+export const HINT_STEPS = 3;
+const spots = (list: ChessNS.Spot[]) => list.map((x) => t().tips.spot(x.piece, sq(x.sq))).join(', ');
+
+export function hintText(h: ChessNS.Hint, step: number) {
+  const say = t().tips;
+  if (step === 1) {
+    if (h.kind === 'mate') return say.mate(h.n!);
+    if (h.kind === 'save') return say.save(h.piece!, sq(h.sq!));
+    return say.theme[h.kind];
+  }
+  if (step === 2) return say.loose(spots(h.loose.theirs), spots(h.loose.mine)) + ' ' + say.guarded;
+  const count = say.count(h.checks, h.captures);
+  if (h.kind === 'mate') return say.escapes(h.escapes!.map(sq).join(', ')) + ' ' + count;
+  if (h.kind === 'fork') return say.fork(spots(h.targets!));
+  if (h.kind === 'save') return say.defence(sq(h.sq!), spots(h.attackers!), spots(h.defenders!));
+  if (h.kind === 'material' && h.attackers?.length) return say.target(sq(h.sq!), h.attackers.length, spots(h.defenders!));
+  return count;
+}
+
+export function hintMarks(h: ChessNS.Hint, step: number): Mark[] {
+  const mark = (list: number[], kind: string) => list.map((s) => ({ sq: s, kind }));
+  if (step === 1) return h.kind === 'mate' || h.kind === 'check' || h.kind === 'save' ? mark([h.sq!], 'hintlook') : [];
+  if (step === 2) return [...mark(h.guarded, 'hintguard'), ...mark([...h.loose.mine, ...h.loose.theirs].map((x) => x.sq), 'hintloose')];
+  if (h.kind === 'mate') return mark([h.sq!, ...h.escapes!], 'hintlook');
+  if (h.kind === 'fork') return mark(h.targets!.map((x) => x.sq), 'hintlook');
+  return h.attackers?.length ? [...mark([h.sq!], 'hintlook'), ...mark(h.defenders!.map((x) => x.sq), 'hintloose')] : [];
+}

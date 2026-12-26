@@ -11,6 +11,7 @@ const files = import.meta.glob<BotDef>(
     [
         './**/*.ts',
         '!./**/lines.*.ts',
+        '!./**/evil.*.ts',
         '!./**/openings.ts',
         '!./*.ts',
         '!./index.ts',

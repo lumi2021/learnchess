@@ -7,10 +7,20 @@ export const LINES_PT: Lines = {
         "ai, faz tempo que não jogo… meu neto que me ensinou",
         "comeu alguma coisa? então vamos",
     ],
-    opening: [
-        "olha, {opening}. meu neto vive falando nisso",
-        "isso é {opening}, né? vi na revista",
-    ],
+    opening: {
+        "default": {
+            me: ["olha, {opening}. meu neto vive falando nisso", "isso é {opening}, né? vi na revista", "fiz {opening}, meu neto me ensinou"],
+            you: ["olha, {opening}. meu neto vive falando nisso", "isso é {opening}, né? vi na revista", "você fez {opening}, né? que chique"],
+        },
+        "gambit": {
+            me: ["{opening}: pode pegar o peãozinho, é presente"],
+            you: ["dando peão de graça, meu bem? tem certeza?"],
+        },
+        "defense": {
+            me: ["{opening}. primeiro eu tranco a porta"],
+            you: ["{opening}. tão cauteloso esse jogo seu"],
+        },
+    },
     thinking: {
         winning: [
             "devagarinho a vó tá chegando lá",

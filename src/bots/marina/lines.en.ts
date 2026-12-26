@@ -7,7 +7,20 @@ export const LINES_EN: Lines = {
         "let’s see how you defend",
         "play what you like. i enjoy chaos",
     ],
-    opening: ["{opening}. just how i like it: sharp", "it’s the {opening}. know the traps?"],
+    opening: {
+        "default": {
+            me: ["{opening}. just how i like it: sharp", "it’s the {opening}. know the traps?", "I went {opening}. watch for traps"],
+            you: ["{opening}. just how i like it: sharp", "it’s the {opening}. know the traps?", "you went {opening}. hope you know why"],
+        },
+        "gambit": {
+            me: ["{opening}. there is the pawn. and there is the catch"],
+            you: ["your gambit. I accept the challenge"],
+        },
+        "defense": {
+            me: ["{opening}. defense now, tactics later"],
+            you: ["{opening}. defenses still have holes"],
+        },
+    },
     thinking: {
         winning: [
             "now i just mustn’t get carried away",

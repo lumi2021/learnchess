@@ -34,7 +34,7 @@
                           "d3": { "name": "Italiana: Giuoco Pianissimo", "en": "Italian: Giuoco Pianissimo" },
                           "Ng5 Bc5": { "name": "Dois Cavalos: Contra-ataque Traxler", "en": "Two Knights: Traxler Counterattack" },
                           "Ng5 d5 exd5 Nxd5": {
-                            "name": "Dois Cavalos: Ataque Ng5", "en": "Two Knights: Knight Attack (Ng5)",
+                            "by": "w", "name": "Dois Cavalos: Ataque Ng5", "en": "Two Knights: Knight Attack (Ng5)",
                             "variants": {
                               "Nxf7": { "name": "Dois Cavalos: Ataque Fegatello (Fígado Frito)", "en": "Two Knights: Fried Liver Attack" }
                             }
@@ -120,7 +120,7 @@
             "variants": {
               "Bc5": { "name": "*: Defesa Clássica", "en": "*: Classical Defense" },
               "exf4 Nf3": {
-                "name": "* Aceito", "en": "* Accepted",
+                "kind": "variation", "name": "* Aceito", "en": "* Accepted",
                 "variants": {
                   "g5 h4": { "name": "Gambito do Rei: Gambito Kieseritzky", "en": "King's Gambit: Kieseritzky Gambit" },
                   "g5 Bc4": {
@@ -331,12 +331,12 @@
             "name": "Gambito da Dama", "en": "Queen's Gambit",
             "variants": {
               "e6": {
-                "name": "* Recusado", "en": "* Declined",
+                "kind": "defense", "name": "* Recusado", "en": "* Declined",
                 "variants": {
                   "Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7": { "name": "*: Ortodoxa", "en": "*: Orthodox" }
                 }
               },
-              "dxc4": { "name": "* Aceito", "en": "* Accepted" },
+              "dxc4": { "kind": "variation", "name": "* Aceito", "en": "* Accepted" },
               "c6": {
                 "name": "Defesa Eslava", "en": "Slav Defense",
                 "variants": {
@@ -378,7 +378,7 @@
           "Nf3 e6 Bf4": { "name": "Sistema Londres", "en": "London System" },
           "c4 e6 g3": { "name": "Abertura Catalã", "en": "Catalan Opening" },
           "c4 c5 d5": {
-            "name": "Defesa Benoni", "en": "Benoni Defense",
+            "by": "b", "name": "Defesa Benoni", "en": "Benoni Defense",
             "variants": {
               "b5": { "name": "Gambito Benko", "en": "Benko Gambit" }
             }

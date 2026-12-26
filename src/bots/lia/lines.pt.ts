@@ -10,7 +10,18 @@ export const LINES_PT: Lines = {
     opening: {
         "e4 e5 Nf3 Nc6 Bc4": ["a Italiana! essa eu sei de cor até o lance 8"],
         "e4 c5": ["siciliana. o vídeo tinha 3 horas, vi 12 minutos"],
-        default: ["aaaa {opening}! isso eu sei", "{opening}. fiz resumo disso, pode vir"],
+        "default": {
+            me: ["aaaa {opening}! isso eu sei", "{opening}. fiz resumo disso, pode vir", "consegui fazer {opening}!! igual no resumo"],
+            you: ["aaaa {opening}! isso eu sei", "{opening}. fiz resumo disso, pode vir", "você fez {opening}! peraí que eu lembro dessa"],
+        },
+        "gambit": {
+            me: ["{opening}: dei um peão de propósito, juro"],
+            you: ["gambito?? isso cai na prova?"],
+        },
+        "defense": {
+            me: ["fui de {opening}, a mais segura que eu sei"],
+            you: ["{opening}. você estudou essa, né"],
+        },
     },
     thinking: {
         winning: [

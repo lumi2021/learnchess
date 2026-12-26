@@ -6,6 +6,7 @@ import { createWorker, poolSize, type EngineWorker } from './engine-client';
 import { gameController, nav, refresh } from './game';
 import { whoOf } from './coach-text';
 import { makeClass, positionAt, stopLive } from './live';
+import { collect } from './mistakes';
 import { buildMoments, buildPhases } from './report';
 import { sfx } from './sound';
 import { idleReview, S } from './state';
@@ -63,6 +64,7 @@ function finalize() {
     const c = makeClass(k);
     if (!c) continue;
     S.cls[k] = c;
+    collect(k, positionAt(k - 1), { deep: true });
     const col = S.plies[k - 1].color;
     acc[col].push(c.accuracy); counts[col][c.cls] = (counts[col][c.cls] || 0) + 1;
   }
@@ -125,7 +127,7 @@ export function retry(n: number) {
   const p0 = positionAt(n - 1);
   S.retry = { n, pos: p0, base: p0.toFen(), bestMove: before.best, bestScore: before.score, depth: Math.max(6, Math.min(10, before.depth - 1)),
               busy: false, done: false, view: viewOf(p0, 0), arrows: [], w: createWorker() };
-  S.arrowsExtra = []; S.hintMark = null;
+  S.arrowsExtra = []; S.hintMarks = [];
   resetBoard(); setController(retryCtrl); drawRetry();
   const ply = S.plies[n - 1], who = whoOf(ply.color);
   setRetryCard('title', loc(() => t().retry.prompt(who, ply.san, t().cls[c.cls])), retryActions());

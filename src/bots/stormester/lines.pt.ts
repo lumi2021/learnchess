@@ -8,7 +8,20 @@ export const LINES_PT: Lines = {
         "Boa partida. Não tenho pressa nenhuma.",
         "Vamos ver por quanto tempo você consegue segurar.",
     ],
-    opening: ["{opening}. Serve.", "{opening}. Podemos sair dela quando quiser."],
+    opening: {
+        "default": {
+            me: ["{opening}. Serve.", "{opening}. Podemos sair dela quando quiser.", "{opening}. Escolha minha. Qualquer uma serviria."],
+            you: ["{opening}. Serve.", "{opening}. Podemos sair dela quando quiser.", "{opening}. Sua escolha. Tudo bem."],
+        },
+        "gambit": {
+            me: ["{opening}. O peão volta. Ou não precisa."],
+            you: ["Um gambito. Posso só ficar com o peão."],
+        },
+        "defense": {
+            me: ["{opening}. Igualar primeiro. O resto vem."],
+            you: ["{opening}. Sólido. O jogo vai ser longo."],
+        },
+    },
     thinking: {
         losing: [
             "Dá para segurar.",

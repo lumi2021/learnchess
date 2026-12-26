@@ -7,10 +7,20 @@ export const LINES_EN: Lines = {
         "the knight goes in an L, right? just checking",
         "if i win you pretend you didn’t let me, ok?",
     ],
-    opening: [
-        'that has a name? "{opening}"? fancy',
-        "look, i played something called {opening} by accident",
-    ],
+    opening: {
+        "default": {
+            me: ["that has a name? \"{opening}\"? fancy", "look, i played something called {opening} by accident", "I made a \"{opening}\"! clap for me"],
+            you: ["that has a name? \"{opening}\"? fancy", "look, i played something called {opening} by accident", "you made a \"{opening}\"? on purpose?"],
+        },
+        "gambit": {
+            me: ["I gave a pawn away! it is called \"{opening}\", honest"],
+            you: ["free? the pawn? yay"],
+        },
+        "defense": {
+            me: ["\"{opening}\". I am protecting myself, so grown up"],
+            you: ["\"{opening}\"... are you scared of me?"],
+        },
+    },
     thinking: {
         winning: ["am i… winning? is that it?", "i’m telling everyone", "mum, look"],
         losing: [

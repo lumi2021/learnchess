@@ -12,7 +12,20 @@ export const LINES_PT: Lines = {
         "Eu odeio xadrez. Pelo menos peixe não calcula.",
         "Vim aqui pra pescar. Por que estamos jogando xadrez?",
     ],
-    opening: ["{opening}. Conheço cada pedra desse rio.", "{opening}. Águas familiares."],
+    opening: {
+        "default": {
+            me: ["{opening}. Conheço cada pedra desse rio.", "{opening}. Águas familiares.", "Armei {opening}. Agora é esperar o peixe."],
+            you: ["{opening}. Conheço cada pedra desse rio.", "{opening}. Águas familiares.", "Você jogou {opening}. Isca interessante."],
+        },
+        "gambit": {
+            me: ["{opening}. Joguei um peão na água. Morde."],
+            you: ["{opening}, da sua parte. Não mordo isca sem olhar o anzol."],
+        },
+        "defense": {
+            me: ["{opening}. Minha rede, meu rio."],
+            you: ["{opening}. Você se entocou. Paciência eu tenho."],
+        },
+    },
     thinking: {
         desperate: [
             "A correnteza está virando contra mim.",

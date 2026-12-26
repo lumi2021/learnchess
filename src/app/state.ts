@@ -16,7 +16,8 @@ export const S = {
   names: null as null | [string, string],   // nomes vindos de um PGN
   mode: 'ai' as 'ai' | 'pvp', human: 0, botId: 'lia', tc: TCS[0],
   chat: null as null | { text: Text | null; mood: Mood; n: number },
-  blunderAt: 0,   // em que lance você cometeu o último erro grave (0 = nenhum)
+  errorAt: 0,     // em que lance você cometeu o último erro (0 = nenhum)
+  persona: null as string | null,   // o "lado" do bot que está ativo (ver bots/persona.ts)
   prevChat: null as Text | null,   // a fala anterior, que fica mais um pouco embaixo da atual
   clocks: [0, 0], lastTick: 0,
   over: null as null | { winner: number; kind: string; result: string },
@@ -28,7 +29,7 @@ export const S = {
   feed: [] as FeedItem[],
   card: null as Card | null,
   hint: { level: 0, k: -1 },
-  hintMark: null as number | null,
+  hintMarks: [] as { sq: number; kind: string }[],
   review: idleReview(),
   reviewSide: null as null | number,   // lances analisados na revisão: 0, 1, -1 (ambos) ou null (padrão)
   momentFilter: 'all' as 'all' | 'good' | 'bad',

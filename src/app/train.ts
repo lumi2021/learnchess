@@ -4,6 +4,8 @@
 import { getLang, loc, t } from '../i18n';
 import { animate, clearPieces, clearSelection, resetBoard, setController, show } from './board-model';
 import { storage } from './config';
+import { adopt, dueCount, grade, reviewOf } from './reviews';
+import { isDue } from './srs';
 import { sfx } from './sound';
 import { S } from './state';
 import { emit } from './store';
@@ -41,6 +43,9 @@ export const findOpening = (id: string) => openings().find((o) => o.id === id);
 /* linhas já feitas de memória, sem erro */
 const mastered = new Set<string>(storage.get<string[]>('trainedLines', []));
 export const masteredCount = (o: Opening) => o.lines.filter((l) => mastered.has(l.join(' '))).length;
+const keyOf = (line: string[]) => 'line:' + line.join(' ');
+adopt([...mastered].map((l) => 'line:' + l));
+export const dueLines = (o: Opening) => dueCount(o.lines.map(keyOf));
 
 let serial = 0;   // invalida respostas atrasadas quando o treino muda
 let mode: TrainState['mode'] = 'learn';
@@ -74,10 +79,12 @@ const controller: Controller = {
   onMove: tryMove,
 };
 
-/* sorteia uma linha, dando preferência às que ainda não foram dominadas e evitando repetir a atual */
+/* sorteia uma linha: revisões vencidas primeiro, depois as não dominadas, evitando repetir a atual */
 function pickLine(o: Opening, current?: string) {
-  let pool = o.lines.filter((l) => !mastered.has(l.join(' ')) && l.join(' ') !== current);
-  if (!pool.length) pool = o.lines.filter((l) => l.join(' ') !== current);
+  const others = o.lines.filter((l) => l.join(' ') !== current);
+  let pool = others.filter((l) => isDue(reviewOf(keyOf(l))));
+  if (!pool.length) pool = others.filter((l) => !mastered.has(l.join(' ')));
+  if (!pool.length) pool = others;
   if (!pool.length) pool = o.lines;
   return pool[Math.floor(Math.random() * pool.length)];
 }
@@ -131,7 +138,7 @@ function play(p: TrainState, m: number) {
 function finish(p: TrainState) {
   p.done = true; p.busy = false;
   const clean = p.mode === 'practice' && !p.mistakes;
-  if (clean) { mastered.add(p.target.join(' ')); storage.set('trainedLines', [...mastered]); }
+  if (clean) { mastered.add(p.target.join(' ')); storage.set('trainedLines', [...mastered]); grade(keyOf(p.target), true); }
   const learn = p.mode === 'learn', mistakes = p.mistakes;
   p.message = loc(() => (clean ? t().train.mastered : learn ? t().train.learned : t().train.finished(mistakes)));
   sfx('good');
@@ -158,6 +165,7 @@ function tryMove(m: number) {
   } else {
     const san = p.pos.san(m);
     p.mistakes++; p.busy = true;
+    if (p.mode === 'practice') grade(keyOf(p.target), false);
     p.message = loc(() => t().train.wrong(san));
     animate(m, p.pos.turn); p.pos.make(m);
     sfx('bad');
@@ -171,6 +179,7 @@ export function trainHint() {
   const p = S.train;
   if (!p || p.done || p.busy) return;
   p.help = Math.min(2, p.help + 1); p.mistakes++;
+  if (p.mode === 'practice') grade(keyOf(p.target), false);
   drawTrain(); emit();
 }
 

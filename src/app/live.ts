@@ -2,6 +2,7 @@
    - focusW: aprofunda a posição que está na tela (barra de avaliação, linhas do motor, dica).
    - judgeW: julga cada lance jogado (fila) e chama Chess.Judge.classify. */
 import { cfg } from './config';
+import { collect } from './mistakes';
 import { createWorker, type EngineWorker } from './engine-client';
 import { S } from './state';
 import { emit } from './store';
@@ -28,6 +29,12 @@ export function whiteScore(k: number) {
   if (!e) return null;
   return sideAt(k) === 0 ? e.score : -e.score;
 }
+/* a conta das primeiras profundidades pula de um lado para o outro: só vale a partir daqui */
+const SETTLED_DEPTH = 8;
+export const settledScore = (k: number) => {
+  const e = S.an[k];
+  return e && (e.final || e.depth >= SETTLED_DEPTH) ? whiteScore(k) : null;
+};
 function terminalEntry(pos: ChessNS.Position): Analysis | null {
   const st = pos.status();
   if (!st.over) return null;
@@ -124,6 +131,7 @@ async function judgeNow(n: number, ply: Ply, gid: number) {
   const cls = makeClass(n);
   if (!cls) return null;
   S.cls[n] = cls; schedule();
+  collect(n, positionAt(n - 1), { again: true });
   return cls;
 }
 /* fila: nunca perde um julgamento */

@@ -48,7 +48,7 @@ export const pt = {
     wrong: (san: string) => san + ' não faz parte desta abertura. Tente de novo.',
     mastered: 'Sem nenhum erro: linha dominada!', learned: 'Linha concluída. Agora tente em Praticar.',
     finished: (n: number) => 'Linha concluída com ' + n + (n === 1 ? ' erro ou dica.' : ' erros ou dicas.') + ' Repita para dominá-la.',
-    hint: 'Dica', restart: 'Recomeçar', next: 'Outra linha',
+    due: (n: number) => n + ' para revisar', hint: 'Dica', restart: 'Recomeçar', next: 'Outra linha',
   },
   bots: {
     category: { beginner: 'Iniciante', intermediate: 'Intermediário', advanced: 'Avançado', master: 'Mestre', grandmaster: 'Grande mestre', personality: 'Personalidades', special: 'Especial', custom: 'Personalizado' },
@@ -78,6 +78,25 @@ export const pt = {
     invalidFen: (msg: string) => 'FEN inválido: ' + msg, selected: 'Selecionado: use Ctrl+C para copiar.', copied: 'Copiado.',
     shortcuts: 'Atalhos: setas do teclado navegam pelos lances, F gira o tabuleiro, H pede uma dica. Arraste as peças ou clique na peça e depois na casa de destino.',
     pgnEvent: 'Partida casual', pgnSite: 'learnchess',
+  },
+  plan: {
+    button: 'Estratégia do adversário', title: (white: boolean) => 'O que as ' + (white ? 'Brancas' : 'Pretas') + ' parecem querer',
+    moves: (list: string) => 'Lances prováveis: ' + list + '.', waiting: 'Lendo a posição…',
+    mate: (n: number) => 'Há mate em ' + n + ' à vista.',
+    defend: 'Está em desvantagem: o mais provável é se defender e buscar contrajogo.',
+    threat: (piece: string, sq: string) => 'Ameaça imediata: capturar ' + piece + ' em ' + sq + '.',
+    pieces: ['', 'o peão', 'o cavalo', 'o bispo', 'a torre', 'a dama', 'o rei'],
+    material: 'A linha esperada ganha material.',
+    passer: (sq: string) => 'Avançar o peão passado (' + sq + ') rumo à promoção.',
+    kingAttack: (list: string) => 'Levar peças para cima do rei adversário (' + list + ').',
+    storm: 'Avançar os peões contra o roque para abrir linhas.',
+    simplify: 'Trocar peças: com material a mais, o final fica mais fácil.',
+    break: (san: string, centre: boolean) => 'Romper ' + (centre ? 'o centro' : 'o flanco') + ' com ' + san + '.',
+    file: (file: string, open: boolean) => 'Colocar peças pesadas na coluna ' + file + (open ? ', que está aberta.' : ', para pressionar o peão dela.'),
+    outpost: (sq: string) => 'Instalar um cavalo em ' + sq + ', onde peões não o expulsam.',
+    weakPawn: (sq: string) => 'Pressionar o peão isolado em ' + sq + '.',
+    develop: (castle: boolean): string => (castle ? 'Terminar o desenvolvimento e proteger o rei com o roque.' : 'Desenvolver as peças que ainda estão em casa.'),
+    quiet: 'Sem plano agressivo à vista: melhorar a posição das peças aos poucos.',
   },
   coachPane: {
     style: 'Estilo do treinador', calm: 'Tranquilo', normal: 'Normal', strict: 'Exigente',
@@ -119,7 +138,7 @@ export const pt = {
     played: (san: string, label: string) => 'Jogou ' + san + ' (' + label.toLowerCase() + ').',
     againTitle: 'Tente de novo', againText: 'Lance desfeito. Procure uma alternativa melhor. Se precisar, peça uma dica.',
     best: (san: string) => 'Melhor: ' + san + '.', stillAnalysing: 'O motor ainda está analisando. Tente de novo em instantes.',
-    needLive: 'Ligue a análise em tempo real para pedir dicas.', hint: 'Dica', askAgain: 'Peça de novo para ver o lance.',
+    needLive: 'Ligue a análise em tempo real para pedir dicas.', hint: 'Dica',
   },
   /* frases montadas a partir dos fatos calculados pela engine */
   say: {
@@ -159,8 +178,6 @@ export const pt = {
         (fem(x.victim) ? 'capturada ' : 'capturado ') + bySuffix(x.attacker) + ' em ' + x.from).join('; ') + '.';
       return prefix ? 'Atenção: ' + s : s[0].toUpperCase() + s.slice(1);
     },
-    hintPiece: (type: number, sq: string) => 'Tente mover ' + the(type) + ' em ' + sq + '.',
-    hintMove: (san: string, what: string) => 'Dica: ' + san + (what ? ' (' + what + ')' : '') + '.',
     problemTitles: {
       mated: 'Cuidado com o mate', missedMate: 'Mate perdido', material: 'Isso perde material',
       missedMaterial: 'Chance perdida', draw: 'Empate à vista', position: 'Atenção à posição',
@@ -175,6 +192,33 @@ export const pt = {
     gettingWorse: 'Sua posição piora bastante.',
     mayReply: (san: string) => 'O adversário pode responder ' + san + '.',
   },
+  tips: {
+    spot: (type: number, sq: string) => PIECE[type] + ' em ' + sq,
+    mate: (n: number) => 'Há xeque-mate em ' + n + '. Olhe para o rei adversário e examine cada xeque.',
+    save: (type: number, sq: string) => (fem(type) ? 'Sua ' : 'Seu ') + PIECE[type] + ' em ' + sq + ' está em perigo.',
+    theme: {
+      check: 'Você está em xeque. Compare as saídas: capturar quem dá xeque, bloquear ou mover o rei.',
+      fork: 'Dá para atacar duas peças de uma vez.',
+      material: 'Há material para ganhar. Procure uma peça adversária com defesa de menos.',
+      castle: 'Como está a segurança do seu rei?',
+      passer: 'Olhe para os seus peões mais avançados.',
+      develop: 'Você ainda tem peças sem participar do jogo.',
+      centre: 'Dispute o centro.',
+      trade: 'Vale pensar em trocas. Qual peça dele incomoda mais?',
+      quiet: 'Não há nada urgente. Procure sua peça menos ativa e pense no que o adversário quer fazer.',
+    },
+    loose: (theirs: string, mine: string) => 'Sem defesa no adversário: ' + (theirs || 'nada') + '. Suas sem defesa: ' + (mine || 'nada') + '.',
+    guarded: 'As casas em vermelho são as que ele controla.',
+    count: (checks: number, captures: number) => 'Lances seus que dão xeque: ' + checks + '. Que capturam: ' + captures +
+      '. Para cada candidato, pergunte: qual é a melhor resposta dele?',
+    escapes: (list: string) => (list ? 'O rei dele ainda pode fugir para: ' + list + '.' : 'O rei dele não tem casa de fuga: procure um xeque que não dê para bloquear nem capturar.'),
+    fork: (targets: string) => 'Alvos: ' + targets + '. De qual casa uma peça sua atacaria os dois? Confira se essa casa é segura.',
+    target: (sq: string, attackers: number, defenders: string) => 'Calcule as capturas em ' + sq + ': atacantes seus: ' + attackers +
+      '; defensores dele: ' + (defenders || 'nenhum') + '. Compare o que cada lado perde, em ordem.',
+    defence: (sq: string, attackers: string, defenders: string) => 'Em ' + sq + ', atacam: ' + attackers + '; defendem: ' + (defenders || 'ninguém') +
+      '. Compare: fugir, defender, capturar o atacante ou criar uma ameaça maior.',
+    more: 'Peça de novo para mais uma pista.',
+  },
   review: {
     intro: 'O motor analisa cada posição da partida e classifica seus lances: brilhante, ótimo, melhor, excelente, bom, imprecisão, erro e erro grave.',
     depth: 'Profundidade', depthHint: (main: boolean) => 'Rápida leva alguns segundos; profunda é mais precisa e demora ' + (main ? 'bem mais.' : 'cerca de 3 a 4 vezes mais.'),
@@ -184,6 +228,7 @@ export const pt = {
     again: 'Analisar de novo', select: 'Selecione um lance na lista, ou clique no gráfico, para ver a análise dele.',
     yourMove: 'Seu lance', cpuMove: 'Lance do computador', moveOf: (white: boolean) => 'Lance das ' + (white ? 'brancas' : 'pretas'), notAnalysed: 'fora da análise',
     bestButton: (san: string) => 'Melhor: ' + san, retry: 'Tentar de novo',
+    save: 'Salvar em Meus erros', saved: 'Salvo em Meus erros',
     sides: 'Lances analisados', onlyMine: 'Só os meus', withComputer: 'Incluir o computador', both: 'Ambos',
     accuracy: 'precisão', advantage: 'Vantagem', phase: 'Fase', phases: { opening: 'Abertura', middle: 'Meio-jogo', end: 'Final' } as Record<Phase, string>,
     moments: 'Momentos da partida', all: 'Todos', good: 'Melhores', bad: 'Erros', noMoments: 'Nenhum lance nesta categoria.',
@@ -207,15 +252,20 @@ export const pt = {
     bestWas: (san: string) => 'O melhor lance era ' + san + '.',
   },
   puzzle: {
-    paused: 'A partida em andamento fica em pausa enquanto você resolve.', reading: 'Ler o tabuleiro', tactics: 'Encontrar o lance',
+    paused: 'A partida em andamento fica em pausa enquanto você resolve.', mine: 'Meus erros', reading: 'Ler o tabuleiro', tactics: 'Encontrar o lance',
     progress: (a: number, b: number) => a + ' de ' + b,
     kinds: {
+      mine: { name: 'Meus erros', task: 'Encontre um lance melhor que o da partida.', why: '' },
       read: { name: 'Ler o tabuleiro', task: 'Marque tudo o que está acontecendo na posição, para os dois lados.', why: '' },
       mate: { name: 'Xeque-mate', task: 'Encontre o xeque-mate.', why: '' },
       capture: { name: 'Captura', task: 'Encontre a captura que ganha material.', why: '' },
       fork: { name: 'Garfo', task: 'Encontre o garfo: um lance que ataca duas coisas ao mesmo tempo.', why: '' },
       brilliant: { name: 'Lance brilhante', task: 'Encontre o sacrifício que ganha.', why: '' },
     } as Record<PuzzleKind, { name: string; task: string; why: string }>,
+    mineCount: (due: number, total: number) => due + ' para revisar · ' + total + ' no total', noMistakes: 'Jogue contra o computador',
+    due: (n: number) => n + ' para revisar', youPlayed: (san: string, label: string) => 'Na partida você jogou ' + san + ' (' + label.toLowerCase() + ').',
+    forget: 'Remover', checking: (san: string) => 'Conferindo ' + san + '…',
+    alsoGood: (san: string, best: string) => san + ' também funciona. O primeiro do motor era ' + best + '.',
     mateIn: (n: number) => 'Dê xeque-mate em ' + (n === 1 ? '1 lance.' : n + ' lances.'),
     playing: (white: boolean) => 'Você joga de ' + (white ? 'brancas' : 'pretas'),
     marked: (n: number) => n + (n === 1 ? ' marcação.' : ' marcações.'),
@@ -240,7 +290,7 @@ export const pt = {
     categories: 'Categorias', check: 'Conferir', hint: 'Dica', reveal: 'Ver solução', repeat: 'Repetir', skip: 'Pular', next: 'Próximo',
     notIt: (san: string) => san + ' não resolve. Tente outra vez.', goOn: (san: string) => san + ' é o caminho. Agora termine o serviço.',
     mated: 'Xeque-mate!', solved: (san: string, rest: string) => 'Isso! ' + san + (rest ? '. A sequência é ' + rest + '.' : '.'),
-    look: 'Olhe para a peça marcada.',
+   
     solution: (line: string) => 'A solução era ' + line + '.',
   },
   errors: {

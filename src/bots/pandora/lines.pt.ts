@@ -12,10 +12,18 @@ export const LINES_PT: Lines = {
     opening: {
         "d4 d5 c4": ["um gambito de dama. a rainha sabe que foi apostada?"],
         "e4 e5 f4": ["o gambito do rei. um coração aberto. que apetitoso."],
-        default: [
-            "{opening}. eu estava lá quando ela ainda não tinha nome.",
-            "{opening}. uma canção antiga. ronrono junto.",
-        ],
+        "default": {
+            me: ["{opening}. eu estava lá quando ela ainda não tinha nome.", "{opening}. uma canção antiga. ronrono junto.", "{opening}. eu a desenrolei como um novelo."],
+            you: ["{opening}. eu estava lá quando ela ainda não tinha nome.", "{opening}. uma canção antiga. ronrono junto.", "{opening}. foi você quem abriu essa caixa."],
+        },
+        "gambit": {
+            me: ["{opening}. deixei um peão no chão. gatos derrubam coisas."],
+            you: ["você me oferece um peão. oferendas são bem-vindas."],
+        },
+        "defense": {
+            me: ["{opening}. me enrolei na minha própria fortaleza."],
+            you: ["{opening}. você se protege. de quê, exatamente?"],
+        },
     },
     thinking: {
         winning: [

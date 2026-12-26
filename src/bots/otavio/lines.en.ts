@@ -7,7 +7,20 @@ export const LINES_EN: Lines = {
         "Let’s take it easy, endgames are long.",
         "Shake my hand. There, now it counts.",
     ],
-    opening: ["The {opening}. A good choice for thinkers.", "{opening}… I taught that a lot."],
+    opening: {
+        "default": {
+            me: ["{opening}… I taught that a lot.", "I played the {opening}. Watch the idea behind it."],
+            you: ["The {opening}. A good choice for thinkers.", "{opening}… I taught that a lot.", "You steered into the {opening}. Very good."],
+        },
+        "gambit": {
+            me: ["{opening}. I give a pawn to teach the value of time."],
+            you: ["A gambit. Daring has its price, and its prize."],
+        },
+        "defense": {
+            me: ["{opening}. Good defense is a patient art."],
+            you: ["{opening}. To defend well is to play well."],
+        },
+    },
     thinking: {
         winning: [
             "Now it’s technique.",

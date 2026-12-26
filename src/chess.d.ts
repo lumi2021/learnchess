@@ -22,6 +22,8 @@ declare namespace ChessNS {
     style?: Partial<Record<string, number>>; margin?: number; candidates?: number;   // ver engine/style.js
     engineDepth?: number;   // com depth 8: limita a profundidade do motor completo
   }
+  type OpeningKind = 'gambit' | 'defense' | 'attack' | 'system' | 'trap' | 'variation' | 'opening';
+  interface Opening { seq: string[]; name: { pt: string; en: string }; theory: boolean; kind: OpeningKind; by: 0 | 1 }
   interface Status { over: boolean; type: string; winner: number }
   interface MoveFacts {
     move: number; from: number; to: number; piece: number; capture: number; promo: number;
@@ -51,6 +53,16 @@ declare namespace ChessNS {
     kind: 'mated' | 'missedMate' | 'material' | 'missedMaterial' | 'draw' | 'position';
     lost?: number; line?: string[]; mateIn?: number; reason?: string | null;
   }
+  interface Idea {
+    kind: 'mate' | 'defend' | 'threat' | 'material' | 'passer' | 'kingAttack' | 'storm' | 'simplify' | 'break' | 'file' | 'outpost' | 'weakPawn' | 'develop' | 'quiet';
+    n?: number; piece?: number; sq?: number; san?: string; centre?: boolean; file?: number; open?: boolean; moves?: string[]; castle?: boolean;
+  }
+  interface Spot { sq: number; piece: number }
+  interface Hint {
+    kind: 'mate' | 'check' | 'save' | 'fork' | 'material' | 'castle' | 'passer' | 'develop' | 'centre' | 'trade' | 'quiet';
+    n?: number; sq?: number; piece?: number; escapes?: number[]; targets?: Spot[]; defenders?: Spot[]; attackers?: Spot[];
+    loose: { mine: Spot[]; theirs: Spot[] }; guarded: number[]; checks: number; captures: number;
+  }
   interface Verdict { cls: string; loss: number; winBefore: number; winAfter: number; accuracy: number }
 }
 
@@ -64,7 +76,7 @@ declare const Chess: {
   UNSURE: string[];
   sqName(s: number): string;
   Position: { fromFen(fen: string): ChessNS.Position };
-  Book: { LINES: { seq: string[]; name: { pt: string; en: string }; theory: boolean }[]; name(sans: string[], lang?: 'pt' | 'en'): string | null; isBook(sans: string[]): boolean };
+  Book: { LINES: ChessNS.Opening[]; find(sans: string[]): ChessNS.Opening | null; name(sans: string[], lang?: 'pt' | 'en'): string | null; isBook(sans: string[]): boolean };
   Explain: {
     threatsAgainst(pos: ChessNS.Position, color: number): ChessNS.Capture[];
     moveFacts(pos: ChessNS.Position, m: number): ChessNS.MoveFacts;
@@ -93,5 +105,7 @@ declare const Chess: {
       beforeScore: number; afterScore: number; style: string;
     }): ChessNS.Problem | null;
   };
+  hint(pos: ChessNS.Position, best: number, pv: number[], score: number): ChessNS.Hint;
+  strategy(pos: ChessNS.Position, pv: number[], side: number, score: number): { moves: string[]; ideas: ChessNS.Idea[] };
   runTask(task: ChessNS.Task, emit: (info: ChessNS.Info) => void): ChessNS.Result;
 };

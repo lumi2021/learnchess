@@ -68,6 +68,11 @@ Cada adversário tem uma pasta em `src/bots/`: `<id>/<id>.ts` (perfil, aparênci
 - `inARow(linhas, { lastOnMove: true })`: a última sai quando o bot joga, e ele espera as outras terminarem.
 O perfil muda como o motor **enxerga** o jogo (`src/engine/bot.js`):
 
+### Personas
+Um bot pode ter outros "lados" (`personas`) com cara e falas próprias, escolhidos por uma regra (`persona`); ver
+`src/bots/persona.ts`. O Goth.exe é simpático enquanto você vai bem e vira a versão corrompida quando sua chance de
+vitória cai abaixo de 50% (com 3 pontos de folga, para não ficar alternando).
+
 ### Estilo (personalidades e Pandora)
 Com `profile.style`, o motor joga com força total para achar o melhor lance e o estilo (`src/engine/style.js`) escolhe entre
 os lances até `margin` centipeões piores. Para os bots inspirados em jogadores, repertório e pesos saem de partidas reais:
@@ -108,6 +113,13 @@ ficam em `src/engine/puzzle.js` (`reading`, `grade`, `score`).
 
 **Encontrar o lance** (`src/app/puzzle.ts`): banco fixo em `src/app/puzzles.json`.
 Para gerar mais: `node scripts/make-puzzles.mjs 10 7` (minutos e semente); aumente `GOAL` no script.
+
+**Meus erros** (`src/app/mistake-list.ts`): erros, erros graves e chances perdidas contra o computador entram sozinhos;
+em PGN e em dois jogadores, use *Salvar em Meus erros* na revisão. Vale qualquer lance que perca no máximo 5 pontos de
+chance de vitória em relação ao melhor.
+
+**Repetição espaçada** (`src/app/srs.ts`): erros, puzzles e linhas de abertura voltam depois de 1, 3, 7, 21 e 60 dias;
+errar ou pedir dica faz voltar no dia seguinte. Tudo fica no `localStorage`, sem servidor.
 
 ## Treino de aberturas
 Cada caminho completo do `book.json` é uma **linha**; treinar uma abertura inclui as linhas das variantes dela

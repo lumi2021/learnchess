@@ -8,7 +8,20 @@ export const LINES_EN: Lines = {
         "Good game. I’m in no hurry at all.",
         "Let's see how long you can hold it.",
     ],
-    opening: ["{opening}. That’ll do.", "{opening}. We can leave it whenever."],
+    opening: {
+        "default": {
+            me: ["{opening}. That’ll do.", "{opening}. We can leave it whenever.", "{opening}. My choice. Any would do."],
+            you: ["{opening}. That’ll do.", "{opening}. We can leave it whenever.", "{opening}. Your choice. Fine."],
+        },
+        "gambit": {
+            me: ["{opening}. The pawn comes back. Or it does not need to."],
+            you: ["A gambit. I can simply keep the pawn."],
+        },
+        "defense": {
+            me: ["{opening}. Equalize first. The rest follows."],
+            you: ["{opening}. Solid. This will be a long game."],
+        },
+    },
     thinking: {
         losing: [
             "This can be held.",

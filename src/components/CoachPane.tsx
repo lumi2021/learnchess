@@ -7,6 +7,7 @@ import { S } from '../app/state';
 import { useGame } from '../app/store';
 import { fmtEval, t, tr } from '../i18n';
 import { Choices, Switch } from './controls';
+import { Strategy } from './Strategy';
 import { Badge, Icon } from './icons';
 
 function EngineLines() {
@@ -46,6 +47,7 @@ export function CoachPane() {
         <button className="btn sm" onClick={coach.showBest}><Icon name="target" />{m.best}</button>
       </div>
       <div className="lines"><EngineLines /></div>
+      <Strategy />
       <div className="field">
         <span className="lbl">{m.comments}</span>
         <div className="feed">

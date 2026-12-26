@@ -45,7 +45,7 @@ export const en: Messages = {
     wrong: (san) => san + ' is not part of this opening. Try again.',
     mastered: 'No mistakes: line mastered!', learned: 'Line complete. Now try it in Practise.',
     finished: (n) => 'Line complete with ' + n + (n === 1 ? ' mistake or hint.' : ' mistakes or hints.') + ' Repeat it to master it.',
-    hint: 'Hint', restart: 'Restart', next: 'Another line',
+    due: (n: number) => n + ' to review', hint: 'Hint', restart: 'Restart', next: 'Another line',
   },
   bots: {
     category: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', master: 'Master', grandmaster: 'Grandmaster', personality: 'Personalities', special: 'Special', custom: 'Custom' },
@@ -75,6 +75,25 @@ export const en: Messages = {
     invalidFen: (msg) => 'Invalid FEN: ' + msg, selected: 'Selected: press Ctrl+C to copy.', copied: 'Copied.',
     shortcuts: 'Shortcuts: arrow keys step through the moves, F flips the board, H asks for a hint. Drag the pieces, or click a piece and then the destination square.',
     pgnEvent: 'Casual game', pgnSite: 'learnchess',
+  },
+  plan: {
+    button: "Opponent's strategy", title: (white: boolean) => 'What ' + (white ? 'White' : 'Black') + ' seems to want',
+    moves: (list: string) => 'Likely moves: ' + list + '.', waiting: 'Reading the position…',
+    mate: (n: number) => 'There is a mate in ' + n + ' in sight.',
+    defend: 'They are worse: most likely they will defend and look for counterplay.',
+    threat: (piece: string, sq: string) => 'Immediate threat: capturing ' + piece + ' on ' + sq + '.',
+    pieces: ['', 'the pawn', 'the knight', 'the bishop', 'the rook', 'the queen', 'the king'],
+    material: 'The expected line wins material.',
+    passer: (sq: string) => 'Push the passed pawn (' + sq + ') towards promotion.',
+    kingAttack: (list: string) => 'Bring pieces against the enemy king (' + list + ').',
+    storm: 'Advance pawns against the castled king to open lines.',
+    simplify: 'Trade pieces: being material up, the endgame gets easier.',
+    break: (san: string, centre: boolean) => 'Break ' + (centre ? 'the centre' : 'the flank') + ' with ' + san + '.',
+    file: (file: string, open: boolean) => 'Put heavy pieces on the ' + file + '-file' + (open ? ', which is open.' : ' to press the pawn on it.'),
+    outpost: (sq: string) => 'Plant a knight on ' + sq + ', where no pawn can chase it away.',
+    weakPawn: (sq: string) => 'Pressure the isolated pawn on ' + sq + '.',
+    develop: (castle: boolean): string => (castle ? 'Finish developing and castle the king to safety.' : 'Develop the pieces still at home.'),
+    quiet: 'No aggressive plan in sight: slowly improve the pieces.',
   },
   coachPane: {
     style: 'Coach style', calm: 'Relaxed', normal: 'Normal', strict: 'Strict',
@@ -114,7 +133,7 @@ export const en: Messages = {
     played: (san, label) => 'Played ' + san + ' (' + label.toLowerCase() + ').',
     againTitle: 'Try again', againText: 'Move taken back. Look for something better. Ask for a hint if you need one.',
     best: (san) => 'Best: ' + san + '.', stillAnalysing: 'The engine is still analysing. Try again in a moment.',
-    needLive: 'Turn on live analysis to get hints.', hint: 'Hint', askAgain: 'Ask again to see the move.',
+    needLive: 'Turn on live analysis to get hints.', hint: 'Hint',
   },
   say: {
     mates: 'gives checkmate', captures: (t) => 'captures the ' + PIECE[t], promotes: 'promotes the pawn', castles: 'castles', checks: 'gives check', and: ' and ',
@@ -150,8 +169,6 @@ export const en: Messages = {
       const s = list.map((x) => 'your ' + PIECE[x.victim] + ' on ' + x.to + ' can be captured by the ' + PIECE[x.attacker] + ' on ' + x.from).join('; ') + '.';
       return prefix ? 'Watch out: ' + s : s[0].toUpperCase() + s.slice(1);
     },
-    hintPiece: (type, sq) => 'Try moving the ' + PIECE[type] + ' on ' + sq + '.',
-    hintMove: (san, what) => 'Hint: ' + san + (what ? ' (' + what + ')' : '') + '.',
     problemTitles: {
       mated: 'Watch out for mate', missedMate: 'Missed mate', material: 'This loses material',
       missedMaterial: 'Missed chance', draw: 'Draw ahead', position: 'Mind your position',
@@ -166,6 +183,33 @@ export const en: Messages = {
     gettingWorse: 'Your position gets much worse.',
     mayReply: (san) => 'Your opponent can reply ' + san + '.',
   },
+  tips: {
+    spot: (type, sq) => PIECE[type] + ' on ' + sq,
+    mate: (n) => 'There is a mate in ' + n + '. Look at the enemy king and examine every check.',
+    save: (type, sq) => 'Your ' + PIECE[type] + ' on ' + sq + ' is in danger.',
+    theme: {
+      check: 'You are in check. Compare the ways out: capture the checker, block or move the king.',
+      fork: 'You can attack two pieces at once.',
+      material: 'There is material to win. Look for an enemy piece with too few defenders.',
+      castle: 'How safe is your king?',
+      passer: 'Look at your most advanced pawns.',
+      develop: 'Some of your pieces are not playing yet.',
+      centre: 'Fight for the centre.',
+      trade: 'Think about trades. Which of their pieces bothers you most?',
+      quiet: 'Nothing is urgent. Find your least active piece and think about what your opponent wants.',
+    },
+    loose: (theirs, mine) => 'Their undefended pieces: ' + (theirs || 'none') + '. Yours: ' + (mine || 'none') + '.',
+    guarded: 'The squares in red are the ones they control.',
+    count: (checks, captures) => 'Your moves that give check: ' + checks + '. That capture: ' + captures +
+      '. For each candidate, ask: what is their best reply?',
+    escapes: (list) => (list ? 'Their king can still escape to: ' + list + '.' : 'Their king has no escape square: look for a check that cannot be blocked or captured.'),
+    fork: (targets) => 'Targets: ' + targets + '. From which square would one of your pieces attack both? Check that the square is safe.',
+    target: (sq, attackers, defenders) => 'Calculate the captures on ' + sq + ': your attackers: ' + attackers +
+      '; their defenders: ' + (defenders || 'none') + '. Compare what each side loses, in order.',
+    defence: (sq, attackers, defenders) => 'On ' + sq + ', attacking: ' + attackers + '; defending: ' + (defenders || 'nobody') +
+      '. Compare: move away, defend, capture the attacker or make a bigger threat.',
+    more: 'Ask again for one more clue.',
+  },
   review: {
     intro: 'The engine analyses every position of the game and classifies your moves: brilliant, great, best, excellent, good, inaccuracy, mistake and blunder.',
     depth: 'Depth', depthHint: (main) => 'Fast takes a few seconds; deep is more accurate and takes ' + (main ? 'much longer.' : 'about 3 to 4 times longer.'),
@@ -175,6 +219,7 @@ export const en: Messages = {
     again: 'Analyse again', select: 'Pick a move in the list, or click the graph, to see its analysis.',
     yourMove: 'Your move', cpuMove: 'Computer’s move', moveOf: (white) => color(white) + '’s move', notAnalysed: 'not analysed',
     bestButton: (san) => 'Best: ' + san, retry: 'Try again',
+    save: 'Save to My mistakes', saved: 'Saved to My mistakes',
     sides: 'Analysed moves', onlyMine: 'Only mine', withComputer: 'Include the computer', both: 'Both',
     accuracy: 'accuracy', advantage: 'Advantage', phase: 'Phase', phases: { opening: 'Opening', middle: 'Middlegame', end: 'Endgame' },
     moments: 'Key moments', all: 'All', good: 'Best', bad: 'Errors', noMoments: 'No moves in this category.',
@@ -198,15 +243,20 @@ export const en: Messages = {
     bestWas: (san) => 'The best move was ' + san + '.',
   },
   puzzle: {
-    paused: 'Your game is paused while you solve puzzles.', reading: 'Read the board', tactics: 'Find the move',
+    paused: 'Your game is paused while you solve puzzles.', mine: 'My mistakes', reading: 'Read the board', tactics: 'Find the move',
     progress: (a, b) => a + ' of ' + b,
     kinds: {
+      mine: { name: 'My mistakes', task: 'Find a better move than the one from the game.', why: '' },
       read: { name: 'Read the board', task: 'Mark everything that is going on in the position, for both sides.', why: '' },
       mate: { name: 'Checkmate', task: 'Find the checkmate.', why: '' },
       capture: { name: 'Capture', task: 'Find the capture that wins material.', why: '' },
       fork: { name: 'Fork', task: 'Find the fork: one move that attacks two things at once.', why: '' },
       brilliant: { name: 'Brilliant move', task: 'Find the winning sacrifice.', why: '' },
     },
+    mineCount: (due: number, total: number) => due + ' to review · ' + total + ' total', noMistakes: 'Play against the computer',
+    due: (n: number) => n + ' to review', youPlayed: (san: string, label: string) => 'In the game you played ' + san + ' (' + label.toLowerCase() + ').',
+    forget: 'Remove', checking: (san: string) => 'Checking ' + san + '…',
+    alsoGood: (san: string, best: string) => san + ' also works. The engine\'s first choice was ' + best + '.',
     mateIn: (n) => 'Give checkmate in ' + (n === 1 ? '1 move.' : n + ' moves.'),
     playing: (white) => 'You play ' + color(white),
     marked: (n) => n + (n === 1 ? ' mark.' : ' marks.'),
@@ -231,7 +281,7 @@ export const en: Messages = {
     categories: 'Categories', check: 'Check', hint: 'Hint', reveal: 'Show solution', repeat: 'Repeat', skip: 'Skip', next: 'Next',
     notIt: (san) => san + ' does not solve it. Try again.', goOn: (san) => san + ' is the way. Now finish the job.',
     mated: 'Checkmate!', solved: (san, rest) => 'Yes! ' + san + (rest ? '. The line goes ' + rest + '.' : '.'),
-    look: 'Look at the highlighted piece.',
+   
     solution: (line) => 'The solution was ' + line + '.',
   },
   errors: {

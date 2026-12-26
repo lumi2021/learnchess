@@ -1,8 +1,13 @@
 /* Modo puzzles. Enquanto S.puzzle existe, o tabuleiro mostra o puzzle e a partida fica em pausa. */
+import { HINT_STEPS, hintMarks, hintText } from './coach-text';
 import { loc, t, type Text } from '../i18n';
 import { animate, board, clearPieces, clearSelection, resetBoard, setController, show } from './board-model';
 import { storage } from './config';
+import { createWorker, type EngineWorker } from './engine-client';
+import { findMistake, gradeMistake, mistakes, nextMistake, removeMistake } from './mistake-list';
 import data from './puzzles.json';
+import { adopt, dueCount, grade, reviewOf } from './reviews';
+import { isDue } from './srs';
 import { openRead, readDrawing, stopRead } from './read';
 import { sfx } from './sound';
 import { dropTrain } from './train';
@@ -11,16 +16,28 @@ import { emit } from './store';
 import type { Arrow, Controller, Mark, PuzzleKind, PuzzleState } from './types';
 
 interface Item { fen: string; n?: number; line?: string[] }
-const BANK = data as Record<Exclude<PuzzleKind, 'read'>, Item[]>;
+const BANK = data as Record<Exclude<PuzzleKind, 'read' | 'mine'>, Item[]>;
 
-export const GROUPS: { id: 'reading' | 'tactics'; kinds: PuzzleKind[] }[] = [
+export const GROUPS: { id: 'mine' | 'reading' | 'tactics'; kinds: PuzzleKind[] }[] = [
+  { id: 'mine', kinds: ['mine'] },
   { id: 'reading', kinds: ['read'] },
   { id: 'tactics', kinds: ['mate', 'capture', 'fork', 'brilliant'] },
 ];
-export const count = (k: PuzzleKind) => (k === 'read' ? 0 : BANK[k].length);
+export const count = (k: PuzzleKind) => (k === 'read' ? 0 : k === 'mine' ? mistakes().length : BANK[k].length);
 
 const solved: Record<string, number[]> = storage.get('puzzlesSolved', {});
 export const solvedCount = (k: PuzzleKind) => (solved[k] || []).filter((i) => i < count(k)).length;
+
+const keyOf = (kind: PuzzleKind, i: number) => 'puzzle:' + kind + ':' + i;
+adopt(Object.entries(solved).flatMap(([k, list]) => list.map((i) => keyOf(k as PuzzleKind, i))));
+export const dueIn = (k: PuzzleKind) => dueCount(Array.from({ length: count(k) }, (_, i) => keyOf(k, i)));
+
+/* agenda: errar conta na hora (mesmo que você pule); acertar conta no fim */
+function gradePuzzle(p: PuzzleState, ok: boolean) {
+  if (p.kind === 'mine') gradeMistake(p.id!, ok);
+  else grade(keyOf(p.kind, p.index), ok);
+}
+function fail(p: PuzzleState) { p.failed = true; gradePuzzle(p, false); }
 
 let serial = 0;   // invalida respostas atrasadas quando o puzzle muda
 export const currentSerial = () => serial;
@@ -35,8 +52,7 @@ const wasFlipped = { v: null as null | boolean };
 /* ---------- desenho ---------- */
 function drawing(p: PuzzleState) {
   if (p.read) return readDrawing(p);
-  const marks: Mark[] = p.hint >= 0 ? [{ sq: p.hint, kind: 'hintfrom' }] : [];
-  return { marks, arrows: p.arrows };
+  return { marks: p.help, arrows: p.arrows };
 }
 
 export function drawPuzzle() {
@@ -58,18 +74,37 @@ export const moveController: Controller = {
 };
 
 /* ---------- abrir, avançar, sair ---------- */
-export function openPuzzle(kind: PuzzleKind, index?: number) {
+export function openPuzzle(kind: PuzzleKind, index?: number, id?: string) {
   if (kind === 'read') { openRead(); return; }
   if (!count(kind)) return;
+  if (kind === 'mine') { openMistake(id); return; }
   if (index === undefined) {
-    const done = new Set(solved[kind] || []), all = BANK[kind].map((_, i) => i);
+    const all = BANK[kind].map((_, i) => i);
     const current = S.puzzle?.kind === kind ? S.puzzle.index : -1;
-    let pool = all.filter((i) => !done.has(i) && i !== current);
-    if (!pool.length) pool = all.filter((i) => i !== current);
+    /* primeiro as revisões vencidas, depois os inéditos, depois o resto */
+    const others = all.filter((i) => i !== current);
+    let pool = others.filter((i) => isDue(reviewOf(keyOf(kind, i))));
+    if (!pool.length) pool = others.filter((i) => !reviewOf(keyOf(kind, i)));
+    if (!pool.length) pool = others;
     index = pool.length ? pool[Math.floor(Math.random() * pool.length)] : 0;
   }
   const item = BANK[kind][index];
   enterPuzzle({ kind, index, pos: Chess.Position.fromFen(item.fen), line: item.line || [], mateIn: item.n || 0 });
+}
+
+function openMistake(id?: string) {
+  const m = (id && findMistake(id)) || nextMistake(S.puzzle?.id);
+  if (!m) return;
+  enterPuzzle({ kind: 'mine', id: m.id, pos: Chess.Position.fromFen(m.fen), line: m.line });
+}
+
+/* tira a posição atual de "Meus erros" e passa para a próxima (ou volta à lista) */
+export function forget(restore: () => void) {
+  const id = S.puzzle?.id;
+  if (!id) return;
+  removeMistake(id);
+  if (mistakes().length) openPuzzle('mine'); else closePuzzle(restore);
+  emit();
 }
 
 /* monta o estado comum e toma conta do tabuleiro */
@@ -78,7 +113,7 @@ export function enterPuzzle(init: Pick<PuzzleState, 'kind' | 'pos'> & Partial<Pu
   if (wasFlipped.v === null) wasFlipped.v = S.flipped;
   S.puzzle = {
     index: 0, side: init.pos.turn, items: null, marks: [], from: -1, line: [], mateIn: 0, step: 0,
-    status: 'solving', message: null, hint: -1, last: 0, badge: null, busy: false, failed: false, read: null, arrows: [], ...init,
+    status: 'solving', message: null, hint: 0, help: [], last: 0, badge: null, busy: false, failed: false, read: null, arrows: [], ...init,
   };
   S.flipped = !init.read && init.pos.turn === 1; S.result = null; S.tab = 'puzzle';
   clearPieces(); resetBoard(); setController(moveController);
@@ -101,6 +136,8 @@ export function dropPuzzle() { serial++; stopRead(); S.puzzle = null; wasFlipped
 /* ---------- resolução ---------- */
 function markSolved(p: PuzzleState) {
   if (p.failed) return;   // só conta quem acertou sem ver a solução
+  gradePuzzle(p, true);
+  if (p.kind === 'mine') return;
   const list = (solved[p.kind] ||= []);
   if (!list.includes(p.index)) { list.push(p.index); storage.set('puzzlesSolved', solved); }
 }
@@ -113,11 +150,22 @@ function finish(p: PuzzleState, message: Text) {
 export function play(p: PuzzleState, m: number) {
   const color = p.pos.turn, capture = (m >> 16) & Chess.CAP;
   animate(m, color);
-  p.pos.make(m); p.last = m; p.hint = -1; p.arrows = [];
+  p.pos.make(m); p.last = m; p.hint = 0; p.help = []; p.arrows = [];
   sfx(p.pos.inCheck() ? 'check' : capture ? 'capture' : 'move');
 }
 
 const sanMove = (p: PuzzleState, san: string) => p.pos.legalMoves().find((m) => p.pos.san(m) === san) ?? 0;
+
+/* a linha em SAN do puzzle convertida em lances */
+function lineMoves(p: PuzzleState) {
+  const pos = Chess.Position.fromFen(p.pos.toFen()), out: number[] = [];
+  for (const san of p.line) {
+    const m = pos.legalMoves().find((x) => pos.san(x) === san);
+    if (!m) break;
+    pos.make(m); out.push(m);
+  }
+  return out;
+}
 
 /* o lance resolve o passo atual? */
 function isRight(p: PuzzleState, m: number) {
@@ -150,21 +198,52 @@ function showRest(p: PuzzleState, i: number, wait = p.kind === 'fork' ? FORK_STE
 
 const FORK_PAUSE = 700, FORK_STEP = 350;   // ms: setas na tela, e entre os lances seguintes
 
+function reject(p: PuzzleState, m: number, san: string) {
+  fail(p); p.busy = true;
+  p.message = loc(() => t().puzzle.notIt(san));
+  p.badge = { sq: (m >> 6) & 63, cls: 'mistake' };
+  drawPuzzle(); emit();
+  later(900, () => { p.pos.unmake(); p.last = 0; p.badge = null; p.busy = false; });
+}
+
+let checker: EngineWorker | null = null;
+const GOOD_ENOUGH = 0.05;   // perda máxima de chance de vitória, como no "tentar de novo"
+
+/* "Meus erros": outro lance bom também vale, então quem decide é o motor */
+function tryMistake(p: PuzzleState, m: number) {
+  const item = findMistake(p.id!)!, fen = p.pos.toFen(), san = p.pos.san(m), id = serial;
+  const exact = san === item.line[0];
+  play(p, m);
+  const accept = () => {
+    p.badge = { sq: (m >> 6) & 63, cls: 'best' };
+    const rest = exact ? p.line.slice(1).join(' ') : '';
+    finish(p, loc(() => (exact ? t().puzzle.solved(san, rest) : t().puzzle.alsoGood(san, item.line[0]))));
+    if (exact) showRest(p, 1);
+    drawPuzzle(); emit();
+  };
+  if (exact) { accept(); return; }
+  if (san === item.played) { reject(p, m, san); return; }
+  p.busy = true; p.message = loc(() => t().puzzle.checking(san));
+  drawPuzzle(); emit();
+  checker?.cancel();
+  checker ||= createWorker();
+  checker.run({ type: 'analyze', startFen: fen, moves: [m], depth: 9, timeMs: 1600 }).promise.then((res) => {
+    if (id !== serial || S.puzzle !== p) return;
+    const J = Chess.Judge;
+    if (res && (J.winPct(item.score) - J.winPct(-res.score)) / 100 <= GOOD_ENOUGH) { p.busy = false; accept(); }
+    else reject(p, m, san);
+  });
+}
+
 function tryMove(m: number) {
   const p = S.puzzle!;
   clearSelection(true);
+  if (p.kind === 'mine') { tryMistake(p, m); return; }
   const right = isRight(p, m), san = p.pos.san(m), fork = right ? forkArrows(p, m) : [];
   if (right && p.kind === 'fork') p.line = forkSans(p, m);
   play(p, m);
   p.arrows = fork;
-  if (!right) {
-    p.failed = true; p.busy = true;
-    p.message = loc(() => t().puzzle.notIt(san));
-    p.badge = { sq: (m >> 6) & 63, cls: 'mistake' };
-    drawPuzzle(); emit();
-    later(900, () => { p.pos.unmake(); p.last = 0; p.badge = null; p.busy = false; });
-    return;
-  }
+  if (!right) { reject(p, m, san); return; }
   p.badge = { sq: (m >> 6) & 63, cls: p.kind === 'brilliant' ? 'brilliant' : 'best' };
   if (p.kind === 'mate' && p.pos.legalMoves().length) {
     p.step++; p.busy = true;
@@ -184,17 +263,22 @@ export function hint() {
   if (p.read || p.status !== 'solving' || p.busy) return;
   const m = p.kind === 'mate' ? Chess.Puzzle.mateMoves(p.pos, p.mateIn - p.step)[0] : sanMove(p, p.line[0]);
   if (!m) return;
-  p.failed = true; p.hint = m & 63; p.message = loc(() => t().puzzle.look);
+  // no mate o número de lances é conhecido; nos demais, a linha do puzzle dá o tema
+  const h = Chess.hint(p.pos, m, p.kind === 'mate' ? [m] : lineMoves(p), p.kind === 'mate' ? Chess.MATE - 2 * (p.mateIn - p.step) + 1 : 0);
+  const step = p.hint = Math.min(p.hint + 1, HINT_STEPS);
+  fail(p); p.help = hintMarks(h, step);
+  p.message = loc(() => hintText(h, step) + (step < HINT_STEPS ? ' ' + t().tips.more : ''));
   drawPuzzle(); emit();
 }
 
 export function reveal() {
   const p = S.puzzle!;
   if (p.read || p.status !== 'solving' || p.busy) return;
-  p.failed = true; p.badge = null; clearSelection(true); board.promo = null;
+  p.badge = null; clearSelection(true); board.promo = null;
   {
     const m = p.kind === 'mate' ? Chess.Puzzle.mateMoves(p.pos, p.mateIn - p.step)[0] : sanMove(p, p.line[0]);
     if (!m) return;
+    fail(p);
     p.status = 'done';
     const san = p.pos.san(m);
     const line = p.kind === 'mate' ? san : p.line.join(' ');

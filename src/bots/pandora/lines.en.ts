@@ -12,10 +12,18 @@ export const LINES_EN: Lines = {
     opening: {
         "d4 d5 c4": ["a queen’s gambit. does the queen know she was wagered?"],
         "e4 e5 f4": ["the king’s gambit. an open heart. how appetising."],
-        default: [
-            "{opening}. i was there before it had a name.",
-            "{opening}. an old song. i purr along.",
-        ],
+        "default": {
+            me: ["{opening}. i was there before it had a name.", "{opening}. an old song. i purr along.", "{opening}. I unrolled it like a ball of yarn."],
+            you: ["{opening}. i was there before it had a name.", "{opening}. an old song. i purr along.", "{opening}. it was you who opened that box."],
+        },
+        "gambit": {
+            me: ["{opening}. I left a pawn on the floor. cats knock things over."],
+            you: ["you offer me a pawn. offerings are welcome."],
+        },
+        "defense": {
+            me: ["{opening}. I curled up in my own fortress."],
+            you: ["{opening}. you protect yourself. from what, exactly?"],
+        },
     },
     thinking: {
         winning: [

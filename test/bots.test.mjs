@@ -7,7 +7,7 @@ const C = globalThis.Chess;
 const root = new URL('../src/bots/', import.meta.url);
 const files = readdirSync(root, { withFileTypes: true })
   .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
-  .flatMap((d) => readdirSync(new URL(d.name + '/', root)).filter((f) => !/^(lines[.]|openings[.])/.test(f)).map((f) => d.name + '/' + f));
+  .flatMap((d) => readdirSync(new URL(d.name + '/', root)).filter((f) => !/^(lines[.]|evil[.]|openings[.])/.test(f)).map((f) => d.name + '/' + f));
 /* os arquivos só importam tipos e shared (sem extensão): resolve isso para o Node */
 import { register } from 'node:module';
 register('data:text/javascript,export const resolve = (s, c, next) => next(s.startsWith(".") && !/[.](ts|js|mjs|json)$/.test(s) && c.parentURL.includes("/src/bots/") ? s + ".ts" : s, c);');

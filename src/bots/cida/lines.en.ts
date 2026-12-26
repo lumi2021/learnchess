@@ -7,10 +7,20 @@ export const LINES_EN: Lines = {
         "oh, it’s been a while… my grandson taught me",
         "have you eaten? then let’s begin",
     ],
-    opening: [
-        "look, the {opening}. my grandson never stops about it",
-        "this is the {opening}, isn’t it? i read it in a magazine",
-    ],
+    opening: {
+        "default": {
+            me: ["look, the {opening}. my grandson never stops about it", "this is the {opening}, isn’t it? i read it in a magazine", "I did the {opening}, my grandson taught me"],
+            you: ["look, the {opening}. my grandson never stops about it", "this is the {opening}, isn’t it? i read it in a magazine", "you did the {opening}, didn't you? how fancy"],
+        },
+        "gambit": {
+            me: ["{opening}: take the little pawn, it is a gift"],
+            you: ["giving pawns away, dear? are you sure?"],
+        },
+        "defense": {
+            me: ["{opening}. first I lock the door"],
+            you: ["{opening}. what a careful game you play"],
+        },
+    },
     thinking: {
         winning: [
             "little by little granny’s getting there",

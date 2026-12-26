@@ -10,7 +10,18 @@ export const LINES_PT: Lines = {
     opening: {
         "e4 e5 f4": ["GAMBITO DO REI. melhor abertura já inventada"],
         "d4 d5": ["d4 d5… que começo mais parado"],
-        default: ["{opening}! agora sim, sem enrolação", "{opening}. apertem os cintos"],
+        "default": {
+            me: ["{opening}! agora sim, sem enrolação", "{opening}. apertem os cintos", "TOMA {opening}! segura essa"],
+            you: ["{opening}! agora sim, sem enrolação", "{opening}. apertem os cintos", "ah, você veio de {opening}? pode vir"],
+        },
+        "gambit": {
+            me: ["{opening}! PEÃO DE PRESENTE, pega aí"],
+            you: ["um gambito seu? agora eu respeito"],
+        },
+        "defense": {
+            me: ["{opening}. defendendo, eu? é só pra atacar depois"],
+            you: ["{opening}? vai se esconder já no começo?"],
+        },
     },
     thinking: {
         winning: [

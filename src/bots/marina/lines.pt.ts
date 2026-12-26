@@ -7,7 +7,20 @@ export const LINES_PT: Lines = {
         "vamos ver como você defende",
         "joga o que quiser. eu gosto de bagunça",
     ],
-    opening: ["{opening}. vamos ver quem conhece melhor", "deu {opening}. conhece as armadilhas?"],
+    opening: {
+        "default": {
+            me: ["{opening}. vamos ver quem conhece melhor", "deu {opening}. conhece as armadilhas?", "fui de {opening}. olho nas armadilhas"],
+            you: ["{opening}. vamos ver quem conhece melhor", "deu {opening}. conhece as armadilhas?", "você foi de {opening}. espero que saiba o porquê"],
+        },
+        "gambit": {
+            me: ["{opening}. o peão está aí. a pegadinha também"],
+            you: ["seu gambito. eu aceito desafio"],
+        },
+        "defense": {
+            me: ["{opening}. defendo agora, tático depois"],
+            you: ["{opening}. defesa ainda deixa buraco"],
+        },
+    },
     thinking: {
         winning: [
             "agora é só não me empolgar",

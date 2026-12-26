@@ -8,12 +8,23 @@ export const LINES_EN: Lines = {
         "Pick your first move well, it says a lot.",
     ],
     opening: {
-        "e4 c5": ["The Sicilian. So you want a fight."],
+        "e4 c5": {
+            me: ["I went into the {opening}. I know the plans well."],
+            you: ["The Sicilian. So you want a fight."],
+        },
         "d4 d5 c4": ["Queen’s Gambit. Structure and patience."],
-        default: [
-            "{opening}. I played this a lot in tournaments.",
-            "Ah, the {opening}. Let’s see how far you know it.",
-        ],
+        "default": {
+            me: ["{opening}. I played this a lot in tournaments.", "Ah, the {opening}. Let’s see how far you know it.", "I went into the {opening}. I know the plans well."],
+            you: ["{opening}. I played this a lot in tournaments.", "Ah, the {opening}. Let’s see how far you know it.", "You chose the {opening}. Let's see your preparation."],
+        },
+        "gambit": {
+            me: ["{opening}. I offer the pawn. The compensation is real."],
+            you: ["A gambit from you. Whether to accept is the only question."],
+        },
+        "defense": {
+            me: ["{opening}. Solidity first, ambition later."],
+            you: ["{opening}. Solid. I will have to work."],
+        },
     },
     thinking: {
         winning: [

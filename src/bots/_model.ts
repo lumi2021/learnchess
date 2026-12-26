@@ -15,6 +15,8 @@ export default {
     bio: { pt: 'Quem é, em uma ou duas frases.', en: 'Who they are, in a sentence or two.' },
     profile: { ...base, depth: 3, openings: op(['e4', 1], ['d4', 1]) },
     /* árvore de falas (ver types.ts). Uma lista simples basta; vire um objeto quando precisar de casos. */
+    /* aberturas: casos pela sequência de lances, pelo tipo e por quem concluiu (me = o bot, you = você):
+       opening: { 'e4 c6': [...], gambit: { me: [...], you: [...] }, default: { me: [...], you: [...] } } */
     lines: {
         pt: {
             start: ['Oi!'],
@@ -31,3 +33,11 @@ export default {
         profile: (p, ctx) => (ctx.material < -300 ? { ...p, aggression: 1 } : p),
     },
 } satisfies BotDef;
+
+/* Opcional: personas (ver persona.ts). Outra cara e/ou outras falas, trocadas durante a partida:
+
+   personas: { bravo: { look: { stare: true }, lines: { pt: BRAVO_PT, en: BRAVO_EN } } },
+   persona: byWinChance({ below: 'bravo' }),
+
+   "persona" recebe o Ctx (winChance, material, xeques...), então a regra pode ser qualquer outra.
+   Guarde as falas em arquivos que o index.ts ignore (lines.*.ts ou evil.*.ts). */

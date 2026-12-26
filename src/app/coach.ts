@@ -2,7 +2,7 @@
 import { loc, t, tr } from '../i18n';
 import { toast } from './board-model';
 import { BAD_RANK } from './cls';
-import { cpuMoveText, hintMove, hintPiece, problemText, threatsText, verdictText } from './coach-text';
+import { cpuMoveText, HINT_STEPS, hintMarks, hintText, problemText, threatsText, verdictText } from './coach-text';
 import { cfg } from './config';
 import { isLive, refreshBoard } from './game';
 import { focus, liveEnabled, positionAt } from './live';
@@ -136,7 +136,7 @@ export function arrows() {
   }
   return out;
 }
-export const marks = () => (S.hintMark !== null ? [{ sq: S.hintMark, kind: 'hintfrom' }] : []);
+export const marks = () => S.hintMarks;
 
 /* melhor lance atual segundo a análise ao vivo; tenta de novo enquanto a engine não respondeu */
 function currentBest(cb: (e: Analysis, n: number) => void, tries = 0) {
@@ -150,25 +150,21 @@ export function hint() {
   if (S.over || !isLive() || S.awaiting) return;
   if (!liveEnabled()) { toast(t().coach.needLive); return; }
   currentBest((e, n) => {
-    const f = Chess.Explain.moveFacts(positionAt(n), e.best);
+    const h = Chess.hint(positionAt(n), e.best, e.pv, e.score);
     if (S.hint.k !== n) S.hint = { level: 0, k: n };
-    S.hint.level++;
-    if (S.hint.level === 1) {
-      S.arrowsExtra = []; S.hintMark = f.from;
-      setCard({ kind: 'hint', title: loc(() => t().coach.hint), text: loc(() => hintPiece(f) + ' ' + t().coach.askAgain) });
-    } else {
-      S.hintMark = null; S.arrowsExtra = [{ from: f.from, to: f.to, kind: 'hint' }];
-      setCard({ kind: 'hint', title: loc(() => t().coach.hint), text: loc(() => hintMove(f)) });
-    }
+    const step = S.hint.level = Math.min(S.hint.level + 1, HINT_STEPS);
+    S.arrowsExtra = []; S.hintMarks = hintMarks(h, step);
+    const text = loc(() => hintText(h, step) + (step < HINT_STEPS ? ' ' + t().tips.more : ''));
+    setCard({ kind: 'hint', title: loc(() => t().coach.hint + ' ' + step + '/' + HINT_STEPS), text });
     refreshBoard(); emit();
   });
 }
 export function showBest() {
   if (S.over || !isLive()) return;
-  if (S.arrowsExtra.length) { S.arrowsExtra = []; S.hintMark = null; refreshBoard(); emit(); return; }
+  if (S.arrowsExtra.length) { S.arrowsExtra = []; S.hintMarks = []; refreshBoard(); emit(); return; }
   currentBest((e, n) => {
     const f = Chess.Explain.moveFacts(positionAt(n), e.best);
-    S.arrowsExtra = [{ from: f.from, to: f.to, kind: 'best' }]; S.hintMark = null;
+    S.arrowsExtra = [{ from: f.from, to: f.to, kind: 'best' }]; S.hintMarks = [];
     refreshBoard(); emit();
   });
 }
