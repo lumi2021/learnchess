@@ -127,7 +127,7 @@ export function retry(n: number) {
   const p0 = positionAt(n - 1);
   S.retry = { n, pos: p0, base: p0.toFen(), bestMove: before.best, bestScore: before.score, depth: Math.max(6, Math.min(10, before.depth - 1)),
               busy: false, done: false, view: viewOf(p0, 0), arrows: [], w: createWorker() };
-  S.arrowsExtra = []; S.hintMark = null;
+  S.arrowsExtra = []; S.hintMarks = [];
   resetBoard(); setController(retryCtrl); drawRetry();
   const ply = S.plies[n - 1], who = whoOf(ply.color);
   setRetryCard('title', loc(() => t().retry.prompt(who, ply.san, t().cls[c.cls])), retryActions());

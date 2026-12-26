@@ -133,7 +133,7 @@ export const en: Messages = {
     played: (san, label) => 'Played ' + san + ' (' + label.toLowerCase() + ').',
     againTitle: 'Try again', againText: 'Move taken back. Look for something better. Ask for a hint if you need one.',
     best: (san) => 'Best: ' + san + '.', stillAnalysing: 'The engine is still analysing. Try again in a moment.',
-    needLive: 'Turn on live analysis to get hints.', hint: 'Hint', askAgain: 'Ask again to see the move.',
+    needLive: 'Turn on live analysis to get hints.', hint: 'Hint',
   },
   say: {
     mates: 'gives checkmate', captures: (t) => 'captures the ' + PIECE[t], promotes: 'promotes the pawn', castles: 'castles', checks: 'gives check', and: ' and ',
@@ -169,8 +169,6 @@ export const en: Messages = {
       const s = list.map((x) => 'your ' + PIECE[x.victim] + ' on ' + x.to + ' can be captured by the ' + PIECE[x.attacker] + ' on ' + x.from).join('; ') + '.';
       return prefix ? 'Watch out: ' + s : s[0].toUpperCase() + s.slice(1);
     },
-    hintPiece: (type, sq) => 'Try moving the ' + PIECE[type] + ' on ' + sq + '.',
-    hintMove: (san, what) => 'Hint: ' + san + (what ? ' (' + what + ')' : '') + '.',
     problemTitles: {
       mated: 'Watch out for mate', missedMate: 'Missed mate', material: 'This loses material',
       missedMaterial: 'Missed chance', draw: 'Draw ahead', position: 'Mind your position',
@@ -184,6 +182,33 @@ export const en: Messages = {
     losesShield: 'That pawn was protecting your king.',
     gettingWorse: 'Your position gets much worse.',
     mayReply: (san) => 'Your opponent can reply ' + san + '.',
+  },
+  tips: {
+    spot: (type, sq) => PIECE[type] + ' on ' + sq,
+    mate: (n) => 'There is a mate in ' + n + '. Look at the enemy king and examine every check.',
+    save: (type, sq) => 'Your ' + PIECE[type] + ' on ' + sq + ' is in danger.',
+    theme: {
+      check: 'You are in check. Compare the ways out: capture the checker, block or move the king.',
+      fork: 'You can attack two pieces at once.',
+      material: 'There is material to win. Look for an enemy piece with too few defenders.',
+      castle: 'How safe is your king?',
+      passer: 'Look at your most advanced pawns.',
+      develop: 'Some of your pieces are not playing yet.',
+      centre: 'Fight for the centre.',
+      trade: 'Think about trades. Which of their pieces bothers you most?',
+      quiet: 'Nothing is urgent. Find your least active piece and think about what your opponent wants.',
+    },
+    loose: (theirs, mine) => 'Their undefended pieces: ' + (theirs || 'none') + '. Yours: ' + (mine || 'none') + '.',
+    guarded: 'The squares in red are the ones they control.',
+    count: (checks, captures) => 'Your moves that give check: ' + checks + '. That capture: ' + captures +
+      '. For each candidate, ask: what is their best reply?',
+    escapes: (list) => (list ? 'Their king can still escape to: ' + list + '.' : 'Their king has no escape square: look for a check that cannot be blocked or captured.'),
+    fork: (targets) => 'Targets: ' + targets + '. From which square would one of your pieces attack both? Check that the square is safe.',
+    target: (sq, attackers, defenders) => 'Calculate the captures on ' + sq + ': your attackers: ' + attackers +
+      '; their defenders: ' + (defenders || 'none') + '. Compare what each side loses, in order.',
+    defence: (sq, attackers, defenders) => 'On ' + sq + ', attacking: ' + attackers + '; defending: ' + (defenders || 'nobody') +
+      '. Compare: move away, defend, capture the attacker or make a bigger threat.',
+    more: 'Ask again for one more clue.',
   },
   review: {
     intro: 'The engine analyses every position of the game and classifies your moves: brilliant, great, best, excellent, good, inaccuracy, mistake and blunder.',
@@ -256,7 +281,7 @@ export const en: Messages = {
     categories: 'Categories', check: 'Check', hint: 'Hint', reveal: 'Show solution', repeat: 'Repeat', skip: 'Skip', next: 'Next',
     notIt: (san) => san + ' does not solve it. Try again.', goOn: (san) => san + ' is the way. Now finish the job.',
     mated: 'Checkmate!', solved: (san, rest) => 'Yes! ' + san + (rest ? '. The line goes ' + rest + '.' : '.'),
-    look: 'Look at the highlighted piece.',
+   
     solution: (line) => 'The solution was ' + line + '.',
   },
   errors: {

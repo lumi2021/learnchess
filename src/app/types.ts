@@ -86,5 +86,5 @@ export interface PuzzleState {
   from: number;                        // origem escolhida no primeiro toque, ou -1
   line: string[]; mateIn: number; step: number;
   status: 'solving' | 'done'; message: Text | null; failed: boolean; busy: boolean;
-  hint: number; last: number; badge: { sq: number; cls: ClsName } | null;
+  hint: number; help: Mark[]; last: number; badge: { sq: number; cls: ClsName } | null;
 }

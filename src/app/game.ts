@@ -63,7 +63,7 @@ function commitMove(m: number, byEngine: boolean, bait = 0) {
   if (bait) ply.trap = bait;                                  // a resposta tentadora que o bot deixou
   if (!byEngine && prev?.trap === m) { ply.fell = true; }
   S.plies.push(ply); S.views.push(makeView(m));
-  S.view = S.plies.length; S.hint = { level: 0, k: -1 }; S.arrowsExtra = []; S.hintMark = null;
+  S.view = S.plies.length; S.hint = { level: 0, k: -1 }; S.arrowsExtra = []; S.hintMarks = [];
   if (S.tc.base && S.plies.length > 1) S.clocks[us] += S.tc.inc * 1000;
   S.lastTick = performance.now();
   const n = S.plies.length, st = pos.status();
@@ -199,7 +199,7 @@ export function startGame(fen?: string, analysis = false): Text | null {
   S.pos = pos; S.startFen = pos.toFen(); S.startTurn = pos.turn; S.startFull = pos.full;
   S.plies = []; S.views = []; S.view = 0; S.over = null; cache = null;
   S.an = []; S.cls = []; S.feed = []; S.card = null; S.retry = null; S.awaiting = false; S.confirm = null;
-  S.hint = { level: 0, k: -1 }; S.arrowsExtra = []; S.hintMark = null;
+  S.hint = { level: 0, k: -1 }; S.arrowsExtra = []; S.hintMarks = [];
   S.review = idleReview(); S.reviewSide = null; S.momentFilter = 'all';
   S.names = null;
   S.mode = analysis ? 'pvp' : cfg.mode; S.botId = getBot(cfg.bot).id; S.tc = analysis ? TCS[0] : TCS[cfg.tc] || TCS[0];
@@ -251,7 +251,7 @@ function popPlies(count: number) {
   S.cls.length = Math.min(S.cls.length, S.plies.length + 1);
   S.feed = S.feed.filter((f) => f.n <= S.plies.length);
   S.view = S.plies.length; cache = null; S.lastTick = performance.now();
-  S.hint = { level: 0, k: -1 }; S.arrowsExtra = []; S.hintMark = null;
+  S.hint = { level: 0, k: -1 }; S.arrowsExtra = []; S.hintMarks = [];
   if (S.review.state !== 'idle') { cancelReview(); S.review = idleReview(); }
 }
 export function undo() {
@@ -285,7 +285,7 @@ function showPosition(k: number, sound: boolean) {
   const fwd = k === S.view + 1;
   if (fwd) { const pl = S.plies[k - 1]; animate(pl.m, pl.color); }
   S.view = k; board.promo = null; clearSelection(true);
-  S.arrowsExtra = []; S.hintMark = null;
+  S.arrowsExtra = []; S.hintMarks = [];
   refresh();
   if (fwd && sound) sfx(S.plies[k - 1].cap ? 'capture' : 'move');
 }

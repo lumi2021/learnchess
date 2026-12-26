@@ -29,7 +29,7 @@ export const S = {
   feed: [] as FeedItem[],
   card: null as Card | null,
   hint: { level: 0, k: -1 },
-  hintMark: null as number | null,
+  hintMarks: [] as { sq: number; kind: string }[],
   review: idleReview(),
   reviewSide: null as null | number,   // lances analisados na revisão: 0, 1, -1 (ambos) ou null (padrão)
   momentFilter: 'all' as 'all' | 'good' | 'bad',

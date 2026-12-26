@@ -1,4 +1,5 @@
 /* Modo puzzles. Enquanto S.puzzle existe, o tabuleiro mostra o puzzle e a partida fica em pausa. */
+import { HINT_STEPS, hintMarks, hintText } from './coach-text';
 import { loc, t, type Text } from '../i18n';
 import { animate, board, clearPieces, clearSelection, resetBoard, setController, show } from './board-model';
 import { storage } from './config';
@@ -51,8 +52,7 @@ const wasFlipped = { v: null as null | boolean };
 /* ---------- desenho ---------- */
 function drawing(p: PuzzleState) {
   if (p.read) return readDrawing(p);
-  const marks: Mark[] = p.hint >= 0 ? [{ sq: p.hint, kind: 'hintfrom' }] : [];
-  return { marks, arrows: p.arrows };
+  return { marks: p.help, arrows: p.arrows };
 }
 
 export function drawPuzzle() {
@@ -113,7 +113,7 @@ export function enterPuzzle(init: Pick<PuzzleState, 'kind' | 'pos'> & Partial<Pu
   if (wasFlipped.v === null) wasFlipped.v = S.flipped;
   S.puzzle = {
     index: 0, side: init.pos.turn, items: null, marks: [], from: -1, line: [], mateIn: 0, step: 0,
-    status: 'solving', message: null, hint: -1, last: 0, badge: null, busy: false, failed: false, read: null, arrows: [], ...init,
+    status: 'solving', message: null, hint: 0, help: [], last: 0, badge: null, busy: false, failed: false, read: null, arrows: [], ...init,
   };
   S.flipped = !init.read && init.pos.turn === 1; S.result = null; S.tab = 'puzzle';
   clearPieces(); resetBoard(); setController(moveController);
@@ -150,11 +150,22 @@ function finish(p: PuzzleState, message: Text) {
 export function play(p: PuzzleState, m: number) {
   const color = p.pos.turn, capture = (m >> 16) & Chess.CAP;
   animate(m, color);
-  p.pos.make(m); p.last = m; p.hint = -1; p.arrows = [];
+  p.pos.make(m); p.last = m; p.hint = 0; p.help = []; p.arrows = [];
   sfx(p.pos.inCheck() ? 'check' : capture ? 'capture' : 'move');
 }
 
 const sanMove = (p: PuzzleState, san: string) => p.pos.legalMoves().find((m) => p.pos.san(m) === san) ?? 0;
+
+/* a linha em SAN do puzzle convertida em lances */
+function lineMoves(p: PuzzleState) {
+  const pos = Chess.Position.fromFen(p.pos.toFen()), out: number[] = [];
+  for (const san of p.line) {
+    const m = pos.legalMoves().find((x) => pos.san(x) === san);
+    if (!m) break;
+    pos.make(m); out.push(m);
+  }
+  return out;
+}
 
 /* o lance resolve o passo atual? */
 function isRight(p: PuzzleState, m: number) {
@@ -252,7 +263,11 @@ export function hint() {
   if (p.read || p.status !== 'solving' || p.busy) return;
   const m = p.kind === 'mate' ? Chess.Puzzle.mateMoves(p.pos, p.mateIn - p.step)[0] : sanMove(p, p.line[0]);
   if (!m) return;
-  fail(p); p.hint = m & 63; p.message = loc(() => t().puzzle.look);
+  // no mate o número de lances é conhecido; nos demais, a linha do puzzle dá o tema
+  const h = Chess.hint(p.pos, m, p.kind === 'mate' ? [m] : lineMoves(p), p.kind === 'mate' ? Chess.MATE - 2 * (p.mateIn - p.step) + 1 : 0);
+  const step = p.hint = Math.min(p.hint + 1, HINT_STEPS);
+  fail(p); p.help = hintMarks(h, step);
+  p.message = loc(() => hintText(h, step) + (step < HINT_STEPS ? ' ' + t().tips.more : ''));
   drawPuzzle(); emit();
 }
 

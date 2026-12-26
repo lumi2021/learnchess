@@ -47,7 +47,7 @@ function Highlights() {
   return (
     <div className="layer">
       {v && v.from >= 0 && [box(v.from, 'last', 'from'), box(v.to, 'last', 'to')]}
-      {v?.marks.map((m) => box(m.sq, m.kind, 'mark' + m.sq))}
+      {v?.marks.map((m) => box(m.sq, m.kind, m.kind + m.sq))}
       {v && v.check >= 0 && box(v.check, 'check', 'check')}
       {sel.sq >= 0 && box(sel.sq, 'sel', 'sel')}
       {sel.sq >= 0 && Object.entries(sel.targets).map(([t, cap]) => box(+t, cap ? 'ring' : 'dot', 't' + t))}

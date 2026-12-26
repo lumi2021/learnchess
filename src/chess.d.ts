@@ -57,6 +57,12 @@ declare namespace ChessNS {
     kind: 'mate' | 'defend' | 'threat' | 'material' | 'passer' | 'kingAttack' | 'storm' | 'simplify' | 'break' | 'file' | 'outpost' | 'weakPawn' | 'develop' | 'quiet';
     n?: number; piece?: number; sq?: number; san?: string; centre?: boolean; file?: number; open?: boolean; moves?: string[]; castle?: boolean;
   }
+  interface Spot { sq: number; piece: number }
+  interface Hint {
+    kind: 'mate' | 'check' | 'save' | 'fork' | 'material' | 'castle' | 'passer' | 'develop' | 'centre' | 'trade' | 'quiet';
+    n?: number; sq?: number; piece?: number; escapes?: number[]; targets?: Spot[]; defenders?: Spot[]; attackers?: Spot[];
+    loose: { mine: Spot[]; theirs: Spot[] }; guarded: number[]; checks: number; captures: number;
+  }
   interface Verdict { cls: string; loss: number; winBefore: number; winAfter: number; accuracy: number }
 }
 
@@ -99,6 +105,7 @@ declare const Chess: {
       beforeScore: number; afterScore: number; style: string;
     }): ChessNS.Problem | null;
   };
+  hint(pos: ChessNS.Position, best: number, pv: number[], score: number): ChessNS.Hint;
   strategy(pos: ChessNS.Position, pv: number[], side: number, score: number): { moves: string[]; ideas: ChessNS.Idea[] };
   runTask(task: ChessNS.Task, emit: (info: ChessNS.Info) => void): ChessNS.Result;
 };

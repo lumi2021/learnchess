@@ -138,7 +138,7 @@ export const pt = {
     played: (san: string, label: string) => 'Jogou ' + san + ' (' + label.toLowerCase() + ').',
     againTitle: 'Tente de novo', againText: 'Lance desfeito. Procure uma alternativa melhor. Se precisar, peça uma dica.',
     best: (san: string) => 'Melhor: ' + san + '.', stillAnalysing: 'O motor ainda está analisando. Tente de novo em instantes.',
-    needLive: 'Ligue a análise em tempo real para pedir dicas.', hint: 'Dica', askAgain: 'Peça de novo para ver o lance.',
+    needLive: 'Ligue a análise em tempo real para pedir dicas.', hint: 'Dica',
   },
   /* frases montadas a partir dos fatos calculados pela engine */
   say: {
@@ -178,8 +178,6 @@ export const pt = {
         (fem(x.victim) ? 'capturada ' : 'capturado ') + bySuffix(x.attacker) + ' em ' + x.from).join('; ') + '.';
       return prefix ? 'Atenção: ' + s : s[0].toUpperCase() + s.slice(1);
     },
-    hintPiece: (type: number, sq: string) => 'Tente mover ' + the(type) + ' em ' + sq + '.',
-    hintMove: (san: string, what: string) => 'Dica: ' + san + (what ? ' (' + what + ')' : '') + '.',
     problemTitles: {
       mated: 'Cuidado com o mate', missedMate: 'Mate perdido', material: 'Isso perde material',
       missedMaterial: 'Chance perdida', draw: 'Empate à vista', position: 'Atenção à posição',
@@ -193,6 +191,33 @@ export const pt = {
     losesShield: 'Esse peão protegia seu rei.',
     gettingWorse: 'Sua posição piora bastante.',
     mayReply: (san: string) => 'O adversário pode responder ' + san + '.',
+  },
+  tips: {
+    spot: (type: number, sq: string) => PIECE[type] + ' em ' + sq,
+    mate: (n: number) => 'Há xeque-mate em ' + n + '. Olhe para o rei adversário e examine cada xeque.',
+    save: (type: number, sq: string) => (fem(type) ? 'Sua ' : 'Seu ') + PIECE[type] + ' em ' + sq + ' está em perigo.',
+    theme: {
+      check: 'Você está em xeque. Compare as saídas: capturar quem dá xeque, bloquear ou mover o rei.',
+      fork: 'Dá para atacar duas peças de uma vez.',
+      material: 'Há material para ganhar. Procure uma peça adversária com defesa de menos.',
+      castle: 'Como está a segurança do seu rei?',
+      passer: 'Olhe para os seus peões mais avançados.',
+      develop: 'Você ainda tem peças sem participar do jogo.',
+      centre: 'Dispute o centro.',
+      trade: 'Vale pensar em trocas. Qual peça dele incomoda mais?',
+      quiet: 'Não há nada urgente. Procure sua peça menos ativa e pense no que o adversário quer fazer.',
+    },
+    loose: (theirs: string, mine: string) => 'Sem defesa no adversário: ' + (theirs || 'nada') + '. Suas sem defesa: ' + (mine || 'nada') + '.',
+    guarded: 'As casas em vermelho são as que ele controla.',
+    count: (checks: number, captures: number) => 'Lances seus que dão xeque: ' + checks + '. Que capturam: ' + captures +
+      '. Para cada candidato, pergunte: qual é a melhor resposta dele?',
+    escapes: (list: string) => (list ? 'O rei dele ainda pode fugir para: ' + list + '.' : 'O rei dele não tem casa de fuga: procure um xeque que não dê para bloquear nem capturar.'),
+    fork: (targets: string) => 'Alvos: ' + targets + '. De qual casa uma peça sua atacaria os dois? Confira se essa casa é segura.',
+    target: (sq: string, attackers: number, defenders: string) => 'Calcule as capturas em ' + sq + ': atacantes seus: ' + attackers +
+      '; defensores dele: ' + (defenders || 'nenhum') + '. Compare o que cada lado perde, em ordem.',
+    defence: (sq: string, attackers: string, defenders: string) => 'Em ' + sq + ', atacam: ' + attackers + '; defendem: ' + (defenders || 'ninguém') +
+      '. Compare: fugir, defender, capturar o atacante ou criar uma ameaça maior.',
+    more: 'Peça de novo para mais uma pista.',
   },
   review: {
     intro: 'O motor analisa cada posição da partida e classifica seus lances: brilhante, ótimo, melhor, excelente, bom, imprecisão, erro e erro grave.',
@@ -265,7 +290,7 @@ export const pt = {
     categories: 'Categorias', check: 'Conferir', hint: 'Dica', reveal: 'Ver solução', repeat: 'Repetir', skip: 'Pular', next: 'Próximo',
     notIt: (san: string) => san + ' não resolve. Tente outra vez.', goOn: (san: string) => san + ' é o caminho. Agora termine o serviço.',
     mated: 'Xeque-mate!', solved: (san: string, rest: string) => 'Isso! ' + san + (rest ? '. A sequência é ' + rest + '.' : '.'),
-    look: 'Olhe para a peça marcada.',
+   
     solution: (line: string) => 'A solução era ' + line + '.',
   },
   errors: {
