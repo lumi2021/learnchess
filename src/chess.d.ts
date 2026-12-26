@@ -53,6 +53,10 @@ declare namespace ChessNS {
     kind: 'mated' | 'missedMate' | 'material' | 'missedMaterial' | 'draw' | 'position';
     lost?: number; line?: string[]; mateIn?: number; reason?: string | null;
   }
+  interface Idea {
+    kind: 'mate' | 'defend' | 'threat' | 'material' | 'passer' | 'kingAttack' | 'storm' | 'simplify' | 'break' | 'file' | 'outpost' | 'weakPawn' | 'develop' | 'quiet';
+    n?: number; piece?: number; sq?: number; san?: string; centre?: boolean; file?: number; open?: boolean; moves?: string[]; castle?: boolean;
+  }
   interface Verdict { cls: string; loss: number; winBefore: number; winAfter: number; accuracy: number }
 }
 
@@ -95,5 +99,6 @@ declare const Chess: {
       beforeScore: number; afterScore: number; style: string;
     }): ChessNS.Problem | null;
   };
+  strategy(pos: ChessNS.Position, pv: number[], side: number, score: number): { moves: string[]; ideas: ChessNS.Idea[] };
   runTask(task: ChessNS.Task, emit: (info: ChessNS.Info) => void): ChessNS.Result;
 };

@@ -17,6 +17,7 @@ import { decimal, fmtEval, t, tr, type Text } from '../i18n';
 import { Choices } from './controls';
 import { Badge, Icon } from './icons';
 import { NavButtons } from './MovesPane';
+import { Strategy } from './Strategy';
 import { AccuracyGraph, EvalGraph } from './ReviewCharts';
 
 function Presets() {
@@ -127,6 +128,7 @@ function Summary({ summary }: { summary: ReviewSummary }) {
       <span className="lbl">{r.advantage}</span>
       <div className="graph"><EvalGraph phases={summary.phases} /></div>
       <div className="rv-card"><Detail /></div>
+      <Strategy />
       <AccuracyGraph phases={summary.phases} />
       <Phases summary={summary} />
       <Moments />

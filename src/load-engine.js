@@ -14,6 +14,7 @@ import './engine/coach.js';
 import './engine/human.js';
 import './engine/style.js';
 import './engine/motifs.js';
+import './engine/strategy.js';
 import './engine/bot.js';
 import './engine/report.js';
 import './engine/puzzle.js';
