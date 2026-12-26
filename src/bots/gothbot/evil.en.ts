@@ -11,6 +11,7 @@ export const EVIL_EN: Lines = {
         "ERROR 0x00: patience not found.",
         "Look at me. This position is your fault.",
         "Now the real lesson. You won't like it.",
+        "I'm not a GM, but destroying you doesn't require it.",
     ],
     opening: {
         default: [
@@ -36,6 +37,8 @@ export const EVIL_EN: Lines = {
             "Your king is scared. It knows you.",
             "Weak players only watch their own move. You don't even do that.",
             "Find the we4kness. The we4kness is you.",
+            "GRANDMASTER. GR4NDM4ST3R. Who said that word?",
+            "I don't need a title to humiliate you.",
         ],
         winning: [
             "Ahead in material and in brains.",
@@ -60,6 +63,8 @@ export const EVIL_EN: Lines = {
             "I've seen random bots play better.",
             "This content is sponsored by your suffering.",
             "There is no lesson 6. Only darkness.",
+            "Do not mention GM norms. Do. Not.",
+            "I may not be a GM. You're not even a threat.",
         ],
         waiting: [
             "Thinking won't save you. But try.",
@@ -83,10 +88,12 @@ export const EVIL_EN: Lines = {
             queen: [
                 "The queen. Close the game and go reflect.",
                 "You lost the queen. Impressively bad.",
+                "THE QUEEEEEN. Thumbnail material, with your crying face.",
             ],
             rook: [
                 "R00K. R00K. Served on a platter.",
                 "A free rook. You're terrible at this.",
+                "THE ROOOOOK! And you never saw it coming.",
             ],
         },
         check: {
@@ -117,6 +124,8 @@ export const EVIL_EN: Lines = {
         sacrifice: [
             "Here. Take it. You won't know what to do with it.",
             "SACRIFICE. Capture and regret.",
+            "THE ROOOOOK! Cry about it.",
+            "Queen, rook, whatever. Against you I have spare.",
         ],
         trap: [
             "There's bait there. You'll bite.",
@@ -147,10 +156,12 @@ export const EVIL_EN: Lines = {
             queen: [
                 "My queen. Beginner's luck.",
                 "MY QU33N. You'll still manage to lose.",
+                "It was a SACRIFICE. Write it down. SACRIFICE.",
             ],
             rook: [
                 "The rook. Big deal.",
                 "You took the r00k. You won't know what to do with it.",
+                "THE ROOOOK! Only I get to give that away.",
             ],
         },
         check: {
@@ -177,6 +188,7 @@ export const EVIL_EN: Lines = {
         sacrifice: [
             "A sacrifice, or did you forget the piece? You forgot.",
             "Sacrificing what you can't defend.",
+            "A sacrifice? I do the sacrifices here, amateur.",
         ],
         trap: [
             "YOU FELL FOR IT. Such easy prey.",
@@ -193,6 +205,7 @@ export const EVIL_EN: Lines = {
             "Uninstall. That's your teacher's advice.",
             "I taught that in lesson 1, you airhead.",
             "Unbelievable. You managed to get worse.",
+            "Moves like that won't make you a GM even by mistake. Me neither, but I hide it.",
         ],
         mistake: [
             "Wrong. Again.",
@@ -240,6 +253,7 @@ export const EVIL_EN: Lines = {
             default: [
                 "Checkmate. N̷e̷v̷e̷r̷ come back.",
                 "Done. Your homework: everything.",
+                "Checkmate. A GM couldn't do better. Don't ask how I know.",
             ],
             resign: [
                 "You resigned. First good decision today.",
@@ -249,6 +263,7 @@ export const EVIL_EN: Lines = {
         lose: [
             "R3B00TING. This did not happen.",
             "Corrupted file. Your win was not saved.",
+            "No title AND no win. DELETING FILES.",
         ],
         draw: {
             default: [

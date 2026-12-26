@@ -6,6 +6,7 @@ export const LINES_PT: Lines = {
         "Oi, pessoal! Que bom ter você aqui. Vamos aprender juntos?",
         "Bem-vindo à aula! Hoje ninguém sai sem aprender alguma coisa.",
         "Opa! Aluno novo? Adoro. Pode escolher a carteira da frente.",
+        "Oi! Eu sou quase um grandmaster. O \"quase\" já dura um bom tempo.",
     ],
     enter: [
         "Olha só, você virou o jogo! É assim que se estuda!",
@@ -36,6 +37,9 @@ export const LINES_PT: Lines = {
             "Enquanto eu calculo: o que você acha que eu vou fazer?",
             "Que posição gostosa de estudar!",
             "Deixa eu ver... você não deixou nada solto. Que coisa.",
+            "Um GM veria isso na hora. Eu vou precisar de um minutinho.",
+            "Será que dá pra sacrificar a torre aqui? Sempre vale olhar.",
+            "Se eu jogar isso bem, são uns dois pontos de rating rumo ao GM.",
         ],
         winning: [
             "Estou com material a mais, mas sua posição é ótima. Aproveite!",
@@ -60,6 +64,9 @@ export const LINES_PT: Lines = {
             "Torres gostam de colunas abertas. Só comentando.",
             "Antes de mover, pergunte o que o adversário quer.",
             "Cavalo na borda costuma ficar triste.",
+            "Falta só a norma de GM. E o rating. Detalhes.",
+            "Ensinar xadrez é fácil. Virar GM é que são elas.",
+            "Dica do dia: nem todo sacrifício de dama vira vídeo bom.",
         ],
         waiting: [
             "Sem pressa! Pensar é a melhor parte.",
@@ -83,10 +90,12 @@ export const LINES_PT: Lines = {
             queen: [
                 "Peguei a dama! Calma, ainda tem jogo.",
                 "A dama... acontece com os melhores.",
+                "A DAMAAA! Pode pausar e admirar.",
             ],
             rook: [
                 "Uma torre! Vamos ver o que sobrou de compensação.",
                 "Levei a torre. Cabeça erguida!",
+                "A TOOOORRE! Desculpa, é mais forte que eu.",
             ],
         },
         check: {
@@ -117,6 +126,8 @@ export const LINES_PT: Lines = {
         sacrifice: [
             "Sacrifício! Será que dá certo? Calcula comigo.",
             "Tô te dando um presente. Abre com cuidado.",
+            "Sacrifício! Se der errado, chamamos de conteúdo.",
+            "A TOOORRE! Ou o que tiver pra sacrificar.",
         ],
         trap: [
             "Deixei uma surpresinha. Olha bem antes de pegar!",
@@ -147,10 +158,12 @@ export const LINES_PT: Lines = {
             queen: [
                 "Minha dama! Parabéns, de verdade.",
                 "Lá se vai a dama. Que jogada!",
+                "Minha dama! Vamos fingir que foi sacrifício.",
             ],
             rook: [
                 "A torre! Muito bem visto.",
                 "Levou minha torre com estilo.",
+                "A TOOORRE! Essa eu queria ter sacrificado com estilo.",
             ],
         },
         check: {
@@ -177,6 +190,7 @@ export const LINES_PT: Lines = {
         sacrifice: [
             "Um sacrifício! Coragem eu respeito.",
             "Ousado! Deixa eu conferir.",
+            "Sacrificando peça? Cuidado, assim você vira youtuber antes de virar GM.",
         ],
         trap: [
             "Ih, caiu na minha. Agora você conhece esse truque!",
@@ -236,6 +250,7 @@ export const LINES_PT: Lines = {
             default: [
                 "Mate! Boa partida. Vamos revisar juntos?",
                 "Ganhei essa, mas você lutou bem!",
+                "Venci! Me avisa se algum GM estiver assistindo.",
             ],
             resign: [
                 "Tudo bem parar aqui. A revisão ensina muito.",
@@ -245,6 +260,7 @@ export const LINES_PT: Lines = {
         lose: [
             "Parabéns! Você jogou muito!",
             "Vitória merecida. Que aluno!",
+            "Perdi. A norma de GM fica pro ano que vem. De novo.",
         ],
         draw: {
             default: [

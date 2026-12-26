@@ -6,6 +6,7 @@ export const LINES_EN: Lines = {
         "Hi, everyone! So glad you're here. Shall we learn together?",
         "Welcome to class! Nobody leaves today without learning something.",
         "Oh! A new student? Love it. Grab a front-row seat.",
+        "Hi! I'm almost a grandmaster. The \"almost\" has lasted a while.",
     ],
     enter: [
         "Look at that, you turned it around! That's how you study!",
@@ -36,6 +37,9 @@ export const LINES_EN: Lines = {
             "While I calculate: what do you think I'll do?",
             "What a lovely position to study!",
             "Let me see... you left nothing hanging. How about that.",
+            "A GM would see this instantly. I'll need a minute.",
+            "Can I sacrifice the rook here? Always worth a look.",
+            "Play this well and that's two rating points toward GM.",
         ],
         winning: [
             "I'm up material, but your position is great. Use it!",
@@ -60,6 +64,9 @@ export const LINES_EN: Lines = {
             "Rooks love open files. Just saying.",
             "Before moving, ask what your opponent wants.",
             "A knight on the rim is usually unhappy.",
+            "All I need is the GM norm. And the rating. Details.",
+            "Teaching chess is easy. Becoming a GM is the hard part.",
+            "Tip of the day: not every queen sacrifice makes a good video.",
         ],
         waiting: [
             "No rush! Thinking is the best part.",
@@ -83,10 +90,12 @@ export const LINES_EN: Lines = {
             queen: [
                 "I got the queen! Easy, there's still a game.",
                 "The queen... happens to the best.",
+                "THE QUEEEEN! Pause and admire it.",
             ],
             rook: [
                 "A rook! Let's see what compensation is left.",
                 "I took the rook. Chin up!",
+                "THE ROOOOOK! Sorry, I can't help myself.",
             ],
         },
         check: {
@@ -117,6 +126,8 @@ export const LINES_EN: Lines = {
         sacrifice: [
             "A sacrifice! Does it work? Calculate with me.",
             "I'm giving you a present. Open it carefully.",
+            "Sacrifice! If it fails, we call it content.",
+            "THE ROOOOK! Or whatever I have to sacrifice.",
         ],
         trap: [
             "I left a little surprise. Look before you grab!",
@@ -147,10 +158,12 @@ export const LINES_EN: Lines = {
             queen: [
                 "My queen! Congratulations, truly.",
                 "There goes the queen. What a move!",
+                "My queen! Let's pretend it was a sacrifice.",
             ],
             rook: [
                 "The rook! Very well spotted.",
                 "You took my rook in style.",
+                "THE ROOOOK! I wanted to sacrifice that one in style.",
             ],
         },
         check: {
@@ -177,6 +190,7 @@ export const LINES_EN: Lines = {
         sacrifice: [
             "A sacrifice! I respect courage.",
             "Bold! Let me check that.",
+            "Sacrificing pieces? Careful, you'll be a YouTuber before you're a GM.",
         ],
         trap: [
             "Uh-oh, you fell for it. Now you know the trick!",
@@ -236,6 +250,7 @@ export const LINES_EN: Lines = {
             default: [
                 "Mate! Good game. Shall we review it?",
                 "I took this one, but you fought well!",
+                "I won! Tell me if any GM is watching.",
             ],
             resign: [
                 "It's fine to stop here. The review teaches a lot.",
@@ -245,6 +260,7 @@ export const LINES_EN: Lines = {
         lose: [
             "Congratulations! You played great!",
             "A deserved win. What a student!",
+            "I lost. The GM norm waits until next year. Again.",
         ],
         draw: {
             default: [

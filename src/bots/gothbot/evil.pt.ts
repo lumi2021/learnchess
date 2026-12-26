@@ -11,6 +11,7 @@ export const EVIL_PT: Lines = {
         "ERRO 0x00: paciência não encontrada.",
         "Olha pra mim. Essa posição é culpa sua.",
         "Agora a aula de verdade. Você não vai gostar.",
+        "Não sou GM, mas pra te destruir nem precisa.",
     ],
     opening: {
         default: [
@@ -36,6 +37,8 @@ export const EVIL_PT: Lines = {
             "Seu rei está com medo. Ele te conhece.",
             "Jogador fraco olha o próprio lance. Você nem isso.",
             "Vir4r a fr4queza. A fr4queza é você.",
+            "GRANDMASTER. GR4NDM4ST3R. Quem falou essa palavra?",
+            "Não preciso de título pra humilhar você.",
         ],
         winning: [
             "Ganho no material e no cérebro.",
@@ -60,6 +63,8 @@ export const EVIL_PT: Lines = {
             "Já vi bot aleatório jogar melhor.",
             "Esse conteúdo é patrocinado pelo seu sofrimento.",
             "Não existe lição 6. Existe só a escuridão.",
+            "Não fala de norma de GM. Não. Fala.",
+            "Posso não ser GM. Você não é nem ameaça.",
         ],
         waiting: [
             "Pensar não vai te salvar. Mas tenta.",
@@ -83,10 +88,12 @@ export const EVIL_PT: Lines = {
             queen: [
                 "A dama. Fecha o jogo e vai refletir.",
                 "Perdeu a dama. Impressionante de tão ruim.",
+                "A DAMAAAA. Vai pra miniatura com a sua cara de choro.",
             ],
             rook: [
                 "T0RR3. T0RR3. Você entrega de bandeja.",
                 "Uma torre de graça. Você é péssimo nisso.",
+                "A TOOOORRE! E você nem viu de onde veio.",
             ],
         },
         check: {
@@ -117,6 +124,8 @@ export const EVIL_PT: Lines = {
         sacrifice: [
             "Toma. Pega. Você não sabe o que fazer com isso.",
             "SACRIFÍCIO. Capture e se arrependa.",
+            "A TOOOORRE! Chora.",
+            "Sacrifico dama, torre, o que for. Contra você sobra.",
         ],
         trap: [
             "Tem isca aí. Você vai morder.",
@@ -147,10 +156,12 @@ export const EVIL_PT: Lines = {
             queen: [
                 "Minha dama. Sorte de principiante.",
                 "MINHA D4M4. Você ainda vai conseguir perder.",
+                "Foi SACRIFÍCIO. Escreve aí. SACRIFÍCIO.",
             ],
             rook: [
                 "A torre. Grande coisa.",
                 "Levou a t0rre. Não sabe o que fazer com a vantagem.",
+                "A TOOORRE! Essa só EU posso entregar.",
             ],
         },
         check: {
@@ -177,6 +188,7 @@ export const EVIL_PT: Lines = {
         sacrifice: [
             "Sacrifício ou você esqueceu a peça? Esqueceu.",
             "Sacrificando o que você não sabe defender.",
+            "Sacrifício? Quem faz sacrifício aqui sou eu, amador.",
         ],
         trap: [
             "VOCÊ CAIU. Que presa fácil.",
@@ -193,6 +205,7 @@ export const EVIL_PT: Lines = {
             "Desinstala. É um conselho de professor.",
             "Eu ensinei isso na aula 1. Seu cabeça oca.",
             "Inacreditável. Você conseguiu piorar.",
+            "Com lance desses, você não chega a GM nem por engano. Nem eu, mas eu disfarço.",
         ],
         mistake: [
             "Errado. De novo.",
@@ -240,6 +253,7 @@ export const EVIL_PT: Lines = {
             default: [
                 "Xeque-mate. N̷u̷n̷c̷a̷ volte.",
                 "Fim. Sua lição de casa: tudo.",
+                "Xeque-mate. Um GM não faria melhor. Não pergunte como eu sei.",
             ],
             resign: [
                 "Desistiu. Primeira decisão boa do dia.",
@@ -249,6 +263,7 @@ export const EVIL_PT: Lines = {
         lose: [
             "R3INICI4NDO. Isto não aconteceu.",
             "Arquivo corrompido. Sua vitória não foi salva.",
+            "Sem título E sem vitória. APAGANDO ARQUIVOS.",
         ],
         draw: {
             default: [
