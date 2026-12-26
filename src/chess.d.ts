@@ -39,16 +39,17 @@ declare namespace ChessNS {
   type Motifs = string[] & { targets?: number[] };   // targets: peças atacadas no garfo
   interface Result {
     id: number; type: 'result'; error?: string;
-    move?: number; best?: number; score: number; depth: number; pv?: number[]; second?: Line | null; book?: boolean; motifs?: string[]; trap?: number;
+    move?: number; best?: number; score: number; depth: number; pv?: number[]; second?: Line | null; trick?: Trick | null; book?: boolean; motifs?: string[]; trap?: number;
   }
   type Task =
     | { id?: number; type: 'motifs'; startFen: string; moves: number[] }
     | { id?: number; type: 'play'; startFen: string; moves: number[]; level: number; bot?: undefined }
     | { id?: number; type: 'play'; startFen: string; moves: number[]; bot: BotProfile; clock?: number; level?: undefined }
-    | { id?: number; type: 'analyze'; startFen: string; moves: number[]; depth: number; timeMs: number; second?: boolean; secondTimeMs?: number };
+    | { id?: number; type: 'analyze'; startFen: string; moves: number[]; depth: number; timeMs: number; second?: boolean; secondTimeMs?: number; trick?: boolean };
   interface ClassifyInput {
     beforeScore: number; afterScore: number; playedMove: number; bestMove: number; legalCount: number; inBook: boolean;
     secondScore: number | null; sacrifice: number; prevOppLoss: number; isRecapture: boolean;
+    prevSacrifice?: number; trick?: boolean;
   }
   interface Problem {
     kind: 'mated' | 'missedMate' | 'material' | 'missedMaterial' | 'draw' | 'position';
@@ -64,6 +65,7 @@ declare namespace ChessNS {
     n?: number; sq?: number; piece?: number; escapes?: number[]; targets?: Spot[]; defenders?: Spot[]; attackers?: Spot[];
     loose: { mine: Spot[]; theirs: Spot[] }; guarded: number[]; checks: number; captures: number;
   }
+  interface Trick { bait: boolean; threat: boolean }
   interface Verdict { cls: string; loss: number; winBefore: number; winAfter: number; accuracy: number }
 }
 

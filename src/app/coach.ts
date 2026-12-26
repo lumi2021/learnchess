@@ -40,7 +40,7 @@ export function badgeVisible(n: number) {
 /* o lance n traz um problema concreto? (ver engine/coach.js) */
 function problemOf(n: number, cls: MoveClass) {
   const before = S.an[n - 1], after = S.an[n];
-  if (!before || !after || ['book', 'forced', 'brilliant', 'great'].includes(cls.cls)) return null;
+  if (!before || !after || ['book', 'forced', 'brilliant', 'great', 'tricky'].includes(cls.cls)) return null;
   return Chess.Coach.problem({
     pos: positionAt(n - 1), move: S.plies[n - 1].m, bestMove: before.best, bestPv: before.pv, replyPv: after.pv,
     beforeScore: before.score, afterScore: -after.score, style: cfg.coachStyle,
@@ -56,7 +56,7 @@ export function onVerdict(n: number, cls: MoveClass | null, gating: boolean): Pr
     const bad = !!problem || (strict() && !!BAD_RANK[cls.cls]);
     cls.flagged = bad;
     /* sem problema, o treinador fica quieto (exceto no exigente e para elogiar lances notáveis) */
-    if (!bad && !strict() && cls.cls !== 'brilliant' && cls.cls !== 'great') { clearCard(); return Promise.resolve('continue'); }
+    if (!bad && !strict() && cls.cls !== 'brilliant' && cls.cls !== 'great' && cls.cls !== 'tricky') { clearCard(); return Promise.resolve('continue'); }
     const say = () => (problem ? problemText(n, problem) : verdictText(n));
     const title = loc(() => say().title), text = loc(() => say().text);
     const shown = problem && !BAD_RANK[cls.cls] ? 'inaccuracy' : cls.cls;

@@ -40,7 +40,7 @@ export function EvalGraph({ phases }: { phases: PhaseReport }) {
       <path className="g-line" d={line} />
       {pts.map((p, k) => {
         const c = S.cls[k];
-        return c && isAnalyzed(k) && ['blunder', 'mistake', 'miss', 'brilliant', 'great'].includes(c.cls)
+        return c && isAnalyzed(k) && ['blunder', 'mistake', 'miss', 'brilliant', 'great', 'tricky'].includes(c.cls)
           ? <circle key={k} cx={p[0].toFixed(1)} cy={p[1].toFixed(1)} r="2.6" fill={CLS[c.cls].color} /> : null;
       })}
       <line className="g-cur" x1={cx} x2={cx} y1="0" y2={H} />

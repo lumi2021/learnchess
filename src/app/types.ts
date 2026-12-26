@@ -10,9 +10,10 @@ export interface View { board: Int8Array; from: number; to: number; check: numbe
 export interface Analysis {
   score: number; depth: number; best: number; pv: number[];
   second: ChessNS.Line | null; final: boolean; terminal?: string;
+  trick?: ChessNS.Trick | null;   // sobre o lance que levou a esta posição
 }
 export type ClsName =
-  | 'brilliant' | 'great' | 'best' | 'excellent' | 'good' | 'book'
+  | 'brilliant' | 'great' | 'tricky' | 'best' | 'excellent' | 'good' | 'book'
   | 'inaccuracy' | 'mistake' | 'miss' | 'blunder' | 'forced';
 export interface MoveClass extends Omit<ChessNS.Verdict, 'cls'> { cls: ClsName; n: number; best: number; sacrifice: number;
   flagged?: boolean;   // o treinador avisou sobre este lance (false = deixou passar)

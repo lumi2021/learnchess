@@ -74,6 +74,7 @@ export function buildMoments(phases: PhaseReport): Moment[] {
     if (k === phases.end) out.push({ k, tone: 'info', title: loc(() => t().review.endStarts) });
     if (c.cls === 'brilliant') out.push({ k, tone: 'good', cls: c.cls, title: loc(() => t().review.brilliantMoment) });
     else if (c.cls === 'great') out.push({ k, tone: 'good', cls: c.cls, title: loc(() => t().review.greatMoment) });
+    else if (c.cls === 'tricky') out.push({ k, tone: 'good', cls: c.cls, title: loc(() => t().review.trickyMoment) });
     else if (c.cls === 'best') {
       const g = gap(k), prev = S.plies[k - 2];
       const recapture = !!prev?.cap && ((prev.m >> 6) & 63) === ((S.plies[k - 1].m >> 6) & 63);

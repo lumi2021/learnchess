@@ -102,17 +102,29 @@ function alreadyHanging(pos) {
   return best ? best.gain : 0;
 }
 
-/* quanto material (cp) o lance m passa a oferecer, supondo que o adversário capture da melhor forma.
-   Só conta o que o próprio lance entregou (peça que já estava pendurada não é sacrifício)
-   e só quando há uma peça (cavalo ou maior) para ser capturada: peão solto não conta. */
+/* quanto se perderia, no mínimo, fizesse o que fizesse: isso o jogador não "ofereceu" */
+function unavoidable(pos, m0, limit) {
+  var us = pos.turn, least = limit, list = pos.legalMoves();
+  for (var i = 0; i < list.length && least > 0; i++) {
+    pos.make(list[i]);
+    if (!pos.isAttacked(pos.king[us], us ^ 1)) least = Math.min(least, Math.max(0, m0 + Q(pos, -INF, INF, 0)));
+    pos.unmake();
+  }
+  return least;
+}
+
+/* quanto material (cp) o lance m oferece, supondo que o adversário capture da melhor forma.
+   Deixar de propósito uma peça atacada (podendo salvá-la) também é oferecer; o que não dava para salvar, não.
+   Só conta quando há uma peça (cavalo ou maior) para ser capturada: peão solto não conta. */
 function sacrifice(pos, m) {
   var m0 = mat(pos), us = pos.turn, before = alreadyHanging(pos);
   pos.make(m);
   var net = 0;
   if (!pos.isAttacked(pos.king[us], us ^ 1) && winningCaptures(pos, 90).some(function (c) { return VALUE[c.victim] >= VALUE[C.N]; })) {
-    net = m0 + Q(pos, -INF, INF, 0) - before;
+    net = m0 + Q(pos, -INF, INF, 0);
   }
   pos.unmake();
+  if (net > 0 && before > 0) net -= unavoidable(pos, m0, before);
   return Math.max(0, net);
 }
 

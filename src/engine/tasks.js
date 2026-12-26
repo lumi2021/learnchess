@@ -3,7 +3,7 @@
 
    task.type 'play':    { startFen, moves, bot, clock } -> { move, score, depth, book }   (perfil: engine/bot.js)
                         { startFen, moves, level }      -> idem, com os níveis simples (puzzle de leitura)
-   task.type 'analyze': { startFen, moves, depth, timeMs, second, secondTimeMs }
+   task.type 'analyze': { startFen, moves, depth, timeMs, second, secondTimeMs, trick }
                         -> { best, score, depth, pv, second:{move,score,depth}|null }
    task.type 'motifs':  { startFen, moves } -> { motifs }   o que o ÚLTIMO lance fez, confirmado pelo motor
    "moves" é a lista de lances (inteiros) a partir de startFen; os scores são de quem joga na posição final. */
@@ -67,6 +67,10 @@ function analyze(task, emit) {
   if (task.second && res.move && res.depth > 0 && Math.abs(res.score) < MATE - 200) {
     var r2 = C.search(pos, { depth: Math.max(3, res.depth), timeMs: task.secondTimeMs || 800, analyze: true, exclude: [res.move] });
     if (r2.move && r2.score !== null && r2.depth > 0) out.second = { move: r2.move, score: r2.score, depth: r2.depth };
+  }
+  if (task.trick && task.moves.length) {   // o último lance foi capcioso?
+    var moves = task.moves.slice(), last = moves.pop();
+    out.trick = C.Judge.trick(replay({ startFen: task.startFen, moves: moves }), last);
   }
   return out;
 }

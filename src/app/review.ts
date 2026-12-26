@@ -39,9 +39,9 @@ export function startReview() {
     const k = todo.shift();
     if (k === undefined) { if (--running === 0) finalize(); return; }
     w.run({ type: 'analyze', startFen: S.startFen, moves: S.plies.slice(0, k).map((p) => p.m),
-            depth: preset.depth, timeMs: preset.timeMs, second: true, secondTimeMs: preset.secondMs }).promise.then((res) => {
+            depth: preset.depth, timeMs: preset.timeMs, second: true, secondTimeMs: preset.secondMs, trick: k > 0 }).promise.then((res) => {
       if (stale()) return;
-      if (res) S.an[k] = { score: res.score, depth: res.depth, best: res.best || res.pv?.[0] || 0, pv: res.pv || [], second: res.second || null, final: true };
+      if (res) S.an[k] = { score: res.score, depth: res.depth, best: res.best || res.pv?.[0] || 0, pv: res.pv || [], second: res.second || null, trick: res.trick, final: true };
       S.review.done++; emit();
       loop(w);
     });

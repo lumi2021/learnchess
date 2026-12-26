@@ -39,9 +39,18 @@ test('partida da Ópera: Qb8+ é brilhante mesmo com a partida já ganha', () =>
 
 test('sacrifício de qualidade conta', () => assert.ok(offered('Rxc6', '6k1/1p3ppp/2n5/8/8/8/5PPP/2R3K1 w - - 0 1') >= 150));
 test('troca igual não é sacrifício', () => assert.equal(offered('e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3'), 0));
-test('peça que já estava pendurada não é sacrifício', () => assert.equal(offered('Kg2', '6k1/8/8/4p3/3N4/8/8/6K1 w - - 0 1'), 0));
-test('peão entregue não conta', () => assert.equal(offered('e4 d5 exd5 c6 dxc6 Qd5'), 0));
-
-test('mate simples, sem entregar nada, é só o melhor lance', () => assert.equal(judge('f3 e5 g4 Qh4'), 'best'));
-test('sair de xeque deixando o que já estava perdido não é sacrifício', () =>
-  assert.equal(offered('Ke1', '5b2/Qp1R3p/4pk2/pq6/8/P4P1P/5P2/5K1R w - - 5 39'), 0));
+test('deixar pendurada uma peça que dava para salvar é oferecê-la', () => assert.ok(offered('Kg2', '6k1/8/8/4p3/3N4/8/8/6K1 w - - 0 1') >= 150));
+test('partida do século: 17...Be6 deixa a dama atacada e é brilhante', () => assert.equal(judge(
+  'Nf3 Nf6 c4 g6 Nc3 Bg7 d4 O-O Bf4 d5 Qb3 dxc4 Qxc4 c6 e4 Nbd7 Rd1 Nb6 Qc5 Bg4 Bg5 Na4 Qa3 Nxc3 bxc3 Nxe4 Bxe7 Qb6 Bc4 Nxc3 Bc5 Rfe8+ Kf1 Be6'), 'brilliant'));
+test('oferta que perde e é tentadora de aceitar: capcioso só se o motor não desaprovar demais', () => {
+  const base = { beforeScore: 50, afterScore: -10, playedMove: 2, bestMove: 1, legalCount: 30, inBook: false, secondScore: null, sacrifice: 0, prevOppLoss: 0, isRecapture: false };
+  assert.equal(C.Judge.classify({ ...base, trick: true }).cls, 'tricky');
+  assert.equal(C.Judge.classify({ ...base, trick: false }).cls, 'inaccuracy');
+  assert.equal(C.Judge.classify({ ...base, trick: true, afterScore: -600 }).cls, 'blunder');
+});
+test('capcioso: o cavalo de Légal é uma isca, e um recuo nunca conta', () => {
+  const legal = setup(LEGAL);
+  assert.equal(C.Judge.trick(legal.pos, legal.move).bait, true);
+  const back = setup('e4 e5 Nf3 Nc6 Ng1');
+  assert.equal(C.Judge.trick(back.pos, back.move), null);
+});

@@ -1,14 +1,14 @@
 /* Julgamento de lances (estilo "revisão de partida"): converte avaliações em chance de vitória,
    mede a perda de cada lance e atribui uma classificação.
 
-   Classes: brilliant, great, best, excellent, good, book, inaccuracy, mistake, miss, blunder, forced.
+   Classes: brilliant, great, tricky, best, excellent, good, book, inaccuracy, mistake, miss, blunder, forced.
    Os limites estão em LIMITS (perda em "pontos esperados": 0 = nada, 1 = partida inteira). */
 (function (root) {
 'use strict';
 var C = root.Chess, MATE = C.MATE;
 
 var LIMITS = { best: 0.005, excellent: 0.02, good: 0.05, inaccuracy: 0.10, mistake: 0.20 };   // acima de mistake = blunder
-var BRILLIANT_MIN_SACRIFICE = 150;   // cp líquidos entregues (pega o sacrifício de qualidade)
+var BRILLIANT_MIN_SACRIFICE = 100;   // cp líquidos entregues (pega a qualidade e a peça por dois peões)
 var BRILLIANT_MATE_SACRIFICE = 300;  // com posição já ganha, só vale se forçar mate entregando uma peça
 var GREAT_MIN_GAP = 0.15;            // 2ª melhor linha pior por pelo menos isso
 
@@ -63,16 +63,42 @@ function classify(inp) {
   else cls = 'blunder';
 
   // posição ainda em disputa, ou sacrifício que força o mate (sem atrasar um mate que já existia)
-  var sound = wb < 92 && wa >= 50;
+  var sound = wb < 92 && wa >= 45;
+  var repeated = inp.prevSacrifice >= inp.sacrifice;   // a peça que continua pendurada não é um sacrifício novo
   var mates = isMate(inp.afterScore) && inp.afterScore > 0 && inp.sacrifice >= BRILLIANT_MATE_SACRIFICE &&
               (inp.playedMove === inp.bestMove || (isMate(inp.beforeScore) && inp.afterScore >= inp.beforeScore));
-  if ((cls === 'best' || cls === 'excellent') && inp.sacrifice >= BRILLIANT_MIN_SACRIFICE && (sound || mates)) cls = 'brilliant';
+  if ((cls === 'best' || cls === 'excellent') && inp.sacrifice >= BRILLIANT_MIN_SACRIFICE && !repeated && (sound || mates)) cls = 'brilliant';
   else if (cls === 'best' && inp.secondScore !== null && inp.secondScore !== undefined && !inp.isRecapture &&
            wb < 97 && (wb - winPct(inp.secondScore)) / 100 >= GREAT_MIN_GAP) cls = 'great';
+  /* !? como no chess.com: não é o melhor, mas é difícil de responder (ver C.Judge.trick) */
+  else if (inp.trick && inp.playedMove !== inp.bestMove && !inp.isRecapture && wa >= 35 &&
+           (cls === 'excellent' || cls === 'good' || cls === 'inaccuracy')) cls = 'tricky';
   if ((cls === 'inaccuracy' || cls === 'mistake') && inp.prevOppLoss >= 0.10 && wb >= 60) cls = 'miss';
 
   return { cls: cls, loss: loss, winBefore: wb, winAfter: wa, accuracy: accuracy(wb, wa) };
 }
 
-C.Judge = { LIMITS: LIMITS, winPct: winPct, accuracy: accuracy, mateIn: mateIn, fmt: fmt, isMate: isMate, classify: classify };
+/* o lance m deixa o adversário numa situação delicada? "bait": há uma captura tentadora que perde;
+   "threat": cria garfo ou ameaça mate (aí só conta se ele tiver uma única boa resposta). Recuos não contam. */
+function trick(pos, m) {
+  var from = m & 63, to = (m >> 6) & 63, us = pos.turn;
+  var back = !((m >> 16) & C.CAP) && (us ? to >> 3 > from >> 3 : to >> 3 < from >> 3);
+  if (back) return null;
+  var bait = !!C.Style.trap(pos, m), threat = C.motifs(pos, m).indexOf('fork') >= 0;
+  pos.make(m);
+  if (!threat && !pos.inCheck()) {
+    pos.makeNull();
+    threat = pos.legalMoves().some(function (x) {
+      pos.make(x);
+      var mate = pos.inCheck() && !pos.legalMoves().length;
+      pos.unmake();
+      return mate;
+    });
+    pos.unmakeNull();
+  }
+  pos.unmake();
+  return bait || threat ? { bait: bait, threat: threat } : null;
+}
+
+C.Judge = { trick: trick, LIMITS: LIMITS, winPct: winPct, accuracy: accuracy, mateIn: mateIn, fmt: fmt, isMate: isMate, classify: classify };
 })(typeof self !== 'undefined' ? self : globalThis);

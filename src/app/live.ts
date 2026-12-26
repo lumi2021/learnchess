@@ -44,14 +44,16 @@ function terminalEntry(pos: ChessNS.Position): Analysis | null {
 function save(k: number, d: ChessNS.Info | ChessNS.Result, final: boolean) {
   const old = S.an[k];
   const second = 'second' in d ? d.second : null;
+  const trick = 'trick' in d ? d.trick : old?.trick;
   if (old && old.depth > d.depth) {
+    old.trick = trick;
     if (second && !old.second) old.second = second;
     return;
   }
   S.an[k] = {
     score: d.score, depth: d.depth, best: d.pv?.[0] || ('best' in d && d.best) || 0, pv: d.pv || [],
     second: second || (old && old.depth === d.depth ? old.second : null) || null,
-    final: final || !!(old && old.depth === d.depth && old.final),
+    final: final || !!(old && old.depth === d.depth && old.final), trick,
   };
 }
 /* no máximo uma atualização por quadro */
@@ -65,7 +67,7 @@ function runJob(worker: EngineWorker, k: number, o: Budget) {
   const gid = S.gameId;
   const h = worker.run({
     type: 'analyze', startFen: S.startFen, moves: S.plies.slice(0, k).map((p) => p.m),
-    depth: o.depth, timeMs: o.timeMs, second: !!o.second, secondTimeMs: o.secondMs || 800,
+    depth: o.depth, timeMs: o.timeMs, second: !!o.second, secondTimeMs: o.secondMs || 800, trick: k > 0,
   }, (d) => {
     if (gid !== S.gameId) return;
     save(k, d, false); schedule();
@@ -99,7 +101,11 @@ export function makeClass(n: number): MoveClass | null {
   const sans = S.plies.slice(0, n).map((p) => p.san);
   const isRecapture = !!(prevPly && prevPly.cap && ((prevPly.m >> 6) & 63) === ((ply.m >> 6) & 63) && ((ply.m >> 16) & Chess.CAP));
   const sac = Chess.Explain.sacrifice(pos0, ply.m);
+  /* armadilha, ou ameaça com uma única boa resposta */
+  const onlyReply = !!after.second && Chess.Judge.winPct(after.score) - Chess.Judge.winPct(after.second.score) >= 15;
+  const trick = !!after.trick && (after.trick.bait || (after.trick.threat && onlyReply));
   const r = Chess.Judge.classify({
+    trick, prevSacrifice: S.cls[n - 2]?.sacrifice,
     beforeScore: before.score, afterScore: -after.score, playedMove: ply.m, bestMove: before.best,
     legalCount: pos0.legalMoves().length, inBook: S.startFen === Chess.START_FEN && Chess.Book.isBook(sans),
     secondScore: before.second && before.best === ply.m ? before.second.score : null,
@@ -123,7 +129,7 @@ async function judgeNow(n: number, ply: Ply, gid: number) {
   else {
     const req = Math.max(7, Math.min(11, before.depth - 1));
     const after = S.an[n];
-    if (!after || after.depth < req) {
+    if (!after || after.depth < req || after.trick === undefined) {
       await runJob(judgeW, n, { depth: req, timeMs: 2000 }).promise;
       if (!valid(n, ply, gid) || !S.an[n]) return null;
     }

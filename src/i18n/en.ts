@@ -26,7 +26,7 @@ export const en: Messages = {
   presets: { fast: 'Fast', deep: 'Deep' },
   reason,
   cls: {
-    brilliant: 'Brilliant', great: 'Great', best: 'Best', excellent: 'Excellent', good: 'Good', book: 'Book',
+    brilliant: 'Brilliant', great: 'Great', tricky: 'Tricky', best: 'Best', excellent: 'Excellent', good: 'Good', book: 'Book',
     inaccuracy: 'Inaccuracy', mistake: 'Mistake', miss: 'Miss', blunder: 'Blunder', forced: 'Forced',
   },
   app: {
@@ -149,6 +149,8 @@ export const en: Messages = {
     brilliant: (who, gain, forcesMate) => 'Brilliant move! ' + PERSON[who].subj + ' gave up ' + material(gain) +
       (forcesMate ? ' to force mate.' : ' and the position is still great for ' + PERSON[who].them + '.'),
     great: (winBefore) => 'Great move! It was the only one that ' + (winBefore >= 60 ? 'kept the advantage.' : winBefore >= 40 ? 'kept the balance.' : 'held the position.'),
+    tricky: (bait, best) => 'Tricky move: ' + (bait ? 'there is a tempting capture that costs dearly.' : 'it makes a threat with almost only one answer.') +
+      (best ? ' The engine preferred ' + best + '.' : ''),
     bestMove: (what) => 'Best move' + (what ? ': ' + what : '') + '.',
     excellent: (best) => 'Excellent! Almost as good as the best' + (best ? ' (' + best + ')' : '') + '.',
     good: (best) => 'Good move.' + (best ? ' ' + best + ' was a bit more precise.' : ''),
@@ -211,7 +213,7 @@ export const en: Messages = {
     more: 'Ask again for one more clue.',
   },
   review: {
-    intro: 'The engine analyses every position of the game and classifies your moves: brilliant, great, best, excellent, good, inaccuracy, mistake and blunder.',
+    intro: 'The engine analyses every position of the game and classifies your moves: brilliant, great, tricky, best, excellent, good, inaccuracy, mistake and blunder.',
     depth: 'Depth', depthHint: (main) => 'Fast takes a few seconds; deep is more accurate and takes ' + (main ? 'much longer.' : 'about 3 to 4 times longer.'),
     start: 'Analyse game', needMoves: 'Play a few moves or load a PGN.',
     noWorkers: 'Web Workers are unavailable in this browser: the analysis will run on the main thread and be shallower.',
@@ -227,7 +229,7 @@ export const en: Messages = {
     evalGraph: 'Graph of the evaluation over the game', accTitle: 'Accuracy over the game', accGraph: 'Graph of accuracy over the game',
     accFoot: (floor, window) => 'Scale from ' + floor + ' to 100%, average of the last ' + window + ' moves · dashed lines separate the phases',
     openingMoment: (name) => (name ? 'Opening: ' + name : 'Start of the game'), middleStarts: 'Middlegame begins', endStarts: 'Endgame begins',
-    brilliantMoment: 'Brilliant move', greatMoment: 'Great move', criticalMoment: 'Best move at a critical moment', bestMoment: 'Best move',
+    brilliantMoment: 'Brilliant move', greatMoment: 'Great move', trickyMoment: 'Tricky move', criticalMoment: 'Best move at a critical moment', bestMoment: 'Best move',
     gameEnd: (winner, kind) => 'End of the game: ' + (winner === -1 ? 'Draw' : color(winner === 0) + ' wins') + (reason[kind] ? ' ' + reason[kind] : ''),
     lastAnalysed: 'Last analysed move',
     pgnLabel: 'Analyse a game (PGN)', pgnPlaceholder: 'Paste the PGN here\n1. e4 e5 2. Nf3 …', pgnAnalyse: 'Analyse PGN', pgnFile: 'Open .pgn file',

@@ -29,7 +29,7 @@ export const pt = {
   presets: { fast: 'Rápida', deep: 'Profunda' },
   reason,
   cls: {
-    brilliant: 'Brilhante', great: 'Ótimo', best: 'Melhor', excellent: 'Excelente', good: 'Bom', book: 'Teórico',
+    brilliant: 'Brilhante', great: 'Ótimo', tricky: 'Capcioso', best: 'Melhor', excellent: 'Excelente', good: 'Bom', book: 'Teórico',
     inaccuracy: 'Imprecisão', mistake: 'Erro', miss: 'Chance perdida', blunder: 'Erro grave', forced: 'Forçado',
   } as Record<ClsName, string>,
   app: {
@@ -155,6 +155,8 @@ export const pt = {
     brilliant: (who: Who, gain: number, forcesMate: boolean) => 'Lance brilhante! ' + PERSON[who].subj + verb(who, ' entregou ', ' entregaram ') + material(gain) +
       (forcesMate ? ' para forçar o mate.' : ' e a posição continua ótima para ' + PERSON[who].them + '.'),
     great: (winBefore: number) => 'Ótimo lance! Era o único que ' + (winBefore >= 60 ? 'mantinha a vantagem.' : winBefore >= 40 ? 'mantinha o equilíbrio.' : 'segurava a posição.'),
+    tricky: (bait: boolean, best: string) => 'Lance capcioso: ' + (bait ? 'há uma captura tentadora que sai caro.' : 'cria uma ameaça com quase uma só resposta.') +
+      (best ? ' O motor preferia ' + best + '.' : ''),
     bestMove: (what: string) => 'Melhor lance' + (what ? ': ' + what : '') + '.',
     excellent: (best: string) => 'Excelente! Quase tão bom quanto o melhor' + (best ? ' (' + best + ')' : '') + '.',
     good: (best: string) => 'Bom lance.' + (best ? ' ' + best + ' era um pouco mais preciso.' : ''),
@@ -219,7 +221,7 @@ export const pt = {
     more: 'Peça de novo para mais uma pista.',
   },
   review: {
-    intro: 'O motor analisa cada posição da partida e classifica seus lances: brilhante, ótimo, melhor, excelente, bom, imprecisão, erro e erro grave.',
+    intro: 'O motor analisa cada posição da partida e classifica seus lances: brilhante, ótimo, capcioso, melhor, excelente, bom, imprecisão, erro e erro grave.',
     depth: 'Profundidade', depthHint: (main: boolean) => 'Rápida leva alguns segundos; profunda é mais precisa e demora ' + (main ? 'bem mais.' : 'cerca de 3 a 4 vezes mais.'),
     start: 'Analisar partida', needMoves: 'Jogue alguns lances ou carregue um PGN.',
     noWorkers: 'Web Workers indisponíveis neste navegador: a análise vai rodar na thread principal e será menos profunda.',
@@ -235,7 +237,7 @@ export const pt = {
     evalGraph: 'Gráfico da avaliação ao longo da partida', accTitle: 'Precisão ao longo da partida', accGraph: 'Gráfico da precisão ao longo da partida',
     accFoot: (floor: number, window: number) => 'Escala de ' + floor + ' a 100%, média dos últimos ' + window + ' lances · linhas tracejadas separam as fases',
     openingMoment: (name: string) => (name ? 'Abertura: ' + name : 'Início da partida'), middleStarts: 'Começa o meio-jogo', endStarts: 'Começa o final',
-    brilliantMoment: 'Lance brilhante', greatMoment: 'Ótimo lance', criticalMoment: 'Melhor lance num momento crítico', bestMoment: 'Melhor lance',
+    brilliantMoment: 'Lance brilhante', greatMoment: 'Ótimo lance', trickyMoment: 'Lance capcioso', criticalMoment: 'Melhor lance num momento crítico', bestMoment: 'Melhor lance',
     gameEnd: (winner: number, kind: string) => 'Fim da partida: ' + (winner === -1 ? 'Empate' : (winner === 0 ? 'Brancas' : 'Pretas') + ' vencem') + (reason[kind] ? ' ' + reason[kind] : ''),
     lastAnalysed: 'Último lance analisado',
     pgnLabel: 'Analisar uma partida (PGN)', pgnPlaceholder: 'Cole o PGN aqui\n1. e4 e5 2. Nf3 …', pgnAnalyse: 'Analisar PGN', pgnFile: 'Abrir arquivo .pgn',

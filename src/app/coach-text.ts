@@ -84,6 +84,7 @@ export function verdictText(n: number) {
   switch (c.cls) {
     case 'brilliant': text = say.brilliant(who, c.sacrifice, !!moverMate); break;
     case 'great': text = say.great(c.winBefore); break;
+    case 'tricky': text = say.tricky(!!after?.trick?.bait, best); break;
     case 'best': text = say.bestMove(describeMove(facts)); break;
     case 'excellent': text = say.excellent(best); break;
     case 'good': text = say.good(best); break;
