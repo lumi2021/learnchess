@@ -8,12 +8,23 @@ export const LINES_PT: Lines = {
         "Escolhe bem o primeiro lance, ele diz muito.",
     ],
     opening: {
-        "e4 c5": ["Siciliana. Você quer jogo, então."],
+        "e4 c5": {
+            me: ["Entrei na {opening}. Conheço bem os planos."],
+            you: ["Siciliana. Você quer jogo, então."],
+        },
         "d4 d5 c4": ["Gambito da Dama. Estrutura e paciência."],
-        default: [
-            "{opening}. Joguei muito isso em torneio.",
-            "Ah, {opening}. Vamos ver até onde você sabe a teoria.",
-        ],
+        "default": {
+            me: ["{opening}. Joguei muito isso em torneio.", "Ah, {opening}. Vamos ver até onde você sabe a teoria.", "Entrei na {opening}. Conheço bem os planos."],
+            you: ["{opening}. Joguei muito isso em torneio.", "Ah, {opening}. Vamos ver até onde você sabe a teoria.", "Você escolheu {opening}. Vejamos a preparação."],
+        },
+        "gambit": {
+            me: ["{opening}. Ofereço o peão. A compensação é real."],
+            you: ["Um gambito seu. Aceitar ou não é a única pergunta."],
+        },
+        "defense": {
+            me: ["{opening}. Primeiro solidez, depois ambição."],
+            you: ["{opening}. Sólido. Vou ter que trabalhar."],
+        },
     },
     thinking: {
         winning: [

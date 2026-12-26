@@ -36,8 +36,9 @@ export interface MoveLines {
 export interface Lines {
     start?: Line[];
     enter?: Line[]; // acabou de trocar para esta persona (ver BotDef.personas)
-    /* a chave é a sequência de lances ('e4 c5'); vale a mais longa que bater */
-    opening?: Line[] | { [moves: string]: Line[] };
+    /* casos, do mais específico ao mais geral: a sequência de lances ('e4 c5', vale a mais longa que bater),
+       o tipo (gambit, defense, attack, system, trap, variation) e quem concluiu (me = o bot, you = você) */
+    opening?: Say<string>;
     /* desperate: muito atrás; endgame: poucas peças; deep: posição cheia de capturas */
     thinking?:
         | Line[]
@@ -80,6 +81,8 @@ export interface Ctx {
     pieces: number; // peças (sem peões e reis) no tabuleiro
     checksGiven: number; // xeques que o bot já deu
     opening: string | null;
+    openingKind: ChessNS.OpeningKind | null;
+    openingBy: "me" | "you" | null; // quem concluiu a abertura
     inCheck: boolean;
     clock: number; // ms no relógio do bot (0 = sem relógio)
     winChance: number | null; // sua chance de vitória, de 0 a 100, segundo o motor (null = ainda sem conta)

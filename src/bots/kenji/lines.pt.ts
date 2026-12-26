@@ -7,10 +7,20 @@ export const LINES_PT: Lines = {
         "Vamos devagar. Gosto de entender a posição.",
         "Bom te ver. Que seja um jogo interessante.",
     ],
-    opening: [
-        "{opening}. Tenho boas lembranças disso.",
-        "{opening}, então. Há muitos planos aqui.",
-    ],
+    opening: {
+        "default": {
+            me: ["{opening}. Tenho boas lembranças disso.", "{opening}, então. Há muitos planos aqui.", "Escolhi {opening}. Gosto do que ela pede."],
+            you: ["{opening}. Tenho boas lembranças disso.", "{opening}, então. Há muitos planos aqui.", "Então você trouxe {opening}. Com prazer."],
+        },
+        "gambit": {
+            me: ["{opening}. Um peão em troca de tempo. Parece justo."],
+            you: ["Você sacrifica um peão cedo. Vamos ver o que ele compra."],
+        },
+        "defense": {
+            me: ["{opening}. Começo por não ter fraquezas."],
+            you: ["{opening}. Você quer uma estrutura firme."],
+        },
+    },
     thinking: {
         winning: [
             "Agora, sem pressa nenhuma.",

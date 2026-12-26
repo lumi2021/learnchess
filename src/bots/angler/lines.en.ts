@@ -12,7 +12,20 @@ export const LINES_EN: Lines = {
         "I hate chess. At least fish don't calculate.",
         "I came here to fish. Why are we playing chess?",
     ],
-    opening: ["{opening}. I know every stone in this river.", "{opening}. Familiar waters."],
+    opening: {
+        "default": {
+            me: ["{opening}. I know every stone in this river.", "{opening}. Familiar waters.", "I set up the {opening}. Now we wait for the fish."],
+            you: ["{opening}. I know every stone in this river.", "{opening}. Familiar waters.", "You played the {opening}. Interesting bait."],
+        },
+        "gambit": {
+            me: ["{opening}. I tossed a pawn in the water. Bite."],
+            you: ["The {opening}, from you. I check for the hook before biting."],
+        },
+        "defense": {
+            me: ["{opening}. My net, my river."],
+            you: ["{opening}. You've dug in. I've got patience."],
+        },
+    },
     thinking: {
         desperate: [
             "The current is turning against me.",

@@ -36,10 +36,18 @@ export const LINES_EN: Lines = {
     opening: {
         "e4 c5": ["The Sicilian. I taught the Sicilian guy."],
         "e4 e5 Nf3 Nc6 Bb5": ["Ruy Lopez? I know Ruy. Lovely bloke."],
-        default: [
-            "Ah, {opening}. I gave the guy who invented it the idea.",
-            "{opening}, the 3 a.m. variation. Initiates only.",
-        ],
+        "default": {
+            me: ["Ah, {opening}. I gave the guy who invented it the idea.", "{opening}, the 3 a.m. variation. Initiates only.", "{opening}. Credit me, I played that."],
+            you: ["Ah, {opening}. I gave the guy who invented it the idea.", "{opening}, the 3 a.m. variation. Initiates only.", "The {opening} from you? I taught you well."],
+        },
+        "gambit": {
+            me: ["{opening}. I gave the pawn because I am generous."],
+            you: ["A gambit on me? I invented the change for that."],
+        },
+        "defense": {
+            me: ["{opening}. I built that wall brick by brick."],
+            you: ["{opening}. Lock yourself in, I have the key."],
+        },
     },
     thinking: {
         losing: [

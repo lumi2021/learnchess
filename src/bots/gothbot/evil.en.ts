@@ -14,19 +14,34 @@ export const EVIL_EN: Lines = {
         "I'm not a GM, but destroying you doesn't require it.",
     ],
     opening: {
-        default: [
-            "{opening}. You managed to ruin even the theory.",
-            "{opening}. You memorized the name. Only the name.",
-            "This was the {opening}, before you touched it.",
-        ],
-        "e4 c6": [
-            "Caro-Kann. Even your solid defense leaks.",
-            "The Caro-Kann can't save someone who won't think.",
-        ],
-        "e4 e5 Nf3 Nc6 Bc4": [
-            "The Italian. f7 is begging and you don't even look.",
-            "The Italian on autopilot. Brain off.",
-        ],
+        "default": {
+            me: ["{opening}. I built it. You watch."],
+            you: ["{opening}. You managed to ruin even the theory.", "{opening}. You memorized the name. Only the name.", "This was the {opening}, before you touched it.", "{opening}. You memorized the name and forgot the rest."],
+        },
+        "e4 c6": {
+            me: ["Caro-Kann. Solid. Unlike your focus.", "The Caro-Kann does not save those who do not think."],
+            you: ["Caro-Kann. Even your solid defense leaks.", "The Caro-Kann can't save someone who won't think."],
+        },
+        "e4 e5 Nf3 Nc6 Bc4": {
+            me: ["My Italian. f7 is your problem, and you are not even looking.", "Italian. I play it on purpose. You answer on autopilot."],
+            you: ["The Italian. f7 is begging and you don't even look.", "The Italian on autopilot. Brain off."],
+        },
+        "gambit": {
+            me: ["{opening}. The pawn is the leash. Pull."],
+            you: ["A gambit. From you. There goes the pawn, and your dignity."],
+        },
+        "defense": {
+            me: ["{opening}. My wall. Go hit it."],
+            you: ["{opening}. Hiding already. Sensible."],
+        },
+        "attack": {
+            me: ["{opening}. Count the pieces aimed at you."],
+            you: ["{opening}. Is that an attack? Cute."],
+        },
+        "system": {
+            me: ["{opening}. I did not even need to look at you."],
+            you: ["{opening}. Same moves, no thinking. Again."],
+        },
     },
     thinking: {
         default: [

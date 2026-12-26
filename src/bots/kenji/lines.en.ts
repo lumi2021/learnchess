@@ -7,7 +7,20 @@ export const LINES_EN: Lines = {
         "Let’s go slowly. I like to understand the position.",
         "Good to see you. May it be an interesting game.",
     ],
-    opening: ["{opening}. I’m fond of it.", "We’ve reached the {opening}. Many plans here."],
+    opening: {
+        "default": {
+            me: ["{opening}. I’m fond of it.", "We’ve reached the {opening}. Many plans here.", "I chose the {opening}. I like what it asks for."],
+            you: ["{opening}. I’m fond of it.", "We’ve reached the {opening}. Many plans here.", "So you brought the {opening}. With pleasure."],
+        },
+        "gambit": {
+            me: ["{opening}. A pawn for time. Seems fair."],
+            you: ["You give up a pawn early. Let's see what it buys."],
+        },
+        "defense": {
+            me: ["{opening}. I start by having no weaknesses."],
+            you: ["{opening}. You want a firm structure."],
+        },
+    },
     thinking: {
         winning: ["Now, no hurry at all.", "An edge must be looked after.", "I’ll simplify."],
         losing: [

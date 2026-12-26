@@ -88,7 +88,9 @@ export function updatePersona() {
 /* troca e, se ninguém tiver nada mais urgente a dizer, se apresenta */
 export function refreshPersona() { if (updatePersona() && !S.over) bubble('enter'); }
 
+const sideOf = (color: number) => (color === S.human ? 'you' : 'me');
 export function context(): Ctx {
+  const found = Chess.Book.find(sans());
   const me = S.human ^ 1;
   let material = 0, pieces = 0;
   for (const p of S.pos.board) {
@@ -101,7 +103,7 @@ export function context(): Ctx {
     winChance: winChance(),
     plies: S.plies.length, material, pieces, inCheck: S.pos.inCheck(), clock: S.tc.base ? S.clocks[me] : 0,
     checksGiven: S.plies.filter((p) => p.color === me && /[+#]/.test(p.san)).length,
-    opening: Chess.Book.name(S.plies.map((p) => p.san.replace(/[+#]/g, '')), 'pt'),
+    opening: found?.name.pt ?? null, openingKind: found?.kind ?? null, openingBy: found ? sideOf(found.by) : null,
   };
 }
 
@@ -220,12 +222,14 @@ function openingCases() {
   const tree = dressed().lines.pt.opening;
   if (!tree || Array.isArray(tree)) return [];
   const line = sans().join(' ') + ' ';
-  return Object.keys(tree).filter((k) => k !== 'default' && line.startsWith(k + ' ')).sort((a, b) => b.length - a.length);
+  return Object.keys(tree).filter((k) => line.startsWith(k + ' ')).sort((a, b) => b.length - a.length);
 }
 function sayOpening(ctx: Ctx) {
   const cases = openingCases(), key = cases[0] ?? 'default';
   if (openingSaid.has(key) || (!cases.length && (openingSaid.size || !ctx.opening || ctx.plies < 3))) return false;
-  if (!bubble('opening', { cases })) return false;
+  /* numa linha específica, quem concluiu é quem jogou o último lance dela */
+  const by = cases.length ? sideOf((key.split(' ').length - 1) % 2) : ctx.openingBy;
+  if (!bubble('opening', { cases: [...cases, ...(ctx.openingKind ? [ctx.openingKind] : []), ...(by ? [by] : [])] })) return false;
   openingSaid.add(key);
   return true;
 }

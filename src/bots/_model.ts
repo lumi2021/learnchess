@@ -15,6 +15,8 @@ export default {
     bio: { pt: 'Quem é, em uma ou duas frases.', en: 'Who they are, in a sentence or two.' },
     profile: { ...base, depth: 3, openings: op(['e4', 1], ['d4', 1]) },
     /* árvore de falas (ver types.ts). Uma lista simples basta; vire um objeto quando precisar de casos. */
+    /* aberturas: casos pela sequência de lances, pelo tipo e por quem concluiu (me = o bot, you = você):
+       opening: { 'e4 c6': [...], gambit: { me: [...], you: [...] }, default: { me: [...], you: [...] } } */
     lines: {
         pt: {
             start: ['Oi!'],

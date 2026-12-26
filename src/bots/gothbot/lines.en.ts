@@ -14,19 +14,34 @@ export const LINES_EN: Lines = {
         "I'm back! Sorry about what I said. I don't remember any of it.",
     ],
     opening: {
-        default: [
-            "{opening}! Great choice. Remember: center, pieces, safe king.",
-            "We're in the {opening}. So many good ideas here.",
-            "{opening}. If you studied this, today is your day.",
-        ],
-        "e4 c6": [
-            "The Caro-Kann! Solid and honest. I like a careful student.",
-            "Caro-Kann: the bishop gets out before e6. Notice that detail!",
-        ],
-        "e4 e5 Nf3 Nc6 Bc4": [
-            "The Italian! Both sides eyeing f7 and f2. A classic.",
-            "The Italian. Develop, castle, then fight.",
-        ],
+        "default": {
+            me: ["We're in the {opening}. So many good ideas here.", "I just went into the {opening}. Notice what it's trying to do."],
+            you: ["{opening}! Great choice. Remember: center, pieces, safe king.", "We're in the {opening}. So many good ideas here.", "{opening}. If you studied this, today is your day.", "You went into the {opening}. Great chance to learn the plan."],
+        },
+        "e4 c6": {
+            me: ["Caro-Kann: the bishop gets out before e6. Notice that detail!"],
+            you: ["The Caro-Kann! Solid and honest. I like a careful student.", "Caro-Kann: the bishop gets out before e6. Notice that detail!"],
+        },
+        "e4 e5 Nf3 Nc6 Bc4": {
+            me: ["I went for the Italian. Notice the bishop looking straight at f7!", "The Italian. Develop, castle, then fight."],
+            you: ["The Italian! Both sides eyeing f7 and f2. A classic.", "The Italian. Develop, castle, then fight."],
+        },
+        "gambit": {
+            me: ["{opening}: I offered material for initiative. Think before you accept!"],
+            you: ["A gambit! Brave. Now develop fast, or it was just a lost pawn."],
+        },
+        "defense": {
+            me: ["I chose the {opening}. A good defense also prepares a counterattack."],
+            you: ["You chose the {opening}. Hold the center and wait for your moment."],
+        },
+        "attack": {
+            me: ["{opening}: I am aiming at your king. What attacks, what defends?"],
+            you: ["You came with the {opening}. A good attack needs more than one piece!"],
+        },
+        "system": {
+            me: ["{opening}: I set it up the same way and think about the middlegame."],
+            you: ["{opening}! Easy to learn. But do not play it on autopilot."],
+        },
     },
     thinking: {
         default: [

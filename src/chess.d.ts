@@ -22,6 +22,8 @@ declare namespace ChessNS {
     style?: Partial<Record<string, number>>; margin?: number; candidates?: number;   // ver engine/style.js
     engineDepth?: number;   // com depth 8: limita a profundidade do motor completo
   }
+  type OpeningKind = 'gambit' | 'defense' | 'attack' | 'system' | 'trap' | 'variation' | 'opening';
+  interface Opening { seq: string[]; name: { pt: string; en: string }; theory: boolean; kind: OpeningKind; by: 0 | 1 }
   interface Status { over: boolean; type: string; winner: number }
   interface MoveFacts {
     move: number; from: number; to: number; piece: number; capture: number; promo: number;
@@ -64,7 +66,7 @@ declare const Chess: {
   UNSURE: string[];
   sqName(s: number): string;
   Position: { fromFen(fen: string): ChessNS.Position };
-  Book: { LINES: { seq: string[]; name: { pt: string; en: string }; theory: boolean }[]; name(sans: string[], lang?: 'pt' | 'en'): string | null; isBook(sans: string[]): boolean };
+  Book: { LINES: ChessNS.Opening[]; find(sans: string[]): ChessNS.Opening | null; name(sans: string[], lang?: 'pt' | 'en'): string | null; isBook(sans: string[]): boolean };
   Explain: {
     threatsAgainst(pos: ChessNS.Position, color: number): ChessNS.Capture[];
     moveFacts(pos: ChessNS.Position, m: number): ChessNS.MoveFacts;

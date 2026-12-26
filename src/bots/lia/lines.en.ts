@@ -10,10 +10,18 @@ export const LINES_EN: Lines = {
     opening: {
         "e4 e5 Nf3 Nc6 Bc4": ["the Italian! i know it by heart up to move 8"],
         "e4 c5": ["sicilian. the video was 3 hours, i watched 12 minutes"],
-        default: [
-            "aaaa it’s the {opening}! i know this one",
-            "{opening}. i made notes on this, bring it on",
-        ],
+        "default": {
+            me: ["aaaa it’s the {opening}! i know this one", "{opening}. i made notes on this, bring it on", "I did the {opening}!! just like my notes"],
+            you: ["aaaa it’s the {opening}! i know this one", "{opening}. i made notes on this, bring it on", "you did the {opening}! hold on, I remember this one"],
+        },
+        "gambit": {
+            me: ["{opening}: I gave the pawn on purpose, I swear"],
+            you: ["a gambit?? will this be on the test?"],
+        },
+        "defense": {
+            me: ["I went with the {opening}, the safest one I know"],
+            you: ["{opening}. you studied this one, huh"],
+        },
     },
     thinking: {
         winning: [

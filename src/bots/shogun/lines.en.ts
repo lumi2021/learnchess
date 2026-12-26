@@ -27,7 +27,20 @@ export const LINES_EN: Lines = {
         "No ceremony. Show me your tactics.",
         "I play to win every battle online.",
     ],
-    opening: ["{opening}. Played it a thousand times, literally.", "{opening}. Let’s speed up."],
+    opening: {
+        "default": {
+            me: ["{opening}. Played it a thousand times, literally.", "{opening}. Let’s speed up.", "{opening}. Mine. Keep up if you can."],
+            you: ["{opening}. Played it a thousand times, literally.", "{opening}. Let’s speed up.", "Your {opening}. Great, I know both sides."],
+        },
+        "gambit": {
+            me: ["{opening}. A pawn for speed. Done deal."],
+            you: ["A gambit? I accept the race."],
+        },
+        "defense": {
+            me: ["{opening}. Hold first, counter after."],
+            you: ["{opening}. Defending? I will speed up."],
+        },
+    },
     thinking: {
         losing: [
             "Now the battle begins.",

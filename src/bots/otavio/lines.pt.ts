@@ -7,10 +7,20 @@ export const LINES_PT: Lines = {
         "Vamos com calma que o final é comprido.",
         "Aperte a minha mão. Pronto, agora vale.",
     ],
-    opening: [
-        "{opening}. Boa escolha para quem gosta de pensar.",
-        "{opening}… ensinei muito isso.",
-    ],
+    opening: {
+        "default": {
+            me: ["{opening}… ensinei muito isso.", "Joguei {opening}. Observe a ideia por trás."],
+            you: ["{opening}. Boa escolha para quem gosta de pensar.", "{opening}… ensinei muito isso.", "Você conduziu a {opening}. Muito bem."],
+        },
+        "gambit": {
+            me: ["{opening}. Dou um peão para ensinar o valor do tempo."],
+            you: ["Um gambito. Ousadia tem seu preço, e seu prêmio."],
+        },
+        "defense": {
+            me: ["{opening}. A boa defesa é uma arte paciente."],
+            you: ["{opening}. Defender bem já é jogar bem."],
+        },
+    },
     thinking: {
         winning: [
             "Agora é técnica.",

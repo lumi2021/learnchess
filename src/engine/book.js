@@ -2,7 +2,8 @@
    repertório para o computador jogar as primeiras jogadas.
    As aberturas ficam em book.json, em árvore:
      "lances em SAN": { "name": "português", "en": "inglês", "variants": { "lances seguintes": { ... } } }
-   Em "name" e "en", "*" é o nome do nó pai. Qualquer prefixo de um caminho conta como teoria. Com "theory": false, o nó (e os filhos) só dá nome:
+   Em "name" e "en", "*" é o nome do nó pai. Qualquer prefixo de um caminho conta como teoria. "kind" (gambit, defense, attack, system, trap, variation, opening) e "by" ("w" ou "b", quem concluiu)
+   corrigem a dedução automática quando o nome não basta. Com "theory": false, o nó (e os filhos) só dá nome:
    os lances não ganham o selo "Teórico". */
 import tree from './book.json' with { type: 'json' };
 
@@ -13,28 +14,48 @@ var C = root.Chess;
 function strip(s) { return s.replace(/[+#]/g, ''); }
 function stripAll(a) { return a.map(strip); }
 
+/* tipo da abertura, pelo último pedaço do nome ("Ruy Lopez: Defesa Morphy" é uma defesa).
+   Sem palavra que diga o tipo, é uma variante; uma "defesa" concluída pelas brancas também (ex.: Francesa Tarrasch) */
+function kindOf(name, by) {
+  var label = name.slice(name.lastIndexOf(':') + 1);
+  if (/Armadilha|Mate /.test(label)) return 'trap';
+  if (/[Gg]ambito/.test(label)) return 'gambit';
+  if (/Ataque/.test(label)) return 'attack';
+  if (/Sistema/.test(label)) return 'system';
+  if (/Defesa/.test(label)) return by ? 'defense' : 'variation';
+  return /Abertura|Jogo/.test(label) ? 'opening' : 'variation';
+}
+
 /* achata a árvore em uma lista de { seq, name: { pt, en } } */
 var LINES = [];
-(function walk(nodes, seq, parent, parentTheory) {
+(function walk(nodes, seq, parent, parentTheory, parentKind, parentBy) {
   Object.keys(nodes).forEach(function (moves) {
     var node = nodes[moves], full = seq.concat(stripAll(moves.split(' ')));
     var name = { pt: node.name.replace('*', parent.pt), en: node.en.replace('*', parent.en) };
     var theory = parentTheory && node.theory !== false;
-    LINES.push({ seq: full, name: name, theory: theory });
-    if (node.variants) walk(node.variants, full, name, theory);
+    /* tipo e quem concluiu: só mudam quando o nome muda ("*" e prefixos repetidos herdam) */
+    var same = name.pt === parent.pt, by = node.by ? (node.by === 'b' ? 1 : 0) : same ? parentBy : (full.length - 1) % 2;
+    var kind = node.kind || (same ? parentKind : kindOf(name.pt, by));
+    LINES.push({ seq: full, name: name, theory: theory, kind: kind, by: by });
+    if (node.variants) walk(node.variants, full, name, theory, kind, by);
   });
-})(tree, [], { pt: '', en: '' }, true);
+})(tree, [], { pt: '', en: '' }, true, 'opening', 0);
 
-/* nome (no idioma "lang") da abertura mais específica que já foi jogada, ou null */
-function name(sans, lang) {
+/* a abertura mais específica que já foi jogada: { name: { pt, en }, kind, by (0 brancas, 1 pretas) }, ou null */
+function find(sans) {
   sans = stripAll(sans);
   var best = null, bl = 0;
   LINES.forEach(function (l) {
     if (l.seq.length > sans.length || l.seq.length <= bl) return;
     for (var i = 0; i < l.seq.length; i++) if (sans[i] !== l.seq[i]) return;
-    best = l.name; bl = l.seq.length;
+    best = l; bl = l.seq.length;
   });
-  return best && best[lang || 'pt'];
+  return best;
+}
+/* só o nome dela, no idioma "lang" */
+function name(sans, lang) {
+  var l = find(sans);
+  return l && l.name[lang || 'pt'];
 }
 
 /* a sequência inteira (começando da posição inicial) ainda é teoria conhecida? */
@@ -74,5 +95,5 @@ function playMove(pos, sanList) {
   return 0;
 }
 
-C.Book = { LINES: LINES, name: name, isBook: isBook, playMove: playMove };
+C.Book = { LINES: LINES, find: find, name: name, isBook: isBook, playMove: playMove };
 })(typeof self !== 'undefined' ? self : globalThis);

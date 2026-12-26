@@ -7,7 +7,20 @@ export const LINES_PT: Lines = {
         "o cavalo anda em L, né? só confirmando",
         "se eu ganhar você finge que não deixou, tá?",
     ],
-    opening: ['isso tem nome? "{opening}"? chique', 'olha, saiu um tal de "{opening}" sem querer'],
+    opening: {
+        "default": {
+            me: ["isso tem nome? \"{opening}\"? chique", "olha, saiu um tal de \"{opening}\" sem querer", "eu fiz um tal de \"{opening}\"! palmas pra mim"],
+            you: ["isso tem nome? \"{opening}\"? chique", "olha, saiu um tal de \"{opening}\" sem querer", "você fez \"{opening}\"? foi querendo?"],
+        },
+        "gambit": {
+            me: ["dei um peão! chama \"{opening}\", juro"],
+            you: ["de graça? o peão? oba"],
+        },
+        "defense": {
+            me: ["\"{opening}\". tô me protegendo, olha que adulto"],
+            you: ["\"{opening}\"... você tá com medo de mim?"],
+        },
+    },
     thinking: {
         winning: ["eu tô… ganhando? é isso?", "vou contar pra todo mundo", "mãe, olha"],
         losing: ["tá tudo sob controle (não tá)", "ainda dá. né?", "vou fingir que era o plano"],

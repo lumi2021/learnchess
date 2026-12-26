@@ -32,11 +32,20 @@ export const LINES_PT: Lines = {
         "Protocolo de simpatia ativado: como foi o seu dia?",
         "Prometo não usar mais que um núcleo. Talvez.",
     ],
-    opening: [
-        "Abertura identificada: {opening}. Tenho opiniões.",
-        "{opening}. Carregando 16 meios-lances de teoria.",
-        'Procurando por "defesas para {opening}"... 357.325 resultados encontrados.',
-    ],
+    opening: {
+        "default": {
+            me: ["Abertura identificada: {opening}. Tenho opiniões.", "{opening}. Carregando 16 meios-lances de teoria.", "Procurando por \"defesas para {opening}\"... 357.325 resultados encontrados.", "Executei: {opening}. Aguardando sua resposta."],
+            you: ["Abertura identificada: {opening}. Tenho opiniões.", "{opening}. Carregando 16 meios-lances de teoria.", "Procurando por \"defesas para {opening}\"... 357.325 resultados encontrados.", "Entrada detectada: você jogou {opening}."],
+        },
+        "gambit": {
+            me: ["{opening}. Peão alocado como isca. Não é bug."],
+            you: ["Gambito recebido. Calculando se peão grátis é golpe."],
+        },
+        "defense": {
+            me: ["{opening}. Firewall ativado."],
+            you: ["{opening}. Firewall adversário identificado."],
+        },
+    },
     thinking: {
         winning: [
             "Probabilidade de vitória: confortável.",

@@ -27,7 +27,20 @@ export const LINES_PT: Lines = {
         "Sem cerimônia. Quero ver sua tática.",
         "Eu jogo para vencer todas as batalhas online.",
     ],
-    opening: ["{opening}. Joguei mil vezes, literalmente.", "{opening}. Bora acelerar."],
+    opening: {
+        "default": {
+            me: ["{opening}. Joguei mil vezes, literalmente.", "{opening}. Bora acelerar.", "{opening}. Minha. Acompanha se conseguir."],
+            you: ["{opening}. Joguei mil vezes, literalmente.", "{opening}. Bora acelerar.", "{opening} sua. Ótimo, conheço os dois lados."],
+        },
+        "gambit": {
+            me: ["{opening}. Peão por velocidade. Negócio fechado."],
+            you: ["Gambito? Aceito a correria."],
+        },
+        "defense": {
+            me: ["{opening}. Seguro primeiro, contra-ataco depois."],
+            you: ["{opening}. Defendendo? Vou acelerar."],
+        },
+    },
     thinking: {
         losing: [
             "É agora que a batalha começa.",

@@ -14,19 +14,34 @@ export const LINES_PT: Lines = {
         "Voltei! Desculpa o que eu disse antes. Não lembro de nada.",
     ],
     opening: {
-        default: [
-            "{opening}! Ótima escolha. Lembre: centro, peças, rei seguro.",
-            "Estamos em {opening}. Cheio de ideia boa aqui.",
-            "{opening}. Se você estudou isso, hoje é seu dia.",
-        ],
-        "e4 c6": [
-            "Caro-Kann! Sólida e honesta. Gosto de aluno precavido.",
-            "Caro-Kann: o bispo sai antes do e6. Repara nesse detalhe!",
-        ],
-        "e4 e5 Nf3 Nc6 Bc4": [
-            "Italiana! Os dois lados de olho em f7 e f2. Clássico.",
-            "Italiana. Desenvolve, faz o roque e só depois briga.",
-        ],
+        "default": {
+            me: ["Estamos em {opening}. Cheio de ideia boa aqui.", "Acabei de entrar em {opening}. Repara qual é a ideia dela."],
+            you: ["{opening}! Ótima escolha. Lembre: centro, peças, rei seguro.", "Estamos em {opening}. Cheio de ideia boa aqui.", "{opening}. Se você estudou isso, hoje é seu dia.", "Você entrou em {opening}. Ótima chance de aprender o plano."],
+        },
+        "e4 c6": {
+            me: ["Caro-Kann: o bispo sai antes do e6. Repara nesse detalhe!"],
+            you: ["Caro-Kann! Sólida e honesta. Gosto de aluno precavido.", "Caro-Kann: o bispo sai antes do e6. Repara nesse detalhe!"],
+        },
+        "e4 e5 Nf3 Nc6 Bc4": {
+            me: ["Fui de Italiana. Repara: o bispo olha direto para f7!", "Italiana. Desenvolve, faz o roque e só depois briga."],
+            you: ["Italiana! Os dois lados de olho em f7 e f2. Clássico.", "Italiana. Desenvolve, faz o roque e só depois briga."],
+        },
+        "gambit": {
+            me: ["{opening}: ofereci material por iniciativa. Pense antes de aceitar!"],
+            you: ["Um gambito! Coragem. Agora desenvolva rápido, senão foi só um peão perdido."],
+        },
+        "defense": {
+            me: ["Minha escolha: {opening}. Defesa boa também prepara contra-ataque."],
+            you: ["Sua escolha: {opening}. Segure o centro e espere a sua hora."],
+        },
+        "attack": {
+            me: ["{opening}: estou mirando o seu rei. O que ataca, o que defende?"],
+            you: ["Você veio com {opening}. Ataque bom precisa de mais de uma peça!"],
+        },
+        "system": {
+            me: ["{opening}: monto sempre igual e penso no meio-jogo."],
+            you: ["{opening}! Fácil de aprender. Mas não jogue no automático."],
+        },
     },
     thinking: {
         default: [

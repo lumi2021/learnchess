@@ -10,7 +10,18 @@ export const LINES_EN: Lines = {
     opening: {
         "e4 e5 f4": ["KING’S GAMBIT. best opening ever invented"],
         "d4 d5": ["d4 d5… what a slow start"],
-        default: ["{opening}! now we’re talking", "we’re in the {opening}. seatbelts on"],
+        "default": {
+            me: ["{opening}! now we’re talking", "we’re in the {opening}. seatbelts on", "HAVE THE {opening}! handle that"],
+            you: ["{opening}! now we’re talking", "we’re in the {opening}. seatbelts on", "oh, you brought the {opening}? come on"],
+        },
+        "gambit": {
+            me: ["{opening}! FREE PAWN, go on"],
+            you: ["a gambit from you? now I respect you"],
+        },
+        "defense": {
+            me: ["{opening}. me, defending? only to attack later"],
+            you: ["{opening}? hiding already?"],
+        },
     },
     thinking: {
         winning: ["nearly there", "want to resign and save us time?", "loving this one"],

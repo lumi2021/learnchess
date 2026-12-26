@@ -14,19 +14,34 @@ export const EVIL_PT: Lines = {
         "Não sou GM, mas pra te destruir nem precisa.",
     ],
     opening: {
-        default: [
-            "{opening}. Você conseguiu estragar até a teoria.",
-            "{opening}. Decorou o nome. Só o nome.",
-            "Isso era {opening}, antes de você encostar.",
-        ],
-        "e4 c6": [
-            "Caro-Kann. Até a sua defesa sólida vaza.",
-            "Caro-Kann não salva quem não pensa.",
-        ],
-        "e4 e5 Nf3 Nc6 Bc4": [
-            "Italiana. f7 está implorando e você nem olha.",
-            "Italiana jogada no automático. Cérebro desligado.",
-        ],
+        "default": {
+            me: ["{opening}. Eu montei. Você assiste."],
+            you: ["{opening}. Você conseguiu estragar até a teoria.", "{opening}. Decorou o nome. Só o nome.", "Isso era {opening}, antes de você encostar.", "{opening}. Você decorou o nome e esqueceu o resto."],
+        },
+        "e4 c6": {
+            me: ["Caro-Kann. Sólida. Ao contrário da sua concentração.", "Caro-Kann não salva quem não pensa."],
+            you: ["Caro-Kann. Até a sua defesa sólida vaza.", "Caro-Kann não salva quem não pensa."],
+        },
+        "e4 e5 Nf3 Nc6 Bc4": {
+            me: ["Italiana minha. f7 é seu problema, e você nem olha.", "Italiana. Eu joguei de propósito. Você responde no automático."],
+            you: ["Italiana. f7 está implorando e você nem olha.", "Italiana jogada no automático. Cérebro desligado."],
+        },
+        "gambit": {
+            me: ["{opening}. O peão é a coleira. Puxa."],
+            you: ["Gambito. De você. Vai perder o peão e a dignidade."],
+        },
+        "defense": {
+            me: ["{opening}. Minha muralha. Bate nela."],
+            you: ["{opening}. Já está se escondendo. Sensato."],
+        },
+        "attack": {
+            me: ["{opening}. Conta quantas peças miram você."],
+            you: ["{opening}. Isso é um ataque? Fofo."],
+        },
+        "system": {
+            me: ["{opening}. Nem precisei olhar para você."],
+            you: ["{opening}. Os mesmos lances, sem pensar. De novo."],
+        },
     },
     thinking: {
         default: [

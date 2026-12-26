@@ -8,11 +8,20 @@ export const LINES_EN: Lines = {
         "Friendliness protocol on: how was your day?",
         "I promise to use only one core. Maybe.",
     ],
-    opening: [
-        "Opening identified: {opening}. I have opinions.",
-        "{opening}. Loading 16 half-moves of theory.",
-        'Searching for "defences against {opening}"... 357,325 results found.',
-    ],
+    opening: {
+        "default": {
+            me: ["Opening identified: {opening}. I have opinions.", "{opening}. Loading 16 half-moves of theory.", "Searching for \"defences against {opening}\"... 357,325 results found.", "Executed: {opening}. Awaiting your reply."],
+            you: ["Opening identified: {opening}. I have opinions.", "{opening}. Loading 16 half-moves of theory.", "Searching for \"defences against {opening}\"... 357,325 results found.", "Input detected: you played the {opening}."],
+        },
+        "gambit": {
+            me: ["{opening}. Pawn allocated as bait. Not a bug."],
+            you: ["Gambit received. Computing whether free pawn is a scam."],
+        },
+        "defense": {
+            me: ["{opening}. Firewall enabled."],
+            you: ["{opening}. Enemy firewall identified."],
+        },
+    },
     thinking: {
         winning: [
             "Win probability: comfortable.",
