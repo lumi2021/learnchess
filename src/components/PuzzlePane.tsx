@@ -1,12 +1,23 @@
 /* Aba de puzzles: categorias e o desafio em andamento. */
 import { resumeGame } from '../app/game';
-import { closePuzzle, count, GROUPS, hint, openPuzzle, reveal, solvedCount } from '../app/puzzle';
+import { dueMistakes, findMistake, mistakes } from '../app/mistake-list';
+import { closePuzzle, count, dueIn, forget, GROUPS, hint, openPuzzle, reveal, solvedCount } from '../app/puzzle';
 import { bestScore, openRead } from '../app/read';
 import { S } from '../app/state';
+import type { PuzzleKind } from '../app/types';
 import { useGame } from '../app/store';
 import { t, tr } from '../i18n';
 import { Icon } from './icons';
 import { ReadPane } from './ReadPane';
+
+/* a linha da direita de cada categoria */
+function summary(k: PuzzleKind) {
+  const m = t().puzzle;
+  if (k === 'read') return m.best(bestScore());
+  if (k === 'mine') return count(k) ? m.mineCount(dueMistakes().length, mistakes().length) : m.noMistakes;
+  const due = dueIn(k);
+  return m.progress(solvedCount(k), count(k)) + (due ? ' · ' + m.due(due) : '');
+}
 
 function Menu() {
   const m = t().puzzle;
@@ -19,7 +30,7 @@ function Menu() {
           <div className="pz-list">
             {g.kinds.map((k) => (
               <button key={k} className="pz-item" disabled={k !== 'read' && !count(k)} onClick={() => (k === 'read' ? openRead() : openPuzzle(k))}>
-                <b>{m.kinds[k].name}</b><span>{k === 'read' ? m.best(bestScore()) : m.progress(solvedCount(k), count(k))}</span>
+                <b>{m.kinds[k].name}</b><span>{summary(k)}</span>
               </button>
             ))}
           </div>
@@ -32,6 +43,7 @@ function Menu() {
 function Active() {
   const m = t().puzzle, p = S.puzzle!, info = m.kinds[p.kind], solving = p.status === 'solving';
   const task = p.kind === 'mate' ? m.mateIn(p.mateIn) : info.task;
+  const item = p.id ? findMistake(p.id) : undefined;
   return (
     <>
       <div className="form">
@@ -41,12 +53,14 @@ function Active() {
           <span>{m.playing(p.side === 0)}</span>
         </div>
         <p className="pz-task">{task}</p>
+        {item && <p className="note">{m.youPlayed(item.played, t().cls[item.cls])}</p>}
         {p.message && <p className={'pz-msg' + (p.status === 'done' && !p.failed ? ' ok' : '')} role="status">{tr(p.message)}</p>}
       </div>
       <div className="rv-bar pz-bar">
         {solving && <button className="btn sm" onClick={hint}>{m.hint}</button>}
         {solving && <button className="btn sm" onClick={reveal}>{m.reveal}</button>}
-        {!solving && <button className="btn sm" onClick={() => openPuzzle(p.kind, p.index)}>{m.repeat}</button>}
+        {!solving && <button className="btn sm" onClick={() => openPuzzle(p.kind, p.index, p.id)}>{m.repeat}</button>}
+        {item && <button className="btn sm" onClick={() => forget(resumeGame)}>{m.forget}</button>}
         <button className={'btn sm' + (solving ? '' : ' primary-lite')} onClick={() => openPuzzle(p.kind)}>{solving ? m.skip : m.next}<Icon name="next" /></button>
       </div>
     </>

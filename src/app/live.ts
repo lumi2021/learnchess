@@ -2,6 +2,7 @@
    - focusW: aprofunda a posição que está na tela (barra de avaliação, linhas do motor, dica).
    - judgeW: julga cada lance jogado (fila) e chama Chess.Judge.classify. */
 import { cfg } from './config';
+import { collect } from './mistakes';
 import { createWorker, type EngineWorker } from './engine-client';
 import { S } from './state';
 import { emit } from './store';
@@ -124,6 +125,7 @@ async function judgeNow(n: number, ply: Ply, gid: number) {
   const cls = makeClass(n);
   if (!cls) return null;
   S.cls[n] = cls; schedule();
+  collect(n, positionAt(n - 1), { again: true });
   return cls;
 }
 /* fila: nunca perde um julgamento */

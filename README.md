@@ -109,6 +109,13 @@ ficam em `src/engine/puzzle.js` (`reading`, `grade`, `score`).
 **Encontrar o lance** (`src/app/puzzle.ts`): banco fixo em `src/app/puzzles.json`.
 Para gerar mais: `node scripts/make-puzzles.mjs 10 7` (minutos e semente); aumente `GOAL` no script.
 
+**Meus erros** (`src/app/mistake-list.ts`): erros, erros graves e chances perdidas contra o computador entram sozinhos;
+em PGN e em dois jogadores, use *Salvar em Meus erros* na revisão. Vale qualquer lance que perca no máximo 5 pontos de
+chance de vitória em relação ao melhor.
+
+**Repetição espaçada** (`src/app/srs.ts`): erros, puzzles e linhas de abertura voltam depois de 1, 3, 7, 21 e 60 dias;
+errar ou pedir dica faz voltar no dia seguinte. Tudo fica no `localStorage`, sem servidor.
+
 ## Treino de aberturas
 Cada caminho completo do `book.json` é uma **linha**; treinar uma abertura inclui as linhas das variantes dela
 (`src/app/train.ts`). *Aprender* mostra o lance com uma seta; em *Praticar*, terminar sem erro nem dica marca a

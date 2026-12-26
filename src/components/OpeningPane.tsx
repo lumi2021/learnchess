@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { resumeGame } from '../app/game';
 import { S } from '../app/state';
 import { useGame } from '../app/store';
-import { closeTrain, findOpening, masteredCount, nextLine, openings, openTrain, restart, setMode, setSide, trainHint, trainName } from '../app/train';
+import { closeTrain, dueLines, findOpening, masteredCount, nextLine, openings, openTrain, restart, setMode, setSide, trainHint, trainName } from '../app/train';
 import { getLang, t, tr } from '../i18n';
 import { Choices } from './controls';
 import { Icon } from './icons';
@@ -25,7 +25,7 @@ function List() {
         {list.map((o) => (
           <button key={o.id} className="pz-item" style={{ marginLeft: q ? 0 : Math.min(o.depth, 5) * 10 }} onClick={() => openTrain(o.id)}>
             <div><b>{o.name[lang]}</b><small>{numbered(o.seq)}</small></div>
-            <span title={m.progressTitle}>{masteredCount(o)}/{o.lines.length}</span>
+            <span title={m.progressTitle}>{masteredCount(o)}/{o.lines.length}{dueLines(o) ? ' · ' + m.due(dueLines(o)) : ''}</span>
           </button>
         ))}
         {!list.length && <p className="note">{m.noResult}</p>}
@@ -43,7 +43,7 @@ function Training() {
         <button className="btn sm pz-back" onClick={() => closeTrain(resumeGame)}><Icon name="prev" />{m.back}</button>
         <div className="pz-head">
           <h3>{o.name[getLang()]}</h3>
-          <span>{m.progress(masteredCount(o), o.lines.length)}</span>
+          <span>{m.progress(masteredCount(o), o.lines.length)}{dueLines(o) ? ' · ' + m.due(dueLines(o)) : ''}</span>
         </div>
         <Choices value={p.mode} onChange={setMode} options={[{ value: 'learn', label: m.learn }, { value: 'practice', label: m.practice }]} />
         <Choices value={p.side} onChange={setSide} options={[{ value: 0, label: m.asWhite }, { value: 1, label: m.asBlack }]} />

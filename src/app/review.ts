@@ -6,6 +6,7 @@ import { createWorker, poolSize, type EngineWorker } from './engine-client';
 import { gameController, nav, refresh } from './game';
 import { whoOf } from './coach-text';
 import { makeClass, positionAt, stopLive } from './live';
+import { collect } from './mistakes';
 import { buildMoments, buildPhases } from './report';
 import { sfx } from './sound';
 import { idleReview, S } from './state';
@@ -63,6 +64,7 @@ function finalize() {
     const c = makeClass(k);
     if (!c) continue;
     S.cls[k] = c;
+    collect(k, positionAt(k - 1), { deep: true });
     const col = S.plies[k - 1].color;
     acc[col].push(c.accuracy); counts[col][c.cls] = (counts[col][c.cls] || 0) + 1;
   }
