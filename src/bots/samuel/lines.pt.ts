@@ -36,15 +36,23 @@ export const LINES_PT: Lines = {
     opening: {
         "e4 c5": ["Siciliana. Fui eu que ensinei o siciliano."],
         "e4 e5 Nf3 Nc6 Bb5": ["Ruy Lopez? Conheço o Ruy. Gente boa."],
-        "default": {
-            me: ["Ah, {opening}. Fui eu que dei a ideia pro cara que inventou.", "{opening}, variante das 3 da manhã. Só iniciados.", "{opening}. Assina aqui, fui eu que joguei."],
-            you: ["Ah, {opening}. Fui eu que dei a ideia pro cara que inventou.", "{opening}, variante das 3 da manhã. Só iniciados.", "{opening} da sua parte? Ensinei você direitinho."],
+        default: {
+            me: [
+                "Ah, {opening}. Fui eu que dei a ideia pro cara que inventou.",
+                "{opening}, variante das 3 da manhã. Só iniciados.",
+                "{opening}. Assina aqui, fui eu que joguei.",
+            ],
+            you: [
+                "Ah, {opening}. Fui eu que dei a ideia pro cara que inventou.",
+                "{opening}, variante das 3 da manhã. Só iniciados.",
+                "{opening} da sua parte? Ensinei você direitinho.",
+            ],
         },
-        "gambit": {
+        gambit: {
             me: ["{opening}. Dei o peão porque sou generoso."],
             you: ["Gambito pra cima de mim? Eu inventei o troco."],
         },
-        "defense": {
+        defense: {
             me: ["{opening}. Essa muralha foi obra minha, tijolo por tijolo."],
             you: ["{opening}. Pode se trancar, eu tenho a chave."],
         },
@@ -100,6 +108,7 @@ export const LINES_PT: Lines = {
     me: {
         capture: {
             queen: ["A DAMA. Eu sabia. Eu sempre soube. Alguém gravou?"],
+            rook: ["THE ROOOOOOOK"],
             default: [
                 "{A} capturado, exatamente como planejei há onze lances.",
                 "Isso se chama Gambito Reverso do Samuel. Você não conhece.",

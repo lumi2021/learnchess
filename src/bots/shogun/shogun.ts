@@ -18,7 +18,7 @@ export default {
         style: "spiky",
         outfit: "kimono",
         shirt: "#22262f",
-        extras: ["headband"],
+        extras: [],
         face: "square",
         beard: "goatee",
     },

@@ -1,20 +1,33 @@
 /* Paródia de um grande campeão: repertório tirado de partidas reais, pesos do estilo ajustados nelas. */
-import openings from './openings';
-import { LINES_EN } from './lines.en';
-import { LINES_PT } from './lines.pt';
-import { base } from '../shared';
-import type { BotDef } from '../types';
+import openings from "./openings";
+import { LINES_EN } from "./lines.en";
+import { LINES_PT } from "./lines.pt";
+import { base } from "../shared";
+import type { BotDef } from "../types";
 
 export default {
-    id: 'angler',
-    name: 'Bobby Angler',
+    id: "angler",
+    name: "Angler Bob",
     rating: 2400,
-    category: 'grandmaster',
+    category: "grandmaster",
     pace: 4,
-    look: { bg: '#2f5d62', skin: '#e9bd98', hair: '#6e5a44', style: 'short', outfit: 'jacket', shirt: '#6b6b45', accent: '#8fb0b5', eyes: '#3d6b8a', extras: ['bucketHat'], face: 'long', beard: true, beardColor: '#b4aa9a' },
+    look: {
+        bg: "#2f5d62",
+        skin: "#e9bd98",
+        hair: "#6e5a44",
+        style: "short",
+        outfit: "jacket",
+        shirt: "#6b6b45",
+        accent: "#8fb0b5",
+        eyes: "#3d6b8a",
+        extras: ["bucketHat"],
+        face: "long",
+        beard: true,
+        beardColor: "#b4aa9a",
+    },
     bio: {
-        pt: 'Pescador paciente: restringe suas peças, toma espaço, ocupa as casas fracas e só dá xeque quando o resto do cardume já chegou.',
-        en: 'A patient angler: restricts your pieces, grabs space, settles on weak squares and only checks once the rest of the shoal has arrived.',
+        pt: "Pescador paciente: restringe suas peças, toma espaço, ocupa as casas fracas e só dá xeque quando o resto do cardume já chegou.",
+        en: "A patient angler: restricts your pieces, grabs space, settles on weak squares and only checks once the rest of the shoal has arrived.",
     },
     profile: {
         ...base,

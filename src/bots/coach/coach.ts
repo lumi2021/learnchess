@@ -11,18 +11,26 @@ import { LINES_PT } from "./lines.pt";
 import openings from "./openings";
 
 export default {
-    id: "gothbot",
-    name: "Goth.exe",
-    rating: 2500,
-    category: "special",
+    id: "coach",
+    name: "Chess Coach",
+    rating: 2320,
+    category: "master",
     pace: 4,
     look: {
-        bg: '#1f4e5f', skin: '#dcae96', hair: '#1a1210', style: 'curlytop', face: 'long', glasses: true, beard: 'goatee', outfit: 'hoodie', shirt: '#7d1118',
+        bg: "#1f4e5f",
+        skin: "#dcae96",
+        hair: "#1a1210",
+        style: "curlytop",
+        face: "long",
+        glasses: true,
+        beard: "goatee",
+        outfit: "hoodie",
+        shirt: "#7d1118",
         errorGlow: true,
     },
     bio: {
-        pt: "Era um professor simpático de xadrez. A última atualização corrompeu alguma coisa. A aula continua.",
-        en: "It used to be a friendly chess coach. The last update corrupted something. The lesson goes on.",
+        pt: "Um professor simpático de xadrez... que não perdoa erros.",
+        en: "A friendly chess coach... that doesn't forgives a mistake.",
     },
     /* professor: teoria afiada, desenvolve e coordena antes de atacar, tira o seu contrajogo e adora uma armadilha.
        Pesos escolhidos à mão (não ajustados em partidas); ver engine/style.js */
@@ -59,7 +67,7 @@ export default {
     },
     lines: { pt: LINES_PT, en: LINES_EN },
     personas: {
-        evil: { look: { bg: '#050505', stare: true }, lines: { pt: EVIL_PT, en: EVIL_EN } },
+        evil: { look: { bg: "#050505", stare: true }, lines: { pt: EVIL_PT, en: EVIL_EN } },
     },
-    persona: byWinChance({ below: 'evil', margin: 15 }),
+    persona: byWinChance({ below: "evil", margin: 15 }),
 } satisfies BotDef;

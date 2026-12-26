@@ -96,7 +96,7 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
   const beard = l.beardColor ?? l.hair;
   return (
     <>
-      <g style={l.stare ? { filter: 'grayscale(.85) contrast(1.2) brightness(.8)' } : undefined}>
+      <g style={l.stare ? { filter: 'grayscale(.55) contrast(1.2) brightness(.8)' } : undefined}>
       {/* a barba é recortada pelo contorno da cabeça (e um pouco abaixo do queixo) */}
       <clipPath id={clip + 'b'}><path d={head} /><path d={head} transform="translate(0 3.500)" /></clipPath>
       {/* cabelo atrás da cabeça */}

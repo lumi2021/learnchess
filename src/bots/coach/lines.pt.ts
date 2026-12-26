@@ -3,42 +3,59 @@ import type { Lines } from "../types";
 
 export const LINES_PT: Lines = {
     start: [
-        "Oi, pessoal! Que bom ter você aqui. Vamos aprender juntos?",
-        "Bem-vindo à aula! Hoje ninguém sai sem aprender alguma coisa.",
-        "Opa! Aluno novo? Adoro. Pode escolher a carteira da frente.",
-        "Oi! Eu sou quase um grandmaster. O \"quase\" já dura um bom tempo.",
+        "Vamos aprender juntos?",
+        "Hoje ninguém sai sem aprender alguma coisa.",
+        "Opa! Aluno novo? Adoro.",
+        'Oi! Eu sou quase um grandmaster. O "quase" já dura um bom tempo.',
     ],
     enter: [
         "Olha só, você virou o jogo! É assim que se estuda!",
         "Opa, a posição está do seu lado. Que orgulho!",
-        "Voltei! Desculpa o que eu disse antes. Não lembro de nada.",
+        "Parece que você não é tão ruim quanto eu pensei.",
     ],
     opening: {
-        "default": {
-            me: ["Estamos em {opening}. Cheio de ideia boa aqui.", "Acabei de entrar em {opening}. Repara qual é a ideia dela."],
-            you: ["{opening}! Ótima escolha. Lembre: centro, peças, rei seguro.", "Estamos em {opening}. Cheio de ideia boa aqui.", "{opening}. Se você estudou isso, hoje é seu dia.", "Você entrou em {opening}. Ótima chance de aprender o plano."],
+        default: {
+            me: [
+                "Estamos em {opening}. Cheio de ideia boa aqui.",
+                "Acabei de entrar em {opening}. Repara qual é a ideia dela.",
+            ],
+            you: [
+                "{opening}! Ótima escolha. Lembre: centro, peças, rei seguro.",
+                "Estamos em {opening}. Cheio de ideia boa aqui.",
+                "{opening}. Se você estudou isso, hoje é seu dia.",
+                "Você entrou em {opening}. Ótima chance de aprender o plano.",
+            ],
         },
         "e4 c6": {
             me: ["Caro-Kann: o bispo sai antes do e6. Repara nesse detalhe!"],
-            you: ["Caro-Kann! Sólida e honesta. Gosto de aluno precavido.", "Caro-Kann: o bispo sai antes do e6. Repara nesse detalhe!"],
+            you: [
+                "Caro-Kann! Sólida e honesta. Gosto de aluno precavido.",
+                "Caro-Kann: o bispo sai antes do e6. Repara nesse detalhe!",
+            ],
         },
         "e4 e5 Nf3 Nc6 Bc4": {
-            me: ["Fui de Italiana. Repara: o bispo olha direto para f7!", "Italiana. Desenvolve, faz o roque e só depois briga."],
-            you: ["Italiana! Os dois lados de olho em f7 e f2. Clássico.", "Italiana. Desenvolve, faz o roque e só depois briga."],
+            me: [
+                "Fui de Italiana. Repara: o bispo olha direto para f7!",
+                "Italiana. Desenvolve, faz o roque e só depois briga.",
+            ],
+            you: [
+                "Italiana! Os dois lados de olho em f7 e f2. Clássico.",
+                "Italiana. Desenvolve, faz o roque e só depois briga.",
+            ],
         },
-        "gambit": {
+        gambit: {
             me: ["{opening}: ofereci material por iniciativa. Pense antes de aceitar!"],
             you: ["Um gambito! Coragem. Agora desenvolva rápido, senão foi só um peão perdido."],
         },
-        "defense": {
+        defense: {
             me: ["Minha escolha: {opening}. Defesa boa também prepara contra-ataque."],
             you: ["Sua escolha: {opening}. Segure o centro e espere a sua hora."],
         },
-        "attack": {
+        attack: {
             me: ["{opening}: estou mirando o seu rei. O que ataca, o que defende?"],
             you: ["Você veio com {opening}. Ataque bom precisa de mais de uma peça!"],
         },
-        "system": {
+        system: {
             me: ["{opening}: monto sempre igual e penso no meio-jogo."],
             you: ["{opening}! Fácil de aprender. Mas não jogue no automático."],
         },
@@ -111,6 +128,7 @@ export const LINES_PT: Lines = {
                 "Uma torre! Vamos ver o que sobrou de compensação.",
                 "Levei a torre. Cabeça erguida!",
                 "A TOOOORRE! Desculpa, é mais forte que eu.",
+                "A TOOOOOOOOOOOOOORRE!",
             ],
         },
         check: {
@@ -142,7 +160,7 @@ export const LINES_PT: Lines = {
             "Sacrifício! Será que dá certo? Calcula comigo.",
             "Tô te dando um presente. Abre com cuidado.",
             "Sacrifício! Se der errado, chamamos de conteúdo.",
-            "A TOOORRE! Ou o que tiver pra sacrificar.",
+            "eu sacrifico.... A TOOORRE! Ou o que tiver pra sacrificar.",
         ],
         trap: [
             "Deixei uma surpresinha. Olha bem antes de pegar!",
@@ -158,10 +176,7 @@ export const LINES_PT: Lines = {
             "Ops! Essa foi minha. Professor também erra.",
             "Acho que me atrapalhei. Aproveita!",
         ],
-        brilliant: [
-            "Me empolguei! Olha esse lance.",
-            "Esse merece dois pontos de exclamação.",
-        ],
+        brilliant: ["Me empolguei! Olha esse lance.", "Esse merece dois pontos de exclamação."],
     },
     you: {
         capture: {
@@ -189,19 +204,10 @@ export const LINES_PT: Lines = {
             ],
         },
         fork: {
-            default: [
-                "Você achou um garfo! Que aula!",
-                "Garfo lindo. Vou mostrar pra turma.",
-            ],
-            royal: [
-                "Garfo real! Estou emocionado.",
-                "Rei e dama de uma vez. Perfeito!",
-            ],
+            default: ["Você achou um garfo! Que aula!", "Garfo lindo. Vou mostrar pra turma."],
+            royal: ["Garfo real! Estou emocionado.", "Rei e dama de uma vez. Perfeito!"],
         },
-        pin: [
-            "Me cravou! Muito bem.",
-            "Que cravada chata. Elogio, viu?",
-        ],
+        pin: ["Me cravou! Muito bem.", "Que cravada chata. Elogio, viu?"],
         sacrifice: [
             "Um sacrifício! Coragem eu respeito.",
             "Ousado! Deixa eu conferir.",
@@ -211,10 +217,7 @@ export const LINES_PT: Lines = {
             "Ih, caiu na minha. Agora você conhece esse truque!",
             "Era armadilha! Todo mundo cai uma vez.",
         ],
-        unexpected: [
-            "Ué! Não esperava essa.",
-            "Interessante... qual foi a ideia?",
-        ],
+        unexpected: ["Ué! Não esperava essa.", "Interessante... qual foi a ideia?"],
         blunder: [
             "Ih! Respira. Tem peça solta aí.",
             "Essa escapou! Acontece. Procura a defesa.",
@@ -225,14 +228,8 @@ export const LINES_PT: Lines = {
             "Quase! Olha o que esse lance deixou de defender.",
             "Pequeno tropeço. Você recupera.",
         ],
-        great: [
-            "Que lance! Era exatamente esse.",
-            "Excelente. Orgulho do professor.",
-        ],
-        brilliant: [
-            "BRILHANTE! Eu preciso aplaudir.",
-            "Que coisa linda! Guarda essa partida.",
-        ],
+        great: ["Que lance! Era exatamente esse.", "Excelente. Orgulho do professor."],
+        brilliant: ["BRILHANTE! Eu preciso aplaudir.", "Que coisa linda! Guarda essa partida."],
         promotion: {
             default: [
                 "Promoveu! Trabalho lindo com esse peão.",
@@ -241,24 +238,15 @@ export const LINES_PT: Lines = {
         },
     },
     both: {
-        castle: [
-            "Roque! Rei guardado e torre em jogo.",
-            "Isso, rei no cantinho.",
-        ],
+        castle: ["Roque! Rei guardado e torre em jogo.", "Isso, rei no cantinho."],
         trade: {
             default: [
                 "Troca feita. Quem ficou com as peças melhores?",
                 "Simplificando. Bom momento pra reavaliar.",
             ],
-            queen: [
-                "Sem damas! Agora o rei pode passear.",
-                "Damas trocadas. Hora da técnica.",
-            ],
+            queen: ["Sem damas! Agora o rei pode passear.", "Damas trocadas. Hora da técnica."],
         },
-        enPassant: [
-            "En passant! Sempre fico feliz.",
-            "A regra mais charmosa do xadrez!",
-        ],
+        enPassant: ["En passant! Sempre fico feliz.", "A regra mais charmosa do xadrez!"],
     },
     end: {
         win: {
@@ -278,10 +266,7 @@ export const LINES_PT: Lines = {
             "Perdi. A norma de GM fica pro ano que vem. De novo.",
         ],
         draw: {
-            default: [
-                "Empate justo. Bem jogado!",
-                "Meio ponto pra cada. Boa luta.",
-            ],
+            default: ["Empate justo. Bem jogado!", "Meio ponto pra cada. Boa luta."],
             stalemate: [
                 "Afogamento! Essa todo mundo aprende na prática.",
                 "Sem lance e sem xeque: empate. Anota!",

@@ -7,7 +7,7 @@ export default {
     id: "samuel",
     name: "samuel",
     rating: "???",
-    category: "advanced",
+    category: "intermediate",
     pace: 200,
     look: {
         bg: "#33597f",
