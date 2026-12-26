@@ -90,7 +90,7 @@ svg { display: block; }
 .face { display: block; flex: none; }
 /* o bot: retrato grande, com as falas do lado de dentro (abaixo se ele está em cima, acima se está embaixo) */
 .player.bot { align-self: stretch; min-height: 0; }
-.player.bot > .face { width: min(100%, 30cqh); height: auto; aspect-ratio: 1; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35)); }
+.player.bot > .face { width: min(100%, 136px, 20cqh); height: auto; aspect-ratio: 1; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35)); }
 .player.bot > .bubbles { flex: 1; min-height: 0; overflow-y: auto; align-self: stretch; scrollbar-width: thin; }
 .player.bot.bottom > .bubbles { justify-content: safe flex-end; }
 .player.bot .bubbles .bubble:first-child::before, .player.bot .bubbles > [role="status"] > .bubble::before { content: ''; position: absolute; left: 22px; border: 7px solid transparent; }

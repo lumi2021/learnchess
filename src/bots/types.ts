@@ -101,15 +101,21 @@ export type Extra =
     | 'headband'
     | 'bucketHat'
     | 'scarf'
-    | 'bowtie';
+    | 'bowtie'
+    | 'muttonchops'
+    | 'sunglasses';
+
+export type FaceShape = 'oval' | 'round' | 'long' | 'square' | 'heart' | 'wide' | 'diamond';
 
 export interface Look {
     bg: string;
     skin: string;
     hair: string;
-    style: "short" | "long" | "curly" | "bald" | "bun" | "cap" | "cat";
+    style: "short" | "long" | "curly" | "bald" | "bun" | "cap" | "cat" | "afro" | "spiky" | "quiff";
     glasses?: boolean;
-    beard?: boolean;
+    face?: FaceShape; // formato do rosto
+    beard?: boolean | 'short' | 'goatee' | 'stubble'; // true: barba cheia
+    beardColor?: string; // se diferente do cabelo
     robot?: boolean;
     eyes?: string; // cor da íris
     outfit?: 'tee' | 'hoodie' | 'suit' | 'sweater' | 'turtleneck' | 'jacket' | 'kimono';

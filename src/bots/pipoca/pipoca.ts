@@ -9,7 +9,7 @@ export default {
     rating: 250,
     category: 'beginner',
     pace: 2.5,
-    look: { bg: '#e8a13a', skin: '#f1c7a0', hair: '#8a4b23', style: 'curly', outfit: 'hoodie', shirt: '#d9483b', extras: ['freckles', 'blush'] },
+    look: { bg: '#e8a13a', skin: '#f1c7a0', hair: '#8a4b23', style: 'curly', outfit: 'hoodie', shirt: '#d9483b', extras: ['freckles', 'blush'], face: 'round' },
     bio: {
         pt: 'Aprendeu a jogar semana passada. Adora dar xeque e quase nunca olha o tabuleiro inteiro.',
         en: 'Learned to play last week. Loves giving check and rarely looks at the whole board.',

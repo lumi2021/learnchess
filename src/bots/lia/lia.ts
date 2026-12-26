@@ -9,7 +9,7 @@ export default {
     rating: 950,
     category: 'intermediate',
     pace: 5,
-    look: { bg: '#3c8f8a', skin: '#f3d1b0', hair: '#c0582b', style: 'long', glasses: true, outfit: 'hoodie', shirt: '#46507a', eyes: '#3f7d5a', extras: ['headset', 'freckles'] },
+    look: { bg: '#3c8f8a', skin: '#f3d1b0', hair: '#c0582b', style: 'long', glasses: true, outfit: 'hoodie', shirt: '#46507a', eyes: '#3f7d5a', extras: ['headset', 'freckles'], face: 'heart' },
     bio: {
         pt: 'Estudou aberturas em vídeo e joga o começo direitinho. Depois do repertório, se perde um pouco.',
         en: 'Studied openings on video and starts well. Gets a bit lost once theory ends.',

@@ -10,7 +10,7 @@ export default {
     rating: 1200,
     category: 'intermediate',
     pace: 6,
-    look: { bg: '#5b6e3a', skin: '#8d5a3b', hair: '#e8e4dc', style: 'bald', beard: true, outfit: 'sweater', shirt: '#6e5138', extras: ['mustache'] },
+    look: { bg: '#5b6e3a', skin: '#8d5a3b', hair: '#e8e4dc', style: 'bald', beard: true, outfit: 'sweater', shirt: '#6e5138', extras: ['mustache'], face: 'long' },
     bio: {
         pt: 'Joga o final como ninguém da praça. Troca tudo que puder para chegar lá.',
         en: 'The best endgame player in the park. Trades everything to get there.',

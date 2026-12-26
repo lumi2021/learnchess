@@ -9,7 +9,7 @@ export default {
     rating: 1800,
     category: 'advanced',
     pace: 7,
-    look: { bg: '#33597f', skin: '#eec39a', hair: '#15151a', style: 'short', glasses: true, outfit: 'turtleneck', shirt: '#2e3138' },
+    look: { bg: '#33597f', skin: '#eec39a', hair: '#15151a', style: 'short', glasses: true, outfit: 'turtleneck', shirt: '#2e3138', face: 'oval' },
     bio: {
         pt: 'Sólido e posicional. Erra pouco, não se abala e espera você errar.',
         en: 'Solid and positional. Rarely errs, never rattles, and waits for your mistake.',

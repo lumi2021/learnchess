@@ -11,7 +11,7 @@ export default {
     rating: 2420,
     category: 'grandmaster',
     pace: 2,
-    look: { bg: '#a3302a', skin: '#e8b88f', hair: '#14100f', style: 'short', outfit: 'kimono', shirt: '#22262f', extras: ['headband'] },
+    look: { bg: '#a3302a', skin: '#dba878', hair: '#14100f', style: 'spiky', outfit: 'kimono', shirt: '#22262f', extras: ['headband'], face: 'diamond', beard: 'goatee' },
     bio: {
         pt: 'Comandante veloz: deixa as peças sempre ativas, inventa problemas táticos e fica ainda mais perigoso quando está pior.',
         en: 'A fast commander: keeps every piece active, invents tactical problems and gets even more dangerous when worse off.',

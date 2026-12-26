@@ -1,6 +1,7 @@
 /* Retrato desenhado dos bots, com expressões. Tudo é SVG numa grade de 100 x 100, montado a partir de bot.look. */
 import { useId } from 'react';
 import type { Look, Mood } from '../bots';
+import type { FaceShape } from '../bots/types';
 
 const INK = '#2a1f18';
 
@@ -21,6 +22,17 @@ const FACE: Record<Mood, Face> = {
   thinking: { brows: 'M34 42q6-2 12 1M54 38q6-5 12-1', lids: 0.18, look: [1.8, -1.6], mouth: 'M44 69q6-1 13-4' },
   smug: { brows: 'M34 42q6-1 12 1M54 40q6-6 12-3', lids: 0.48, look: [1.2, 0], mouth: 'M42 68q10 6 18-4' },
   angry: { brows: 'M34 37l13 7M66 37l-13 7', lids: 0.3, look: [0, 0], mouth: 'M41 71q9-6 18 0' },
+};
+
+/* contorno da cabeça de cada formato */
+const HEAD: Record<FaceShape, string> = {
+  oval: 'M27 47Q27 22 50 22T73 47q0 15-8 24q-7 8-15 8t-15-8q-8-9-8-24z',
+  round: 'M23 50Q23 22 50 22t27 28q0 27-27 28q-27-1-27-28z',
+  long: 'M31 44Q31 20 50 20t19 24l-1 27q-4 13-18 13t-18-13z',
+  square: 'M26 45Q26 22 50 22t24 23v22l-10 13q-7 3-14 3t-14-3L26 67z',
+  heart: 'M24 43Q25 21 50 21t26 22q-2 15-12 26q-8 11-14 11t-14-11q-10-11-12-26z',
+  wide: 'M27 44Q28 22 50 22t23 22q8 18-2 28q-8 8-21 8t-21-8q-10-10-2-28z',
+  diamond: 'M33 34Q38 22 50 22t17 12q12 15 6 25l-16 18q-7 5-14 0L27 59q-6-10 6-25z',
 };
 
 /* clareia (t > 0) ou escurece (t < 0) uma cor #rrggbb */
@@ -61,12 +73,20 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
   const f = FACE[mood], line = shade(l.skin, -0.38), hairDark = shade(l.hair, -0.3), hairLight = shade(l.hair, 0.22);
   const extra = (x: string) => !!l.extras?.includes(x as never);
   const covered = l.style === 'cap' || extra('bucketHat');
+  const beard = l.beardColor ?? l.hair;
   return (
     <>
       {/* cabelo atrás da cabeça */}
       {l.style === 'long' && <path d="M22 50Q20 16 50 16T78 50q3 24 6 36q-9 6-17 2H33q-8 4-17-2q3-12 6-36z" fill={hairDark} />}
       {l.style === 'bun' && <><circle cx="50" cy="15" r="12" fill={l.hair} /><path d="M41 13q9-8 18 0M42 19q8-5 16 0" fill="none" stroke={hairDark} strokeWidth="1.3" /></>}
       {l.style === 'curly' && [[27, 44], [73, 44], [25, 55], [75, 55]].map(([x, y]) => <circle key={x + '-' + y} cx={x} cy={y} r="8" fill={hairDark} />)}
+
+      {l.style === 'afro' && (
+        <>
+          <ellipse cx="50" cy="28" rx="26" ry="18" fill={l.hair} />
+          {[[26, 33], [26, 24], [31, 17], [40, 12], [50, 10.5], [60, 12], [69, 17], [74, 24], [74, 33]].map(([x, y]) => <circle key={x + '-' + y} cx={x} cy={y} r="5.500" fill={l.hair} />)}
+        </>
+      )}
 
       <Outfit look={l} />
 
@@ -78,14 +98,31 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
           <path d={x < 50 ? 'M28 50q-4 2-1 7' : 'M72 50q4 2 1 7'} fill="none" stroke={line} strokeWidth="1" />
         </g>
       ))}
-      <path d="M27 47Q27 22 50 22T73 47q0 15-8 24q-7 8-15 8t-15-8q-8-9-8-24z" fill={skin} />
+      <path d={HEAD[l.face ?? 'oval']} fill={skin} />
 
-      {l.beard && (
+      {l.beard === true && (
         <>
-          <path d="M28 54q1 17 8 23q6 8 14 8t14-8q7-6 8-23q-5 9-10 9q-6-5-12-1q-6-4-12 1q-5 0-10-9z" fill={l.hair} />
-          <path d="M36 74q3 5 7 7M50 77v6M64 74q-3 5-7 7" fill="none" stroke={hairDark} strokeWidth="1" strokeLinecap="round" />
+          <path d="M28 54q1 17 8 23q6 8 14 8t14-8q7-6 8-23q-5 9-10 9q-6-5-12-1q-6-4-12 1q-5 0-10-9z" fill={beard} />
+          <path d="M36 74q3 5 7 7M50 77v6M64 74q-3 5-7 7" fill="none" stroke={shade(beard, -0.25)} strokeWidth="1" strokeLinecap="round" />
         </>
       )}
+      {l.beard === 'short' && (
+        <path d="M29 55q3 16 10 21q5 5 11 5t11-5q7-5 10-21q-4 9-9 10q-5-6-12-3q-7-3-12 3q-5-1-9-10z" fill={beard} opacity=".85" />
+      )}
+      {l.beard === 'goatee' && (
+        <>
+          <path d="M31 60q3 13 11 17q8 5 16 0q8-4 11-17q-6 12-19 12t-19-12z" fill={beard} opacity=".3" />
+          <path d="M42 63q8-4 16 0q2 5 0 9q-2 8-8 8t-8-8q-2-4 0-9zm2 3q-2 7 6 7t6-7q-6-2-12 0z" fillRule="evenodd" fill={beard} opacity=".92" />
+        </>
+      )}
+      {l.beard === 'stubble' && <path d="M29 56q4 23 21 23t21-23q-6 10-12 7q-9-4-18 0q-6 3-12-7z" fill={beard} opacity=".32" />}
+      {extra('muttonchops') && [false, true].map((mirror) => (
+        /* costeletas largas, abertas para os lados, sem fechar no queixo */
+        <g key={String(mirror)} transform={mirror ? 'translate(100 0) scale(-1 1)' : undefined}>
+          <path d="M28 42h5q-2 12 1 19q3 7 10 8q-4 6-13 7l1-4q-7 2-13-1l5-3q-7-1-10-7l7 0q-4-5-2-11q3-6 9-8z" fill={l.hair} stroke={shade(l.hair, 0.34)} strokeWidth=".9" strokeLinejoin="round" />
+          <path d="M25 49q-2 9 7 16M20 58q3 9 13 12" fill="none" stroke={hairLight} strokeWidth=".8" opacity=".6" strokeLinecap="round" />
+        </g>
+      ))}
 
       {/* bochechas */}
       {(extra('blush') || mood === 'happy') && [36, 64].map((x) => <ellipse key={x} cx={x} cy="61" rx="5.500" ry="3.200" fill="#e8695a" opacity=".32" />)}
@@ -109,7 +146,7 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
         );
       })}
 
-      <path d={f.brows} fill="none" stroke={l.style === 'bald' || l.hair === '#cfcfcf' || l.hair === '#e8e4dc' ? shade(l.hair, -0.35) : hairDark} strokeWidth="2.800" strokeLinecap="round" />
+      <path d={f.brows} transform={extra('sunglasses') ? 'translate(0 -2.500)' : undefined} fill="none" stroke={l.style === 'bald' || l.hair === '#cfcfcf' || l.hair === '#e8e4dc' ? shade(l.hair, -0.35) : hairDark} strokeWidth="2.800" strokeLinecap="round" />
       <path d="M50 52q1 6-3 9q3 2.500 7 .5" fill="none" stroke={line} strokeWidth="1.500" strokeLinecap="round" strokeLinejoin="round" />
 
       {/* boca */}
@@ -134,6 +171,24 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
         <>
           {[[30, 36], [34, 25], [45, 19], [57, 19], [67, 26], [71, 37], [40, 29], [52, 26], [62, 32]].map(([x, y]) => <circle key={x + '-' + y} cx={x} cy={y} r="9" fill={l.hair} />)}
           <path d="M30 26q3-4 7-3M46 16q5-3 9 0M64 23q4 1 5 5M48 27q3-2 6 0" fill="none" stroke={hairLight} strokeWidth="1.800" strokeLinecap="round" />
+        </>
+      )}
+      {l.style === 'afro' && (
+        <>
+          <path d="M27 40Q25 19 50 19t23 21q-4-8-9-10q-14-4-28 0q-5 2-9 10z" fill={l.hair} />
+          {[[32, 20], [43, 15], [57, 15], [68, 21], [28, 29], [39, 24], [52, 22], [63, 24], [72, 30]].map(([x, y]) => <path key={x + '-' + y} d={`M${x - 3} ${y}q3-4 6 0`} fill="none" stroke={shade(l.hair, 0.24)} strokeWidth="1.200" strokeLinecap="round" />)}
+        </>
+      )}
+      {l.style === 'spiky' && !covered && (
+        <>
+          <path d="M27 45Q23 25 33 19l1 5l5-11l3 8l8-10l3 8l9-7l-1 8l9-2l-4 6q10 6 7 21q-3-10-9-13q-13 3-28 0q-7 3-9 13z" fill={l.hair} />
+          <path d="M37 22l5-5M50 19l6-5M62 22l5-2" stroke={hairLight} strokeWidth="1.500" strokeLinecap="round" />
+        </>
+      )}
+      {l.style === 'quiff' && (
+        <>
+          <path d="M27 48Q22 25 34 20q4-12 22-12q19 1 19 18q1 8-2 22q-1-12-7-17q-12 4-28 0q-8 4-11 17z" fill={l.hair} />
+          <path d="M37 24q5-13 23-12M44 27q8-12 25-7M33 30q1-5 4-7" fill="none" stroke={hairLight} strokeWidth="2.200" strokeLinecap="round" />
         </>
       )}
       {l.style === 'bald' && (
@@ -174,6 +229,13 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
           <rect x="52" y="43" width="17" height="14" rx="6" fill="#bfe3ff" fillOpacity=".14" />
           <path d="M48 48q2-2 4 0M31 48l-5-2M69 48l5-2" />
           <path d="M34 47l4-2M55 47l4-2" stroke="#fff" strokeWidth="1.200" opacity=".7" strokeLinecap="round" />
+        </g>
+      )}
+      {extra('sunglasses') && (
+        <g stroke="#0b0b0d" strokeWidth="1.800">
+          <path d="M31 44h16q2 0 1.500 3q-1 10-9 10t-9.500-10q-.5-3 1-3zM53 44h16q1.500 0 1 3q-1.500 10-9.500 10t-9-10q-.5-3 1.500-3z" fill="#16181d" />
+          <path d="M48 47q2-2.500 4 0M31 46l-5-1M69 46l5-1" fill="none" />
+          <path d="M34 48l5-2.500M56 48l5-2.500" fill="none" stroke="#fff" strokeWidth="1.400" opacity=".55" strokeLinecap="round" />
         </g>
       )}
       {extra('earrings') && [26, 74].map((x) => <g key={x}><circle cx={x} cy="61" r="2.300" fill="#ffd34d" /><circle cx={x - 0.7} cy="60.300" r=".7" fill="#fff" /></g>)}
