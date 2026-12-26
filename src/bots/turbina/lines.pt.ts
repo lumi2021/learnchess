@@ -1,5 +1,9 @@
 import type { Lines } from "../types";
 
+// const init_sequence = inARow([
+
+// ]);
+
 export const LINES_PT: Lines = {
     start: [
         "[    0.000301] Engine: All subsystems initialized successfully.",

@@ -5,23 +5,24 @@ const lyrics = [
     "🎵 stand still, eyes closed",
     "🎵 let the clock just tick by-y-y",
     "🎵 pin knights, loose pawns",
-    "🎵 if i lose at least i tried",
+    "🎵 if I lose at least i tried",
     "🎵 magnus, touch me (🥀)",
     "🎵 make me part of your design",
     "🎵 rooks beside us",
-    "🎵 i trade pieces for the very last time",
+    "🎵 I trade pieces for the very last time",
 
-    "🎵 i don't think, restless",
-    "🎵 larping loud while i lose my mind",
+    "🎵 I don't think, restless",
+    "🎵 larping loud while I lose my mind",
     "🎵 one check, no stress",
     "🎵 all my pieces left behind",
     "🎵 king in the corner",
     "🎵 one pawn left and they'll still be fine",
     "🎵 lean in, let go",
-    "🎵 i trade pieces for the very last time",
+    "🎵 I trade pieces for the very last time",
 ];
 
-const song = inOrder(lyrics);
+const song_inorder = inOrder(lyrics);
+const song_inrow = inARow(lyrics);
 
 export const LINES_EN: Lines = {
     start: [
@@ -51,33 +52,31 @@ export const LINES_EN: Lines = {
             "wait, it's over already?",
         ],
         default: [
-            inARow([
-                "hm...",
-                "hmm...",
-                "hmmm...",
-                "hmmmm...",
-                "hmmmmm...",
-                "hmmmmmm...",
-                "hmmmmmmm...",
-                "hmmmmmmmm...",
-                "hmmmmmmmmm...",
-                "hmmmmmmmmmm...",
-                "hmmmm... classic position from 1847.",
-                "Calculating 40 moves. I'm on move 2.",
-                "*rests chin on hand like they do in the movies*",
-                "This is theory. Which theory? The good one.",
-                "As I explain in my book (not written yet)...",
-                "The knight moves in... wait, that was rhetorical.",
-                "I'll pretend I'm looking at the queenside.",
-            ]),
+            "hm...",
+            "hmm...",
+            "hmmm...",
+            "hmmmm...",
+            "hmmmmm...",
+            "hmmmmmm...",
+            "hmmmmmmm...",
+            "hmmmmmmmm...",
+            "hmmmmmmmmm...",
+            "hmmmmmmmmmm...",
+            "hmmmm... classic position from 1847.",
+            "Calculating 40 moves. I'm on move 2.",
+            "*rests chin on hand like they do in the movies*",
+            "This is theory. Which theory? The good one.",
+            "As I explain in my book (not written yet)...",
+            "The knight moves in... wait, that was rhetorical.",
+            "I'll pretend I'm looking at the queenside.",
+            song_inrow,
         ],
     },
     idle: {
         waiting: [
-            inARow([
-                "Take your time. I pretend to think too.",
-                "Taking this long, you'd almost think you knew how to play.",
-            ]),
+            "Take your time. I pretend to think too.",
+            "Taking this long, you'd almost think you knew how to play.",
+            song_inorder,
         ],
         default: [
             "woke up yesterday, saw a pawn, now I'm an international master",
@@ -85,7 +84,7 @@ export const LINES_EN: Lines = {
             "quote Capablanca, no clue who that is, but it sounds expensive",
             "At my club they call me master. Want to be the second member?",
             "I've played a simultaneous exhibition. Against myself. Drew.",
-            song,
+            song_inrow,
         ],
     },
     me: {
@@ -95,6 +94,7 @@ export const LINES_EN: Lines = {
                 "{A} captured, exactly as I planned eleven moves ago.",
                 "That's the Reverse Samuel Gambit. You wouldn't know it.",
                 "took {a} by accident, gonna pretend it was on purpose",
+                song_inorder,
             ],
         },
         check: {
@@ -103,6 +103,7 @@ export const LINES_EN: Lines = {
                 "Check. Say it with respect.",
                 "Check! Almost mate. Give it thirty moves or so.",
                 "check... check... in my head the game's already over",
+                song_inorder,
             ],
         },
         promotion: {
@@ -133,7 +134,7 @@ export const LINES_EN: Lines = {
             "Zugzwang. (Learned that word today.)",
             "moved a pawn, called it a plan, the plan is to have no plan",
             "just another genius move",
-            song,
+            song_inorder,
         ],
     },
     you: {
@@ -182,7 +183,6 @@ export const LINES_EN: Lines = {
             default: [
                 "Calculated trade. Very, very calculated.",
                 "You give, I give, and somehow I come out looking clever.",
-                "You give, I give... that's what she said.",
             ],
         },
         enPassant: ["EN PASSANT!!! MY MOMENT!!! I've trained my whole life for this (one day)."],

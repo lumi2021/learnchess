@@ -1,20 +1,23 @@
 import { inARow } from "../cues";
 import type { Lines } from "../types";
 
-const meme = [
-    "I can also trade and take",
-    "And if takes, I take",
-    "If takes, takes, takes",
-    "Queen e2",
-    "Queen h4",
-    "G3",
-    "Knight g3, check",
-    "C6",
-    "Queen b7",
-    "Knight h1",
-    "King there",
-    "I don't know what's going on, I'm just gonna {move}. I don't wanna think too much.",
-];
+const meme = inARow(
+    [
+        "I can also trade and take",
+        "And if takes, I take",
+        "If takes, takes, takes",
+        "Queen e2",
+        "Queen h4",
+        "G3",
+        "Knight g3, check",
+        "C6",
+        "Queen b7",
+        "Knight h1",
+        "King there",
+        "I don't know what's going on, I'm just gonna {move}. I don't wanna think too much.",
+    ],
+    { lastOnMove: true },
+);
 
 export const LINES_EN: Lines = {
     start: [
@@ -35,7 +38,7 @@ export const LINES_EN: Lines = {
             "I need something. Anything.",
             "There has to be a trick here.",
             "We're still playing. We're still playing.",
-            inARow(meme, { lastOnMove: true }),
+            meme,
         ],
         winning: [
             "The siege is closed.",
@@ -44,7 +47,7 @@ export const LINES_EN: Lines = {
             "I'm not even trying that hard.",
             "This is getting out of hand for you.",
             "Where's the resistance?",
-            inARow(meme, { lastOnMove: true }),
+            meme,
         ],
         deep: [
             "Okay, if I take, you take, I take...",
@@ -52,7 +55,7 @@ export const LINES_EN: Lines = {
             "Wait, wait. Let me cook.",
             "I see the whole sequence.",
             "This is getting complicated.",
-            inARow(meme, { lastOnMove: true }),
+            meme,
         ],
         default: [
             "Every piece has a purpose.",
@@ -65,7 +68,7 @@ export const LINES_EN: Lines = {
             "Ok, ok, ok… what about the knight?",
             "Defend? Sure. But hit back.",
             "I’ll make you choose. Over and over.",
-            inARow(meme, { lastOnMove: true }),
+            meme,
         ],
     },
     idle: {

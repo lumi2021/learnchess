@@ -5,23 +5,24 @@ const lyrics = [
     "🎵 stand still, eyes closed",
     "🎵 let the clock just tick by-y-y",
     "🎵 pin knights, loose pawns",
-    "🎵 if i lose at least i tried",
+    "🎵 if I lose at least i tried",
     "🎵 magnus, touch me (🥀)",
     "🎵 make me part of your design",
     "🎵 rooks beside us",
-    "🎵 i trade pieces for the very last time",
+    "🎵 I trade pieces for the very last time",
 
-    "🎵 i don't think, restless",
-    "🎵 larping loud while i lose my mind",
+    "🎵 I don't think, restless",
+    "🎵 larping loud while I lose my mind",
     "🎵 one check, no stress",
     "🎵 all my pieces left behind",
     "🎵 king in the corner",
     "🎵 one pawn left and they'll still be fine",
     "🎵 lean in, let go",
-    "🎵 i trade pieces for the very last time",
+    "🎵 I trade pieces for the very last time",
 ];
 
-const song = inOrder(lyrics);
+const song_inorder = inOrder(lyrics);
+const song_inrow = inARow(lyrics);
 
 export const LINES_PT: Lines = {
     start: [
@@ -67,14 +68,14 @@ export const LINES_PT: Lines = {
             "Como eu expliquei no meu livro (ainda não escrito)...",
             "O cavalo anda em... calma, é uma pergunta retórica.",
             "Vou fingir que estou olhando a ala da dama.",
-            song,
+            song_inrow,
         ],
     },
     idle: {
         waiting: [
             "Pode pensar. Eu também finjo que penso.",
             "Demorando assim parece até que você sabe jogar.",
-            song,
+            song_inrow,
         ],
         default: [
             "acordei ontem, vi um peão. Hoje sou mestre internacional",
@@ -82,7 +83,7 @@ export const LINES_PT: Lines = {
             "cito o Capablanca. Não sei o que é, mas soa caro",
             "No meu clube me chamam de mestre. Quer ser o segundo membro?",
             "Já dei simultânea. Contra mim mesmo. Empatei.",
-            song,
+            song_inorder,
         ],
     },
     me: {
@@ -92,6 +93,7 @@ export const LINES_PT: Lines = {
                 "{A} capturado, exatamente como planejei há onze lances.",
                 "Isso se chama Gambito Reverso do Samuel. Você não conhece.",
                 "peguei {a} sem querer, vou dizer que foi querendo",
+                song_inorder,
             ],
         },
         check: {
@@ -100,6 +102,7 @@ export const LINES_PT: Lines = {
                 "Xeque. Pronuncie com respeito.",
                 "Xeque! Quase mate. Em uns trinta lances.",
                 "xeque... xeque... na minha cabeça já acabou",
+                song_inorder,
             ],
         },
         promotion: {
@@ -107,6 +110,7 @@ export const LINES_PT: Lines = {
             default: [
                 "{A}! Porque dama é coisa de amador.",
                 "Subpromoção. Palavra que eu treinei no espelho.",
+                song_inorder,
             ],
         },
         fork: {
@@ -115,12 +119,14 @@ export const LINES_PT: Lines = {
             default: [
                 "GARFO. Também conhecido como Tridente do Samuel.",
                 "um garfo, dois alvos, e eu nem vi que era garfo",
+                song_inorder,
             ],
         },
         pin: ["Cravada. Falo isso com sotaque russo pra ficar oficial."],
         sacrifice: [
             "Sacrifício brilhante!! (por favor, que seja brilhante)",
             "joguei a peça fora, chamei de arte. E a plateia sou eu",
+            song_inorder,
         ],
         trap: ["Não repara nesse lance. Sério. Não repara."],
         default: [
@@ -130,7 +136,7 @@ export const LINES_PT: Lines = {
             "Zugzwang. (Aprendi essa palavra hoje.)",
             "mexi um peão, chamei de plano, e o plano é não ter plano",
             "é só mais um lance genial.",
-            song,
+            song_inorder,
         ],
     },
     you: {

@@ -1,20 +1,23 @@
 import { inARow } from "../cues";
 import type { Lines } from "../types";
 
-const meme = [
-    "Eu também posso trocar e capturar",
-    "E se ele captura, eu capturo",
-    "Se captura, captura, captura",
-    "Dama e2",
-    "Dama h4",
-    "G3",
-    "Cavalo g3, xeque",
-    "C6",
-    "Dama b7",
-    "Cavalo h1",
-    "Rei ali",
-    "Não faço ideia do que está acontecendo, vou só {move}. Não quero pensar demais.",
-];
+const meme = inARow(
+    [
+        "Eu também posso trocar e capturar",
+        "E se ele captura, eu capturo",
+        "Se captura, captura, captura",
+        "Dama e2",
+        "Dama h4",
+        "G3",
+        "Cavalo g3, xeque",
+        "C6",
+        "Dama b7",
+        "Cavalo h1",
+        "Rei ali",
+        "Não faço ideia do que está acontecendo, vou só {move}. Não quero pensar demais.",
+    ],
+    { lastOnMove: true },
+);
 
 export const LINES_PT: Lines = {
     start: [
@@ -35,7 +38,6 @@ export const LINES_PT: Lines = {
             "Preciso de alguma coisa. Qualquer coisa.",
             "Tem que haver algum truque aqui.",
             "Ainda estamos jogando. Ainda estamos jogando.",
-            inARow(meme, { lastOnMove: true }),
         ],
         winning: [
             "Cerco fechado.",
@@ -44,7 +46,7 @@ export const LINES_PT: Lines = {
             "Nem estou me esforçando tanto.",
             "Isso está ficando complicado pra você.",
             "Cadê a resistência?",
-            inARow(meme, { lastOnMove: true }),
+            meme,
         ],
         deep: [
             "Tá, se eu capturo, você captura, eu capturo...",
@@ -52,7 +54,7 @@ export const LINES_PT: Lines = {
             "Calma, calma. Deixa eu cozinhar.",
             "Estou vendo a sequência inteira.",
             "Isso está ficando complicado.",
-            inARow(meme, { lastOnMove: true }),
+            meme,
         ],
         default: [
             "Cada peça tem seu propósito.",
@@ -65,7 +67,7 @@ export const LINES_PT: Lines = {
             "Ok, ok, ok… e se o cavalo?",
             "Defender? Claro. Mas revidando.",
             "Vou te fazer escolher. Uma vez atrás da outra.",
-            inARow(meme, { lastOnMove: true }),
+            meme,
         ],
     },
     idle: {
