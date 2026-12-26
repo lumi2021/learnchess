@@ -5,20 +5,20 @@ const lyrics = [
     "🎵 stand still, eyes closed",
     "🎵 let the clock just tick by-y-y",
     "🎵 pin knights, loose pawns",
-    "🎵 if I lose at least i tried",
+    "🎵 if I lose at least i tri-i-i-ed",
     "🎵 magnus, touch me (🥀)",
-    "🎵 make me part of your design",
-    "🎵 rooks beside us",
-    "🎵 I trade pieces for the very last time",
+    "🎵 make me part of your desi-i-i-gn",
+    "🎵 rooks be beside us",
+    "🎵 I trade pieces for the very last TIIIIME",
 
     "🎵 I don't think, restless",
-    "🎵 larping loud while I lose my mind",
+    "🎵 larping loud while I lose my mi-i-ind",
     "🎵 one check, no stress",
-    "🎵 all my pieces left behind",
+    "🎵 all my pieces left behi-i-i-nd",
     "🎵 king in the corner",
     "🎵 one pawn left and they'll still be fine",
     "🎵 lean in, let go",
-    "🎵 I trade pieces for the very last time",
+    "🎵 I trade pieces for the very last TIIIIME",
 ];
 
 const song_inorder = inOrder(lyrics);

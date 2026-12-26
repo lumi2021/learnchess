@@ -5,20 +5,20 @@ const lyrics = [
     "🎵 stand still, eyes closed",
     "🎵 let the clock just tick by-y-y",
     "🎵 pin knights, loose pawns",
-    "🎵 if I lose at least i tried",
+    "🎵 if I lose at least i tri-i-i-ed",
     "🎵 magnus, touch me (🥀)",
-    "🎵 make me part of your design",
-    "🎵 rooks beside us",
-    "🎵 I trade pieces for the very last time",
+    "🎵 make me part of your desi-i-i-gn",
+    "🎵 rooks be beside us",
+    "🎵 I trade pieces for the very last TIIIIME",
 
     "🎵 I don't think, restless",
-    "🎵 larping loud while I lose my mind",
+    "🎵 larping loud while I lose my mi-i-ind",
     "🎵 one check, no stress",
-    "🎵 all my pieces left behind",
+    "🎵 all my pieces left behi-i-i-nd",
     "🎵 king in the corner",
     "🎵 one pawn left and they'll still be fine",
     "🎵 lean in, let go",
-    "🎵 I trade pieces for the very last time",
+    "🎵 I trade pieces for the very last TIIIIME",
 ];
 
 const song_inorder = inOrder(lyrics);
@@ -68,6 +68,7 @@ export const LINES_PT: Lines = {
             "Como eu expliquei no meu livro (ainda não escrito)...",
             "O cavalo anda em... calma, é uma pergunta retórica.",
             "Vou fingir que estou olhando a ala da dama.",
+            "*pigarreia*",
             song_inrow,
         ],
     },
@@ -75,6 +76,7 @@ export const LINES_PT: Lines = {
         waiting: [
             "Pode pensar. Eu também finjo que penso.",
             "Demorando assim parece até que você sabe jogar.",
+            "*pigarreia*",
             song_inrow,
         ],
         default: [
@@ -83,6 +85,7 @@ export const LINES_PT: Lines = {
             "cito o Capablanca. Não sei o que é, mas soa caro",
             "No meu clube me chamam de mestre. Quer ser o segundo membro?",
             "Já dei simultânea. Contra mim mesmo. Empatei.",
+            "*pigarreia*",
             song_inorder,
         ],
     },
