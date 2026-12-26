@@ -1,5 +1,6 @@
 /* O professor da internet que deu defeito. Tem dois lados: enquanto você vai bem, é o professor simpático;
-   quando a partida vira contra você, a versão corrompida assume (ver personas). O jogo é o mesmo nos dois lados. */
+   quando a sua chance de vitória cai abaixo de 35%, a versão
+   corrompida assume, e só devolve o lugar acima de 65% (ver personas). O jogo é o mesmo nos dois lados. */
 import { byWinChance } from "../persona";
 import { base } from "../shared";
 import type { BotDef } from "../types";
@@ -60,5 +61,5 @@ export default {
     personas: {
         evil: { look: { bg: '#050505', stare: true }, lines: { pt: EVIL_PT, en: EVIL_EN } },
     },
-    persona: byWinChance({ below: 'evil' }),
+    persona: byWinChance({ below: 'evil', margin: 15 }),
 } satisfies BotDef;

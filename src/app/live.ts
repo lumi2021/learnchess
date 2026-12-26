@@ -29,6 +29,12 @@ export function whiteScore(k: number) {
   if (!e) return null;
   return sideAt(k) === 0 ? e.score : -e.score;
 }
+/* a conta das primeiras profundidades pula de um lado para o outro: só vale a partir daqui */
+const SETTLED_DEPTH = 8;
+export const settledScore = (k: number) => {
+  const e = S.an[k];
+  return e && (e.final || e.depth >= SETTLED_DEPTH) ? whiteScore(k) : null;
+};
 function terminalEntry(pos: ChessNS.Position): Analysis | null {
   const st = pos.status();
   if (!st.over) return null;

@@ -6,7 +6,7 @@ import { dress } from '../bots/persona';
 import type { Piece } from '../bots/types';
 import type { Lang, Text } from '../i18n';
 import { storage } from './config';
-import { liveEnabled, whiteScore } from './live';
+import { liveEnabled, settledScore } from './live';
 import { S } from './state';
 import { emit } from './store';
 import type { MoveClass, Ply } from './types';
@@ -62,18 +62,24 @@ export const dressed = () => dress(getBot(S.botId), S.persona);
 function winChance() {
   const n = S.plies.length;
   for (let k = n; k >= Math.max(0, n - 1); k--) {
-    const white = liveEnabled() ? whiteScore(k) : null;
+    const white = liveEnabled() ? settledScore(k) : null;
     if (white !== null) return Chess.Judge.winPct(S.human === 0 ? white : -white);
   }
   return expected && expected.plies >= n - 1 && expected.plies <= n ? 100 - Chess.Judge.winPct(expected.score) : null;
 }
 
+/* depois de trocar, a persona fica pelo menos este tempo (meios-lances) */
+const PERSONA_PLIES = 8;
+let switchedAt = 0;
 /* reavalia qual persona vale; true = trocou agora */
 export function updatePersona() {
   const bot = getBot(S.botId);
   if (S.mode !== 'ai' || !bot.persona) return false;
   const next = bot.persona(context(), S.persona);
   if (next === S.persona) return false;
+  const since = S.plies.length - switchedAt;
+  if (switchedAt && since >= 0 && since < PERSONA_PLIES) return false;   // acabou de trocar (desfazer o lance libera)
+  switchedAt = S.plies.length;
   stopChain(); finale = null;   // uma sequência do outro lado não continua neste
   S.persona = next;
   emit();
@@ -205,7 +211,7 @@ const hush = () => { if (S.chat) { retire(); S.chat = { text: null, mood: 'neutr
 let openingSaid = new Set<string>(), balanceSaid = -99, spokeAt = 0;
 let expected: { score: number; plies: number } | null = null;
 export function greet() {
-  stopTimers(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.errorAt = 0; S.persona = null; S.chat = null; setPrevious(null);
+  stopTimers(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.errorAt = 0; S.persona = null; switchedAt = 0; S.chat = null; setPrevious(null);
   if (S.mode === 'ai') bubble('start');
 }
 
