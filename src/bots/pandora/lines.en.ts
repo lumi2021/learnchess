@@ -7,6 +7,7 @@ export const LINES_EN: Lines = {
         "open however you like. every beginning purrs the same at the end.",
         "you call it a game. i call it a short verse.",
         "the box is closed. for now you are still free. prrr.",
+        "this play is already finished.",
     ],
     opening: {
         "d4 d5 c4": ["a queen’s gambit. does the queen know she was wagered?"],
@@ -24,6 +25,7 @@ export const LINES_EN: Lines = {
         losing: ["curious. not even gods know every corner.", "the dark before dawn is mine too."],
         default: [
             "the silence between two moves is where i live.",
+            "I can hear your mind screen",
             "*licks paw while empires fall*",
             "i see a thousand boards. in one of them you smile.",
             "time is a ball of yarn. i pull one thread.",
