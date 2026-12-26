@@ -139,24 +139,40 @@ function retire(next?: Text) {
   if (old && old.pt !== next?.pt) setPrevious(old);
 }
 
-function show(text: Record<Lang, string>, mood: Mood) {
-  retire(text);
-  S.chat = { text, mood, n: S.plies.length };
-  spokeAt = performance.now();
-  emit();
+/* quanto uma fala precisa ficar na tela para dar para ler, em ms */
+export const readTime = (text: string) => Math.min(4500, Math.max(1800, 600 + text.length * 50));
+
+/* a próxima fala, esperando a atual ser lida; só a mais recente fica na fila */
+let queued: ReturnType<typeof setTimeout> | undefined;
+const unqueue = () => { clearTimeout(queued); queued = undefined; };
+
+/* now = não espera (sequências têm o próprio ritmo; o fim de jogo não pode se perder) */
+function show(text: Record<Lang, string>, mood: Mood, now = false) {
+  unqueue();
+  const n = S.plies.length, game = S.gameId;
+  const display = () => {
+    queued = undefined;
+    retire(text);
+    S.chat = { text, mood, n };
+    spokeAt = performance.now();
+    emit();
+  };
+  const left = !now && S.chat?.text ? spokeAt + readTime(S.chat.text.pt) - performance.now() : 0;
+  if (left > 0) queued = setTimeout(() => { if (S.gameId === game && S.mode === 'ai') display(); }, left);
+  else display();
 }
 const both = (pt: string, en: string, v: Fill) => ({ pt: fill(pt, 'pt', v), en: fill(en, 'en', v) });
 
 /* mostra uma linha da lista (texto, "em ordem" ou "em sequência"); false = não deu para usar esta */
-function play(botId: string, pt: Line, en: Line, mood: Mood, v: Fill): boolean {
-  if (typeof pt === 'string') { show(both(pt, typeof en === 'string' ? en : pt, v), mood); return true; }
+function play(botId: string, pt: Line, en: Line, mood: Mood, v: Fill, now = false): boolean {
+  if (typeof pt === 'string') { show(both(pt, typeof en === 'string' ? en : pt, v), mood, now); return true; }
   const english = typeof en === 'string' || en.kind !== pt.kind ? pt.lines : en.lines;
   const key = botId + ':' + pt.lines[0];
   if (pt.kind === 'inOrder') {
     const i = (next[key] ?? 0) % pt.lines.length;
     next[key] = i + 1;
     storage.set('botNext', next);
-    show(both(pt.lines[i], english[i % english.length], v), mood);
+    show(both(pt.lines[i], english[i % english.length], v), mood, now);
     return true;
   }
   return playRow(key, pt, english, mood, v);
@@ -174,7 +190,7 @@ function playRow(key: string, row: InARow, english: string[], mood: Mood, v: Fil
   }
   stopChain();
   times.forEach((at, i) => {
-    const say = () => show(both(row.lines[i], english[i % english.length], v), mood);
+    const say = () => show(both(row.lines[i], english[i % english.length], v), mood, true);
     if (i) later(at, say, chain); else say();
   });
   if (row.lastOnMove) {
@@ -200,20 +216,21 @@ export function bubble(moment: string, { cases = [], ...v }: Said = {}): boolean
   };
   const own = bot.hooks?.say?.(moment, context());
   if (own === null) return false;
-  if (own) { stopChain(); show(own, moodOf(moment)); return true; }
+  const end = moment.startsWith('end');
+  if (own) { stopChain(); show(own, moodOf(moment), end); return true; }
   const { lines } = dressed();
   const pt = pick(lines.pt, moment, [...cases]), en = pick(lines.en, moment, [...cases]);
   if (!pt || !en) return false;
   const i = draw(bot.id + (S.persona ? '@' + S.persona : '') + ':' + pt.path, pt.list.length), line = pt.list[i], other = en.list[i % en.list.length];
   if (typeof line === 'string' || line.kind === 'inOrder') stopChain();
-  return play(bot.id, line, other, moodOf(pt.path), v);
+  return play(bot.id, line, other, moodOf(pt.path), v, end);
 }
-const hush = () => { if (S.chat) { retire(); S.chat = { text: null, mood: 'neutral', n: S.plies.length }; emit(); } };
+const hush = () => { unqueue(); if (S.chat) { retire(); S.chat = { text: null, mood: 'neutral', n: S.plies.length }; emit(); } };
 
 let openingSaid = new Set<string>(), balanceSaid = -99, spokeAt = 0;
 let expected: { score: number; plies: number } | null = null;
 export function greet() {
-  stopTimers(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.errorAt = 0; S.persona = null; switchedAt = 0; S.chat = null; setPrevious(null);
+  stopTimers(); unqueue(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.errorAt = 0; S.persona = null; switchedAt = 0; S.chat = null; setPrevious(null);
   if (S.mode === 'ai') bubble('start');
 }
 
@@ -251,7 +268,7 @@ export function reactToThinking() {
   if (startFinale()) return;
   const talk = () => {
     if (!S.thinking) return;
-    if (performance.now() - spokeAt < 3000) { later(1500, talk); return; }   // dá tempo de ler o que acabou de dizer
+    if (queued || performance.now() - spokeAt < 3000) { later(1500, talk); return; }   // dá tempo de ler o que acabou de dizer
     const ctx = context(), roll = Math.random();
     if (roll < .5 && sayOpening(ctx)) return;
     const cases: string[] = [];
@@ -268,7 +285,8 @@ export function reactToThinking() {
   };
   /* se acabou de reagir ao seu lance, deixa dar tempo de ler */
   const fresh = !!S.chat?.text && S.chat.n === S.plies.length;
-  later(fresh ? 3800 : 700, talk);
+  /* só comenta se o cálculo demorar: quem joga rápido fala uma vez só, junto com o lance */
+  later(fresh ? 3800 : 1800, talk);
 }
 
 /* a conta do motor do bot chegou: se piorou muito desde o último lance dele, você o surpreendeu (ou ele errou) */
@@ -313,7 +331,7 @@ export function reactToMove(ply: Ply) {
   }
   /* a última linha de uma sequência sai junto com o lance, no lugar de qualquer outro comentário */
   if (bot && finale) {
-    show(finale.text, finale.mood);
+    show(finale.text, finale.mood, true);
     finale = null;
     later(45000, () => bubble('idle.waiting'));
     return;
