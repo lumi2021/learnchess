@@ -1,20 +1,30 @@
 /* Paródia de um grande enxadrista: repertório tirado de partidas reais, pesos do estilo ajustados nelas. */
-import { base } from '../shared';
-import type { BotDef } from '../types';
-import { LINES_EN } from './lines.en';
-import { LINES_PT } from './lines.pt';
-import openings from './openings';
+import { base } from "../shared";
+import type { BotDef } from "../types";
+import { LINES_EN } from "./lines.en";
+import { LINES_PT } from "./lines.pt";
+import openings from "./openings";
 
 export default {
-    id: 'shogun',
-    name: 'Shogun Nakamura',
+    id: "shogun",
+    name: "Shogun Nakamura",
     rating: 2420,
-    category: 'grandmaster',
+    category: "grandmaster",
     pace: 2,
-    look: { bg: '#a3302a', skin: '#dba878', hair: '#14100f', style: 'spiky', outfit: 'kimono', shirt: '#22262f', extras: ['headband'], face: 'diamond', beard: 'goatee' },
+    look: {
+        bg: "#a3302a",
+        skin: "#dba878",
+        hair: "#14100f",
+        style: "spiky",
+        outfit: "kimono",
+        shirt: "#22262f",
+        extras: ["headband"],
+        face: "square",
+        beard: "goatee",
+    },
     bio: {
-        pt: 'Comandante veloz: deixa as peças sempre ativas, inventa problemas táticos e fica ainda mais perigoso quando está pior.',
-        en: 'A fast commander: keeps every piece active, invents tactical problems and gets even more dangerous when worse off.',
+        pt: "Comandante veloz: deixa as peças sempre ativas, inventa problemas táticos e fica ainda mais perigoso quando está pior.",
+        en: "A fast commander: keeps every piece active, invents tactical problems and gets even more dangerous when worse off.",
     },
     profile: {
         ...base,

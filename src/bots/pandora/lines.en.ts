@@ -42,6 +42,8 @@ export const LINES_EN: Lines = {
             "take your time. mountains did.",
             "*lies on the clock and time stops mattering*",
             "thinking is lovely to watch, even when it will not help.",
+            "don't struggle with it, the result was already defined.",
+            "tic. tac.",
         ],
         default: [
             "i am the cat both inside and outside the box.",
@@ -124,7 +126,7 @@ export const LINES_EN: Lines = {
         fork: {
             royal: ["you caught my king and queen together. what adorable audacity."],
             "3+": ["{n} of my things under your shadow. for an instant."],
-            default: ["a fork. you set the table for a god. how kind."],
+            default: ["you set the table. how kind."],
         },
         pin: ["you pinned my piece. one cannot pin the wind, but do try."],
         sacrifice: ["a sacrifice to me? it has been centuries. i missed this."],

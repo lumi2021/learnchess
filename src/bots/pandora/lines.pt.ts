@@ -45,6 +45,8 @@ export const LINES_PT: Lines = {
             "demore. as montanhas demoraram.",
             "*deita sobre o relógio e o tempo para de importar*",
             "pensar é bonito de assistir, mesmo quando não adianta.",
+            "não se esforce, o resultado já foi decidido.",
+            "tic. tac.",
         ],
         default: [
             "sou o gato dentro e fora da caixa.",
@@ -127,7 +129,7 @@ export const LINES_PT: Lines = {
         fork: {
             royal: ["você prendeu meu rei e minha rainha juntos. que audácia adorável."],
             "3+": ["{n} das minhas coisas sob a sua sombra. por um instante."],
-            default: ["um garfo. você põe a mesa para um deus. que gentil."],
+            default: ["você põe a mesa para. que gentil."],
         },
         pin: ["prendeu minha peça. não se prende o vento, mas tente."],
         sacrifice: ["um sacrifício para mim? faz séculos. que saudade."],

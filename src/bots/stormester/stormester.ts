@@ -1,20 +1,32 @@
 /* Paródia de um grande enxadrista: repertório tirado de partidas reais, pesos do estilo ajustados nelas. */
-import { base } from '../shared';
-import type { BotDef } from '../types';
-import { LINES_EN } from './lines.en';
-import { LINES_PT } from './lines.pt';
-import openings from './openings';
+import { base } from "../shared";
+import type { BotDef } from "../types";
+import { LINES_EN } from "./lines.en";
+import { LINES_PT } from "./lines.pt";
+import openings from "./openings";
 
 export default {
-    id: 'stormester',
-    name: 'Magnus Stormester',
+    id: "stormester",
+    name: "Magnus Stormester",
     rating: 2450,
-    category: 'grandmaster',
+    category: "grandmaster",
     pace: 5,
-    look: { bg: '#2c4a6e', skin: '#f1c7a0', hair: '#6b4a2b', style: 'quiff', outfit: 'sweater', shirt: '#394b63', accent: '#b9d8ea', eyes: '#3d6b8a', extras: ['scarf'], face: 'square', beard: 'short' },
+    look: {
+        bg: "#2c4a6e",
+        skin: "#f1c7a0",
+        hair: "#6b4a2b",
+        style: "quiff",
+        outfit: "sweater",
+        shirt: "#394b63",
+        accent: "#b9d8ea",
+        eyes: "#3d6b8a",
+        extras: ["scarf"],
+        face: "square",
+        beard: "short",
+    },
     bio: {
-        pt: 'Grande mestre das geadas: melhora a pior peça, previne as suas ideias e aperta devagar até sobrar um erro.',
-        en: 'The frost grandmaster: improves his worst piece, prevents your ideas and squeezes slowly until a mistake is left over.',
+        pt: "Grande mestre das geadas: melhora a pior peça, previne as suas ideias e aperta devagar até sobrar um erro.",
+        en: "The frost grandmaster: improves his worst piece, prevents your ideas and squeezes slowly until a mistake is left over.",
     },
     profile: {
         ...base,
