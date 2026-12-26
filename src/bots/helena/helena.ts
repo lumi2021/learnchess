@@ -9,7 +9,7 @@ export default {
     rating: 2200,
     category: 'master',
     pace: 6,
-    look: { bg: '#7a3b4f', skin: '#c68e6a', hair: '#1d1512', style: 'long' },
+    look: { bg: '#7a3b4f', skin: '#c68e6a', hair: '#1d1512', style: 'long', outfit: 'suit', shirt: '#2b2b33', accent: '#c9a227', extras: ['earrings'] },
     bio: {
         pt: 'Ex-campeã regional. Joga de forma limpa, comenta como quem dá uma simultânea e quase não perdoa.',
         en: 'Former regional champion. Plays cleanly, chats like she’s giving a simul, and rarely forgives.',

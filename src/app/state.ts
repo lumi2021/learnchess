@@ -16,6 +16,7 @@ export const S = {
   names: null as null | [string, string],   // nomes vindos de um PGN
   mode: 'ai' as 'ai' | 'pvp', human: 0, botId: 'lia', tc: TCS[0],
   chat: null as null | { text: Text | null; mood: Mood; n: number },
+  prevChat: null as Text | null,   // a fala anterior, que fica mais um pouco embaixo da atual
   clocks: [0, 0], lastTick: 0,
   over: null as null | { winner: number; kind: string; result: string },
   flipped: false,

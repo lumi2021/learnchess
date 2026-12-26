@@ -3,7 +3,7 @@ import { getBot, type Ctx, type Mood } from '../bots';
 import { holdTime, type InARow, type Line } from '../bots/cues';
 import { pick } from '../bots/pick';
 import type { Piece } from '../bots/types';
-import type { Lang } from '../i18n';
+import type { Lang, Text } from '../i18n';
 import { storage } from './config';
 import { S } from './state';
 import { emit } from './store';
@@ -88,7 +88,21 @@ export const holdLeft = () => (chain.length ? Math.max(0, holdUntil - performanc
 /* ordem das linhas "em ordem": lembrada entre partidas */
 const next = storage.get<Record<string, number>>('botNext', {});
 
+/* a fala que sai de cena continua visível por um tempo */
+const PREVIOUS_MS = 20000;
+let prevTimer: ReturnType<typeof setTimeout> | undefined;
+function setPrevious(text: Text | null) {
+  clearTimeout(prevTimer);
+  S.prevChat = text;
+  if (text) prevTimer = setTimeout(() => { S.prevChat = null; emit(); }, PREVIOUS_MS);
+}
+function retire(next?: Text) {
+  const old = S.chat?.text;
+  if (old && old.pt !== next?.pt) setPrevious(old);
+}
+
 function show(text: Record<Lang, string>, mood: Mood) {
+  retire(text);
   S.chat = { text, mood, n: S.plies.length };
   spokeAt = performance.now();
   emit();
@@ -155,12 +169,12 @@ export function bubble(moment: string, { cases = [], ...v }: Said = {}): boolean
   if (typeof line === 'string' || line.kind === 'inOrder') stopChain();
   return play(bot.id, line, other, moodOf(pt.path), v);
 }
-const hush = () => { if (S.chat) { S.chat = { text: null, mood: 'neutral', n: S.plies.length }; emit(); } };
+const hush = () => { if (S.chat) { retire(); S.chat = { text: null, mood: 'neutral', n: S.plies.length }; emit(); } };
 
 let openingSaid = new Set<string>(), balanceSaid = -99, spokeAt = 0;
 let expected: { score: number; plies: number } | null = null;
 export function greet() {
-  stopTimers(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.chat = null;
+  stopTimers(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.chat = null; setPrevious(null);
   if (S.mode === 'ai') bubble('start');
 }
 

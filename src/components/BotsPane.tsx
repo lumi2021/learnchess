@@ -73,7 +73,7 @@ export function BotsPane() {
             <div className="bot-grid">
               {(cat === 'custom' ? [getBot('custom')] : BOTS.filter((b) => b.category === cat)).map((b) => (
                 <button key={b.id} className="bot-card" aria-pressed={b.id === bot.id} onClick={() => select(b.id)}>
-                  <Avatar look={b.look} size={48} />
+                  <Avatar look={b.look} size={60} />
                   <b>{name(b)}</b>
                   <small>{b.rating || '—'}</small>
                 </button>
@@ -82,7 +82,7 @@ export function BotsPane() {
           </div>
         ))}
         <div className="bot-sheet">
-          <Avatar look={bot.look} mood="happy" size={64} />
+          <Avatar look={bot.look} mood="happy" size={104} />
           <div>
             <h3>{name(bot)} {!!bot.rating && <span>({bot.rating})</span>}</h3>
             <p>{bot.bio[getLang()]}</p>

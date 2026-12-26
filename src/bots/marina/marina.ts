@@ -9,7 +9,7 @@ export default {
     rating: 1500,
     category: 'advanced',
     pace: 5,
-    look: { bg: '#5a53a6', skin: '#d9a47c', hair: '#2b1d3a', style: 'short' },
+    look: { bg: '#5a53a6', skin: '#d9a47c', hair: '#2b1d3a', style: 'short', outfit: 'jacket', shirt: '#c56b3c', accent: '#f4efe4', extras: ['earrings'] },
     bio: {
         pt: 'Caça garfos e cravadas. Calcula bem, mas confia demais no próprio ataque.',
         en: 'Hunts forks and pins. Calculates well but trusts her attack too much.',

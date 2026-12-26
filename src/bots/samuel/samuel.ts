@@ -9,7 +9,7 @@ export default {
     rating: "????",
     category: 'advanced',
     pace: 200,
-    look: { bg: '#33597f', skin: '#eec39a', hair: '#15151a', style: 'short', glasses: true },
+    look: { bg: '#33597f', skin: '#eec39a', hair: '#15151a', style: 'short', glasses: true, outfit: 'suit', shirt: '#34405c', accent: '#c2352b', extras: ['bowtie'] },
     bio: {
         pt: 'Um larper completo. Surpreendentemente, aprendeu a jogar xadrez ontem.',
         en: 'A complete larper. Surprisingly, learned how to play chess yesterday.',

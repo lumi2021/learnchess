@@ -6,6 +6,7 @@ import { S } from '../app/state';
 import { clockStore, useGame } from '../app/store';
 import { t as tx } from '../i18n';
 import { Avatar } from './Avatar';
+import { botMood, Bubbles } from './BotSpeech';
 import { Icon } from './icons';
 import { Piece } from './pieces';
 
@@ -42,8 +43,8 @@ export function Player({ position }: { position: 'top' | 'bottom' }) {
   const adv = mat[c] - mat[o], turn = !S.over && S.pos.turn === c && isLive();
 
   return (
-    <div className={'player ' + position + (turn ? ' turn' : '')}>
-      {bot ? <Avatar look={bot.look} mood={S.chat?.mood ?? (S.thinking ? 'thinking' : 'neutral')} /> : <div className="avatar"><Icon name="user" /></div>}
+    <div className={'player ' + position + (turn ? ' turn' : '') + (bot ? ' bot' : '')}>
+      {bot ? <Avatar look={bot.look} mood={botMood()} /> : <div className="avatar"><Icon name="user" /></div>}
       <div className="pw">
         <div className="pname"><span className="dot" />{name}</div>
         <div className="psub">{sub}</div>
@@ -53,6 +54,7 @@ export function Player({ position }: { position: 'top' | 'bottom' }) {
         </div>
       </div>
       <Clock color={c} />
+      {bot && <Bubbles />}
     </div>
   );
 }

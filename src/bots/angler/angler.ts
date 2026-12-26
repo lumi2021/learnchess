@@ -11,7 +11,7 @@ export default {
     rating: 2400,
     category: 'personality',
     pace: 4,
-    look: { bg: '#2f5d62', skin: '#eec39a', hair: '#5a3b22', style: 'short' },
+    look: { bg: '#2f5d62', skin: '#eec39a', hair: '#5a3b22', style: 'short', outfit: 'jacket', shirt: '#6b6b45', accent: '#8fb0b5', eyes: '#3d6b8a', extras: ['bucketHat'] },
     bio: {
         pt: 'Pescador paciente: restringe suas peças, toma espaço, ocupa as casas fracas e só dá xeque quando o resto do cardume já chegou.',
         en: 'A patient angler: restricts your pieces, grabs space, settles on weak squares and only checks once the rest of the shoal has arrived.',
