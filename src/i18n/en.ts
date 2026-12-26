@@ -77,7 +77,7 @@ export const en: Messages = {
     pgnEvent: 'Casual game', pgnSite: 'learnchess',
   },
   plan: {
-    button: "Opponent's strategy", title: (white: boolean) => 'What ' + (white ? 'White' : 'Black') + ' seems to want',
+    title: (white: boolean) => 'What ' + (white ? 'White' : 'Black') + ' seems to want',
     moves: (list: string) => 'Likely moves: ' + list + '.', waiting: 'Reading the position…',
     mate: (n: number) => 'There is a mate in ' + n + ' in sight.',
     defend: 'They are worse: most likely they will defend and look for counterplay.',

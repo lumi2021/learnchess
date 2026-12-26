@@ -1,12 +1,8 @@
 /* "Estratégia do adversário": explica em frases o que o outro lado parece tramar na posição mostrada (engine/strategy.js). */
-import { positionAt, settledScore, sideAt } from '../app/live';
+import { liveEnabled, positionAt, settledScore, sideAt } from '../app/live';
 import { reviewSide } from '../app/report';
 import { S } from '../app/state';
-import { emit } from '../app/store';
 import { t } from '../i18n';
-import { Icon } from './icons';
-
-let open = false;   // fica aberto enquanto você navega entre lances e abas
 
 /* de quem é o plano: o computador; na revisão, o outro lado; sem lados definidos, quem acabou de jogar */
 function opponent() {
@@ -15,8 +11,10 @@ function opponent() {
   return mine >= 0 ? mine ^ 1 : sideAt(S.view) ^ 1;
 }
 
-function Plan() {
+/* sempre visível; só some quando não há análise nem vai haver (treinador desligado) */
+export function Strategy() {
   const m = t().plan, k = S.view, e = S.an[k];
+  if (!e && (S.tab === 'review' || !liveEnabled())) return null;
   if (e?.terminal) return <p className="note">{t().coachPane.over}</p>;
   if (!e || settledScore(k) === null || !e.pv.length) return <p className="note"><span className="spin" /> {m.waiting}</p>;
   const side = opponent();
@@ -38,20 +36,10 @@ function Plan() {
     }
   };
   return (
-    <div className="lines">
+    <div className="lines strategy">
       <div className="ln-head">{m.title(side === 0)}</div>
       <ul className="plan">{ideas.map((i, n) => <li key={n}>{text(i)}</li>)}</ul>
       {moves.length > 0 && <p className="note">{m.moves(moves.join(', '))}</p>}
     </div>
-  );
-}
-
-export function Strategy() {
-  if (!S.an[S.view] && S.tab !== 'coach') return null;
-  return (
-    <>
-      <button className="btn sm" aria-expanded={open} onClick={() => { open = !open; emit(); }}><Icon name="target" />{t().plan.button}</button>
-      {open && <Plan />}
-    </>
   );
 }

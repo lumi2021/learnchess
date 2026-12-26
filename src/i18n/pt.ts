@@ -79,8 +79,7 @@ export const pt = {
     shortcuts: 'Atalhos: setas do teclado navegam pelos lances, F gira o tabuleiro, H pede uma dica. Arraste as peças ou clique na peça e depois na casa de destino.',
     pgnEvent: 'Partida casual', pgnSite: 'learnchess',
   },
-  plan: {
-    button: 'Estratégia do adversário', title: (white: boolean) => 'O que as ' + (white ? 'Brancas' : 'Pretas') + ' parecem querer',
+  plan: { title: (white: boolean) => 'O que as ' + (white ? 'Brancas' : 'Pretas') + ' parecem querer',
     moves: (list: string) => 'Lances prováveis: ' + list + '.', waiting: 'Lendo a posição…',
     mate: (n: number) => 'Há mate em ' + n + ' à vista.',
     defend: 'Está em desvantagem: o mais provável é se defender e buscar contrajogo.',
