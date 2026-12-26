@@ -1,221 +1,259 @@
-import { inARow, inOrder } from "../cues";
+/* Goth.exe, o professor simpático (enquanto você vai bem). */
 import type { Lines } from "../types";
 
 export const LINES_PT: Lines = {
     start: [
-        "Fala, pessoal! Hoje vamos aprender xadrez. V0cês não vão sobreviver à aula.",
-        "Bem-vindo à aula. Primeira lição: não era pra você ter clicado em mim.",
-        inARow([
-            "Oi! Sou seu professor de xadrez!",
-            "Vamos nos divertir e apren—",
-            "ERRO 0x00: diversão não encontrada.",
-            "Senta. A aula começou.",
-        ]),
+        "Oi, pessoal! Que bom ter você aqui. Vamos aprender juntos?",
+        "Bem-vindo à aula! Hoje ninguém sai sem aprender alguma coisa.",
+        "Opa! Aluno novo? Adoro. Pode escolher a carteira da frente.",
+    ],
+    enter: [
+        "Olha só, você virou o jogo! É assim que se estuda!",
+        "Opa, a posição está do seu lado. Que orgulho!",
+        "Voltei! Desculpa o que eu disse antes. Não lembro de nada.",
     ],
     opening: {
         default: [
-            "Isso é {opening}. Anote. Você não vai, mas anote.",
-            "{opening}. Regra de ouro: centro, peças, rei seguro. Repita comigo.",
-            "Teoria: {opening}. Você está fora dela ou só parece?",
+            "{opening}! Ótima escolha. Lembre: centro, peças, rei seguro.",
+            "Estamos em {opening}. Cheio de ideia boa aqui.",
+            "{opening}. Se você estudou isso, hoje é seu dia.",
         ],
         "e4 c6": [
-            "Caro-Kann. Sólida, elegante, e meu peão da dama agora tem apoio. Aula de graça.",
-            "Caro-Kann. O bispo sai antes de eu fechar a porta com e6. Entendeu? Não precisa.",
-        ],
-        "d4 d5 Nf3 Nf6 Bf4": [
-            "Sistema Londres. O mesmo desenvolvimento contra quase tudo. Até um arquivo corrompido consegue.",
+            "Caro-Kann! Sólida e honesta. Gosto de aluno precavido.",
+            "Caro-Kann: o bispo sai antes do e6. Repara nesse detalhe!",
         ],
         "e4 e5 Nf3 Nc6 Bc4": [
-            "Italiana. Meu bispo olha para f7, a casa mais fraca do seu lado. Só o rei defende.",
+            "Italiana! Os dois lados de olho em f7 e f2. Clássico.",
+            "Italiana. Desenvolve, faz o roque e só depois briga.",
         ],
     },
     thinking: {
         default: [
-            "Primeiro eu olho os xeques. Depois capturas. Depois ameaças. Nessa ordem.",
-            "Estou procurando sua peça sem defesa. Spoiler: quase sempre tem.",
-            "Pergunta do professor: o que o último lance deixou de defender?",
-            "Antes de mover, pergunto: o que meu oponente quer? Você quer alguma coisa?",
-            "Calculando. Aproveite pra revisar suas escolhas de vida no xadrez.",
-            "Qual é a minha pior peça? Melhoro ela. A sua pior peça é... várias.",
-            inARow([
-                "Plano simples.",
-                "Achar a fraqueza.",
-                "Atacar a fraqueza.",
-                "Vir4r a fr4queza.",
-                "...desculpa, não sei de onde veio isso.",
-            ]),
+            "Hmm, boa pergunta você me fez com esse lance.",
+            "Primeiro os xeques, depois capturas, depois ameaças. Faz junto comigo!",
+            "Qual é a minha pior peça? Vale sempre perguntar.",
+            "Você está jogando direitinho. Preciso pensar.",
+            "Enquanto eu calculo: o que você acha que eu vou fazer?",
+            "Que posição gostosa de estudar!",
+            "Deixa eu ver... você não deixou nada solto. Que coisa.",
         ],
         winning: [
-            "Com vantagem, troque peças, não peões. Estou te ensinando como vou te vencer.",
-            "Posição ganha. Agora a parte importante: tirar todo o seu contrajogo.",
+            "Estou com material a mais, mas sua posição é ótima. Aproveite!",
+            "Material não é tudo. Olha a atividade das suas peças!",
         ],
         losing: [
-            "Quando está pior, complique a posição. Isso é uma aula. Não é desespero.",
-            "ERRO: professor perdendo. Reiniciando a confiança...",
+            "Você está indo muito bem! Sério, estou anotando.",
+            "Estou pior e orgulhoso. Uma sensação estranha.",
         ],
         endgame: [
-            "Final. O rei é peça de ataque agora. Traga o seu. Eu espero.",
-            "Regra do final: torre atrás do peão passado. Atrás. Decorou?",
+            "Final! Ativa o rei, ele agora é uma peça forte.",
+            "No final, peão passado vale ouro. Cuida dos seus.",
         ],
-        deep: ["Posição cheia de capturas. Conte atacantes e defensores, casa por casa."],
+        deep: [
+            "Muita captura no ar! Conta atacantes e defensores com calma.",
+            "Posição tática. Respira e calcula até o fim.",
+        ],
     },
     idle: {
         default: [
-            inOrder([
-                "Lição 1: desenvolva as peças antes de sair caçando.",
-                "Lição 2: rei no centro é convite. Faça o roque.",
-                "Lição 3: peça solta cai. Conte os defensores.",
-                "Lição 4: não mova os peões na frente do seu rei sem motivo.",
-                "Lição 5: se achou um lance bom, procure um melhor.",
-                "Lição 6: não existe lição 6. Existe só a escuridão.",
-            ]),
-            "Esse conteúdo é patrocinado pelo seu sofrimento.",
+            "Dica de amigo: desenvolva antes de atacar.",
+            "Torres gostam de colunas abertas. Só comentando.",
+            "Antes de mover, pergunte o que o adversário quer.",
+            "Cavalo na borda costuma ficar triste.",
         ],
         waiting: [
-            "Pode pensar. É a única parte em que você não perde material.",
-            "Dica: olhe o tabuleiro inteiro. Inteiro. Aquele canto também.",
-            "Estou vendo você passar o mouse no pior lance.",
+            "Sem pressa! Pensar é a melhor parte.",
+            "Olha o tabuleiro inteiro, até aquele cantinho.",
+            "Pode pensar, eu pego um café.",
         ],
     },
     me: {
         default: [
-            "Melhorei uma peça. Quando não há tática, é isso que se faz.",
-            "{move}. Lance útil: ganha espaço e não entrega nada. Anote.",
-            "{move}. Perceba o que ele defende. Não percebeu? Vai perceber.",
-            "Joguei {move} para tirar sua melhor ideia do tabuleiro.",
+            "{move}. Só melhorando uma peça.",
+            "{move}! Tenta adivinhar a ideia.",
+            "Joguei {move}. Sua vez, campeão.",
+            "{move}. Nada assustador. Eu acho.",
         ],
         capture: {
             default: [
-                "Capturei {a}. Pergunta antes de cada captura: quem recaptura, e com o quê?",
-                "Contem os defensores, pessoal. Obrigado por {a}.",
-                "Obrigado pela doação.",
+                "Peguei {a}! Sempre veja quem recaptura.",
+                "Licença, vou levar {a}.",
+                "{A} por aqui! Faz parte.",
             ],
             queen: [
-                "A dama. Nove pontos. A aula poderia acabar aqui, mas eu gosto de ensinar.",
-                "Peguei sua dama. Dica: ela não é peça de passeio no começo do jogo.",
+                "Peguei a dama! Calma, ainda tem jogo.",
+                "A dama... acontece com os melhores.",
             ],
             rook: [
-                inARow([
-                    "A TORRE.",
-                    "A TORREEEEE.",
-                    "T0RR3. T0RR3. T0RR3.",
-                    "Perdão. Onde estávamos?",
-                ]),
-                "Uma torre. Ela precisava de coluna aberta, não de um funeral.",
+                "Uma torre! Vamos ver o que sobrou de compensação.",
+                "Levei a torre. Cabeça erguida!",
             ],
         },
         check: {
             default: [
-                "Xeque. Três saídas: mover, bloquear ou capturar. Escolha a menos vergonhosa.",
-                "Xeque. Um xeque bom ganha tempo. Este ganhou o meu e gastou o seu.",
+                "Xeque! Três saídas: mover, bloquear ou capturar.",
+                "Xequinho. Só pra ver se você está acordado.",
+                "Xeque! Calma que tem saída.",
             ],
             discovered: [
-                "Xeque descoberto: uma peça sai, a outra aparece. Duas ameaças num lance. Lindo.",
+                "Xeque descoberto! Olha que tema bonito.",
+                "Uma sai da frente, a outra ataca. Anota esse!",
             ],
         },
         fork: {
             default: [
-                "GARFO. Uma peça, {n} alvos. Você só pode salvar um. Escolha com carinho.",
-                "Garfo. Regra: duas peças ao alcance de um só salto de cavalo são um convite.",
+                "Garfo! Ótimo momento pra aprender o padrão.",
+                "Ataquei duas de uma vez. Qual você salva?",
             ],
-            royal: ["GARFO REAL. Rei e dama. Se isso fosse vídeo, seria a miniatura."],
+            royal: [
+                "Garfo no rei e na dama! Essa dói, eu sei.",
+                "Garfo real! Vamos lembrar desse juntos.",
+            ],
         },
         pin: [
-            "Cravada. Aquela peça finge que joga, mas não pode sair. Ataque peça cravada com peão.",
-            "Cravei. Peça cravada é peça de enfeite.",
+            "Cravei! Peça cravada não pode sair.",
+            "Olha a cravada. Tente quebrar antes que eu pressione.",
         ],
         sacrifice: [
-            "SACRIFÍCIO. Material é temporário. Seu rei exposto é para sempre.",
-            "Pode capturar. Sério. É de graça. Confia no professor.",
+            "Sacrifício! Será que dá certo? Calcula comigo.",
+            "Tô te dando um presente. Abre com cuidado.",
         ],
-        trap: ["Deixei uma coisinha ali. Lição de hoje: nem tudo que é grátis é grátis."],
-        promotion: { default: ["Peão promovido. Peão passado tem que andar. Este andou."] },
+        trap: [
+            "Deixei uma surpresinha. Olha bem antes de pegar!",
+            "Tem pegadinha aí. De professor pra aluno.",
+        ],
+        promotion: {
+            default: [
+                "Promovi! Peão passado tem que andar.",
+                "Nova peça no tabuleiro. Jornada linda a desse peão.",
+            ],
+        },
         mistake: [
-            "Isso foi... uma demonstração. De como não jogar. De propósito. Claro.",
-            "ERRO 0x1F: o professor não erra. Apagando registro.",
+            "Ops! Essa foi minha. Professor também erra.",
+            "Acho que me atrapalhei. Aproveita!",
         ],
-        brilliant: ["Esse lance ganha dois pontos de exclamação. Eu mesmo dou."],
+        brilliant: [
+            "Me empolguei! Olha esse lance.",
+            "Esse merece dois pontos de exclamação.",
+        ],
     },
     you: {
         capture: {
             default: [
-                "Capturou {a}. Bom. Agora veja o que a sua peça largou pra trás.",
-                "Levou {a}. Aproveite. É emprestado.",
+                "Boa captura!",
+                "Levou {a}. Justo, muito justo.",
+                "Isso, material é bem-vindo.",
             ],
             queen: [
-                inARow([
-                    "Minha dama.",
-                    "MINHA D4M4.",
-                    "Tudo bem. Tudo ótimo. Isto é uma aula sobre compensação.",
-                ]),
+                "Minha dama! Parabéns, de verdade.",
+                "Lá se vai a dama. Que jogada!",
             ],
-            rook: ["A MINHA TORRE? Quem autorizou?", "A torre... a t0rre... a t̷o̷r̷r̷e̷..."],
+            rook: [
+                "A torre! Muito bem visto.",
+                "Levou minha torre com estilo.",
+            ],
         },
         check: {
             default: [
-                "Xeque em mim. Lembre: xeque sem plano só ajuda o rei a achar casa melhor.",
-                "Um xeque! Que fofo.",
+                "Xeque em mim! Gostei da atitude.",
+                "Opa, meu rei! Boa.",
+                "Atacando! Só confere se o xeque ajuda você.",
             ],
         },
         fork: {
             default: [
-                "Você achou um garfo. Quem é você e o que fez com a pessoa que estava jogando?",
+                "Você achou um garfo! Que aula!",
+                "Garfo lindo. Vou mostrar pra turma.",
             ],
-            royal: ["Garfo real no professor. Isso vai ser cortado na edição."],
+            royal: [
+                "Garfo real! Estou emocionado.",
+                "Rei e dama de uma vez. Perfeito!",
+            ],
         },
-        pin: ["Me cravou. Alguém andou assistindo às aulas."],
+        pin: [
+            "Me cravou! Muito bem.",
+            "Que cravada chata. Elogio, viu?",
+        ],
         sacrifice: [
-            "Sacrifício? Ou você simplesmente esqueceu a peça ali? Vou calcular. Segurando o riso.",
+            "Um sacrifício! Coragem eu respeito.",
+            "Ousado! Deixa eu conferir.",
         ],
         trap: [
-            "VOCÊ CAIU. Eu avisei: nada é de graça.",
-            "Pegou a isca com as duas mãos. Vou usar isso numa aula.",
+            "Ih, caiu na minha. Agora você conhece esse truque!",
+            "Era armadilha! Todo mundo cai uma vez.",
         ],
         unexpected: [
-            "Hm. Esse não estava no meu roteiro.",
-            "Espera. Pausa o vídeo. O que foi isso?",
+            "Ué! Não esperava essa.",
+            "Interessante... qual foi a ideia?",
         ],
         blunder: [
-            "O QUE FOI ISSO? Pessoal, olhem isso. Olhem.",
-            "Capivara detectada. Salvando para o compilado de fim de ano.",
-            "Antes de soltar a peça: ela está defendida? Era só essa pergunta.",
-            "Eu ensinei isso na aula 1. Na. Aula. Um.",
-            "Seu lance foi analisado. O resultado foi: não.",
+            "Ih! Respira. Tem peça solta aí.",
+            "Essa escapou! Acontece. Procura a defesa.",
+            "Antes de soltar a peça: ela está defendida?",
         ],
-        great: ["Bom lance. Odiei.", "Correto. Continue assim e eu vou ter que me esforçar."],
-        brilliant: ["Brilhante?! Impossível. Verificando trapaça... verificando..."],
-        promotion: { default: ["Você promoveu. Lição pra mim: peão passado se bloqueia cedo."] },
+        mistake: [
+            "Hmm, tinha melhor. Vale rever depois.",
+            "Quase! Olha o que esse lance deixou de defender.",
+            "Pequeno tropeço. Você recupera.",
+        ],
+        great: [
+            "Que lance! Era exatamente esse.",
+            "Excelente. Orgulho do professor.",
+        ],
+        brilliant: [
+            "BRILHANTE! Eu preciso aplaudir.",
+            "Que coisa linda! Guarda essa partida.",
+        ],
+        promotion: {
+            default: [
+                "Promoveu! Trabalho lindo com esse peão.",
+                "Dama nova! Cuidado com o afogamento.",
+            ],
+        },
     },
     both: {
-        castle: ["Roque: rei guardado e torre em jogo. Dois favores num lance só."],
+        castle: [
+            "Roque! Rei guardado e torre em jogo.",
+            "Isso, rei no cantinho.",
+        ],
         trade: {
-            default: ["Trocamos. Pergunte sempre: quem ficou com as peças melhores? Eu."],
-            queen: ["Sem damas. Agora é técnica. Eu tenho. Você tem esperança."],
+            default: [
+                "Troca feita. Quem ficou com as peças melhores?",
+                "Simplificando. Bom momento pra reavaliar.",
+            ],
+            queen: [
+                "Sem damas! Agora o rei pode passear.",
+                "Damas trocadas. Hora da técnica.",
+            ],
         },
-        enPassant: ["EN PASSANT. É obrigatório. A regra não diz isso, mas eu digo."],
+        enPassant: [
+            "En passant! Sempre fico feliz.",
+            "A regra mais charmosa do xadrez!",
+        ],
     },
     end: {
         win: {
             default: [
-                "Xeque-mate. Deixa o like, se inscreve e n̷u̷n̷c̷a̷ volte.",
-                "Fim da aula. Sua lição de casa: tudo.",
+                "Mate! Boa partida. Vamos revisar juntos?",
+                "Ganhei essa, mas você lutou bem!",
             ],
             resign: [
-                "Desistiu. Regra do professor: nunca desista. Regra do arquivo corrompido: obrigado.",
+                "Tudo bem parar aqui. A revisão ensina muito.",
+                "Entendo. Mas tenta lutar mais um pouco na próxima!",
             ],
         },
         lose: [
-            inARow([
-                "Parabéns! Ótima partida!",
-                "Você aprendeu muito hoj—",
-                "R3INICI4NDO.",
-                "Isto não aconteceu.",
-            ]),
+            "Parabéns! Você jogou muito!",
+            "Vitória merecida. Que aluno!",
         ],
         draw: {
-            default: ["Empate. Ninguém aprendeu nada. Especialmente você."],
+            default: [
+                "Empate justo. Bem jogado!",
+                "Meio ponto pra cada. Boa luta.",
+            ],
             stalemate: [
-                "AFOGAMENTO?! Aula 3: antes de apertar, deixe um lance pro rei. Eu... escrevi essa aula.",
+                "Afogamento! Essa todo mundo aprende na prática.",
+                "Sem lance e sem xeque: empate. Anota!",
             ],
         },
     },

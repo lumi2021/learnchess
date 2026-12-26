@@ -68,6 +68,11 @@ Cada adversário tem uma pasta em `src/bots/`: `<id>/<id>.ts` (perfil, aparênci
 - `inARow(linhas, { lastOnMove: true })`: a última sai quando o bot joga, e ele espera as outras terminarem.
 O perfil muda como o motor **enxerga** o jogo (`src/engine/bot.js`):
 
+### Personas
+Um bot pode ter outros "lados" (`personas`) com cara e falas próprias, escolhidos por uma regra (`persona`); ver
+`src/bots/persona.ts`. O Goth.exe é simpático enquanto você vai bem e vira a versão corrompida quando sua chance de
+vitória cai abaixo de 50% (com 3 pontos de folga, para não ficar alternando).
+
 ### Estilo (personalidades e Pandora)
 Com `profile.style`, o motor joga com força total para achar o melhor lance e o estilo (`src/engine/style.js`) escolhe entre
 os lances até `margin` centipeões piores. Para os bots inspirados em jogadores, repertório e pesos saem de partidas reais:

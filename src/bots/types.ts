@@ -35,6 +35,7 @@ export interface MoveLines {
 
 export interface Lines {
     start?: Line[];
+    enter?: Line[]; // acabou de trocar para esta persona (ver BotDef.personas)
     /* a chave é a sequência de lances ('e4 c5'); vale a mais longa que bater */
     opening?: Line[] | { [moves: string]: Line[] };
     /* desperate: muito atrás; endgame: poucas peças; deep: posição cheia de capturas */
@@ -58,6 +59,7 @@ export interface Lines {
         brilliant?: Line[];
         great?: Line[];
         blunder?: Line[];
+        mistake?: Line[]; // erro menos grave (ou chance perdida)
     };
     both?: {
         castle?: Say<"long" | "short">;
@@ -80,6 +82,7 @@ export interface Ctx {
     opening: string | null;
     inCheck: boolean;
     clock: number; // ms no relógio do bot (0 = sem relógio)
+    winChance: number | null; // sua chance de vitória, de 0 a 100, segundo o motor (null = ainda sem conta)
 }
 
 export interface Hooks {
@@ -113,7 +116,8 @@ export interface Look {
     hair: string;
     style: "short" | "long" | "curly" | "bald" | "bun" | "cap" | "cat" | "afro" | "spiky" | "quiff" | "coach";
     glasses?: boolean;
-    blunderGlow?: boolean; // os olhos acendem quando você comete um erro grave
+    errorGlow?: boolean; // os olhos acendem quando você erra (imprecisões não contam)
+    stare?: boolean; // cara parada e sombria: o retrato deixa de mudar com o humor
     face?: FaceShape; // formato do rosto
     beard?: boolean | 'short' | 'goatee' | 'stubble'; // true: barba cheia
     beardColor?: string; // se diferente do cabelo
@@ -123,6 +127,12 @@ export interface Look {
     shirt?: string; // cor da roupa
     accent?: string; // cor do detalhe (gravata, cachecol, boné, coleira)
     extras?: Extra[];
+}
+
+/* outro "lado" do bot: muda a cara e/ou as falas. O que não for informado continua o do bot */
+export interface Persona {
+    look?: Partial<Look>;
+    lines?: Record<Lang, Lines>; // substitui a árvore inteira
 }
 
 export interface BotDef {
@@ -136,4 +146,7 @@ export interface BotDef {
     profile: ChessNS.BotProfile;
     lines: Record<Lang, Lines>;
     hooks?: Hooks;
+    personas?: Record<string, Persona>;
+    /* qual persona vale agora (null = o bot normal). Chamada a cada nova conta do motor */
+    persona?(ctx: Ctx, current: string | null): string | null;
 }

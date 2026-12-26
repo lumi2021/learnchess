@@ -71,6 +71,10 @@ export function Avatar({ look: l, mood = 'neutral', size = 46, glow }: { look: L
           : cat ? <Cat look={l} mood={mood} skin={`url(#${id}sk)`} />
           : l.robot ? <Robot look={l} mood={mood} />
             : <Person look={l} mood={mood} skin={`url(#${id}sk)`} clip={id} />}
+        {/* o professor desenha o próprio brilho (sobre os óculos) */}
+        {glow && l.style !== 'coach' && (cat ? [35, 65] : l.robot ? [41, 59] : [40, 60]).map((x) => (
+          <circle key={x} cx={x} cy={cat ? 52 : l.robot ? 49 : 50} r="11" fill={`url(#${id}glow)`} />
+        ))}
       </g>
     </svg>
   );

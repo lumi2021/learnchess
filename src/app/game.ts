@@ -4,7 +4,7 @@ import { animate, board, clearPieces, clearSelection, flip, resetBoard, setContr
 import * as coach from './coach';
 import { cfg, setCfg, TCS } from './config';
 import { getBot } from '../bots';
-import { bubble, context, greet, holdLeft, reactToMove, reactToScore, reactToThinking, reactToVerdict } from './chat';
+import { bubble, context, greet, holdLeft, reactToMove, reactToScore, reactToThinking, reactToVerdict, refreshPersona } from './chat';
 import { createWorker, type EngineWorker } from './engine-client';
 import { thinkTime } from './pace';
 import { focus, judge, liveEnabled, stopLive } from './live';
@@ -95,7 +95,7 @@ async function afterMove(n: number, byHuman: boolean, ply: Ply) {
   const gating = aiTurn && byHuman && cfg.coach && !!pj;
   const stale = () => gid !== S.gameId || S.plies[n - 1] !== ply;
   const vp: Promise<coach.Decision> = pj
-    ? pj.then((cls) => { if (stale()) return 'stale'; if (byHuman && cls) reactToVerdict(n, cls); return coach.onVerdict(n, cls, gating); })
+    ? pj.then((cls) => { if (stale()) return 'stale'; if (byHuman && cls) reactToVerdict(n, cls); else if (!S.over) refreshPersona(); return coach.onVerdict(n, cls, gating); })
     : Promise.resolve('continue');
   if (gating) {
     S.awaiting = true; refresh();
@@ -262,6 +262,7 @@ export function undo() {
   popPlies(count);
   S.card = null; if (S.chat) S.chat = { ...S.chat, mood: 'neutral' };
   resetBoard(); refresh();
+  refreshPersona();
   if (liveEnabled()) focus(S.view);
   if (S.mode === 'ai' && S.pos.turn !== S.human) requestEngine();
 }
@@ -273,6 +274,7 @@ function takeback() {
   if (S.tc.base && S.plies.length > 1) S.clocks[ply.color] -= S.tc.inc * 1000;
   popPlies(1);
   resetBoard(); refreshBoard();
+  refreshPersona();
   coach.afterTakeback();
   refresh();
   if (liveEnabled()) focus(S.view);

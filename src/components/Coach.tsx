@@ -19,9 +19,11 @@ const MOUTH: Record<Mood, string> = {
 
 export function Coach({ look: l, mood, glow, id }: { look: Look; mood: Mood; glow?: boolean; id: string }) {
   const shirt = l.shirt ?? '#7d1118';
+  const stare = !!l.stare;
   return (
     <>
       <rect width="100" height="100" fill={l.bg} />
+      <g style={stare ? { filter: 'grayscale(.85) contrast(1.25) brightness(.85)' } : undefined}>
       {/* moletom */}
       <path d="M0 100q2-13 17-20l18-12q6 11 15 18q9-7 15-18l18 12q15 7 17 20z" fill={shirt} />
       <path d="M35 68q3 14 15 24q12-10 15-24" fill="none" stroke="#000" strokeWidth="2.500" opacity=".35" />
@@ -46,7 +48,7 @@ export function Coach({ look: l, mood, glow, id }: { look: Look; mood: Mood; glo
       {[40, 60].map((x) => (
         <g key={x}>
           <ellipse cx={x} cy="37" rx="7.800" ry="6.400" fill="#6d3a44" opacity=".36" />
-          <ellipse cx={x} cy="36.500" rx="5" ry={mood === 'smug' || mood === 'angry' ? 2.900 : 3.900} fill={glow ? '#3a0306' : '#f2ebe4'} />
+          <ellipse cx={x} cy="36.500" rx="5" ry={stare ? 2.400 : mood === 'smug' || mood === 'angry' ? 2.900 : 3.900} fill={glow ? '#3a0306' : '#f2ebe4'} />
           <circle cx={x} cy="36.800" r="2.300" fill={glow ? '#ff2a1f' : '#66767a'} />
           <circle cx={x} cy="36.800" r="1.050" fill={glow ? '#fff1c2' : INK} />
           <circle cx={x + 0.9} cy="35.800" r=".6" fill="#fff" />
@@ -54,14 +56,14 @@ export function Coach({ look: l, mood, glow, id }: { look: Look; mood: Mood; glo
           <path d={`M${x - 4} 42.500q4 1.600 8 0`} fill="none" stroke="#8d5347" strokeWidth=".7" opacity=".7" />
         </g>
       ))}
-      <path d={BROWS[mood]} fill="none" stroke={l.hair} strokeWidth="2.300" strokeLinecap="round" />
+      <path d={stare ? 'M31.500 30.500l14 2M68.500 30.500l-14 2' : BROWS[mood]} fill="none" stroke={l.hair} strokeWidth="2.300" strokeLinecap="round" />
 
       {/* nariz */}
       <path d="M48.500 36l-1.500 10q-2 3.500 1 4q2 1 4 0q3-.5 1-4l-1.500-10" fill="none" stroke="#9c6252" strokeWidth=".9" strokeLinejoin="round" />
 
       {/* bigode, cavanhaque e boca */}
       <path d="M40 54.500q3-4.500 10-3q7-1.500 10 3q1.500 5.500-1 8q0-7.500-9-7.500t-9 7.500q-2.500-2.500-1-8z" fill={l.hair} />
-      <path d={MOUTH[mood]} fill={mood === 'surprised' || mood === 'happy' ? '#5a1d1c' : 'none'} stroke="#8a3f3c" strokeWidth="1.500" strokeLinecap="round" />
+      <path d={stare ? 'M43.500 58h13' : MOUTH[mood]} fill={!stare && (mood === 'surprised' || mood === 'happy') ? '#5a1d1c' : 'none'} stroke="#8a3f3c" strokeWidth="1.500" strokeLinecap="round" />
       <path d="M41 61q3 2 6.500.5q2.500-3 5 0q3.500 1.500 6.500-.5q1 9-4.500 11.500q-4.500 2.500-9 0q-5.500-2.500-4.500-11.500z" fill={l.hair} />
 
       {/* óculos de armação fina */}
@@ -70,6 +72,21 @@ export function Coach({ look: l, mood, glow, id }: { look: Look; mood: Mood; glo
         <rect x="52" y="30.500" width="16.500" height="12.500" rx="4" />
         <path d="M48 34q2-1.800 4 0M31.500 34l-4 1M68.500 34l4 1" fill="none" />
       </g>
+
+      </g>
+
+      {/* sombra de cima para baixo: a testa e as órbitas quase somem, como num retrato iluminado por baixo */}
+      {stare && (
+        <>
+          <linearGradient id={id + 'shade'} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#000" stopOpacity=".85" />
+            <stop offset="0.35" stopColor="#000" stopOpacity=".6" />
+            <stop offset="0.7" stopColor="#000" stopOpacity="0" />
+          </linearGradient>
+          <rect width="100" height="100" fill={`url(#${id}shade)`} />
+          {!glow && [40, 60].map((x) => <circle key={x} cx={x} cy="36.800" r=".9" fill="#fff" />)}
+        </>
+      )}
 
       {/* o brilho passa por cima das lentes */}
       {glow && [40, 60].map((x) => <circle key={x} cx={x} cy="36.800" r="11" fill={`url(#${id}glow)`} />)}

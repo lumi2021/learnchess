@@ -31,3 +31,11 @@ export default {
         profile: (p, ctx) => (ctx.material < -300 ? { ...p, aggression: 1 } : p),
     },
 } satisfies BotDef;
+
+/* Opcional: personas (ver persona.ts). Outra cara e/ou outras falas, trocadas durante a partida:
+
+   personas: { bravo: { look: { stare: true }, lines: { pt: BRAVO_PT, en: BRAVO_EN } } },
+   persona: byWinChance({ below: 'bravo' }),
+
+   "persona" recebe o Ctx (winChance, material, xeques...), então a regra pode ser qualquer outra.
+   Guarde as falas em arquivos que o index.ts ignore (lines.*.ts ou evil.*.ts). */

@@ -1,216 +1,259 @@
-import { inARow, inOrder } from "../cues";
+/* Goth.exe, o professor simpático (enquanto você vai bem). */
 import type { Lines } from "../types";
 
 export const LINES_EN: Lines = {
     start: [
-        "Hey everyone! Today we learn chess. N0ne of you will survive the lesson.",
-        "Welcome to class. Lesson one: you shouldn't have clicked on me.",
-        inARow([
-            "Hi! I'm your chess coach!",
-            "Let's have fun and lear—",
-            "ERROR 0x00: fun not found.",
-            "Sit down. Class has started.",
-        ]),
+        "Hi, everyone! So glad you're here. Shall we learn together?",
+        "Welcome to class! Nobody leaves today without learning something.",
+        "Oh! A new student? Love it. Grab a front-row seat.",
+    ],
+    enter: [
+        "Look at that, you turned it around! That's how you study!",
+        "Hey, the position is on your side. So proud!",
+        "I'm back! Sorry about what I said. I don't remember any of it.",
     ],
     opening: {
         default: [
-            "This is the {opening}. Write it down. You won't, but write it down.",
-            "The {opening}. Golden rule: center, pieces, safe king. Say it with me.",
-            "Theory: the {opening}. Are you out of it, or does it just look that way?",
+            "{opening}! Great choice. Remember: center, pieces, safe king.",
+            "We're in the {opening}. So many good ideas here.",
+            "{opening}. If you studied this, today is your day.",
         ],
         "e4 c6": [
-            "Caro-Kann. Solid, elegant, and my queen's pawn now has support. Free lesson.",
-            "Caro-Kann. The bishop gets out before I shut the door with e6. Got it? Doesn't matter.",
-        ],
-        "d4 d5 Nf3 Nf6 Bf4": [
-            "London System. The same setup against almost anything. Even a corrupted file can do it.",
+            "The Caro-Kann! Solid and honest. I like a careful student.",
+            "Caro-Kann: the bishop gets out before e6. Notice that detail!",
         ],
         "e4 e5 Nf3 Nc6 Bc4": [
-            "Italian. My bishop stares at f7, your weakest square. Only the king guards it.",
+            "The Italian! Both sides eyeing f7 and f2. A classic.",
+            "The Italian. Develop, castle, then fight.",
         ],
     },
     thinking: {
         default: [
-            "First I look at checks. Then captures. Then threats. In that order.",
-            "I'm looking for your undefended piece. Spoiler: there's almost always one.",
-            "Teacher's question: what did that last move stop defending?",
-            "Before moving I ask: what does my opponent want? Do you want anything?",
-            "Calculating. Use the time to review your chess life choices.",
-            "Which is my worst piece? I improve it. Your worst piece is... several.",
-            inARow([
-                "Simple plan.",
-                "Find the weakness.",
-                "Attack the weakness.",
-                "B3come the w3akness.",
-                "...sorry, no idea where that came from.",
-            ]),
+            "Hmm, that move asks me a good question.",
+            "Checks first, then captures, then threats. Do it with me!",
+            "Which is my worst piece? Always worth asking.",
+            "You're playing nicely. I need to think.",
+            "While I calculate: what do you think I'll do?",
+            "What a lovely position to study!",
+            "Let me see... you left nothing hanging. How about that.",
         ],
         winning: [
-            "When ahead, trade pieces, not pawns. I'm teaching you how I'm going to beat you.",
-            "Winning position. Now the important part: removing all your counterplay.",
+            "I'm up material, but your position is great. Use it!",
+            "Material isn't everything. Look how active your pieces are!",
         ],
         losing: [
-            "When you're worse, complicate. This is a lesson. It is not desperation.",
-            "ERROR: coach is losing. Rebooting confidence...",
+            "You're doing really well! Seriously, I'm taking notes.",
+            "I'm worse and proud. A strange feeling.",
         ],
         endgame: [
-            "Endgame. The king is an attacking piece now. Bring yours. I'll wait.",
-            "Endgame rule: rooks belong behind passed pawns. Behind. Got it?",
+            "Endgame! Activate your king, it's a strong piece now.",
+            "In endgames passed pawns are gold. Look after yours.",
         ],
-        deep: ["Lots of captures here. Count attackers and defenders, square by square."],
+        deep: [
+            "Lots of captures around! Count attackers and defenders calmly.",
+            "Tactical position. Breathe and calculate to the end.",
+        ],
     },
     idle: {
         default: [
-            inOrder([
-                "Lesson 1: develop your pieces before you go hunting.",
-                "Lesson 2: a king in the center is an invitation. Castle.",
-                "Lesson 3: loose pieces drop. Count the defenders.",
-                "Lesson 4: don't push the pawns in front of your king without a reason.",
-                "Lesson 5: found a good move? Look for a better one.",
-                "Lesson 6: there is no lesson 6. There is only the dark.",
-            ]),
-            "This content is sponsored by your suffering.",
+            "Friendly tip: develop before you attack.",
+            "Rooks love open files. Just saying.",
+            "Before moving, ask what your opponent wants.",
+            "A knight on the rim is usually unhappy.",
         ],
         waiting: [
-            "Take your time. It's the only part where you don't lose material.",
-            "Tip: look at the whole board. All of it. That corner too.",
-            "I can see you hovering over the worst move.",
+            "No rush! Thinking is the best part.",
+            "Look at the whole board, even that little corner.",
+            "Take your time, I'll grab a coffee.",
         ],
     },
     me: {
         default: [
-            "I improved a piece. With no tactics around, that's what you do.",
-            "{move}. A useful move: gains ground, gives nothing away. Note that.",
-            "{move}. Notice what it defends. Didn't? You will.",
-            "I played {move} to take your best idea off the board.",
+            "{move}. Just improving a piece.",
+            "{move}! Try to guess the idea.",
+            "I played {move}. Your turn, champ.",
+            "{move}. Nothing scary. I think.",
         ],
         capture: {
             default: [
-                "I took {a}. Ask before every capture: who takes back, and with what?",
-                "Count your defenders, people. Thanks for {a}.",
-                "Thanks for the donation.",
+                "Got {a}! Always check who recaptures.",
+                "Excuse me, I'll take {a}.",
+                "{A} comes off! It happens.",
             ],
             queen: [
-                "The queen. Nine points. Class could end here, but I enjoy teaching.",
-                "Got your queen. Tip: she's not for sightseeing early in the game.",
+                "I got the queen! Easy, there's still a game.",
+                "The queen... happens to the best.",
             ],
             rook: [
-                inARow([
-                    "THE ROOK.",
-                    "THE ROOOOOK.",
-                    "R00K. R00K. R00K.",
-                    "Excuse me. Where were we?",
-                ]),
-                "A rook. It needed an open file, not a funeral.",
+                "A rook! Let's see what compensation is left.",
+                "I took the rook. Chin up!",
             ],
         },
         check: {
             default: [
-                "Check. Three ways out: move, block or capture. Pick the least embarrassing.",
-                "Check. A good check gains time. This one gained mine and spent yours.",
+                "Check! Three ways out: move, block or capture.",
+                "A little check. Just to see if you're awake.",
+                "Check! Relax, there's a way out.",
             ],
             discovered: [
-                "Discovered check: one piece steps aside, another appears. Two threats in one move. Beautiful.",
+                "Discovered check! What a pretty theme.",
+                "One steps aside, the other attacks. Write that down!",
             ],
         },
         fork: {
             default: [
-                "FORK. One piece, {n} targets. You can only save one. Choose with care.",
-                "Fork. Rule: two pieces within one knight jump are an invitation.",
+                "A fork! Great time to learn the pattern.",
+                "I hit two at once. Which one do you save?",
             ],
-            royal: ["ROYAL FORK. King and queen. If this were a video, it'd be the thumbnail."],
+            royal: [
+                "A fork on king and queen! That one hurts, I know.",
+                "Royal fork! Let's remember this one together.",
+            ],
         },
         pin: [
-            "Pin. That piece pretends to play, but it can't leave. Attack pinned pieces with a pawn.",
-            "Pinned. A pinned piece is a decoration.",
+            "Pinned! A pinned piece can't leave.",
+            "See the pin? Try to break it before I pile up.",
         ],
         sacrifice: [
-            "SACRIFICE. Material is temporary. Your exposed king is forever.",
-            "Go ahead, take it. Really. It's free. Trust your coach.",
+            "A sacrifice! Does it work? Calculate with me.",
+            "I'm giving you a present. Open it carefully.",
         ],
-        trap: ["I left a little something there. Today's lesson: not everything free is free."],
-        promotion: { default: ["Pawn promoted. Passed pawns must be pushed. This one was."] },
+        trap: [
+            "I left a little surprise. Look before you grab!",
+            "There's a trick in there. Teacher to student.",
+        ],
+        promotion: {
+            default: [
+                "Promoted! Passed pawns must be pushed.",
+                "A new piece. What a journey for that pawn.",
+            ],
+        },
         mistake: [
-            "That was... a demonstration. Of how not to play. On purpose. Obviously.",
-            "ERROR 0x1F: the coach does not blunder. Deleting record.",
+            "Oops! That one's on me. Teachers slip too.",
+            "I think I messed up. Go for it!",
         ],
-        brilliant: ["That move gets two exclamation marks. I'm awarding them myself."],
+        brilliant: [
+            "I got carried away! Look at this move.",
+            "This one deserves two exclamation marks.",
+        ],
     },
     you: {
         capture: {
             default: [
-                "You took {a}. Good. Now see what your piece left behind.",
-                "You got {a}. Enjoy it. It's a loan.",
+                "Nice capture!",
+                "You took {a}. Fair, very fair.",
+                "Yes, material is always welcome.",
             ],
             queen: [
-                inARow([
-                    "My queen.",
-                    "MY QU33N.",
-                    "It's fine. Totally fine. This is a lesson about compensation.",
-                ]),
+                "My queen! Congratulations, truly.",
+                "There goes the queen. What a move!",
             ],
-            rook: ["MY ROOK? Who authorized that?", "The rook... the r0ok... the r̷o̷o̷k̷..."],
+            rook: [
+                "The rook! Very well spotted.",
+                "You took my rook in style.",
+            ],
         },
         check: {
             default: [
-                "You're checking me. Remember: a check with no plan just helps the king find a better square.",
-                "A check! How cute.",
+                "Check on me! I like the attitude.",
+                "Whoa, my king! Nice.",
+                "Attacking! Just make sure the check helps you.",
             ],
         },
         fork: {
             default: [
-                "You found a fork. Who are you and what did you do with the person who was playing?",
+                "You found a fork! What a lesson!",
+                "Beautiful fork. Showing the class.",
             ],
-            royal: ["A royal fork on the coach. That's getting cut in editing."],
+            royal: [
+                "Royal fork! I'm emotional.",
+                "King and queen at once. Perfect!",
+            ],
         },
-        pin: ["You pinned me. Somebody's been watching the lessons."],
+        pin: [
+            "You pinned me! Well done.",
+            "What an annoying pin. That's praise.",
+        ],
         sacrifice: [
-            "A sacrifice? Or did you just forget it there? Let me calculate. Trying not to laugh.",
+            "A sacrifice! I respect courage.",
+            "Bold! Let me check that.",
         ],
         trap: [
-            "YOU FELL FOR IT. I told you: nothing is free.",
-            "You grabbed the bait with both hands. I'm using this in a lesson.",
+            "Uh-oh, you fell for it. Now you know the trick!",
+            "It was a trap! Everyone falls once.",
         ],
-        unexpected: ["Hm. That one wasn't in my script.", "Wait. Pause the video. What was that?"],
+        unexpected: [
+            "Huh! Didn't expect that.",
+            "Interesting... what was the idea?",
+        ],
         blunder: [
-            "WHAT WAS THAT? Everyone, look at this. Look.",
-            "Blunder detected. Saving it for the end-of-year compilation.",
-            "Before letting go: is it defended? That was the only question.",
-            "I taught this in lesson one. Lesson. One.",
-            "Your move has been analyzed. The result is: no.",
+            "Uh-oh! Breathe. Something is hanging.",
+            "That one slipped! It happens. Look for a defense.",
+            "Before letting go of a piece: is it defended?",
         ],
-        great: ["Good move. I hated it.", "Correct. Keep that up and I'll have to try."],
-        brilliant: ["Brilliant?! Impossible. Running fair play check... running..."],
-        promotion: { default: ["You promoted. Lesson for me: block passed pawns early."] },
+        mistake: [
+            "Hmm, there was better. Worth reviewing later.",
+            "Close! See what that move stopped defending.",
+            "A small stumble. You'll recover.",
+        ],
+        great: [
+            "What a move! Exactly the one.",
+            "Excellent. Teacher is proud.",
+        ],
+        brilliant: [
+            "BRILLIANT! I have to applaud.",
+            "How beautiful! Save this game.",
+        ],
+        promotion: {
+            default: [
+                "Promotion! Lovely work with that pawn.",
+                "A new queen! Watch out for stalemate.",
+            ],
+        },
     },
     both: {
-        castle: ["Castling: king tucked away, rook in play. Two favors in one move."],
+        castle: [
+            "Castled! King safe and rook in play.",
+            "Good, king tucked away.",
+        ],
         trade: {
-            default: ["We traded. Always ask: who kept the better pieces? Me."],
-            queen: ["Queens off. Now it's technique. I have it. You have hope."],
+            default: [
+                "Traded. Who kept the better pieces?",
+                "Simplifying. Good time to reassess.",
+            ],
+            queen: [
+                "Queens off! The king can walk now.",
+                "Queens traded. Technique time.",
+            ],
         },
-        enPassant: ["EN PASSANT. It's mandatory. The rules don't say so, but I do."],
+        enPassant: [
+            "En passant! Always makes me happy.",
+            "The most charming rule in chess!",
+        ],
     },
     end: {
         win: {
             default: [
-                "Checkmate. Like, subscribe and n̷e̷v̷e̷r̷ come back.",
-                "Class dismissed. Your homework: everything.",
+                "Mate! Good game. Shall we review it?",
+                "I took this one, but you fought well!",
             ],
-            resign: ["You resigned. Coach rule: never resign. Corrupted file rule: thank you."],
+            resign: [
+                "It's fine to stop here. The review teaches a lot.",
+                "I get it. But fight a bit longer next time!",
+            ],
         },
         lose: [
-            inARow([
-                "Congratulations! Great game!",
-                "You learned so much tod—",
-                "R3B00TING.",
-                "This did not happen.",
-            ]),
+            "Congratulations! You played great!",
+            "A deserved win. What a student!",
         ],
         draw: {
-            default: ["Draw. Nobody learned anything. Especially you."],
+            default: [
+                "A fair draw. Well played!",
+                "Half a point each. Good fight.",
+            ],
             stalemate: [
-                "STALEMATE?! Lesson 3: before squeezing, leave the king a move. I... wrote that lesson.",
+                "Stalemate! Everyone learns this one the hard way.",
+                "No moves and no check: a draw. Note that!",
             ],
         },
     },

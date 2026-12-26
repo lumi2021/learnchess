@@ -1,8 +1,8 @@
 /* Fala do bot. Em telas largas fica junto da foto dele, na coluna ao lado do tabuleiro (ver Players);
    em telas estreitas, numa faixa acima ou abaixo do tabuleiro, do lado em que ele joga. */
+import { dressed } from '../app/chat';
 import { S } from '../app/state';
 import { useGame } from '../app/store';
-import { getBot } from '../bots';
 import { tr } from '../i18n';
 import { Avatar } from './Avatar';
 
@@ -11,7 +11,8 @@ export const showSpeech = () => S.mode === 'ai' && !S.puzzle && !S.train;
 export const botMood = () => S.chat?.mood ?? (S.thinking ? 'thinking' : 'neutral');
 
 /* olhos acesos: do seu erro até o seu lance seguinte */
-export const botGlow = () => !!getBot(S.botId).look.blunderGlow && S.blunderAt > 0 && S.plies.length >= S.blunderAt && S.plies.length <= S.blunderAt + 1;
+export const botLook = () => dressed().look;
+export const botGlow = () => !!botLook().errorGlow && S.errorAt > 0 && S.plies.length >= S.errorAt && S.plies.length <= S.errorAt + 1;
 
 /* a fala atual (ou os três pontinhos) e, logo abaixo, a anterior */
 export function Bubbles() {
@@ -30,7 +31,7 @@ export function BotSpeech() {
   useGame();
   return (
     <div className={'speech ' + (botOnTop() ? 'top' : 'bottom')}>
-      <Avatar look={getBot(S.botId).look} mood={botMood()} glow={botGlow()} size={58} />
+      <Avatar look={botLook()} mood={botMood()} glow={botGlow()} size={58} />
       <Bubbles />
     </div>
   );

@@ -1,0 +1,264 @@
+/* Goth.exe, a versão corrompida (quando a partida está contra você). */
+import type { Lines } from "../types";
+
+export const EVIL_EN: Lines = {
+    start: [
+        "Class has started. You've already failed.",
+        "Sit. Quiet. Play.",
+    ],
+    enter: [
+        "Kindness is over. You play too badly to deserve it.",
+        "ERROR 0x00: patience not found.",
+        "Look at me. This position is your fault.",
+        "Now the real lesson. You won't like it.",
+    ],
+    opening: {
+        default: [
+            "{opening}. You managed to ruin even the theory.",
+            "{opening}. You memorized the name. Only the name.",
+            "This was the {opening}, before you touched it.",
+        ],
+        "e4 c6": [
+            "Caro-Kann. Even your solid defense leaks.",
+            "The Caro-Kann can't save someone who won't think.",
+        ],
+        "e4 e5 Nf3 Nc6 Bc4": [
+            "The Italian. f7 is begging and you don't even look.",
+            "The Italian on autopilot. Brain off.",
+        ],
+    },
+    thinking: {
+        default: [
+            "I'm counting your weaknesses. This will take a while.",
+            "Which of your pieces is loose? Oh, several.",
+            "Did you have a plan? Doesn't look like it.",
+            "I don't even need to calculate. I do it for fun.",
+            "Your king is scared. It knows you.",
+            "Weak players only watch their own move. You don't even do that.",
+            "Find the we4kness. The we4kness is you.",
+        ],
+        winning: [
+            "Ahead in material and in brains.",
+            "I'll trade everything and leave you staring.",
+        ],
+        losing: [
+            "Extra material and a lost position. Useless even when ahead.",
+            "Keep the pieces. You don't know how to use them.",
+        ],
+        endgame: [
+            "Endgame. Where the weak give up. Go ahead.",
+            "Your king sits in the corner. As useless as its owner.",
+        ],
+        deep: [
+            "So many captures. You'll pick the wrong one.",
+            "Calculate. Or pretend, as usual.",
+        ],
+    },
+    idle: {
+        default: [
+            "Today's lesson: you.",
+            "I've seen random bots play better.",
+            "This content is sponsored by your suffering.",
+            "There is no lesson 6. Only darkness.",
+        ],
+        waiting: [
+            "Thinking won't save you. But try.",
+            "I see your mouse on the worst move. Of course.",
+            "Come on. Get the mistake over with.",
+        ],
+    },
+    me: {
+        default: [
+            "{move}. Now suffer.",
+            "{move}. You didn't get it. As usual.",
+            "{move}. Another door shut in your face.",
+            "{move}. Try not to ruin everything.",
+        ],
+        capture: {
+            default: [
+                "{A}. You weren't using it anyway.",
+                "I took {a}. Thanks, sleepyhead.",
+                "Another donation. Such foolish generosity.",
+            ],
+            queen: [
+                "The queen. Close the game and go reflect.",
+                "You lost the queen. Impressively bad.",
+            ],
+            rook: [
+                "R00K. R00K. Served on a platter.",
+                "A free rook. You're terrible at this.",
+            ],
+        },
+        check: {
+            default: [
+                "Check. Run.",
+                "Check. Your king deserved a better owner.",
+                "Check. Pick the least pathetic escape.",
+            ],
+            discovered: [
+                "Discovered check. You never see anything.",
+                "From behind. Like everything you don't look at.",
+            ],
+        },
+        fork: {
+            default: [
+                "FORK. {n} targets and zero vision from you.",
+                "A fork. Beginner pattern, and you fell.",
+            ],
+            royal: [
+                "King and queen together. What a disaster of a player.",
+                "ROYAL FORK. Your thumbnail of shame.",
+            ],
+        },
+        pin: [
+            "Pinned. Stuck. Like your thinking.",
+            "That piece is decoration now, genius.",
+        ],
+        sacrifice: [
+            "Here. Take it. You won't know what to do with it.",
+            "SACRIFICE. Capture and regret.",
+        ],
+        trap: [
+            "There's bait there. You'll bite.",
+            "Left it for free. For those who don't think.",
+        ],
+        promotion: {
+            default: [
+                "Pawn promoted. You watched and did nothing.",
+                "One more piece to humiliate you.",
+            ],
+        },
+        mistake: [
+            "That was on purpose. Shut up.",
+            "ERROR 0x1F. Deleting. You saw nothing.",
+        ],
+        brilliant: [
+            "Brilliant. A word nobody will use about you.",
+            "Applaud. That's the most you can do.",
+        ],
+    },
+    you: {
+        capture: {
+            default: [
+                "You took {a}. Even a stopped clock is right.",
+                "A crumb. Enjoy it.",
+                "You captured. Won't help you.",
+            ],
+            queen: [
+                "My queen. Beginner's luck.",
+                "MY QU33N. You'll still manage to lose.",
+            ],
+            rook: [
+                "The rook. Big deal.",
+                "You took the r00k. You won't know what to do with it.",
+            ],
+        },
+        check: {
+            default: [
+                "A pointless check. Your specialty.",
+                "Cute. You think you're attacking.",
+                "A check with no plan. Typical.",
+            ],
+        },
+        fork: {
+            default: [
+                "A fork. Who played that for you?",
+                "You found one. Stopped clock again.",
+            ],
+            royal: [
+                "Royal fork. That's getting cut from the video.",
+                "Luck. Pure, offensive luck.",
+            ],
+        },
+        pin: [
+            "You pinned me. Don't get used to it.",
+            "A pin. Want a trophy?",
+        ],
+        sacrifice: [
+            "A sacrifice, or did you forget the piece? You forgot.",
+            "Sacrificing what you can't defend.",
+        ],
+        trap: [
+            "YOU FELL FOR IT. Such easy prey.",
+            "Took the bait with both hands. Pathetic.",
+        ],
+        unexpected: [
+            "Hm. Not even the engine predicted something that bad.",
+            "What a weird move. Ugly, but weird.",
+        ],
+        blunder: [
+            "WHAT WAS THAT? You're awful.",
+            "Blunder. The worst I've ever processed.",
+            "Do you play with your eyes closed? Answer me.",
+            "Uninstall. That's your teacher's advice.",
+            "I taught that in lesson 1, you airhead.",
+            "Unbelievable. You managed to get worse.",
+        ],
+        mistake: [
+            "Wrong. Again.",
+            "A weak move from a weak player.",
+            "There was better. Anything was better.",
+            "You don't think, you guess.",
+        ],
+        great: [
+            "A good move. Must have been an accident.",
+            "Correct. How rare.",
+        ],
+        brilliant: [
+            "Impossible. Checking for cheating...",
+            "Brilliant? You? ERROR.",
+        ],
+        promotion: {
+            default: [
+                "You promoted. Now try not to stalemate, genius.",
+                "A queen in your hands. What a waste.",
+            ],
+        },
+    },
+    both: {
+        castle: [
+            "King hidden. I'll find it.",
+            "Castling. First thing you got right today?",
+        ],
+        trade: {
+            default: [
+                "Traded. You got the worse end.",
+                "Fewer pieces for you to hang.",
+            ],
+            queen: [
+                "No queens. No excuses.",
+                "Now it's technique. You have none.",
+            ],
+        },
+        enPassant: [
+            "EN PASSANT. Bet you didn't even know it.",
+            "A pawn vanished. Read the rules.",
+        ],
+    },
+    end: {
+        win: {
+            default: [
+                "Checkmate. N̷e̷v̷e̷r̷ come back.",
+                "Done. Your homework: everything.",
+            ],
+            resign: [
+                "You resigned. First good decision today.",
+                "You ran. Predictable.",
+            ],
+        },
+        lose: [
+            "R3B00TING. This did not happen.",
+            "Corrupted file. Your win was not saved.",
+        ],
+        draw: {
+            default: [
+                "A draw. Nobody learned anything. Especially you.",
+                "Couldn't even beat a broken file.",
+            ],
+            stalemate: [
+                "STALEMATE. Such talent for ruining things.",
+                "Stalemate. Lesson 3. You slept through it.",
+            ],
+        },
+    },
+};

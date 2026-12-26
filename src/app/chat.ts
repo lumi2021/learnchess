@@ -2,9 +2,11 @@
 import { getBot, type Ctx, type Mood } from '../bots';
 import { holdTime, type InARow, type Line } from '../bots/cues';
 import { pick } from '../bots/pick';
+import { dress } from '../bots/persona';
 import type { Piece } from '../bots/types';
 import type { Lang, Text } from '../i18n';
 import { storage } from './config';
+import { liveEnabled, whiteScore } from './live';
 import { S } from './state';
 import { emit } from './store';
 import type { MoveClass, Ply } from './types';
@@ -53,6 +55,33 @@ function draw(key: string, count: number) {
   return i;
 }
 
+/* o bot com a cara e as falas da persona ativa */
+export const dressed = () => dress(getBot(S.botId), S.persona);
+
+/* sua chance de vitória: pela análise (mais precisa) ou, sem ela, pela conta que o bot fez para jogar */
+function winChance() {
+  const n = S.plies.length;
+  for (let k = n; k >= Math.max(0, n - 1); k--) {
+    const white = liveEnabled() ? whiteScore(k) : null;
+    if (white !== null) return Chess.Judge.winPct(S.human === 0 ? white : -white);
+  }
+  return expected && expected.plies >= n - 1 && expected.plies <= n ? 100 - Chess.Judge.winPct(expected.score) : null;
+}
+
+/* reavalia qual persona vale; true = trocou agora */
+export function updatePersona() {
+  const bot = getBot(S.botId);
+  if (S.mode !== 'ai' || !bot.persona) return false;
+  const next = bot.persona(context(), S.persona);
+  if (next === S.persona) return false;
+  stopChain(); finale = null;   // uma sequência do outro lado não continua neste
+  S.persona = next;
+  emit();
+  return true;
+}
+/* troca e, se ninguém tiver nada mais urgente a dizer, se apresenta */
+export function refreshPersona() { if (updatePersona() && !S.over) bubble('enter'); }
+
 export function context(): Ctx {
   const me = S.human ^ 1;
   let material = 0, pieces = 0;
@@ -63,6 +92,7 @@ export function context(): Ctx {
     if (t !== Chess.K && t !== Chess.P) pieces++;
   }
   return {
+    winChance: winChance(),
     plies: S.plies.length, material, pieces, inCheck: S.pos.inCheck(), clock: S.tc.base ? S.clocks[me] : 0,
     checksGiven: S.plies.filter((p) => p.color === me && /[+#]/.test(p.san)).length,
     opening: Chess.Book.name(S.plies.map((p) => p.san.replace(/[+#]/g, '')), 'pt'),
@@ -163,9 +193,10 @@ export function bubble(moment: string, { cases = [], ...v }: Said = {}): boolean
   const own = bot.hooks?.say?.(moment, context());
   if (own === null) return false;
   if (own) { stopChain(); show(own, moodOf(moment)); return true; }
-  const pt = pick(bot.lines.pt, moment, [...cases]), en = pick(bot.lines.en, moment, [...cases]);
+  const { lines } = dressed();
+  const pt = pick(lines.pt, moment, [...cases]), en = pick(lines.en, moment, [...cases]);
   if (!pt || !en) return false;
-  const i = draw(bot.id + ':' + pt.path, pt.list.length), line = pt.list[i], other = en.list[i % en.list.length];
+  const i = draw(bot.id + (S.persona ? '@' + S.persona : '') + ':' + pt.path, pt.list.length), line = pt.list[i], other = en.list[i % en.list.length];
   if (typeof line === 'string' || line.kind === 'inOrder') stopChain();
   return play(bot.id, line, other, moodOf(pt.path), v);
 }
@@ -174,13 +205,13 @@ const hush = () => { if (S.chat) { retire(); S.chat = { text: null, mood: 'neutr
 let openingSaid = new Set<string>(), balanceSaid = -99, spokeAt = 0;
 let expected: { score: number; plies: number } | null = null;
 export function greet() {
-  stopTimers(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.blunderAt = 0; S.chat = null; setPrevious(null);
+  stopTimers(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.errorAt = 0; S.persona = null; S.chat = null; setPrevious(null);
   if (S.mode === 'ai') bubble('start');
 }
 
 /* aberturas: as chaves específicas da árvore, da mais longa para a mais curta */
 function openingCases() {
-  const tree = getBot(S.botId).lines.pt.opening;
+  const tree = dressed().lines.pt.opening;
   if (!tree || Array.isArray(tree)) return [];
   const line = sans().join(' ') + ' ';
   return Object.keys(tree).filter((k) => k !== 'default' && line.startsWith(k + ' ')).sort((a, b) => b.length - a.length);
@@ -199,7 +230,7 @@ const tense = () => S.pos.legalMoves().filter((m) => (m >> 16) & Chess.CAP).leng
    Uma vez por partida, depois da abertura */
 function startFinale() {
   if (S.plies.length < 10 || Math.random() > .15) return false;
-  const bot = getBot(S.botId), pt = pick(bot.lines.pt, 'thinking'), en = pick(bot.lines.en, 'thinking');
+  const bot = getBot(S.botId), { lines } = dressed(), pt = pick(lines.pt, 'thinking'), en = pick(lines.en, 'thinking');
   const i = pt?.list.findIndex((l) => typeof l !== 'string' && l.kind === 'inARow' && l.lastOnMove) ?? -1;
   return i >= 0 && play(bot.id, pt!.list[i], en!.list[i], 'thinking', {});
 }
@@ -234,18 +265,21 @@ export function reactToThinking() {
 export function reactToScore(score: number) {
   const before = expected;
   expected = { score, plies: S.plies.length };
-  /* para quem acende os olhos, um salto grande na conta conta como erro seu, mesmo com a análise desligada */
+  const switched = updatePersona();
+  const enter = () => { if (switched && bubble('enter')) stopTimersKeepChain(); };
+  /* para quem acende os olhos, um salto na conta conta como erro seu, mesmo com a análise desligada.
+     Com ela ligada, o veredito manda, e só um salto muito grande se antecipa a ele */
   const jump = before && before.plies === S.plies.length - 2 ? score - before.score : 0;
-  if (jump >= 250 && getBot(S.botId).look.blunderGlow && S.blunderAt !== S.plies.length) {
-    S.blunderAt = S.plies.length;
-    if (bubble('you.blunder')) stopTimersKeepChain(); else emit();
+  if (jump >= (liveEnabled() ? 250 : 150) && getBot(S.botId).look.errorGlow && S.errorAt !== S.plies.length) {
+    S.errorAt = S.plies.length;
+    if (bubble(jump >= 250 ? 'you.blunder' : 'you.mistake')) stopTimersKeepChain(); else { enter(); emit(); }
     return;
   }
   /* só compara com a conta do lance anterior (depois de desfazer, não vale) */
-  if (!before || before.plies !== S.plies.length - 2 || before.score - score < 150 || holdLeft() > 0) return;
+  if (!before || before.plies !== S.plies.length - 2 || before.score - score < 150 || holdLeft() > 0) { enter(); return; }
   const lost = !!S.plies[S.plies.length - 1]?.cap;
   const order = lost ? ['me.mistake', 'you.unexpected'] : ['you.unexpected', 'me.mistake'];
-  if (bubble(order[0]) || bubble(order[1])) stopTimersKeepChain();
+  if (bubble(order[0]) || bubble(order[1])) stopTimersKeepChain(); else enter();
 }
 const stopTimersKeepChain = () => { timers.forEach(clearTimeout); timers = []; };
 
@@ -303,13 +337,18 @@ export function reactToMove(ply: Ply) {
 }
 /* a análise (quando ligada) conta se o seu lance foi muito bom ou muito ruim */
 export function reactToVerdict(n: number, cls: MoveClass) {
-  if (S.over || n !== S.plies.length) return;
-  /* um lance brilhante ou um erro grave valem mais que o comentário que já estava na tela */
-  if (cls.cls === 'brilliant') bubble('you.brilliant');
-  else if (cls.cls === 'blunder') {
-    if (S.blunderAt === n) return;   // já reagiu
-    S.blunderAt = n;
-    if (!bubble('you.blunder')) emit();
+  if (S.over) return;
+  const switched = updatePersona();
+  const error = cls.cls === 'blunder' || cls.cls === 'mistake' || cls.cls === 'miss';
+  /* os olhos acendem mesmo que o veredito chegue depois de o bot já ter respondido */
+  const fresh = error && n >= S.plies.length - 1 && S.errorAt !== n;
+  if (fresh) { S.errorAt = n; emit(); }
+  let spoke = false;
+  if (n === S.plies.length) {
+    /* um lance brilhante ou um erro valem mais que o comentário que já estava na tela */
+    if (cls.cls === 'brilliant') spoke = bubble('you.brilliant');
+    else if (error) spoke = !fresh || bubble(cls.cls === 'blunder' ? 'you.blunder' : 'you.mistake');   // !fresh: já reagiu
+    else if (cls.cls === 'great' && !(S.chat?.text && S.chat.n === n && S.chat.mood !== 'thinking')) spoke = bubble('you.great');
   }
-  else if (cls.cls === 'great' && !(S.chat?.text && S.chat.n === n && S.chat.mood !== 'thinking')) bubble('you.great');
+  if (switched && !spoke) bubble('enter');
 }

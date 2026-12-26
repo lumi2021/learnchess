@@ -1,7 +1,10 @@
-/* O professor da internet que deu defeito: explica o que está fazendo, como numa aula, enquanto te humilha.
-   O comportamento ainda é o básico (joga forte e sem estilo próprio); vai ser ajustado depois. */
+/* O professor da internet que deu defeito. Tem dois lados: enquanto você vai bem, é o professor simpático;
+   quando a partida vira contra você, a versão corrompida assume (ver personas). Joga sempre igual. */
+import { byWinChance } from "../persona";
 import { base, op } from "../shared";
 import type { BotDef } from "../types";
+import { EVIL_EN } from "./evil.en";
+import { EVIL_PT } from "./evil.pt";
 import { LINES_EN } from "./lines.en";
 import { LINES_PT } from "./lines.pt";
 
@@ -12,8 +15,8 @@ export default {
     category: "special",
     pace: 4,
     look: {
-        bg: '#050505', skin: '#dcae96', hair: '#1a1210', style: 'coach', shirt: '#7d1118',
-        blunderGlow: true,
+        bg: '#1f4e5f', skin: '#dcae96', hair: '#1a1210', style: 'coach', shirt: '#7d1118',
+        errorGlow: true,
     },
     bio: {
         pt: "Era um professor simpático de xadrez. A última atualização corrompeu alguma coisa. A aula continua.",
@@ -43,4 +46,8 @@ export default {
         bookDepth: 10,
     },
     lines: { pt: LINES_PT, en: LINES_EN },
+    personas: {
+        evil: { look: { bg: '#050505', stare: true }, lines: { pt: EVIL_PT, en: EVIL_EN } },
+    },
+    persona: byWinChance({ below: 'evil' }),
 } satisfies BotDef;
