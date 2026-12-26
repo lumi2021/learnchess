@@ -1,13 +1,13 @@
 /* Tabuleiro: casas, peças animadas, arrastar/clicar, destaques, setas, selos, promoção, resultado e aviso. */
 import { memo, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent, type CSSProperties } from 'react';
 import { openNewGame, setTab } from '../app/actions';
-import { board, cancelPromo, clearSelection, select } from '../app/board-model';
+import { addNote, board, cancelPromo, clearNotes, clearSelection, select } from '../app/board-model';
 import { rematch } from '../app/game';
 import { startReview } from '../app/review';
 import { S } from '../app/state';
 import { emit, useGame } from '../app/store';
 import { currentTool } from '../app/read';
-import type { Arrow } from '../app/types';
+import type { Arrow, NoteColor } from '../app/types';
 import { t as tx, tr } from '../i18n';
 import { Badge } from './icons';
 import { Piece } from './pieces';
@@ -19,6 +19,11 @@ function sqFromPoint(rect: DOMRect, x: number, y: number) {
   const c = Math.floor((x - rect.left) / rect.width * 8), r = Math.floor((y - rect.top) / rect.height * 8);
   if (c < 0 || c > 7 || r < 0 || r > 7) return -1;
   return S.flipped ? r * 8 + (7 - c) : (7 - r) * 8 + c;
+}
+
+/* como no chess.com: cada tecla junto com o botão direito dá uma cor */
+function noteColor(e: ReactPointerEvent): NoteColor {
+  return e.shiftKey ? 'note-green' : e.ctrlKey || e.metaKey ? 'note-red' : e.altKey ? 'note-blue' : 'note-orange';
 }
 
 const Squares = memo(function Squares({ flipped }: { flipped: boolean }) {
@@ -48,6 +53,7 @@ function Highlights() {
     <div className="layer">
       {v && v.from >= 0 && [box(v.from, 'last', 'from'), box(v.to, 'last', 'to')]}
       {v?.marks.map((m) => box(m.sq, m.kind, m.kind + m.sq))}
+      {board.notes.filter((n) => n.from === n.to).map((n) => box(n.from, n.kind, 'note' + n.from))}
       {v && v.check >= 0 && box(v.check, 'check', 'check')}
       {sel.sq >= 0 && box(sel.sq, 'sel', 'sel')}
       {sel.sq >= 0 && Object.entries(sel.targets).map(([t, cap]) => box(+t, cap ? 'ring' : 'dot', 't' + t))}
@@ -79,6 +85,8 @@ function Arrows() {
   let list: Arrow[] = board.shown?.arrows ?? [];
   const d = board.draft, tool = currentTool();
   if (d && d.from !== d.to && tool !== 'loose') list = [...list, { from: d.from, to: d.to, kind: tool }];
+  const notes = board.note ? [...board.notes, board.note] : board.notes;
+  list = [...list, ...notes.filter((n) => n.from !== n.to)];
   return (
     <div className="layer arrows">
       {list.length > 0 && (
@@ -176,6 +184,7 @@ export function Board() {
   const drag = useRef<Drag | null>(null);
   const drawFrom = useRef(-1);   // modo de marcação: casa onde o toque começou
   const lastFlip = useRef(S.flipped);
+  const noting = useRef(false);   // botão direito apertado
 
   /* girar o tabuleiro não deve animar as peças */
   useLayoutEffect(() => {
@@ -206,7 +215,16 @@ export function Board() {
 
   function onPointerDown(e: ReactPointerEvent) {
     const ctrl = board.ctrl;
+    if (e.button === 2) {
+      const from = sqFromPoint(rect(), e.clientX, e.clientY);
+      if (from < 0) return;
+      if (drag.current) onPointerCancel();
+      noting.current = true; board.note = { from, to: from, kind: noteColor(e) };
+      try { boardRef.current!.setPointerCapture(e.pointerId); } catch { /* ignora */ }
+      return;
+    }
     if (e.button > 0 || !ctrl) return;
+    clearNotes();
     if (board.promo) { cancelPromo(); return; }
     const sq = sqFromPoint(rect(), e.clientX, e.clientY);
     if (sq < 0) return;
@@ -228,6 +246,11 @@ export function Board() {
     } else if (board.sel.sq >= 0) clearSelection();
   }
   function onPointerMove(e: ReactPointerEvent) {
+    if (noting.current) {
+      const to = sqFromPoint(rect(), e.clientX, e.clientY);
+      if (to >= 0 && board.note && to !== board.note.to) { board.note = { ...board.note, to }; emit(); }
+      return;
+    }
     if (drawFrom.current >= 0) {
       const to = sqFromPoint(rect(), e.clientX, e.clientY);
       if (to >= 0 && board.draft && to !== board.draft.to) { board.draft = { from: drawFrom.current, to }; emit(); }
@@ -245,6 +268,14 @@ export function Board() {
     if (h !== board.sel.hover) { board.sel.hover = h; emit(); }
   }
   function onPointerUp(e: ReactPointerEvent) {
+    if (noting.current) {
+      if (e.button !== 2) return;
+      const note = board.note, to = sqFromPoint(rect(), e.clientX, e.clientY);
+      noting.current = false; board.note = null;
+      if (note && to >= 0) addNote({ ...note, to }); else emit();
+      return;
+    }
+    if (e.button === 2) return;
     if (drawFrom.current >= 0) {
       const from = drawFrom.current, to = sqFromPoint(rect(), e.clientX, e.clientY);
       drawFrom.current = -1; board.draft = null;
@@ -263,13 +294,14 @@ export function Board() {
     } else if (d.was) clearSelection();
   }
   function onPointerCancel() {
+    if (noting.current) { noting.current = false; board.note = null; emit(); }
     if (drawFrom.current >= 0) { drawFrom.current = -1; board.draft = null; emit(); }
     if (drag.current) putBack(drag.current);
     drag.current = null; boardRef.current!.classList.remove('dragging');
   }
 
   return (
-    <div className="board" ref={boardRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel}>
+    <div className="board" ref={boardRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onContextMenu={(e) => e.preventDefault()}>
       <Squares flipped={S.flipped} />
       <Highlights />
       <div className="layer" ref={piecesRef} style={board.anim ? ({ '--anim': board.anim + 'ms' } as CSSProperties) : undefined}>

@@ -37,6 +37,15 @@
 .ar.best { fill: rgba(129, 182, 76, .88); }
 .ar.hint { fill: rgba(74, 163, 223, .88); }
 .ar.threat { fill: rgba(224, 87, 77, .82); }
+/* setas e casas marcadas pelo jogador */
+.ar.note-orange { fill: rgba(255, 150, 0, .82); }
+.ar.note-green { fill: rgba(72, 150, 40, .85); }
+.ar.note-red { fill: rgba(205, 45, 40, .85); }
+.ar.note-blue { fill: rgba(30, 130, 215, .85); }
+.h.note-orange { background: rgba(230, 65, 55, .74); }   /* laranja some no tabuleiro: a casa fica vermelha */
+.h.note-green { background: rgba(72, 150, 40, .62); }
+.h.note-red { background: rgba(150, 20, 45, .72); }
+.h.note-blue { background: rgba(30, 130, 215, .62); }
 /* leitura do tabuleiro: uma cor por tipo de seta; na correção, ✓, ✕ ou ? no meio */
 .ar.check { fill: rgba(214, 40, 57, .92); }
 .ar.active { fill: rgba(226, 98, 0, .92); }

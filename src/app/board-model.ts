@@ -3,7 +3,7 @@
    O tabuleiro não conhece as regras: quem o controla registra um Controller. */
 import { S } from './state';
 import { emit } from './store';
-import type { Arrow, ClsName, Controller, Mark } from './types';
+import type { Arrow, ClsName, Controller, Mark, NoteColor } from './types';
 
 export interface PieceModel { id: number; code: number; sq: number; gone?: boolean; appear?: boolean }
 export interface Shown {
@@ -20,6 +20,9 @@ export const board = {
   promo: null as null | { from: number; to: number },
   draft: null as null | { from: number; to: number },   // seta sendo arrastada
   toast: { msg: '', show: false },
+  /* anotações do jogador; uma seta de uma casa para ela mesma é a marcação da casa */
+  notes: [] as { from: number; to: number; kind: NoteColor }[],
+  note: null as null | { from: number; to: number; kind: NoteColor },   // a que está sendo desenhada
   anim: 0,   // duração (ms) de cada deslize durante um salto no histórico; 0 = a do CSS
 };
 
@@ -36,7 +39,7 @@ export function select(sq: number) {
 }
 export function setController(c: Controller) { board.ctrl = c; clearSelection(true); }
 /* limpa seleção e promoção, mas mantém as peças: assim o próximo show() pode deslizá-las */
-export function resetBoard() { board.promo = null; board.draft = null; clearSelection(true); }
+export function resetBoard() { board.promo = null; board.draft = null; board.notes = []; board.note = null; clearSelection(true); }
 /* partida nova: as peças aparecem já no lugar, sem deslizar */
 export function clearPieces() { board.pieces = []; }
 export function cancelPromo() { board.promo = null; clearSelection(); }
@@ -90,7 +93,21 @@ function syncPieces(target: Int8Array) {
   empty.forEach((sq) => board.pieces.push({ id: nextId++, code: target[sq], sq, appear: hadPieces }));
 }
 
+/* desenhar de novo o que já existe apaga (ou troca a cor) */
+export function addNote(n: { from: number; to: number; kind: NoteColor }) {
+  const old = board.notes.find((x) => x.from === n.from && x.to === n.to);
+  board.notes = board.notes.filter((x) => x !== old);
+  if (old?.kind !== n.kind) board.notes.push(n);
+  emit();
+}
+export function clearNotes() {
+  if (!board.notes.length) return;
+  board.notes = []; emit();
+}
+
 export function show(v: Shown) {
+  /* as anotações valem para a posição em que foram feitas */
+  if (board.shown && v.board.some((code, sq) => code !== board.shown!.board[sq])) { board.notes = []; board.note = null; }
   board.shown = v;
   syncPieces(v.board);
 }

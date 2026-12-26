@@ -17,8 +17,10 @@ export type ClsName =
 export interface MoveClass extends Omit<ChessNS.Verdict, 'cls'> { cls: ClsName; n: number; best: number; sacrifice: number;
   flagged?: boolean;   // o treinador avisou sobre este lance (false = deixou passar)
 }
+/* cores das setas e marcações do próprio jogador (botão direito) */
+export type NoteColor = 'note-orange' | 'note-green' | 'note-red' | 'note-blue';
 export interface Arrow {
-  from: number; to: number; kind: 'best' | 'hint' | 'threat' | 'check' | 'active' | 'passive' | 'defense' | 'pin';
+  from: number; to: number; kind: 'best' | 'hint' | 'threat' | 'check' | 'active' | 'passive' | 'defense' | 'pin' | NoteColor;
   via?: number;                       // cravada: peça atravessada pela seta
   state?: 'ok' | 'wrong' | 'miss';   // correção do puzzle de leitura
 }
