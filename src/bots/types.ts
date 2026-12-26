@@ -103,7 +103,8 @@ export type Extra =
     | 'scarf'
     | 'bowtie'
     | 'muttonchops'
-    | 'sunglasses';
+    | 'sunglasses'
+    | "glitch";
 
 export type FaceShape = 'oval' | 'round' | 'long' | 'square' | 'heart' | 'wide' | 'diamond';
 

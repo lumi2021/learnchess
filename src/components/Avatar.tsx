@@ -135,7 +135,7 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
           <g key={x}>
             <clipPath id={clip + 'e' + x}><ellipse cx={x} cy="50" rx="6" ry={ry} /></clipPath>
             <g clipPath={`url(#${clip}e${x})`}>
-              <rect x={x - 7} y={50 - ry - 1} width="14" height={ry * 2 + 2} fill="#fdfaf4" />
+              <rect x={x - 7} y={50 - ry - 1} width="14" height={ry * 2 + 2} fill={extra('glitch') ? '#140608' : '#fdfaf4'} />
               <circle cx={x + f.look[0]} cy={50.400 + f.look[1]} r="3.300" fill={l.eyes ?? '#5b3a22'} />
               <circle cx={x + f.look[0]} cy={50.400 + f.look[1]} r="1.700" fill="#120c08" />
               <circle cx={x + f.look[0] + 1.200} cy={49 + f.look[1]} r="1" fill="#fff" />
@@ -237,6 +237,15 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
           <path d="M48 47q2-2.500 4 0M31 46l-5-1M69 46l5-1" fill="none" />
           <path d="M34 48l5-2.500M56 48l5-2.500" fill="none" stroke="#fff" strokeWidth="1.400" opacity=".55" strokeLinecap="round" />
         </g>
+      )}
+      {extra('glitch') && (
+        <>
+          {/* sombra no rosto, olhos acesos e a imagem "rasgada" em faixas */}
+          <path d="M27 48Q27 22 50 22t23 26q-10-7-23-7t-23 7z" fill="#12040a" opacity=".5" />
+          {[40, 60].map((x) => <g key={x}><circle cx={x} cy="50.500" r="6" fill="#ff2b2b" opacity=".3" /><circle cx={x} cy="50.500" r="2" fill="#ff5a4d" /><circle cx={x} cy="50.500" r=".8" fill="#fff" /></g>)}
+          {([[14, 33, 30, '#2ff3ff'], [54, 37, 34, '#ff2b6a'], [8, 62, 24, '#ff2b6a'], [66, 67, 26, '#2ff3ff'], [30, 79, 40, '#2ff3ff']] as const).map(([x, y, w, c]) => <rect key={y} x={x} y={y} width={w} height="1.600" fill={c} opacity=".7" />)}
+          <path d="M9 45h15M76 55h17M20 88h12" stroke="#fff" strokeWidth=".8" opacity=".5" />
+        </>
       )}
       {extra('earrings') && [26, 74].map((x) => <g key={x}><circle cx={x} cy="61" r="2.300" fill="#ffd34d" /><circle cx={x - 0.7} cy="60.300" r=".7" fill="#fff" /></g>)}
       {extra('headset') && (
