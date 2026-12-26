@@ -43,6 +43,7 @@ export default {
         endgame: 1,
         openings,
         bookDepth: 14,
+        plans: { structure: { cp: 20 }, tension: { cp: 10, often: .6 }, endPawns: { cp: 15 } },
         margin: 30,
         style: {
             worstPiece: 5,

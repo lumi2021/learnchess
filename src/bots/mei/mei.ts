@@ -19,6 +19,7 @@ export default {
         margin: 30, style: { trade: 8, drawSense: 4, worstPiece: 5, exploit: 6, prophylaxis: 4, coordination: 4, activity: 3 },
         openings: op(['e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4', 3], ['e4 c6 d4 d5 exd5 cxd5', 2], ['d4 d5 c4 dxc4', 3], ['d4 d5 c4 c6', 2], ['e4 e5 Nf3 Nf6', 3], ['Nf3 d5 g3', 2]),
         bookDepth: 16,
+        plans: { structure: { cp: 25 }, endPawns: { cp: 25 } },
     },
     lines: { pt: LINES_PT, en: LINES_EN },
 } satisfies BotDef;

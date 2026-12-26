@@ -44,6 +44,7 @@ export default {
         endgame: 1,
         openings,
         bookDepth: 14,
+        plans: { fianchetto: { cp: 30, often: .45 }, earlyCastle: { cp: 25 } },
         margin: 30,
         style: {
             restriction: 5,

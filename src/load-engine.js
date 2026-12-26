@@ -16,6 +16,7 @@ import './engine/style.js';
 import './engine/motifs.js';
 import './engine/strategy.js';
 import './engine/hint.js';
+import './engine/plan.js';
 import './engine/bot.js';
 import './engine/report.js';
 import './engine/puzzle.js';

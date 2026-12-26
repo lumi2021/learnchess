@@ -41,6 +41,7 @@ export default {
         endgame: 1,
         openings,
         bookDepth: 14,
+        plans: { fianchetto: { cp: 30, often: .5 }, endPawns: { cp: 15 } },
         margin: 30,
         style: {
             activity: 5,

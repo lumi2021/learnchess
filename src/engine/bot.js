@@ -15,7 +15,8 @@
      composure   mantém a qualidade com pouco tempo
      endgame     qualidade no final
      openings    [{ moves: "e4 c5", weight: 3 }] repertório, por média ponderada
-     bookDepth   até quantos meios-lances segue a teoria depois do repertório */
+     bookDepth   até quantos meios-lances segue a teoria depois do repertório
+     plans       preferências de longo prazo, ver plan.js */
 (function (root) {
 'use strict';
 var C = root.Chess, MATE = C.MATE, INF = C.INF, CAP = C.CAP, EP = C.EP, VALUE = C.VALUE;
@@ -211,10 +212,10 @@ function choose(pos, p, ctx) {
   var moves = legal.filter(function (m) { return !(((m >> 16) & CAP) && blind.has((m >> 6) & 63)); });
   if (!moves.length) moves = legal;
 
-  var eng = searcher(pos, p, blind, us);
+  var eng = searcher(pos, p, blind, us), plans = C.Plan.active(p.plans, ctx.sans);
   /* por onde começa a olhar: pela qualidade aparente (disciplinado) ou pelo que chama atenção */
   var cands = moves.map(function (m) {
-    var t = taste(pos, m, p), quick = eng.value(m, 1, -INF) + t;
+    var t = taste(pos, m, p) + C.Plan.score(pos, m, plans), quick = eng.value(m, 1, -INF) + t;
     var eye = (((m >> 16) & CAP) ? 120 : 0) + rand() * 400;
     return { m: m, taste: t, score: quick, order: discipline * quick + (1 - discipline) * eye, seen: false };
   });

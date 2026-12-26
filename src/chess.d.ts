@@ -21,6 +21,7 @@ declare namespace ChessNS {
     openings: { moves: string; weight: number; side?: 0 | 1 }[]; bookDepth: number;
     style?: Partial<Record<string, number>>; margin?: number; candidates?: number;   // ver engine/style.js
     engineDepth?: number;   // com depth 8: limita a profundidade do motor completo
+    plans?: Partial<Record<'fianchetto' | 'earlyCastle' | 'structure' | 'tension' | 'endPawns', { cp: number; often?: number }>>;   // ver engine/plan.js
   }
   type OpeningKind = 'gambit' | 'defense' | 'attack' | 'system' | 'trap' | 'variation' | 'opening';
   interface Opening { seq: string[]; name: { pt: string; en: string }; theory: boolean; kind: OpeningKind; by: 0 | 1 }

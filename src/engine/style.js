@@ -187,11 +187,18 @@ function candidates(pos, opts) {
 /* escolhe entre os candidatos pelo estilo */
 function choose(pos, p, ctx) {
   var fast = ctx.clock && ctx.clock < 30000;
-  var list = candidates(pos, { depth: fast ? 7 : p.engineDepth || 12, timeMs: fast ? 250 : 3000, nextMs: fast ? 80 : 900, k: p.candidates || 5, margin: p.margin });
+  /* um plano pode custar um pouco mais que a margem normal */
+  var plans = C.Plan.active(p.plans, ctx.sans), margin = p.margin === undefined ? 40 : p.margin, extra = 0;
+  for (var name in plans) extra = Math.max(extra, plans[name]);
+  var list = candidates(pos, { depth: fast ? 7 : p.engineDepth || 12, timeMs: fast ? 250 : 3000, nextMs: fast ? 80 : 900, k: p.candidates || 5, margin: margin + extra });
   if (!list.length) return null;
   var best = list[0].score, before = survey(pos), top = -Infinity, pick = list[0];
+  list = list.filter(function (c) {
+    c.plan = C.Plan.score(pos, c.move, plans);
+    return c.score >= best - margin - Math.max(0, c.plan);
+  });
   if (list.length > 1) list.forEach(function (c) {
-    var f = features(pos, c.move, best, c.score, before), total = c.score;
+    var f = features(pos, c.move, best, c.score, before), total = c.score + c.plan;
     if (p.style.trap) { var t = trap(pos, c.move); f.trap = t ? Math.min(4, t.loss / 100) : 0; if (t) c.bait = t.bait; }
     for (var key in p.style) total += p.style[key] * f[key];
     total += (ctx.random || Math.random)() * 6;   // não repete sempre a mesma partida
