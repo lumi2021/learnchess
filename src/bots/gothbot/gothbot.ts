@@ -15,7 +15,7 @@ export default {
     category: "special",
     pace: 4,
     look: {
-        bg: '#1f4e5f', skin: '#dcae96', hair: '#1a1210', style: 'coach', shirt: '#7d1118',
+        bg: '#1f4e5f', skin: '#dcae96', hair: '#1a1210', style: 'curlytop', face: 'long', glasses: true, beard: 'goatee', outfit: 'hoodie', shirt: '#7d1118',
         errorGlow: true,
     },
     bio: {

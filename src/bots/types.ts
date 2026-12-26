@@ -114,7 +114,7 @@ export interface Look {
     bg: string;
     skin: string;
     hair: string;
-    style: "short" | "long" | "curly" | "bald" | "bun" | "cap" | "cat" | "afro" | "spiky" | "quiff" | "coach";
+    style: "short" | "long" | "curly" | "bald" | "bun" | "cap" | "cat" | "afro" | "spiky" | "quiff" | "curlytop";
     glasses?: boolean;
     errorGlow?: boolean; // os olhos acendem quando você erra (imprecisões não contam)
     stare?: boolean; // cara parada e sombria: o retrato deixa de mudar com o humor

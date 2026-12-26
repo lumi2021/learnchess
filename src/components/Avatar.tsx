@@ -2,7 +2,6 @@
 import { useId } from 'react';
 import type { Look, Mood } from '../bots';
 import type { FaceShape } from '../bots/types';
-import { Coach } from './Coach';
 
 const INK = '#2a1f18';
 
@@ -36,6 +35,15 @@ const HEAD: Record<FaceShape, string> = {
   diamond: 'M33 34Q38 22 50 22t17 12q12 15 6 25l-16 18q-7 5-14 0L27 59q-6-10 6-25z',
 };
 
+/* meia largura de cada cabeça na testa e na altura das orelhas, para cabelo, orelhas e acessórios acompanharem o formato
+   (a oval é o molde: os desenhos são feitos sobre ela) */
+const FIT: Record<FaceShape, { top: number; ear: number }> = {
+  oval: { top: 23, ear: 22.5 }, round: { top: 26.5, ear: 26.5 }, long: { top: 19.5, ear: 18.8 }, square: { top: 24, ear: 23.8 },
+  heart: { top: 26, ear: 23.5 }, wide: { top: 24, ear: 26 }, diamond: { top: 21, ear: 23.5 },
+};
+/* estica na largura, em volta do meio do rosto */
+const widen = (k: number) => `translate(${50 - 50 * k} 0) scale(${k} 1)`;
+
 /* clareia (t > 0) ou escurece (t < 0) uma cor #rrggbb */
 function shade(hex: string, t: number) {
   const n = parseInt(hex.slice(1), 16), mix = t > 0 ? 255 : 0, k = Math.abs(t);
@@ -67,12 +75,10 @@ export function Avatar({ look: l, mood = 'neutral', size = 46, glow }: { look: L
       </defs>
       <g clipPath={`url(#${id}c)`}>
         <rect width="100" height="100" fill={`url(#${id}bg)`} />
-        {l.style === 'coach' ? <Coach look={l} mood={mood} glow={glow} id={id} />
-          : cat ? <Cat look={l} mood={mood} skin={`url(#${id}sk)`} />
+        {cat ? <Cat look={l} mood={mood} skin={`url(#${id}sk)`} />
           : l.robot ? <Robot look={l} mood={mood} />
             : <Person look={l} mood={mood} skin={`url(#${id}sk)`} clip={id} />}
-        {/* o professor desenha o próprio brilho (sobre os óculos) */}
-        {glow && l.style !== 'coach' && (cat ? [35, 65] : l.robot ? [41, 59] : [40, 60]).map((x) => (
+        {glow && (cat ? [35, 65] : l.robot ? [41, 59] : [40, 60]).map((x) => (
           <circle key={x} cx={x} cy={cat ? 52 : l.robot ? 49 : 50} r="11" fill={`url(#${id}glow)`} />
         ))}
       </g>
@@ -81,13 +87,20 @@ export function Avatar({ look: l, mood = 'neutral', size = 46, glow }: { look: L
 }
 
 function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: string; clip: string }) {
-  const f = FACE[mood], line = shade(l.skin, -0.38), hairDark = shade(l.hair, -0.3), hairLight = shade(l.hair, 0.22);
+  /* cara parada e sombria: não muda com o humor */
+  const f: Face = l.stare ? { brows: 'M34 42.500l12 2M66 42.500l-12 2', lids: 0.42, look: [0, 0], mouth: 'M43 69h14' } : FACE[mood];
+  const head = HEAD[l.face ?? 'oval'], fit = FIT[l.face ?? 'oval'], hair = widen(fit.top / 23), hat = widen(Math.max(1.12, fit.top / 23));
+  const line = shade(l.skin, -0.38), hairDark = shade(l.hair, -0.3), hairLight = shade(l.hair, 0.22);
   const extra = (x: string) => !!l.extras?.includes(x as never);
   const covered = l.style === 'cap' || extra('bucketHat');
   const beard = l.beardColor ?? l.hair;
   return (
     <>
+      <g style={l.stare ? { filter: 'grayscale(.85) contrast(1.2) brightness(.8)' } : undefined}>
+      {/* a barba é recortada pelo contorno da cabeça (e um pouco abaixo do queixo) */}
+      <clipPath id={clip + 'b'}><path d={head} /><path d={head} transform="translate(0 3.500)" /></clipPath>
       {/* cabelo atrás da cabeça */}
+      <g transform={hair}>
       {l.style === 'long' && <path d="M22 50Q20 16 50 16T78 50q3 24 6 36q-9 6-17 2H33q-8 4-17-2q3-12 6-36z" fill={hairDark} />}
       {l.style === 'bun' && <><circle cx="50" cy="15" r="12" fill={l.hair} /><path d="M41 13q9-8 18 0M42 19q8-5 16 0" fill="none" stroke={hairDark} strokeWidth="1.3" /></>}
       {l.style === 'curly' && [[27, 44], [73, 44], [25, 55], [75, 55]].map(([x, y]) => <circle key={x + '-' + y} cx={x} cy={y} r="8" fill={hairDark} />)}
@@ -99,37 +112,35 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
         </>
       )}
 
+      </g>
+
       <Outfit look={l} />
 
       {/* pescoço, orelhas e cabeça */}
       <path d="M42 68h16v14q-8 7-16 0z" fill={shade(l.skin, -0.14)} />
-      {[27, 73].map((x) => (
+      {[50 - fit.ear, 50 + fit.ear].map((x) => (
         <g key={x}>
           <ellipse cx={x} cy="53" rx="4.500" ry="6.500" fill={l.skin} />
-          <path d={x < 50 ? 'M28 50q-4 2-1 7' : 'M72 50q4 2 1 7'} fill="none" stroke={line} strokeWidth="1" />
+          <path d={x < 50 ? `M${x + 1} 50q-4 2-1 7` : `M${x - 1} 50q4 2 1 7`} fill="none" stroke={line} strokeWidth="1" />
         </g>
       ))}
-      <path d={HEAD[l.face ?? 'oval']} fill={skin} />
+      <path d={head} fill={skin} />
 
-      {l.beard === true && (
-        <>
-          <path d="M28 54q1 17 8 23q6 8 14 8t14-8q7-6 8-23q-5 9-10 9q-6-5-12-1q-6-4-12 1q-5 0-10-9z" fill={beard} />
-          <path d="M36 74q3 5 7 7M50 77v6M64 74q-3 5-7 7" fill="none" stroke={shade(beard, -0.25)} strokeWidth="1" strokeLinecap="round" />
-        </>
-      )}
-      {l.beard === 'short' && (
-        <path d="M29 55q3 16 10 21q5 5 11 5t11-5q7-5 10-21q-4 9-9 10q-5-6-12-3q-7-3-12 3q-5-1-9-10z" fill={beard} opacity=".85" />
-      )}
-      {l.beard === 'goatee' && (
-        <>
-          <path d="M31 60q3 13 11 17q8 5 16 0q8-4 11-17q-6 12-19 12t-19-12z" fill={beard} opacity=".3" />
-          <path d="M42 63q8-4 16 0q2 5 0 9q-2 8-8 8t-8-8q-2-4 0-9zm2 3q-2 7 6 7t6-7q-6-2-12 0z" fillRule="evenodd" fill={beard} opacity=".92" />
-        </>
-      )}
-      {l.beard === 'stubble' && <path d="M29 56q4 23 21 23t21-23q-6 10-12 7q-9-4-18 0q-6 3-12-7z" fill={beard} opacity=".32" />}
+      <g clipPath={`url(#${clip}b)`}>
+        {l.beard === true && (
+          <>
+            <path d="M0 46L28 49q3 13 12 14q4-5 10-2q6-3 10 2q9-1 12-14l28-3v54H0z" fill={beard} />
+            <path d="M36 74q3 5 7 7M50 77v6M64 74q-3 5-7 7" fill="none" stroke={shade(beard, -0.25)} strokeWidth="1" strokeLinecap="round" />
+          </>
+        )}
+        {l.beard === 'short' && <path d="M0 48L31 52q2 10 10 12q4-5 9-3q5-2 9 3q8-2 10-12l31-4v52H0z" fill={beard} opacity=".85" />}
+        {l.beard === 'goatee' && <path d="M0 52L31 59q6 11 19 11t19-11l31-7v48H0z" fill={beard} opacity=".22" />}
+        {l.beard === 'stubble' && <path d="M0 50L31 56q3 9 10 7q9-4 18 0q7 2 10-7l31-6v50H0z" fill={beard} opacity=".32" />}
+      </g>
+      {l.beard === 'goatee' && <path d="M42 63q8-4 16 0q2 5 0 9q-2 8-8 8t-8-8q-2-4 0-9zm2 3q-2 7 6 7t6-7q-6-2-12 0z" fillRule="evenodd" fill={beard} opacity=".92" />}
       {extra('muttonchops') && [false, true].map((mirror) => (
         /* costeletas largas, abertas para os lados, sem fechar no queixo */
-        <g key={String(mirror)} transform={mirror ? 'translate(100 0) scale(-1 1)' : undefined}>
+        <g key={String(mirror)} transform={(mirror ? 'translate(100 0) scale(-1 1) ' : '') + hair}>
           <path d="M28 42h5q-2 12 1 19q3 7 10 8q-4 6-13 7l1-4q-7 2-13-1l5-3q-7-1-10-7l7 0q-4-5-2-11q3-6 9-8z" fill={l.hair} stroke={shade(l.hair, 0.34)} strokeWidth=".9" strokeLinejoin="round" />
           <path d="M25 49q-2 9 7 16M20 58q3 9 13 12" fill="none" stroke={hairLight} strokeWidth=".8" opacity=".6" strokeLinecap="round" />
         </g>
@@ -166,6 +177,7 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
       {extra('mustache') && <path d="M50 63q-4-3-9 0q-4 3-8 1q3 6 10 4q4-1 7-3q3 2 7 3q7 2 10-4q-4 2-8-1q-5-3-9 0z" fill={shade(l.hair, -0.08)} />}
 
       {/* cabelo na frente */}
+      <g transform={hair}>
       {l.style === 'short' && !covered && (
         <>
           <path d="M26 50Q21 18 50 17q30 0 24 33q-2-9-6-15q-8 6-20 6q-10 0-16-3q-5 5-6 12z" fill={l.hair} />
@@ -217,6 +229,7 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
           <circle cx="50" cy="27" r="4.500" fill="#f2eee5" />
         </>
       )}
+      <g transform={hat}>
       {extra('bucketHat') && (
         <>
           <path d="M26 46q-1-7 2-10h44q3 3 2 10l-4-4H30z" fill={l.hair} />
@@ -226,6 +239,8 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
           <path d="M62 27q6-1 5 5q-1 4-4 2" fill="none" stroke="#e8e4dc" strokeWidth="1.300" /><circle cx="62" cy="26" r="2" fill="#e05545" />
         </>
       )}
+      </g>
+      <g transform={hair}>
       {extra('headband') && (
         <>
           <path d="M27 36q23-8 46 0l1 7q-24-8-48 0z" fill="#f4efe4" />
@@ -233,6 +248,17 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
           <path d="M73 38q9 0 13 9l-6-2l1 9q-6-6-9-13z" fill="#f4efe4" />
         </>
       )}
+      </g>
+
+      {l.style === 'curlytop' && (
+        /* laterais curtas e um topo alto de cachos miúdos */
+        <>
+          <path d="M27 48q-4-21 7-28q16-9 32 0q11 7 7 28q-2-11-6-17q-17-5-34 0q-4 6-6 17z" fill={l.hair} />
+          {[[31, 27], [33, 20], [39, 16], [46, 14], [54, 14], [61, 16], [67, 20], [69, 27], [38, 24], [46, 22], [54, 22], [62, 24], [42, 27], [50, 27], [58, 27]].map(([x, y]) => <circle key={x + '-' + y} cx={x} cy={y} r="6" fill={l.hair} />)}
+          <path d="M34 20q2-4 6-2M46 11q4-3 8 0M62 15q4 0 5 4M45 23q3-3 6 0M55 25q3-2 5 1" fill="none" stroke={hairLight} strokeWidth="1.500" strokeLinecap="round" />
+        </>
+      )}
+      </g>
 
       {l.glasses && (
         <g fill="none" stroke={INK} strokeWidth="1.800">
@@ -249,12 +275,27 @@ function Person({ look: l, mood, skin, clip }: { look: Look; mood: Mood; skin: s
           <path d="M34 48l5-2.500M56 48l5-2.500" fill="none" stroke="#fff" strokeWidth="1.400" opacity=".55" strokeLinecap="round" />
         </g>
       )}
-      {extra('earrings') && [26, 74].map((x) => <g key={x}><circle cx={x} cy="61" r="2.300" fill="#ffd34d" /><circle cx={x - 0.7} cy="60.300" r=".7" fill="#fff" /></g>)}
+      {extra('earrings') && [50 - fit.ear - 1, 50 + fit.ear + 1].map((x) => <g key={x}><circle cx={x} cy="61" r="2.300" fill="#ffd34d" /><circle cx={x - 0.7} cy="60.300" r=".7" fill="#fff" /></g>)}
+      <g transform={hair}>
       {extra('headset') && (
         <>
           <path d="M25 50Q22 13 50 13t25 37" fill="none" stroke="#23262b" strokeWidth="4" />
           {[20, 72].map((x) => <rect key={x} x={x} y="44" width="8" height="18" rx="4" fill="#23262b" />)}
           <path d="M24 59q1 13 16 13" fill="none" stroke="#23262b" strokeWidth="2" /><rect x="39" y="69.500" width="7" height="5" rx="2.500" fill="#e05545" />
+        </>
+      )}
+      </g>
+      </g>
+      {/* sombra de cima para baixo na cara parada */}
+      {l.stare && (
+        <>
+          <linearGradient id={clip + 'd'} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#000" stopOpacity=".8" />
+            <stop offset="0.45" stopColor="#000" stopOpacity=".4" />
+            <stop offset="0.75" stopColor="#000" stopOpacity="0" />
+          </linearGradient>
+          <rect width="100" height="100" fill={`url(#${clip}d)`} />
+          {[40, 60].map((x) => <circle key={x} cx={x} cy="50.500" r="1" fill="#fff" />)}
         </>
       )}
       {mood === 'surprised' && <path d="M78 33q5 7 0 9t0-9z" fill="#8fd0f5" />}
