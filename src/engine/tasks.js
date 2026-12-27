@@ -94,6 +94,7 @@ function advice(task) {
 }
 
 C.runTask = function (task, emit) {
+  if (task.type === 'explore') return { id: task.id, type: 'result', options: C.explore(replay(task), task.side) };
   if (task.type === 'advice') return advice(task);
   if (task.type === 'motifs') return motifs(task);
   if (task.type === 'play') return play(task);

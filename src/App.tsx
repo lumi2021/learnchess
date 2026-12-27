@@ -6,7 +6,7 @@ import { cfg } from './app/config';
 import { flipBoard, nav } from './app/game';
 import { currentPage, href, navigate, PAGE_PATH, type Page } from './app/router';
 import { S } from './app/state';
-import { trainHint } from './app/train';
+import { exploreBack, trainHint } from './app/train';
 import { t } from './i18n';
 import { useGame } from './app/store';
 import { Board } from './components/Board';
@@ -30,7 +30,8 @@ function useShortcuts() {
         return;
       }
       if (S.train) {
-        if (e.key === 'h' || e.key === 'H') trainHint();
+        if (S.train.mode === 'explore' && e.key === 'ArrowLeft') { exploreBack(); e.preventDefault(); }
+        else if (e.key === 'h' || e.key === 'H') trainHint();
         else if (e.key === 'Escape') clearSelection();
         return;
       }

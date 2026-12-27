@@ -72,12 +72,14 @@ export interface ReadState {   // partida entre bots do puzzle de leitura
   focus: ChessNS.RelType | null;   // depois de corrigir: mostra só um tipo
 }
 export interface TrainState {   // treino de aberturas
-  id: string; side: number; mode: 'learn' | 'practice';
+  id: string; side: number; mode: 'explore' | 'learn' | 'practice';
   pos: ChessNS.Position; sans: string[]; last: number;
   target: string[];             // linha sendo treinada
   done: boolean; busy: boolean;
   help: number;                 // 0 nada, 1 mostra a peça, 2 mostra o lance
   mistakes: number; message: Text | null;
+  /* explorar: os lances feitos e o que o motor achou na posição atual (null = calculando) */
+  moves: number[]; options: ChessNS.Option[] | null;
 }
 export interface PuzzleState {
   read: ReadState | null;

@@ -145,3 +145,6 @@ textarea { height: 96px; resize: vertical; }
 .bubble.dots i:nth-child(3) { animation-delay: .3s; }
 @keyframes pop { from { opacity: 0; transform: translateY(3px); } }
 @keyframes dot { 30% { transform: translateY(-4px); } }
+.op-title { margin: 10px 0 4px; font-size: 13px; color: var(--ink-faint); }
+.op-list .pz-item:disabled { opacity: .5; }
+.form.op-head { flex: none; padding-bottom: 0; }

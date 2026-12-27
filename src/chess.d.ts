@@ -40,10 +40,11 @@ declare namespace ChessNS {
   type Motifs = string[] & { targets?: number[] };   // targets: peças atacadas no garfo
   interface Result {
     id: number; type: 'result'; error?: string;
-    move?: number; best?: number; score: number; depth: number; pv?: number[]; second?: Line | null; trick?: Trick | null; book?: boolean; motifs?: string[]; trap?: number; warnings?: Warning[]; counter?: Counter | null;
+    move?: number; best?: number; score: number; depth: number; pv?: number[]; second?: Line | null; trick?: Trick | null; book?: boolean; motifs?: string[]; trap?: number; warnings?: Warning[]; counter?: Counter | null; options?: Option[];
   }
   type Task =
     | { id?: number; type: 'motifs'; startFen: string; moves: number[] }
+    | { id?: number; type: 'explore'; startFen: string; moves: number[]; side: number }
     | { id?: number; type: 'advice'; startFen: string; moves: number[]; warn: boolean; strategy: boolean; skip: string[] }
     | { id?: number; type: 'play'; startFen: string; moves: number[]; level: number; bot?: undefined }
     | { id?: number; type: 'play'; startFen: string; moves: number[]; bot: BotProfile; clock?: number; level?: undefined }
@@ -69,6 +70,8 @@ declare namespace ChessNS {
   }
   interface Warning { kind: 'attacked' | 'loose' | 'coming'; sq: number; piece: number; by?: number; sq2?: number; piece2?: number }
   interface Counter { idea: { kind: string; sq?: number; file?: number }; method: string }
+  interface Tag { kind: 'check' | 'capture' | 'threat' | 'break' | 'hit' | 'save' | 'gambit' | 'castle' | 'develop' | 'centre'; sq?: number; piece?: number }
+  interface Option { move: number; san: string; score: number; tags: Tag[]; line: string[] }
   interface Trick { bait: boolean; threat: boolean }
   interface Verdict { cls: string; loss: number; winBefore: number; winAfter: number; accuracy: number }
 }
