@@ -1,5 +1,6 @@
 /* Fluxo da partida: lances, computador, relógio, fim de jogo, desfazer, navegação e novas partidas. */
 import { errorText, loc, t, type Text } from '../i18n';
+import { giveAdvice } from './advice';
 import { animate, board, clearPieces, clearSelection, flip, resetBoard, setController, show, toast } from './board-model';
 import * as coach from './coach';
 import { cfg, setCfg, TCS } from './config';
@@ -105,7 +106,10 @@ async function afterMove(n: number, byHuman: boolean, ply: Ply) {
     if (d === 'retry') { takeback(); return; }
     requestEngine();
   } else if (aiTurn) requestEngine();
-  else if (!S.over && S.mode === 'ai') vp.then(() => refresh());
+  else if (!S.over && S.mode === 'ai') {
+    vp.then(() => refresh());
+    if (!byHuman) giveAdvice((marks) => { S.hintMarks = marks; refresh(); });
+  }
 }
 
 function requestEngine() {

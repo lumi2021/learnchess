@@ -1,3 +1,4 @@
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -14,6 +15,7 @@ export default {
         pt: 'Joga para proteger a família inteira de peças. Não gosta de trocar e raramente ataca.',
         en: 'Plays to keep her whole family of pieces safe. Dislikes trading and seldom attacks.',
     },
+    coaching: COACHING.protective,
     profile: {
         ...base,
         depth: 2,

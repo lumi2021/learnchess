@@ -225,12 +225,19 @@ export function bubble(moment: string, { cases = [], ...v }: Said = {}): boolean
   if (typeof line === 'string' || line.kind === 'inOrder') stopChain();
   return play(bot.id, line, other, moodOf(pt.path), v, end);
 }
-const hush = () => { unqueue(); if (S.chat) { retire(); S.chat = { text: null, mood: 'neutral', n: S.plies.length }; emit(); } };
+/* um aviso ou uma explicação de plano: fica na tela até o próximo acontecimento */
+let advisedAt = -1;
+export function advise(text: Record<Lang, string>) {
+  if (S.mode !== 'ai' || holdLeft() > 0) return;
+  advisedAt = S.plies.length;
+  show(text, 'neutral');
+}
+const hush = () => { if (advisedAt === S.plies.length) return; unqueue(); if (S.chat) { retire(); S.chat = { text: null, mood: 'neutral', n: S.plies.length }; emit(); } };
 
 let openingSaid = new Set<string>(), balanceSaid = -99, spokeAt = 0;
 let expected: { score: number; plies: number } | null = null;
 export function greet() {
-  stopTimers(); unqueue(); openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.errorAt = 0; S.persona = null; switchedAt = 0; S.chat = null; setPrevious(null);
+  stopTimers(); unqueue(); advisedAt = -1; openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.errorAt = 0; S.persona = null; switchedAt = 0; S.chat = null; setPrevious(null);
   if (S.mode === 'ai') bubble('start');
 }
 

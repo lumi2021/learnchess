@@ -1,3 +1,4 @@
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -14,6 +15,7 @@ export default {
         pt: 'Ex-campeã regional. Joga de forma limpa, comenta como quem dá uma simultânea e quase não perdoa.',
         en: 'Former regional champion. Plays cleanly, chats like she’s giving a simul, and rarely forgives.',
     },
+    coaching: COACHING.strict,
     profile: {
         ...base,
         depth: 8,

@@ -1,6 +1,7 @@
 /* O professor da internet que deu defeito. Tem dois lados: enquanto você vai bem, é o professor simpático;
    quando a sua chance de vitória cai abaixo de 35%, a versão
    corrompida assume, e só devolve o lugar acima de 65% (ver personas). O jogo é o mesmo nos dois lados. */
+import { COACHING } from "../advice";
 import { byWinChance } from "../persona";
 import { base } from "../shared";
 import type { BotDef } from "../types";
@@ -34,6 +35,7 @@ export default {
     },
     /* professor: teoria afiada, desenvolve e coordena antes de atacar, tira o seu contrajogo e adora uma armadilha.
        Pesos escolhidos à mão (não ajustados em partidas); ver engine/style.js */
+    coaching: COACHING.mentor,
     profile: {
         ...base,
         depth: 8,
@@ -67,7 +69,7 @@ export default {
     },
     lines: { pt: LINES_PT, en: LINES_EN },
     personas: {
-        evil: { look: { bg: "#050505", stare: true }, lines: { pt: EVIL_PT, en: EVIL_EN } },
+        evil: { look: { bg: "#050505", stare: true }, lines: { pt: EVIL_PT, en: EVIL_EN }, coaching: null },
     },
     persona: byWinChance({ below: "evil", margin: 15 }),
 } satisfies BotDef;

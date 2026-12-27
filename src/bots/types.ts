@@ -132,10 +132,19 @@ export interface Look {
     extras?: Extra[];
 }
 
+export type Tone = "teacher" | "kind" | "cocky" | "calm" | "riddle";
+/* o que o bot conta ao jogador (ver advice.ts): chance de avisar cada perigo e de explicar o próprio plano */
+export interface Coaching {
+    tone: Tone;
+    warn?: { attacked?: number; loose?: number; coming?: number };
+    strategy?: number;
+}
+
 /* outro "lado" do bot: muda a cara e/ou as falas. O que não for informado continua o do bot */
 export interface Persona {
     look?: Partial<Look>;
     lines?: Record<Lang, Lines>; // substitui a árvore inteira
+    coaching?: Coaching | null; // null = este lado não avisa nada
 }
 
 export interface BotDef {
@@ -149,6 +158,7 @@ export interface BotDef {
     profile: ChessNS.BotProfile;
     lines: Record<Lang, Lines>;
     hooks?: Hooks;
+    coaching?: Coaching; // sem isto, o bot não avisa nem explica o plano
     personas?: Record<string, Persona>;
     /* qual persona vale agora (null = o bot normal). Chamada a cada nova conta do motor */
     persona?(ctx: Ctx, current: string | null): string | null;

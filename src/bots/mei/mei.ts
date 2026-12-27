@@ -1,3 +1,4 @@
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -14,6 +15,7 @@ export default {
         pt: 'Prodígio chinesa dos finais. Troca na hora certa, ativa o rei e converte vantagens que você nem percebeu que deu.',
         en: 'An endgame prodigy from China. Trades at the right moment, activates her king and converts edges you did not notice giving away.',
     },
+    coaching: COACHING.quiet,
     profile: {
         ...base, depth: 8, engineDepth: 9, discipline: 1, precision: 0.99, tunnel: 0, longSight: 1, greed: 0, checks: 0, tilt: 0, composure: 1, endgame: 1,
         margin: 30, style: { trade: 8, drawSense: 4, worstPiece: 5, exploit: 6, prophylaxis: 4, coordination: 4, activity: 3 },

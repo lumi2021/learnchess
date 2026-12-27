@@ -1,4 +1,5 @@
 /* Paródia de um grande enxadrista: repertório tirado de partidas reais, pesos do estilo ajustados nelas. */
+import { COACHING } from "../advice";
 import { base } from "../shared";
 import type { BotDef } from "../types";
 import { LINES_EN } from "./lines.en";
@@ -26,6 +27,7 @@ export default {
         pt: "Comandante veloz: deixa as peças sempre ativas, inventa problemas táticos e fica ainda mais perigoso quando está pior.",
         en: "A fast commander: keeps every piece active, invents tactical problems and gets even more dangerous when worse off.",
     },
+    coaching: COACHING.showoff,
     profile: {
         ...base,
         depth: 8,

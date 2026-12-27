@@ -5,6 +5,7 @@
                         { startFen, moves, level }      -> idem, com os níveis simples (puzzle de leitura)
    task.type 'analyze': { startFen, moves, depth, timeMs, second, secondTimeMs, trick }
                         -> { best, score, depth, pv, second:{move,score,depth}|null }
+   task.type 'advice':  { startFen, moves, warn, strategy, skip } -> { warnings, counter }   (engine/advice.js)
    task.type 'motifs':  { startFen, moves } -> { motifs }   o que o ÚLTIMO lance fez, confirmado pelo motor
    "moves" é a lista de lances (inteiros) a partir de startFen; os scores são de quem joga na posição final. */
 (function (root) {
@@ -86,7 +87,14 @@ function motifs(task) {
   return { id: task.id, type: 'result', motifs: C.confirmMotifs(pos, m, C.motifs(pos, m, prev)) };
 }
 
+function advice(task) {
+  var pos = replay(task);
+  if (pos.status().over) return { id: task.id, type: 'result', warnings: [], counter: null };
+  return { id: task.id, type: 'result', warnings: task.warn ? C.Advice.warnings(pos) : [], counter: task.strategy ? C.Advice.counter(pos, { skip: task.skip }) : null };
+}
+
 C.runTask = function (task, emit) {
+  if (task.type === 'advice') return advice(task);
   if (task.type === 'motifs') return motifs(task);
   if (task.type === 'play') return play(task);
   if (task.type === 'analyze') return analyze(task, emit);

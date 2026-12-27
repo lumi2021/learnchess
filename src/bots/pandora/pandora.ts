@@ -1,6 +1,7 @@
 /* Um gato laranja. Motor no máximo, com gosto por armadilhas: entre os lances quase tão bons quanto o melhor,
    prefere o que arma uma armadilha (trap), o que parece ruim de cara (tricky) e o que deixa você com uma única
    resposta (demanding). Com daring, aceita jogar um pouco pior por um lance capcioso (!?). */
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -17,6 +18,7 @@ export default {
         pt: 'Um gato laranja que só quer brincar. Não abra a caixa.',
         en: 'An orange cat that only wants to play. Do not open the box.',
     },
+    coaching: COACHING.cat,
     profile: {
         ...base,
         depth: 8,

@@ -1,3 +1,4 @@
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -14,6 +15,7 @@ export default {
         pt: 'Sólido e posicional. Erra pouco, não se abala e espera você errar.',
         en: 'Solid and positional. Rarely errs, never rattles, and waits for your mistake.',
     },
+    coaching: COACHING.quiet,
     profile: {
         ...base,
         depth: 5,

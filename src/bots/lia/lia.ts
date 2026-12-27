@@ -1,3 +1,4 @@
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -14,6 +15,7 @@ export default {
         pt: 'Estudou aberturas em vídeo e joga o começo direitinho. Depois do repertório, se perde um pouco.',
         en: 'Studied openings on video and starts well. Gets a bit lost once theory ends.',
     },
+    coaching: COACHING.friend,
     profile: {
         ...base,
         depth: 3,

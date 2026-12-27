@@ -1,3 +1,4 @@
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 
@@ -15,6 +16,7 @@ export default {
         pt: 'Joga o final como ninguém da praça. Troca tudo que puder para chegar lá.',
         en: 'The best endgame player in the park. Trades everything to get there.',
     },
+    coaching: COACHING.mentor,
     profile: {
         ...base,
         depth: 3,

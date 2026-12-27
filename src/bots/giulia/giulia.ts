@@ -1,3 +1,4 @@
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -14,6 +15,7 @@ export default {
         pt: 'Italiana, aprendeu com o marido e só joga a Italiana. Faz o roque cedo, protege tudo e esquece uma peça de vez em quando.',
         en: 'From Italy, learned from her husband and only plays the Italian. Castles early, protects everything and forgets a piece now and then.',
     },
+    coaching: COACHING.friend,
     profile: {
         ...base, depth: 1, discipline: 0.65, precision: 0.5, tunnel: 0.35, longSight: 0.5, aggression: -0.5, checks: 0.1, tilt: 0.1, composure: 0.8, endgame: 0.2,
         openings: op(['e4 e5 Nf3 Nc6 Bc4 Bc5 c3', 6], ['e4 e5 Nf3 Nc6 Bc4 Nf6 d3', 4], ['e4 e5 Bc4', 3], ['d4 d5 Nf3', 1]),

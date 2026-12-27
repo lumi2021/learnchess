@@ -1,4 +1,5 @@
 /* Paródia de um grande enxadrista: repertório tirado de partidas reais, pesos do estilo ajustados nelas. */
+import { COACHING } from "../advice";
 import { base } from "../shared";
 import type { BotDef } from "../types";
 import { LINES_EN } from "./lines.en";
@@ -28,6 +29,7 @@ export default {
         pt: "Grande mestre das geadas: melhora a pior peça, previne as suas ideias e aperta devagar até sobrar um erro.",
         en: "The frost grandmaster: improves his worst piece, prevents your ideas and squeezes slowly until a mistake is left over.",
     },
+    coaching: COACHING.quiet,
     profile: {
         ...base,
         depth: 8,

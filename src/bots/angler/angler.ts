@@ -1,4 +1,5 @@
 /* Paródia de um grande campeão: repertório tirado de partidas reais, pesos do estilo ajustados nelas. */
+import { COACHING } from "../advice";
 import openings from "./openings";
 import { LINES_EN } from "./lines.en";
 import { LINES_PT } from "./lines.pt";
@@ -29,6 +30,7 @@ export default {
         pt: "Pescador paciente: restringe suas peças, toma espaço, ocupa as casas fracas e só dá xeque quando o resto do cardume já chegou.",
         en: "A patient angler: restricts your pieces, grabs space, settles on weak squares and only checks once the rest of the shoal has arrived.",
     },
+    coaching: COACHING.quiet,
     profile: {
         ...base,
         depth: 8,

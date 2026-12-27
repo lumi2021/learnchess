@@ -1,3 +1,4 @@
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -14,6 +15,7 @@ export default {
         pt: 'Advogada nigeriana. Tira os seus melhores lances um a um: melhora a pior peça, impede o seu plano e aperta até alguma coisa ceder.',
         en: 'A lawyer from Nigeria. Takes your good moves away one by one: improves her worst piece, stops your plan and squeezes until something gives.',
     },
+    coaching: COACHING.quiet,
     profile: {
         ...base, depth: 8, engineDepth: 5, discipline: 1, precision: 0.93, tunnel: 0.03, longSight: 0.95, greed: 0, checks: 0, tilt: 0.05, composure: 0.95, endgame: 0.8,
         margin: 45, style: { restriction: 9, prophylaxis: 8, worstPiece: 6, squeeze: 6, space: 4, coordination: 5, looseCheck: -5 },

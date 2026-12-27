@@ -1,3 +1,4 @@
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -14,6 +15,7 @@ export default {
         pt: 'Caça garfos e cravadas. Calcula bem, mas confia demais no próprio ataque.',
         en: 'Hunts forks and pins. Calculates well but trusts her attack too much.',
     },
+    coaching: COACHING.teaser,
     profile: {
         ...base,
         depth: 4,

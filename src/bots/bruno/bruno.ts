@@ -1,3 +1,4 @@
+import { COACHING } from '../advice';
 import { base, op } from '../shared';
 import type { BotDef } from '../types';
 import { LINES_EN } from './lines.en';
@@ -14,6 +15,7 @@ export default {
         pt: 'Só conhece uma direção: para a frente. Sacrifica primeiro e pensa depois.',
         en: 'Knows only one direction: forward. Sacrifices first, thinks later.',
     },
+    coaching: COACHING.showoff,
     profile: {
         ...base,
         depth: 2,
