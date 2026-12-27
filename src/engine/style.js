@@ -123,6 +123,23 @@ function trap(pos, m) {
   return out;
 }
 
+/* capcioso como na análise: isca, ou sacrifício/ameaça a que só há uma boa resposta */
+function tricky(pos, m, bait) {
+  var found = C.Judge.trick(pos, m, bait);
+  if (found && found.bait) return true;
+  var offer = C.Explain.sacrifice(pos, m) >= 100;
+  /* aqui vale qualquer ameaça nova de ganhar material, não só garfo e mate (a análise é mais exigente) */
+  var them = pos.turn ^ 1, had = C.Explain.threatsAgainst(pos, them).length;
+  pos.make(m);
+  var threat = !!(found && found.threat) || C.Explain.threatsAgainst(pos, them).length > had;
+  pos.unmake();
+  if (!offer && !threat) return false;
+  pos.make(m);
+  var single = demanding(pos) === 1;
+  pos.unmake();
+  return single;
+}
+
 /* características do lance m (positivas = mais daquele estilo). best = nota do melhor lance; score = a deste */
 function features(pos, m, best, score, before) {
   var us = pos.turn, them = us ^ 1, from = m & 63, to = (m >> 6) & 63, piece = pos.board[from] & 7;
@@ -190,16 +207,25 @@ function choose(pos, p, ctx) {
   /* um plano pode custar um pouco mais que a margem normal */
   var plans = C.Plan.active(p.plans, ctx.sans), margin = p.margin === undefined ? 40 : p.margin, extra = 0;
   for (var name in plans) extra = Math.max(extra, plans[name]);
-  var list = candidates(pos, { depth: fast ? 7 : p.engineDepth || 12, timeMs: fast ? 250 : 3000, nextMs: fast ? 80 : 900, k: p.candidates || 5, margin: margin + extra });
+  /* daring: quanto a mais (cp) ele paga por um lance capcioso; olha mais lances, gastando menos em cada um */
+  var daring = p.daring || 0;
+  var list = candidates(pos, { depth: fast ? 7 : p.engineDepth || 12, timeMs: fast ? 250 : 3000, nextMs: fast ? 80 : daring ? 550 : 900, k: p.candidates || 5, margin: margin + Math.max(extra, daring) });
   if (!list.length) return null;
   var best = list[0].score, before = survey(pos), top = -Infinity, pick = list[0];
   list = list.filter(function (c) {
     c.plan = C.Plan.score(pos, c.move, plans);
+    if (daring) {
+      c.trap = trap(pos, c.move);
+      c.tricky = tricky(pos, c.move, c.trap);
+      /* a ousadia não vale para entrar numa posição claramente perdida */
+      if (c.tricky && c.score >= -150 && c.score >= best - margin - daring) return true;
+    }
     return c.score >= best - margin - Math.max(0, c.plan);
   });
   if (list.length > 1) list.forEach(function (c) {
     var f = features(pos, c.move, best, c.score, before), total = c.score + c.plan;
-    if (p.style.trap) { var t = trap(pos, c.move); f.trap = t ? Math.min(4, t.loss / 100) : 0; if (t) c.bait = t.bait; }
+    if (c.tricky) total += daring;
+    if (p.style.trap) { var t = c.trap !== undefined ? c.trap : trap(pos, c.move); f.trap = t ? Math.min(4, t.loss / 100) : 0; if (t) c.bait = t.bait; }
     for (var key in p.style) total += p.style[key] * f[key];
     total += (ctx.random || Math.random)() * 6;   // não repete sempre a mesma partida
     if (total > top) { top = total; pick = c; }
@@ -207,5 +233,5 @@ function choose(pos, p, ctx) {
   return { move: pick.move, score: pick.score, depth: p.engineDepth || 8, trap: pick.bait || 0 };
 }
 
-C.Style = { attacks: attacks, FEATURES: FEATURES, survey: survey, features: features, candidates: candidates, choose: choose, trap: trap };
+C.Style = { attacks: attacks, FEATURES: FEATURES, survey: survey, features: features, candidates: candidates, choose: choose, trap: trap, tricky: tricky };
 })(typeof self !== 'undefined' ? self : globalThis);

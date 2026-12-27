@@ -20,6 +20,7 @@ declare namespace ChessNS {
     aggression: number; greed: number; trades: number; checks: number; tilt: number; composure: number; endgame: number;
     openings: { moves: string; weight: number; side?: 0 | 1 }[]; bookDepth: number;
     style?: Partial<Record<string, number>>; margin?: number; candidates?: number;   // ver engine/style.js
+    daring?: number;        // cp a mais que aceita perder por um lance capcioso (só com style)
     engineDepth?: number;   // com depth 8: limita a profundidade do motor completo
     plans?: Partial<Record<'fianchetto' | 'earlyCastle' | 'structure' | 'tension' | 'endPawns', { cp: number; often?: number }>>;   // ver engine/plan.js
   }

@@ -80,11 +80,11 @@ function classify(inp) {
 
 /* o lance m deixa o adversário numa situação delicada? "bait": há uma captura tentadora que perde;
    "threat": cria garfo ou ameaça mate (aí só conta se ele tiver uma única boa resposta). Recuos não contam. */
-function trick(pos, m) {
+function trick(pos, m, trap) {   // trap: resultado de C.Style.trap, se já calculado
   var from = m & 63, to = (m >> 6) & 63, us = pos.turn;
   var back = !((m >> 16) & C.CAP) && (us ? to >> 3 > from >> 3 : to >> 3 < from >> 3);
   if (back) return null;
-  var bait = !!C.Style.trap(pos, m), threat = C.motifs(pos, m).indexOf('fork') >= 0;
+  var bait = !!(trap === undefined ? C.Style.trap(pos, m) : trap), threat = C.motifs(pos, m).indexOf('fork') >= 0;
   pos.make(m);
   if (!threat && !pos.inCheck()) {
     pos.makeNull();
