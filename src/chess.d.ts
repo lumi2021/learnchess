@@ -9,6 +9,7 @@ declare namespace ChessNS {
     key(): number;
     make(m: number): void;
     unmake(): void;
+    isAttacked(sq: number, by: number): boolean;
     san(m: number): string;
     legalMoves(): number[];
     inCheck(): boolean;
@@ -117,5 +118,6 @@ declare const Chess: {
   };
   hint(pos: ChessNS.Position, best: number, pv: number[], score: number): ChessNS.Hint;
   strategy(pos: ChessNS.Position, pv: number[], side: number, score: number): { moves: string[]; ideas: ChessNS.Idea[] };
+  Advice: { loose(pos: ChessNS.Position, side: number): { sq: number; piece: number }[] };
   runTask(task: ChessNS.Task, emit: (info: ChessNS.Info) => void): ChessNS.Result;
 };

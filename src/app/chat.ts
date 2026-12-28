@@ -210,7 +210,17 @@ function factsOf(ctx: Ctx, extra: Partial<Facts>): Partial<Facts> {
   const mate = mateSide();
   return {
     check: false, targets: [], ...ctx, clock: clock(S.human ^ 1), botClock: clock(S.human ^ 1), playerClock: clock(S.human),
-    moveTime, line: sans().join(' '), ...(mate ? { mating: mate } : {}), ...extra,
+    moveTime, line: sans().join(' '), ...boardFacts(ctx.material), ...(mate ? { mating: mate } : {}), ...extra,
+  };
+}
+/* material e peças soltas, para as falas só dizerem o que é verdade agora */
+function boardFacts(material: number): Partial<Facts> {
+  const mine = Chess.Advice.loose(S.pos, S.human ^ 1), yours = Chess.Advice.loose(S.pos, S.human);
+  const trading = !!S.plies[S.plies.length - 1]?.cap;   // a retomada ainda pode vir
+  return {
+    ...(trading ? {} : { balance: material >= 100 ? 'ahead' : material <= -100 ? 'behind' : 'even' }),
+    botLoose: mine.length, playerLoose: yours.length,
+    botLoosePiece: mine[0] && PIECES[mine[0].piece], playerLoosePiece: yours[0] && PIECES[yours[0].piece],
   };
 }
 /* a engine já vê mate? de quem */
@@ -400,6 +410,7 @@ export function reactToMove(ply: Ply) {
     by, moved: by, who: bot ? 'bot' : 'player', check: ply.san.includes('+') || ply.san.includes('#'),
     piece: taken ? PIECES[taken] : undefined, captured: taken ? PIECES[taken] : undefined,
     sacrificed: ply.motifs?.includes('sacrifice') ? by : undefined, quality: onlyMove(ply) ? 'onlyMove' : undefined,
+    free: taken && S.plies[S.plies.length - 1] === ply ? !S.pos.isAttacked((ply.m >> 6) & 63, S.pos.turn) : undefined,
   };
   const now = performance.now();
   if (movedAt) moveTime = now - movedAt;

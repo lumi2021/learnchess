@@ -39,16 +39,29 @@ function comingFork(pos) {
 }
 
 /* o adversário consegue pôr a casa s na mira com um lance? (sem isso, peça sem defensor não é problema) */
-function reachable(pos, s) {
-  pos.makeNull();
+function reachable(pos, s, side) {
+  var pass = pos.turn === (side === undefined ? pos.turn : side);
+  if (pass && pos.inCheck()) return false;
+  if (pass) pos.makeNull();
   var moves = pos.legalMoves(), found = false;
   for (var i = 0; i < moves.length && !found; i++) {
     pos.make(moves[i]);
     found = pos.isAttacked(s, pos.turn ^ 1) && !E.winningCaptures(pos, 90).some(function (c) { return c.to === ((moves[i] >> 6) & 63); });
     pos.unmake();
   }
-  pos.unmakeNull();
+  if (pass) pos.unmakeNull();
   return found;
+}
+
+/* peças (sem peões e rei) de um lado sem nenhum defensor e que o outro já ataca ou alcança, da mais valiosa para a menos */
+function loose(pos, side) {
+  var out = [];
+  if (pos.full <= 6) return out;
+  for (var s = 0; s < 64; s++) {
+    var p = pos.board[s], t = p & 7;
+    if (p && (p >> 3) === side && t >= N && t <= Q && !pos.isAttacked(s, side) && (pos.isAttacked(s, side ^ 1) || reachable(pos, s, side))) out.push({ sq: s, piece: t });
+  }
+  return out.sort(function (a, b) { return b.piece - a.piece; });
 }
 
 function warnings(pos) {
@@ -166,5 +179,5 @@ function counter(pos, opts) {
   return null;
 }
 
-C.Advice = { warnings: warnings, counter: counter, comingFork: comingFork };
+C.Advice = { warnings: warnings, counter: counter, comingFork: comingFork, loose: loose };
 })(typeof self !== 'undefined' ? self : globalThis);

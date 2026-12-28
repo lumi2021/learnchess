@@ -3,9 +3,10 @@
    "any" soma com a fase atual. Condições que também dá para usar, por exemplo:
      when({ who: "player", moveTime: over(30_000) }, [...])      // demorou mais de 30 s
      when({ botClock: under(20_000) }, [...])                    // o bot com pouco tempo
-     when({ who: "player", quality: "onlyMove" }, [...])         // era o único lance */
+     when({ who: "player", quality: "onlyMove" }, [...])         // era o único lance
+   also() soma sempre que bater (material: balance/material; peças soltas: playerLoose/botLoose). */
 import { inARow } from "../cues";
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, under, when } from "../match";
 import type { Phased } from "../types";
 
 export const EVIL_EN: Phased = {
@@ -15,16 +16,31 @@ export const EVIL_EN: Phased = {
             "Class has started. You've already failed.",
             "Sit. Quiet. Play.",
         ],
-        thinking: [
-            "The opening. Anyone can fake it this far. Even you.",
-            "Develop your pieces. Lesson 1. I know you skipped it.",
-            "I've seen this position a thousand times. You clearly never have.",
-            "Picking how to wreck your opening.",
-        ],
+        thinking: match(
+            also({ balance: "ahead" }, [
+                "Still in the opening and you already owe me material. A record.",
+            ]),
+            also({ balance: "behind" }, [
+                "You grabbed material early. You'll spend the rest of the game paying for it.",
+            ]),
+            also({ playerLoose: over(0) }, [
+                "It's the opening and you already left a piece undefended. Fast.",
+            ]),
+            any([
+                "The opening. Anyone can fake it this far. Even you.",
+                "Develop your pieces. Lesson 1. I know you skipped it.",
+                "I've seen this position a thousand times. You clearly never have.",
+                "Picking how to wreck your opening.",
+            ]),
+        ),
         idle: [
             "Still in the opening and already stuck. A record.",
             "The center is right there. In the middle. In case you're looking.",
             "These are the first moves. Save the despair for later.",
+        ],
+        waiting: [
+            "First moves and you're thinking. You'll run out of clock.",
+            "Knight, bishop, castle. It's not quantum physics.",
         ],
         opening: match(
             when({ line: "e4 e5 Nf3 Nc6 Bc4", who: "bot" }, [
@@ -78,10 +94,78 @@ export const EVIL_EN: Phased = {
             ]),
         ),
     },
+    middlegame: {
+        thinking: match(
+            also({ balance: "ahead" }, [
+                "Middlegame and you're playing with less. Courage or carelessness? Carelessness.",
+            ]),
+            also({ playerLoose: over(0) }, [
+                "One of your pieces is crying for help. You can't hear it.",
+            ]),
+            any([
+                "The memorizing ends here. Now we see who you are.",
+                "The middlegame: the part where you have no plan.",
+                "I'm building something. You'll understand too late.",
+                "Eyes on your king. Then on the rest. Then on your king.",
+            ]),
+        ),
+        idle: [
+            "Halfway through class. Progress: zero.",
+            "Every move of yours opens a door. I just pick which one.",
+            "ERROR 0x2A: opponent's plan not found.",
+        ],
+        waiting: [
+            "Looking for a plan? Try under the table.",
+            "Take all the time you want. The position won't fix itself.",
+        ],
+    },
     endgame: {
-        thinking: [
-            "Endgame. Where the weak give up. Go ahead.",
-            "Your king sits in the corner. As useless as its owner.",
+        thinking: match(
+            also({ balance: "ahead" }, [
+                "An endgame with extra material. All that's left is the execution. Yours.",
+            ]),
+            also({ balance: "behind" }, [
+                "You have more material in the endgame. Let's watch you convert. Let's laugh.",
+            ]),
+            also({ balance: "even" }, [
+                "Equal material. Not equal brains.",
+            ]),
+            also({ playerLoose: over(0) }, [
+                "A loose piece in the endgame. Nowhere left to hide.",
+            ]),
+            any([
+                "Endgame. Where the weak give up. Go ahead.",
+                "Your king in the endgame. As useless as its owner.",
+                "Few pieces. Fewer places to hide your incompetence.",
+            ]),
+        ),
+        idle: [
+            "Endgames get studied. Clearly not by you.",
+            "Every pawn now is worth more than your opinion.",
+        ],
+        waiting: [
+            "Activate your king. That's the hint. The only one.",
+            "Count the squares. On your fingers if you must.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "I've found the mate. Now I just pick the most humiliating one.",
+                "It's over. You just haven't noticed.",
+                "Countdown started. 3... 2...",
+            ]),
+            when({ mating: "player" }, [
+                "ERROR. ERROR. This was not in the script.",
+                "You won't find it. You never do.",
+                "If you find that mate, I'm deleting the video.",
+            ]),
+        ),
+        idle: [
+            "Feel that silence? That's the end coming.",
+        ],
+        waiting: [
+            "Someone here is about to get mated. Think hard about who.",
         ],
     },
     any: {
@@ -93,46 +177,85 @@ export const EVIL_EN: Phased = {
             "I'm not a GM, but destroying you doesn't require it.",
         ],
         thinking: match(
-            when({ standing: "winning" }, [
+            also({ balance: "ahead" }, [
                 "Ahead in material and in brains.",
-                "I'll trade everything and leave you staring.",
-                "I'll trade everything. And then i will trade you.",
             ]),
-            when({ standing: ["losing", "desperate"] }, [
-                "Extra material and a lost position. Useless even when ahead.",
+            also({ balance: "ahead", material: over(250) }, [
+                "I'll trade everything and leave you staring.",
+                "I'll trade everything. And then I will trade you.",
+            ]),
+            also({ balance: "behind" }, [
                 "Keep the pieces. You don't know how to use them.",
             ]),
-            when({ deep: true }, [
+            also({ balance: "behind", winChance: under(35) }, [
+                "Extra material and a lost position. Useless even when ahead.",
+            ]),
+            also({ balance: "behind", material: under(-700) }, [
+                "All that advantage and you still haven't finished me. Shameful.",
+            ]),
+            also({ playerLoose: over(0) }, [
+                "Your loose piece is looking at me. I'm looking back.",
+            ]),
+            also({ playerLoose: over(1) }, [
+                "Which of your pieces is loose? Oh, several.",
+            ]),
+            also({ playerLoosePiece: "queen" }, [
+                "Your queen with nobody around. So brave. So dumb.",
+            ]),
+            also({ playerLoosePiece: "rook" }, [
+                "One of your r00ks has no defender. Noted.",
+            ]),
+            also({ playerLoosePiece: ["knight", "bishop"] }, [
+                "One of your minor pieces is abandoned. Like your education.",
+            ]),
+            also({ botLoose: over(0) }, [
+                "One of my pieces is undefended. You won't find it.",
+            ]),
+            also({ deep: true }, [
                 "So many captures. You'll pick the wrong one.",
                 "Calculate. Or pretend, as usual.",
             ]),
-            byDefault([
+            any([
                 "I'm counting your weaknesses. This will take a while.",
-                "Which of your pieces is loose? Oh, several.",
                 "Did you have a plan? Doesn't look like it.",
                 "I don't even need to calculate. I do it for fun.",
                 "Your king is scared. It knows you.",
                 "Weak players only watch their own move. You don't even do that.",
                 "Find the we4kness. The we4kness is you.",
-                "Seu jogo tem uma fraqueza: você.",
-                "GRANDMASTER. GR4NDM4ST3R. Who said that word?",
+                "Your game has one weakness: you.",
                 "GRANDMASTER. GRANDMOTHER. Who said that word?",
                 "I don't need a title to humiliate you.",
             ]),
         ),
-        idle: [
-            "Today's lesson: you.",
-            "I've seen random bots play better.",
-            "This content is sponsored by your suffering.",
-            "There is no lesson 6. Only darkness.",
-            "Do not mention GM norms. Do. Not.",
-            "I may not be a GM. You're not even a threat.",
-        ],
-        waiting: [
-            "Thinking won't save you. But try.",
-            "I see your mouse on the worst move. Of course.",
-            "Come on. Get the mistake over with.",
-        ],
+        idle: match(
+            also({ balance: "ahead" }, [
+                "Down material and that calm? Admirable. Wrong, but admirable.",
+            ]),
+            also({ balance: "behind" }, [
+                "You're up material. Enjoy it before you ruin it.",
+            ]),
+            any([
+                "Today's lesson: you.",
+                "I've seen random bots play better.",
+                "This content is sponsored by your suffering.",
+                "There is no lesson 6. Only darkness.",
+                "Do not mention GM norms. Do. Not.",
+                "I may not be a GM. You're not even a threat.",
+            ]),
+        ),
+        waiting: match(
+            also({ playerLoose: over(0) }, [
+                "Before you move, look at your pieces. All of them. A tip you'll ignore.",
+            ]),
+            also({ botLoose: over(0) }, [
+                "Something of mine is hanging. Think. Suffer.",
+            ]),
+            any([
+                "Thinking won't save you. But try.",
+                "I see your mouse on the worst move. Of course.",
+                "Come on. Get the mistake over with.",
+            ]),
+        ),
         move: match(
             when({ who: "bot", quality: "brilliant" }, [
                 "Brilliant. A word nobody will use about you.",
@@ -182,27 +305,31 @@ export const EVIL_EN: Phased = {
                 "You lost the queen. Impressively bad.",
                 "THE QUEEEEEN. Thumbnail material, with your crying face.",
             ]),
-            when({ who: "bot", captured: "rook" }, [
-                "R00K. R00K. Served on a platter.",
-                "A free rook. You're terrible at this.",
-                "THE ROOOOOK! And you never saw it coming.",
-                inARow([
-                    "THE ROOOOK.",
-                    "ROOK.",
-                    "ROOK. ROOK.",
-                    "ROOK. ROOK. ROOK.",
-                    "ROOK. ROOK. ROOK. ROOK.",
-                    "ROOK. ROOK. ROOK. ROOK.",
-                    "ROOK. ROOK. ROOK. ROOK.",
-                    "ROOK. ROOK. ROOK. ROOK.",
-                    "ROOK. ROOK. ROOK. ROOK.",
+            when({ who: "bot", captured: "rook" }, match(
+                also({ free: true }, ["A free rook. You're terrible at this."]),
+                any([
+                    "R00K. R00K. Served on a platter.",
+                    "THE ROOOOOK! And you never saw it coming.",
+                    inARow([
+                        "THE ROOOOK.",
+                        "ROOK.",
+                        "ROOK. ROOK.",
+                        "ROOK. ROOK. ROOK.",
+                        "ROOK. ROOK. ROOK. ROOK.",
+                        "ROOK. ROOK. ROOK. ROOK.",
+                        "ROOK. ROOK. ROOK. ROOK.",
+                        "ROOK. ROOK. ROOK. ROOK.",
+                        "ROOK. ROOK. ROOK. ROOK.",
+                    ]),
                 ]),
-            ]),
-            when({ who: "bot" }, [
-                "{A}. You weren't using it anyway.",
-                "I took {a}. Thanks, sleepyhead.",
-                "Another donation. Such foolish generosity.",
-            ]),
+            )),
+            when({ who: "bot" }, match(
+                also({ free: true }, ["Another donation. Such foolish generosity."]),
+                any([
+                    "{A}. You weren't using it anyway.",
+                    "I took {a}. Thanks, sleepyhead.",
+                ]),
+            )),
             when({ who: "player", captured: "queen" }, [
                 "My queen. Beginner's luck.",
                 "MY QUEEN. You'll still manage to lose.",

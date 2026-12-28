@@ -41,3 +41,18 @@ test('formato por fases: a fase certa soma com "any" e os momentos do chat viram
   for (const moment of ['start', 'enter', 'opening', 'idle', 'idle.waiting', 'me.default', 'me.check', 'me.fork', 'me.pin', 'me.sacrifice', 'me.trap', 'me.promotion', 'me.mistake', 'me.brilliant', 'you.great', 'you.brilliant', 'you.unexpected', 'you.mistake', 'both.castle', 'both.trade', 'both.enPassant', 'end.lose', 'end.draw'])
     assert.ok(say(moment, { who: 'bot', pieces: 10, plies: 30 }).length, moment);
 });
+
+test('falas de material e de peça solta só entram quando é verdade', async () => {
+  const { pick } = await load('pick');
+  const say = (moment, facts) => (pick(EVIL_PT, moment, [], { plies: 30, pieces: 10, playerLoose: 0, botLoose: 0, ...facts })?.list ?? []).filter((l) => typeof l === 'string').join('|');
+  assert.match(say('thinking', { balance: 'ahead', material: 300 }), /Ganho no material/);
+  assert.doesNotMatch(say('thinking', { balance: 'even', material: 0 }), /Ganho no material|Fique com as peças|solta|sem defes|trocar tudo/);
+  assert.doesNotMatch(say('thinking', {}), /material|solta/i);
+  assert.match(say('thinking', { playerLoose: 2, playerLoosePiece: 'queen' }), /Sua dama.*|Ah, várias/);
+  assert.doesNotMatch(say('thinking', { playerLoose: 1, playerLoosePiece: 'rook' }), /Ah, várias|Sua dama/);
+  assert.match(say('thinking', { mating: 'bot' }), /Já achei o mate/);
+  assert.doesNotMatch(say('thinking', { mating: 'player' }), /Já achei o mate/);
+  assert.match(say('me.capture', { captured: 'rook', free: true }), /de graça/);
+  assert.doesNotMatch(say('me.capture', { captured: 'rook', free: false }), /de graça/);
+  assert.doesNotMatch(say('me.capture', { captured: 'knight', free: false }), /doação/);
+});

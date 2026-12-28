@@ -33,6 +33,12 @@ export interface Facts extends Ctx {
     mating?: 'bot' | 'player';
     standing?: 'winning' | 'losing' | 'desperate';
     deep?: boolean;         // muitas capturas possíveis
+    balance?: 'ahead' | 'even' | 'behind';   // material do bot; sem valor no meio de uma troca
+    playerLoose?: number;   // quantas peças suas estão soltas (sem defensor e ao alcance)
+    botLoose?: number;
+    playerLoosePiece?: PieceName;   // a mais valiosa delas
+    botLoosePiece?: PieceName;
+    free?: boolean;         // a captura não pode ser retomada
     stalemate?: boolean;
     line?: string;          // lances da abertura; o padrão é um começo ('e4 c6')
     /* tempo, em ms. Sem relógio, os relógios valem Infinity */
@@ -51,7 +57,7 @@ export type Pattern = {
     [K in keyof Facts]?: K extends 'targets' ? Matcher<PieceName[]> : Test<NonNullable<Facts[K]>>;
 } & { when?: (facts: Facts) => boolean };
 
-export interface Case { pattern: Pattern; say: Say<string>; kind?: 'any' | 'default' }
+export interface Case { pattern: Pattern; say: Say<string>; kind?: 'any' | 'default' | 'also' }
 export interface Match { match: Case[] }
 
 export const when = (pattern: Pattern, say: Say<string>): Case => ({ pattern, say });
@@ -60,6 +66,8 @@ export const byDefault = (say: Say<string>): Case => ({ pattern: {}, say, kind: 
 export const otherwise = byDefault;
 /* entra no sorteio JUNTO com o caso que bater (ou com o default) */
 export const any = (say: Line[]): Case => ({ pattern: {}, say, kind: 'any' });
+/* entra no sorteio sempre que o padrão bater, somando com os outros (não disputa a vez com os "when") */
+export const also = (pattern: Pattern, say: Line[]): Case => ({ pattern, say, kind: 'also' });
 export const match = (...cases: Case[]): Match => ({ match: cases });
 export const isMatch = (node: unknown): node is Match => !!node && Array.isArray((node as Match).match);
 
@@ -85,7 +93,7 @@ export function matches(pattern: Pattern, facts: Partial<Facts>): boolean {
 export function choose({ match: cases }: Match, facts: Partial<Facts>): { index: number; say?: Say<string>; extra: Line[] } {
     let index = cases.findIndex((c) => !c.kind && matches(c.pattern, facts));
     if (index < 0) index = cases.findIndex((c) => c.kind === 'default');
-    return { index, say: cases[index]?.say, extra: cases.flatMap((c) => (c.kind === 'any' ? (c.say as Line[]) : [])) };
+    return { index, say: cases[index]?.say, extra: cases.flatMap((c) => (c.kind === 'any' || (c.kind === 'also' && matches(c.pattern, facts)) ? (c.say as Line[]) : [])) };
 }
 
 /* casos que nunca serão escolhidos porque um anterior já cobre tudo o que eles aceitam

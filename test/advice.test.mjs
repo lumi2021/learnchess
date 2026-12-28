@@ -37,3 +37,13 @@ test('contra o fianqueto, devolve um método e nunca um lance', () => {
   assert.ok(c.method && c.idea.kind);
   assert.equal(c.move, undefined);
 });
+
+test('peças soltas de cada lado, só as sem defensor e ao alcance, sem mexer na posição', () => {
+  /* cavalo preto em a5 sem defensor; no começo da partida nada conta */
+  const p = pos('r1bqkbnr/pppp1ppp/8/n3p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 8');
+  const fen = p.toFen();
+  assert.ok(C.Advice.loose(p, 1).some((x) => x.sq === at('a5') && x.piece === C.N));
+  assert.ok(!C.Advice.loose(p, 0).some((x) => x.sq === at('f3')));
+  assert.equal(p.toFen(), fen);
+  assert.deepEqual(C.Advice.loose(C.Position.fromFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'), 0), []);
+});
