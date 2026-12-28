@@ -1,3 +1,4 @@
+import { match, otherwise, over, under, when } from "../match";
 import type { Lines } from "../types";
 
 export const LINES_EN: Lines = {
@@ -33,11 +34,19 @@ export const LINES_EN: Lines = {
         default: ["At my club, whoever trades queens buys the coffee."],
     },
     me: {
-        capture: {
-            queen: ["La dama! What a night."],
-            default: ["{a} is mine, for now.", "Even I accept a present."],
-        },
-        check: ["Jaque!", "Check, and there's more where that came from."],
+        capture: match(
+            when({ piece: "queen", by: "pawn" }, ["A pawn! A humble pawn took the queen!"]),
+            when({ piece: ["rook", "queen"], clock: under(20_000) }, ["No time to celebrate! Play, play!"]),
+            when({ piece: "queen", material: over(500) }, ["It's a party now. I couldn't lose this if I tried."]),
+            when({ piece: "queen" }, ["La dama! What a night."]),
+            when({ when: (f) => f.plies < 16 }, ["We've barely started and I'm already taking {a}!"]),
+            otherwise(["{a} is mine, for now.", "Even I accept a present."]),
+        ),
+        check: match(
+            when({ piece: ["rook", "queen"] }, ["Jaque, and I'm taking {a} too!"]),
+            when({ by: "pawn" }, ["Check from a pawn. Humiliating, no?"]),
+            otherwise(["Jaque!", "Check, and there's more where that came from."]),
+        ),
         fork: ["Two at once, like a good dribble."],
         sacrifice: ["Here, it's yours. The attack is mine."],
         default: ["Spice.", "One more into the attack.", "Look how pretty."],

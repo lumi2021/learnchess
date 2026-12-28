@@ -1,3 +1,4 @@
+import { match, otherwise, over, under, when } from "../match";
 import type { Lines } from "../types";
 
 export const LINES_PT: Lines = {
@@ -30,11 +31,19 @@ export const LINES_PT: Lines = {
         default: ["No meu clube, quem troca damas paga o café."],
     },
     me: {
-        capture: {
-            queen: ["La dama! Que noite."],
-            default: ["{a} é meu, por enquanto.", "Até eu aceito presente."],
-        },
-        check: ["Jaque!", "Xeque, e tem mais de onde veio."],
+        capture: match(
+            when({ piece: "queen", by: "pawn" }, ["Um peão! Um humilde peão levou a dama!"]),
+            when({ piece: ["rook", "queen"], clock: under(20_000) }, ["Sem tempo para comemorar! Joga, joga!"]),
+            when({ piece: "queen", material: over(500) }, ["Agora é só festa. Nem sei perder essa."]),
+            when({ piece: "queen" }, ["La dama! Que noite."]),
+            when({ when: (f) => f.plies < 16 }, ["Mal começou e já estou levando {a}!"]),
+            otherwise(["{a} é meu, por enquanto.", "Até eu aceito presente."]),
+        ),
+        check: match(
+            when({ piece: ["rook", "queen"] }, ["Jaque, e ainda levo {a}!"]),
+            when({ by: "pawn" }, ["Xeque de peão. Isso é humilhante, né?"]),
+            otherwise(["Jaque!", "Xeque, e tem mais de onde veio."]),
+        ),
         fork: ["Dois de uma vez, como um bom drible."],
         sacrifice: ["Toma, é seu. O ataque é meu."],
         default: ["Pimenta.", "Mais um no ataque.", "Olha que bonito."],

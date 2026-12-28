@@ -2,6 +2,7 @@
    e as falas ficam em <id>/lines.pt.ts e <id>/lines.en.ts. Para criar um, veja _model.ts. */
 import type { Lang } from "../i18n";
 import type { Line } from "./cues";
+import type { Match } from "./match";
 
 export type Category =
     "special" | "beginner" | "intermediate" | "advanced" | "master" | "grandmaster";
@@ -10,13 +11,14 @@ export type Mood = "neutral" | "happy" | "sad" | "surprised" | "thinking" | "smu
 /* ---------- falas: uma árvore ----------
    Cada ramo é uma lista simples OU um "switch": casos + "default". Qualquer lista pode virar um switch.
    O bot usa o primeiro caso que bater; sem nenhum, o "default"; sem "default", fica quieto.
+   Para testar várias condições juntas, qualquer lista pode virar um match(when(...), ...) (ver match.ts).
    Ex.: fork: { royal: [...], '3+': [...], default: [...] }
 
    Dentro de uma lista também cabem inOrder(...) e inARow(...) (ver cues.ts).
 
    Nas falas: {move} = o lance que o bot acabou de fazer; {a} = "o cavalo" / "a torre", {de} = "do cavalo", {por} = "pelo cavalo" (em inglês "the knight",
    "of the knight", "for the knight"); {A} com maiúscula; {n} = peças atacadas no garfo; {opening} = nome da abertura. */
-export type Say<Case extends string = never> = Line[] | { [K in Case | "default"]?: Say<Case> };
+export type Say<Case extends string = never> = Line[] | Match | { [K in Case | "default"]?: Say<Case> };
 
 export type Piece = "pawn" | "knight" | "bishop" | "rook" | "queen";
 /* garfo: royal = rei e dama; 3+ e 2 = quantas peças; king e queen = uma delas está entre as atacadas */
@@ -28,48 +30,39 @@ export interface MoveLines {
     check?: Say<"discovered">;
     promotion?: Say<Piece>; // peça escolhida
     fork?: Say<ForkCase>;
-    pin?: Line[];
-    sacrifice?: Line[];
-    trap?: Line[]; // me: armou uma armadilha; you: caiu numa
+    pin?: Say;
+    sacrifice?: Say;
+    trap?: Say; // me: armou uma armadilha; you: caiu numa
 }
 
 export interface Lines {
-    start?: Line[];
-    enter?: Line[]; // acabou de trocar para esta persona (ver BotDef.personas)
+    start?: Say;
+    enter?: Say; // acabou de trocar para esta persona (ver BotDef.personas)
     /* casos, do mais específico ao mais geral: a sequência de lances ('e4 c5', vale a mais longa que bater),
        o tipo (gambit, defense, attack, system, trap, variation) e quem concluiu (me = o bot, you = você) */
     opening?: Say<string>;
     /* desperate: muito atrás; endgame: poucas peças; deep: posição cheia de capturas */
-    thinking?:
-        | Line[]
-        | {
-              desperate?: Line[];
-              losing?: Line[];
-              winning?: Line[];
-              endgame?: Line[];
-              deep?: Line[];
-              default?: Line[];
-          };
-    idle?: Line[] | { waiting?: Line[]; default?: Line[] };
+    thinking?: Say<"desperate" | "losing" | "winning" | "endgame" | "deep">;
+    idle?: Say<"waiting">;
     /* brilliant: sacrifício confirmado ou armadilha que deu certo; mistake: viu que perdeu algo;
        default: lance sem nada de especial */
-    me?: MoveLines & { brilliant?: Line[]; mistake?: Line[]; default?: Line[] };
+    me?: MoveLines & { brilliant?: Say; mistake?: Say; default?: Line[] };
     /* unexpected: seu lance piorou a conta do bot; os três seguintes pedem a análise ligada */
     you?: MoveLines & {
-        unexpected?: Line[];
-        brilliant?: Line[];
-        great?: Line[];
-        blunder?: Line[];
-        mistake?: Line[]; // erro menos grave (ou chance perdida)
+        unexpected?: Say;
+        brilliant?: Say;
+        great?: Say;
+        blunder?: Say;
+        mistake?: Say; // erro menos grave (ou chance perdida)
     };
     both?: {
         castle?: Say<"long" | "short">;
         trade?: Say<Piece>; // troca completada
-        enPassant?: Line[];
+        enPassant?: Say;
     };
     end?: {
         win?: Say<"resign">; // o bot venceu
-        lose?: Line[];
+        lose?: Say;
         draw?: Say<"stalemate">;
     };
 }
