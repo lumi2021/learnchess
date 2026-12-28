@@ -178,6 +178,14 @@ export const LINES_PT: Phased = {
             byDefault(["pronto, meu velhinho já tá no quarto"]),
             any(["bem guardadinho, assim que eu gosto"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["ô meu bem, querer os dois de uma vez não deu, né"]),
+            byDefault(["ai, fui pegar dois doces e derrubei o pote"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["que susto você quis me dar… mas obrigada pela peça"]),
+            byDefault(["dei xeque e esqueci a peça lá, que cabeça"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["as duas rainhas foram embora juntas, foram tomar chá"]),
             byDefault(["trocamos, como figurinha. agora ninguém fica triste"]),

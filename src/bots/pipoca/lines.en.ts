@@ -177,6 +177,14 @@ export const LINES_EN: Phased = {
             byDefault(["castling! learned it this week"]),
             any(["the king jumped over the rook!! what is this magic"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["was that a fork? i didn't even have to cry!"]),
+            byDefault(["my fork broke!! was it plastic?"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["you said check and left me a present!!"]),
+            byDefault(["check! ...hey, give my piece back"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["bye queens. now nobody's the boss"]),
             byDefault(["fair trade! i think. counted on my fingers"]),

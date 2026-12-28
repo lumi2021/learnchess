@@ -168,6 +168,14 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, ["{A}. A dama não era a melhor opção."]),
             when({ who: "player" }, ["{a}. Deixa eu conferir se isso se sustenta."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["O garfo não aguenta o frio."]),
+            byDefault(["Apressei o inverno."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Xeques não aquecem uma posição."]),
+            byDefault(["Um xeque impaciente. Não é do meu feitio."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem damas. Agora a gente joga de verdade."]),
             byDefault(["Uma boa troca para o meu final."]),

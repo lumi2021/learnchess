@@ -234,6 +234,14 @@ export const LINES_EN: Phased = {
             when({ who: "bot" }, ["I hooked {a} instead of the obvious."]),
             when({ who: "player" }, ["{a}? Different bait. Let me look properly."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["There's a hole in your net. The fish got through."]),
+            byDefault(["The net tore. It happens."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["That check only scares the fish. And your bait stays with me."]),
+            byDefault(["I pulled too early."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Both queens went back to the depths."]),
             byDefault(["Traded. The water gets clearer."]),

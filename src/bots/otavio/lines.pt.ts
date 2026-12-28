@@ -193,6 +193,14 @@ export const LINES_PT: Phased = {
             when({ who: "player" }, ["Roque na hora certa. Alguém lhe ensinou bem."]),
             byDefault(["Meu rei já está na sala dos professores."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["Garfo sem revisar a prova. Nota baixa."]),
+            byDefault(["Meu garfo ficou de recuperação."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Xeque não vale ponto extra, meu jovem."]),
+            byDefault(["Dei um xeque sem fazer a lição de casa."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Damas fora. Enfim, o meu terreno."]),
             byDefault(["Troca limpa. A posição fala mais alto agora."]),

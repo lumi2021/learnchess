@@ -200,6 +200,14 @@ export const LINES_EN: Phased = {
             when({ who: "player" }, ["{a}? an artist. i almost applaud."]),
         ),
         castle: ["the king went into a box. i know boxes well."],
+        badFork: match(
+            when({ who: "player" }, ["whoever tries to hold two moons drops their own hand."]),
+            byDefault(["*reaches for two birds. both laugh.*"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["a shout in the dark. the dark thanks you for the offering."]),
+            byDefault(["i knocked on the king's door. i left a piece of myself there."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["both queens are gone. only the small truths remain."]),
             byDefault(["i give and i take. tides do the same.", "two vanish, the picture sharpens."]),

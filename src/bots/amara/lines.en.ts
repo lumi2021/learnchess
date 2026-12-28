@@ -97,6 +97,14 @@ export const LINES_EN: Phased = {
             when({ who: "bot" }, ["I waive the material, not the case."]),
         ),
         castle: ["King in protective custody."],
+        badFork: match(
+            when({ who: "player" }, ["Your fork doesn't hold up. Overruled."]),
+            byDefault(["An unsupported fork. I withdraw the argument."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["A check with no evidence. Overruled."]),
+            byDefault(["A hasty check. Strike it from the record."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Without queens, the details decide."]),
             byDefault(["A trade that suits me."]),

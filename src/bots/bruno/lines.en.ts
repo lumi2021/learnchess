@@ -163,6 +163,14 @@ export const LINES_EN: Phased = {
             when({ who: "player" }, ["hiding, are we? i’m coming over", "castling won’t save you"]),
             byDefault(["castled. now the rook joins the attack", "king tucked away, now i can make a mess"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["that fork's blunt. thanks"]),
+            byDefault(["huh, the fork bit back"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["check just to check? even i think first. no i don't"]),
+            byDefault(["check! ...oh. losing the piece wasn't the idea"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["no queens? now i have to think. great"]),
             byDefault(["traded. less chat, more room to attack"]),

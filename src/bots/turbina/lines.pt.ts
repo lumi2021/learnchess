@@ -211,6 +211,14 @@ export const LINES_PT: Phased = {
             when({ who: "player" }, ["Você escolheu {a}. Minha tabela marcava 4% de chance."]),
         ),
         castle: ["Rei protegido. Boa prática.", "Roque registrado. Firewall ativo."],
+        badFork: match(
+            when({ who: "player" }, ["Garfo detectado. Falha detectada também."]),
+            byDefault(["Erro no módulo de garfos. Reiniciando o orgulho."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Seu xeque lançou uma exceção."]),
+            byDefault(["Xeque executado. Retorno: negativo."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Damas removidas. Consumo de CPU em queda."]),
             byDefault(["Troca concluída. Saldo: zero. Elegante."]),

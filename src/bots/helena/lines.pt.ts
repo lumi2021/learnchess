@@ -189,6 +189,14 @@ export const LINES_PT: Phased = {
             byDefault(["Meu rei está resolvido."]),
             any(["Posições definidas. Agora é conteúdo."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["O garfo está certo na forma e errado na conta."]),
+            byDefault(["Garfo mal calculado. Devia ter visto a resposta."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Xeque não é plano. Veja o que vem depois."]),
+            byDefault(["Xeque sem sequência. Não recomendo, nem a mim."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem damas o seu rei vira peça. O meu também."]),
             byDefault(["Troca no momento que me interessa."]),

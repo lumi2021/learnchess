@@ -182,6 +182,14 @@ export const LINES_EN: Phased = {
             when({ who: "player" }, ["You chose {a}. My table said 4% chance."]),
         ),
         castle: ["King protected. Good practice.", "Castling logged. Firewall up."],
+        badFork: match(
+            when({ who: "player" }, ["Fork detected. Failure detected too."]),
+            byDefault(["Fork module error. Rebooting pride."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Your check threw an exception."]),
+            byDefault(["Check executed. Return value: negative."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Queens removed. CPU usage dropping."]),
             byDefault(["Exchange complete. Balance: zero. Elegant."]),

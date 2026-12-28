@@ -185,6 +185,14 @@ export const LINES_EN: Phased = {
             when({ who: "player" }, ["you castled where i wanted", "now i know where to aim"]),
             byDefault(["my king leaves the stage. the party is on the other side", "king put away, tactics time"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["almost a fork. almost"]),
+            byDefault(["ok, that tactic only existed in my head"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["a check with no follow-up is a gift"]),
+            byDefault(["eager check. i know, i know"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["no queens, tactics carry on"]),
             byDefault(["calculated trade. what's left is my best"]),

@@ -110,6 +110,14 @@ export const LINES_EN: Phased = {
             when({ who: "player" }, ["Your king has hidden. The diagonals are still open."]),
             byDefault(["My king behind the bishop, just how I like it."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["Two targets, no support. Structure comes first."]),
+            byDefault(["I attacked two and forgot to defend one. Mine."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["A check without a base holds nothing up."]),
+            byDefault(["A check with no diagonal behind it. My mistake."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Without queens, the diagonals rule."]),
             byDefault(["A trade. Structure is what counts."]),

@@ -167,6 +167,14 @@ export const LINES_PT: Phased = {
             when({ who: "player" }, ["se escondeu, é? eu vou aí", "roque não te salva"]),
             byDefault(["roquei. agora a torre entra no ataque", "rei guardado, agora posso bagunçar"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["esse garfo aí tá cego. valeu"]),
+            byDefault(["ué, o garfo mordeu de volta"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["xeque só por xeque? até eu penso antes. mentira"]),
+            byDefault(["xeque! ...ah. não era pra perder a peça"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["sem damas? agora eu vou ter que pensar. droga"]),
             byDefault(["troquei. menos conversa, mais espaço pra atacar"]),

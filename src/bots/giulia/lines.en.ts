@@ -103,6 +103,14 @@ export const LINES_EN: Phased = {
             when({ who: "bot" }, ["It was a present. Or I forgot it there. You'll never know."]),
         ),
         castle: ["Castling. The king is tucked in."],
+        badFork: match(
+            when({ who: "player" }, ["Two at once, dear? That's how things fall."]),
+            byDefault(["I went to serve two plates and dropped the tray."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Such a hurried visit. You even left your piece behind."]),
+            byDefault(["I knocked on the door and left my purse there."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Both queens went outside to chat."]),
             byDefault(["One for you, one for me."]),

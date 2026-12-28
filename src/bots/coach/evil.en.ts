@@ -452,6 +452,14 @@ export const EVIL_EN: Phased = {
             when({ who: "player" }, ["King hidden. I'll find it.", "Your king is hiding. You should do the same.", "Castling. First thing you got right today?"]),
             byDefault(["My king is put away. Yours I'm coming for.", "Castled. Try getting here."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["A fork that stabs yourself. Brilliant.", "Was that a fork? How embarrassing."]),
+            byDefault(["I miscalculated. Enjoy it, it won't happen again."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Check! And there goes your piece. Applause.", "Giving check isn't playing chess, genius."]),
+            byDefault(["A free check. Call it charity."]),
+        ),
         trade: match(
             when({ captured: "queen" }, [
                 "No queens. No excuses.",

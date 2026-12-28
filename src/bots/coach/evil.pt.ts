@@ -452,6 +452,14 @@ export const EVIL_PT: Phased = {
             when({ who: "player" }, ["Rei escondido. Eu acho ele.", "Seu rei está se escondendo. Você deveria fazer o mesmo.", "Roque. Primeira coisa certa hoje?"]),
             byDefault(["Meu rei está guardado. O seu eu vou buscar.", "Rocado. Tenta chegar aqui."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["Um garfo que espeta você mesmo. Genial.", "Isso era um garfo? Que vergonha."]),
+            byDefault(["Calculei errado. Aproveite, não vai acontecer de novo."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Xeque! E lá se foi a peça. Palmas.", "Dar xeque não é jogar xadrez, gênio."]),
+            byDefault(["Um xeque de graça. Considere esmola."]),
+        ),
         trade: match(
             when({ captured: "queen" }, [
                 "Sem damas. Sem desculpas.",

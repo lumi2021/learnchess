@@ -185,6 +185,14 @@ export const LINES_PT: Phased = {
             when({ who: "player" }, ["rocou pro lado que eu queria", "agora eu sei onde mirar"]),
             byDefault(["meu rei sai de cena. a festa é do outro lado", "rei guardado, hora da tática"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["quase um garfo. quase"]),
+            byDefault(["ok, essa tática só existia na minha cabeça"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["xeque sem continuação é presente"]),
+            byDefault(["xeque afoito. eu sei, eu sei"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["sem damas, a tática continua"]),
             byDefault(["troca calculada. a que sobra é a minha melhor"]),

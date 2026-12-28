@@ -185,6 +185,14 @@ export const LINES_PT: Phased = {
             when({ who: "player" }, ["você rocou. eu anotei que era pra fazer isso", "ih, você roca certinho. viu o vídeo também?"]),
             byDefault(["roque: o único conselho que eu sigo sempre", "rei em segurança, coração tranquilo"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["ufa, achei que era garfo de verdade"]),
+            byDefault(["ué, no vídeo o garfo funcionava"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["um xeque de presente? eu aceito"]),
+            byDefault(["xeque! não, pera, desfaz… não dá, né"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["sem damas. agora é final. não vi essa aula"]),
             byDefault(["troca feita. o vídeo dizia pra trocar quando... esqueci"]),

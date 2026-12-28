@@ -234,6 +234,14 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, ["Fisguei {a} em vez do óbvio."]),
             when({ who: "player" }, ["{a}? Isca diferente. Deixa eu olhar direito."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["Rede furada. O peixe passou."]),
+            byDefault(["A rede rasgou. Acontece."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Xeque só espanta o peixe. E a sua isca ficou comigo."]),
+            byDefault(["Puxei cedo demais."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["As duas damas voltaram pro fundo."]),
             byDefault(["Troca feita. O lago fica mais claro."]),

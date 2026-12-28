@@ -163,6 +163,14 @@ export const LINES_PT: Phased = {
             when({ who: "player" }, ["{a}. Uma escolha que pede atenção."]),
         ),
         castle: ["Sensato.", "Agora podemos pensar no centro."],
+        badFork: match(
+            when({ who: "player" }, ["Quem persegue dois coelhos…"]),
+            byDefault(["Olhei dois alvos e esqueci de mim."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Um xeque sem paciência."]),
+            byDefault(["Ataquei sem preparar. Foi um erro."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["As damas saem. O jogo respira."]),
             byDefault(["Uma troca justa."]),

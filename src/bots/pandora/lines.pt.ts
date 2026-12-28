@@ -203,6 +203,14 @@ export const LINES_PT: Phased = {
             when({ who: "player" }, ["{a}? um artista. eu quase aplaudo."]),
         ),
         castle: ["o rei entrou numa caixa. conheço bem as caixas."],
+        badFork: match(
+            when({ who: "player" }, ["quem tenta segurar duas luas deixa cair a própria mão."]),
+            byDefault(["*estende a pata para dois pássaros. ambos riem.*"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["um grito no escuro. o escuro agradece a oferenda."]),
+            byDefault(["bati à porta do rei. deixei lá um pedaço de mim."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["as duas rainhas partiram. restam só as verdades pequenas."]),
             byDefault([

@@ -96,6 +96,14 @@ export const LINES_EN: Phased = {
             when({ who: "bot" }, ["Calculated sacrifice. Three times."]),
         ),
         castle: ["Castling: a mandatory item."],
+        badFork: match(
+            when({ who: "player" }, ["A fork without a safety check."]),
+            byDefault(["Procedural error: unverified fork."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["An unnecessary check. With a cost."]),
+            byDefault(["Unplanned check. Noted."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Queens off. Now it's my kind of game."]),
             byDefault(["A trade. Excellent."]),

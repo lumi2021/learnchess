@@ -162,6 +162,14 @@ export const LINES_PT: Phased = {
             byDefault(["roque! aprendi essa semana"]),
             any(["o rei pulou a torre!! que mágica é essa"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["isso era um garfo? eu nem precisei chorar!"]),
+            byDefault(["meu garfo quebrou!! era de plástico?"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["você gritou xeque e deixou a peça de presente!!"]),
+            byDefault(["xeque! ...ei, devolve minha peça"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["tchau damas. agora ninguém manda em ninguém"]),
             byDefault(["troca justa! eu acho. contei nos dedos"]),

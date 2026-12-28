@@ -189,6 +189,14 @@ export const LINES_EN: Phased = {
             when({ who: "player" }, ["you castled. i wrote down that you’re supposed to", "oh, you castle properly. did you watch the video too?"]),
             byDefault(["castling: the one piece of advice i always follow", "king safe, heart calm"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["phew, i thought that was a real fork"]),
+            byDefault(["wait, the fork worked in the video"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["a check as a present? i'll take it"]),
+            byDefault(["check! no, wait, undo… can't, right"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["no queens. endgame now. missed that class"]),
             byDefault(["trade done. the video said trade when... i forgot"]),

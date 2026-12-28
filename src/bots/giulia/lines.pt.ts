@@ -103,6 +103,14 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, ["Dei de presente. Ou esqueci ali. Você nunca vai saber."]),
         ),
         castle: ["Roque. Rei na cama, com cobertor."],
+        badFork: match(
+            when({ who: "player" }, ["Dois de uma vez, querido? Assim cai tudo."]),
+            byDefault(["Fui servir dois pratos e caiu a travessa."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Que visita apressada. Deixou até a peça."]),
+            byDefault(["Bati na porta e esqueci a bolsa lá."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["As duas rainhas foram conversar lá fora."]),
             byDefault(["Uma para você, uma para mim."]),

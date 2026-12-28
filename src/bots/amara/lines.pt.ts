@@ -97,6 +97,14 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, ["Abro mão do material, não da causa."]),
         ),
         castle: ["Rei sob custódia protetora."],
+        badFork: match(
+            when({ who: "player" }, ["Seu garfo não se sustenta. Indeferido."]),
+            byDefault(["Garfo sem sustentação. Retiro o argumento."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Um xeque sem provas. Indeferido."]),
+            byDefault(["Xeque precipitado. Que não conste nos autos."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem as damas, decidem os detalhes."]),
             byDefault(["Uma troca que me interessa."]),

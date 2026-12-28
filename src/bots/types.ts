@@ -72,7 +72,7 @@ export interface Lines {
    fase -> evento -> lista ou match(). "any" soma com a fase atual; os resultados ficam na raiz. Ver coach/evil.pt.ts */
 export type Event =
     "start" | "enter" | "opening" | "thinking" | "idle" | "waiting" | "move" | "capture" | "check" | "fork" | "pin" |
-    "sacrifice" | "trap" | "promotion" | "castle" | "trade" | "enPassant" | "warn" | "explain" | "plan" | "counter";
+    "sacrifice" | "badFork" | "badCheck" | "trap" | "promotion" | "castle" | "trade" | "enPassant" | "warn" | "explain" | "plan" | "counter";
 export type Phase = "opening" | "middlegame" | "endgame" | "mating" | "any";
 export type Phased = { phased: true } & { [P in Phase]?: { [E in Event]?: Say } } & { [R in "win" | "lose" | "resign" | "draw"]?: Say };
 

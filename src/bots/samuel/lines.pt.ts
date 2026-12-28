@@ -246,6 +246,14 @@ export const LINES_PT: Phased = {
             when({ who: "player" }, ["Covarde"]),
             byDefault(["Roque! Sei fazer também. Acho que são duas torres de cada vez, né?"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["Garfo? Isso foi uma colher."]),
+            byDefault(["Era um garfo psicológico. Só eu me abalei."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Deu xeque só pra ouvir o barulho, né? Eu respeito."]),
+            byDefault(["Xeque! Calma, faz parte de um plano que eu ainda vou inventar."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem damas. Agora é um final. Meu favorito. Como funciona?"]),
             byDefault([

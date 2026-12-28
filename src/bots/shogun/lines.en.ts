@@ -222,6 +222,14 @@ export const LINES_EN: Phased = {
             when({ who: "bot" }, ["{A}! The fittest general."]),
             when({ who: "player" }, ["{a}? Master trick or circus trick? I like both."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["Your ambush ambushed itself."]),
+            byDefault(["Ambush failed! No retreat. Some regret."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["An attack with no rearguard! Thanks for the soldier."]),
+            byDefault(["A reckless charge. The general takes the blame."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["The queens are gone. Infantry decides."]),
             byDefault(["Hostage exchange complete."]),

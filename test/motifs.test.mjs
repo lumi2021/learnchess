@@ -48,3 +48,11 @@ test('entregar a dama à toa não é sacrifício', () => {
   const s = confirmed('rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2', 'Qh4');
   assert.ok(s.suspects.includes('sacrifice') && !s.out.includes('sacrifice'));
 });
+test('garfo falho: ataca duas peças mas o cavalo cai', () => {
+  const r = confirmed('r3k3/1r6/8/3N4/8/8/8/4K3 w - - 0 1', 'Nc7');
+  assert.ok(r.out.includes('badFork') && !r.out.includes('fork'), r.suspects.join() + ' / ' + r.out.join());
+});
+test('xeque falho: a dama se entrega à toa', () => {
+  const bad = confirmed('4k3/4r3/8/8/8/8/3Q4/6K1 w - - 0 1', 'Qd7');
+  assert.ok(bad.out.includes('badCheck'), bad.suspects.join() + ' / ' + bad.out.join());
+});

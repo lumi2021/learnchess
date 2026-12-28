@@ -16,7 +16,7 @@ import type { MoveClass, Ply } from './types';
 const MOOD: Record<string, Mood> = {
   start: 'happy', opening: 'happy', thinking: 'thinking', 'thinking.winning': 'happy', 'thinking.losing': 'sad', 'thinking.desperate': 'sad',
   idle: 'neutral', 'me.default': 'neutral', 'me.capture': 'smug', 'me.check': 'smug', 'me.promotion': 'happy', 'me.fork': 'smug', 'me.pin': 'smug',
-  'me.sacrifice': 'smug', 'me.trap': 'smug', 'me.brilliant': 'happy', 'me.mistake': 'sad', 'you.capture': 'sad', 'you.check': 'surprised',
+  'me.sacrifice': 'smug', 'me.badFork': 'sad', 'me.badCheck': 'sad', 'you.badFork': 'smug', 'you.badCheck': 'smug', 'me.trap': 'smug', 'me.brilliant': 'happy', 'me.mistake': 'sad', 'you.capture': 'sad', 'you.check': 'surprised',
   'you.promotion': 'surprised', 'you.fork': 'surprised', 'you.pin': 'sad', 'you.sacrifice': 'surprised', 'you.trap': 'happy',
   'you.unexpected': 'surprised', 'you.brilliant': 'surprised', 'you.great': 'surprised', 'you.blunder': 'smug', 'both.castle': 'neutral',
   'both.trade': 'neutral', 'both.enPassant': 'happy', 'end.win': 'happy', 'end.lose': 'sad', 'end.draw': 'neutral',
@@ -477,6 +477,8 @@ export function reactToMove(ply: Ply) {
   if (promo) mine('promotion', piece(promo));
   if (has('enPassant')) say('both.enPassant');
   if (has('discovered')) mine('check', { cases: ['discovered'] });
+  if (has('badFork')) mine('badFork');
+  if (has('badCheck')) mine('badCheck');
   if (has('fork')) mine('fork', { ...forkCases(ply), facts: { targets: (ply.forked ?? []).map((p) => (p & 7 ? (p & 7) === Chess.K ? 'king' : PIECES[p & 7] : 'pawn') as PieceName) } });
   if (has('sacrifice')) { if (bot && Math.random() < .6) mine('brilliant'); mine('sacrifice'); }
   if (has('queenTrade')) say('both.trade', piece(Chess.Q));

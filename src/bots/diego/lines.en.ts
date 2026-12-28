@@ -110,6 +110,14 @@ export const LINES_EN: Phased = {
             when({ who: "bot" }, ["Here, it's yours. The attack is mine."]),
         ),
         castle: ["Castling. It's getting serious, or boring."],
+        badFork: match(
+            when({ who: "player" }, ["Che, a plastic fork."]),
+            byDefault(["My tango tripped. Happens in the best ballrooms."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["A romantic check! Useless, but romantic."]),
+            byDefault(["Lots of fire, little aim."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["No queens? How sad."]),
             byDefault(["Trades, trades… I wanted fire."]),

@@ -37,13 +37,17 @@ C.motifs = function (pos, m, prev) {
     for (var s = 0; s < 64; s++) if (s !== to && pos.board[s] && (pos.board[s] >> 3) === us && attacks(pos.board, s).indexOf(king) >= 0) others = true;
     if (others || !direct) out.push('discovered');
   }
-  if (safe && now !== K) {
+  if (now !== K) {
     var targets = reach.filter(function (s) {
       var p = pos.board[s];
       return p && (p >> 3) !== us && (p & 7) !== P && (worth(p & 7) > VALUE[now] || !pos.isAttacked(s, us ^ 1));
     });
-    if (targets.length >= 2) { out.push('fork'); out.targets = targets.map(function (s) { return pos.board[s]; }); }
+    if (targets.length >= 2) {
+      if (safe) { out.push('fork'); out.targets = targets.map(function (s) { return pos.board[s]; }); }
+      else out.push('riskyFork');   // ataca duas, mas quem ataca pode cair
+    }
   }
+  if (!safe && now !== P && now !== K && pos.inCheck()) out.push('riskyCheck');
   /* cravada: peça de longo alcance mira uma peça que esconde outra mais valiosa */
   if (safe && (now === B || now === R || now === Q)) {
     var dirs = now === B ? [[1, 1], [-1, 1], [1, -1], [-1, -1]] : now === R ? [[1, 0], [-1, 0], [0, 1], [0, -1]]
@@ -64,7 +68,7 @@ C.motifs = function (pos, m, prev) {
   pos.unmake();
   return out;
 };
-C.UNSURE = ['fork', 'pin', 'sacrifice'];
+C.UNSURE = ['fork', 'pin', 'sacrifice', 'riskyFork', 'riskyCheck'];
 
 var balance = function (pos, c) {
   return pos.board.reduce(function (sum, p) { return p ? sum + ((p >> 3) === c ? 1 : -1) * VALUE[p & 7] : sum; }, 0);
@@ -93,11 +97,18 @@ C.confirmMotifs = function (pos, m, list) {
   var after = pos.legalMoves().length ? -find(pos, 7, 500).score : pos.inCheck() ? C.MATE : 0;
   var loss = best - after, line = playOut(pos, us, before);
   pos.unmake();
-  return list.filter(function (x) {
-    if (x === 'fork') return loss <= 80 && (line.mate || line.gain >= 150);   // o garfo tem de render material
-    if (x === 'sacrifice') return loss <= 60;                                 // entregar material e ainda ser um bom lance
-    if (x === 'pin') return loss <= 80;                                       // cravada que não custa nada
-    return true;
+  var failed = loss > 150;   // o lance jogou fora material ou a partida
+  var out = [];
+  list.forEach(function (x) {
+    if (x === 'fork') {
+      if (loss <= 80 && (line.mate || line.gain >= 150)) out.push(x);   // o garfo tem de render material
+      else if (failed) out.push('badFork');
+    } else if (x === 'riskyFork') { if (failed) out.push('badFork'); }
+    else if (x === 'riskyCheck') { if (failed) out.push('badCheck'); }
+    else if (x === 'sacrifice') { if (loss <= 60) out.push(x); }       // entregar material e ainda ser um bom lance
+    else if (x === 'pin') { if (loss <= 80) out.push(x); }             // cravada que não custa nada
+    else out.push(x);
   });
+  return out;
 };
 })(typeof self !== 'undefined' ? self : globalThis);

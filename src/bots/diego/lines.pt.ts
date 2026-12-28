@@ -107,6 +107,14 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, ["Toma, é seu. O ataque é meu."]),
         ),
         castle: ["Roque. Está ficando sério, ou chato."],
+        badFork: match(
+            when({ who: "player" }, ["Che, um garfo de plástico."]),
+            byDefault(["Meu tango tropeçou. Acontece nos melhores salões."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Um xeque romântico! Inútil, mas romântico."]),
+            byDefault(["Muito fogo, pouca mira."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem damas? Que triste."]),
             byDefault(["Trocas, trocas… eu queria fogo."]),

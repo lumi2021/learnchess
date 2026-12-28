@@ -218,6 +218,14 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, ["{A}! O general mais adequado."]),
             when({ who: "player" }, ["{a}? Truque de mestre ou de circo? Gosto dos dois."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["Sua emboscada se emboscou."]),
+            byDefault(["Emboscada falhou! Recuar não. Lamentar, um pouco."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Um ataque sem retaguarda! Obrigado pelo soldado."]),
+            byDefault(["Carga precipitada. O general assume."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["As damas saíram. A infantaria decide."]),
             byDefault(["Troca de reféns concluída."]),

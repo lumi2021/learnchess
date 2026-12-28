@@ -189,6 +189,14 @@ export const LINES_EN: Phased = {
             byDefault(["My king is settled."]),
             any(["Positions set. Now for the substance."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["The fork looks right and counts wrong."]),
+            byDefault(["A badly calculated fork. I should have seen the reply."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["A check isn't a plan. Look at what comes after."]),
+            byDefault(["A check with no follow-up. I don't recommend it, even to myself."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Without queens your king becomes a piece. So does mine."]),
             byDefault(["A trade at the moment that suits me."]),

@@ -97,6 +97,14 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, ["Sacrifício calculado. Três vezes."]),
         ),
         castle: ["Roque: item obrigatório."],
+        badFork: match(
+            when({ who: "player" }, ["Garfo sem verificação de segurança."]),
+            byDefault(["Erro de procedimento: garfo não verificado."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Um xeque desnecessário. Com custo."]),
+            byDefault(["Xeque não planejado. Anotado."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Damas fora. Agora o meu tipo de jogo."]),
             byDefault(["Uma troca. Ótimo."]),

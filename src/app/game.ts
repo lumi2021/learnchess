@@ -1,6 +1,7 @@
 /* Fluxo da partida: lances, computador, relógio, fim de jogo, desfazer, navegação e novas partidas. */
 import { errorText, loc, t, type Text } from '../i18n';
 import { giveAdvice } from './advice';
+import { clearMotifQueue, confirmLater, precompute, readyMotifs } from './motifs';
 import { animate, board, clearPieces, clearSelection, flip, resetBoard, setController, show, toast } from './board-model';
 import * as coach from './coach';
 import { cfg, setCfg, TCS } from './config';
@@ -71,28 +72,36 @@ function commitMove(m: number, byEngine: boolean, bait = 0) {
   sfx(st.over ? 'end' : pos.inCheck() ? 'check' : (fl & Chess.CASTLE) ? 'castle' : cap ? 'capture' : 'move');
   if (st.over) finishFromStatus(st); else refresh();
   comment(ply);
+  if (byEngine) prepareMotifs();
   afterMove(n, !byEngine, ply);
 }
 
-/* o bot comenta o lance. Se há suspeita de garfo, cravada ou sacrifício, o motor confirma antes (num worker à parte) */
-let motifW: EngineWorker | null = null;
+/* a vez é sua: o motor já confere os seus lances suspeitos */
+function prepareMotifs() {
+  if (S.mode !== 'ai' || S.over || S.puzzle || S.train || S.pos.turn !== S.human) return;
+  precompute(S.startFen, S.plies.map((p) => p.m), S.pos, S.plies[S.plies.length - 1]);
+}
+
+/* o bot comenta o lance. Se há suspeita de garfo, cravada ou sacrifício, vale o que o motor confirmar;
+   em geral a conta já foi feita antes (ver motifs.ts) */
 function comment(ply: Ply) {
   if (S.over || !ply.motifs?.some((x) => Chess.UNSURE.includes(x))) { reactToMove(ply); return; }
   const gid = S.gameId, n = S.plies.length, sure = ply.motifs.filter((x) => !Chess.UNSURE.includes(x));
   const current = () => gid === S.gameId && S.plies[n - 1] === ply && S.plies.length === n && !S.over;
-  if (!motifW) motifW = createWorker();
   let reacted = false;
-  const react = (motifs: typeof sure) => {
+  const react = (motifs: string[]) => {
     if (reacted || !current()) return;
     reacted = true;
     ply.motifs = motifs;
     reactToMove(ply);
   };
-  /* captura e xeque não esperam a confirmação: o comentário atrasado perde a graça */
-  const hurry = ply.cap || ply.san.includes('+') ? setTimeout(() => react(sure), 600) : undefined;
-  motifW.run({ type: 'motifs', startFen: S.startFen, moves: S.plies.map((p) => p.m) }).promise.then((res) => {
+  const moves = S.plies.map((p) => p.m), ready = readyMotifs(S.startFen, moves);
+  if (ready) { react(ready); return; }
+  /* captura e xeque não esperam muito pela confirmação: o comentário atrasado perde a graça */
+  const hurry = ply.cap || ply.san.includes('+') ? setTimeout(() => react(sure), 900) : undefined;
+  confirmLater(S.startFen, moves, true).then((res) => {
     clearTimeout(hurry);
-    react(res?.motifs ?? sure);
+    react(res ?? sure);
   });
 }
 
@@ -140,6 +149,9 @@ function requestEngine() {
   playW.run({ type: 'play', startFen: S.startFen, moves: S.plies.map((p) => p.m), bot: profile, clock }).promise.then((res) => {
     if (id !== S.searchId || gid !== S.gameId) return;
     if (res && !res.book && res.depth > 0) reactToScore(res.score);
+    /* o lance do bot já está escolhido: confere durante o tempo de "pensar" */
+    if (res?.move && legal.includes(res.move) && Chess.motifs(S.pos, res.move, S.plies[n - 1]).some((x) => Chess.UNSURE.includes(x)))
+      confirmLater(S.startFen, [...S.plies.map((p) => p.m), res.move]);
     const move = () => {
       if (id !== S.searchId || gid !== S.gameId || S.over) return;
       if (holdLeft() > 0) { setTimeout(move, holdLeft() + 50); return; }   // está no meio de uma fala em sequência
@@ -222,12 +234,12 @@ export function startGame(fen?: string, analysis = false): Text | null {
   S.views.push(makeView(0));
   clearPieces(); resetBoard(); setController(gameController);
   S.result = null; S.tab = 'moves';
-  coach.welcome(); greet();
+  clearMotifQueue(); coach.welcome(); greet();
   refresh(); sfx('start');
   const st = pos.status();
   if (st.over) { finishFromStatus(st); return null; }
   if (liveEnabled()) focus(0);
-  if (S.mode === 'ai' && pos.turn !== S.human) requestEngine();
+  if (S.mode === 'ai' && pos.turn !== S.human) requestEngine(); else prepareMotifs();
   return null;
 }
 
@@ -288,6 +300,7 @@ function takeback() {
   popPlies(1);
   resetBoard(); refreshBoard();
   refreshPersona();
+  prepareMotifs();
   coach.afterTakeback();
   refresh();
   if (liveEnabled()) focus(S.view);

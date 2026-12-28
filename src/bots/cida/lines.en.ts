@@ -185,6 +185,14 @@ export const LINES_EN: Phased = {
             byDefault(["there, my old man is in his room now"]),
             any(["nicely tucked in, just how i like it"]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["oh sweetie, wanting both at once didn't work out, did it"]),
+            byDefault(["oh dear, i reached for two sweets and dropped the jar"]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["you tried to scare me… but thank you for the piece"]),
+            byDefault(["i gave check and left my piece there, silly me"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["both queens left together for tea"]),
             byDefault(["we swapped, like stickers. nobody's sad now"]),

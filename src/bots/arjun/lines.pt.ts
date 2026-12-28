@@ -100,6 +100,14 @@ export const LINES_PT: Phased = {
             when({ who: "player" }, ["Seu rei se escondeu. As diagonais continuam abertas."]),
             byDefault(["Meu rei atrás do bispo, como gosto."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["Dois alvos, nenhum apoio. A estrutura vem antes."]),
+            byDefault(["Ataquei dois e não defendi um. O meu."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Xeque sem base não sustenta nada."]),
+            byDefault(["Um xeque sem diagonal de apoio. Erro meu."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem damas, as diagonais mandam."]),
             byDefault(["Uma troca. A estrutura é que importa."]),

@@ -103,6 +103,14 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, ["Material por um peão passado. Vale."]),
         ),
         castle: ["Roque. Depois o rei volta a trabalhar."],
+        badFork: match(
+            when({ who: "player" }, ["Esse garfo vai custar caro no final."]),
+            byDefault(["Garfo ruim. Vai pesar no final."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Cada peça conta. Essa você deu num xeque."]),
+            byDefault(["Um xeque que só perdeu material."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Perfeito, sem damas."]),
             byDefault(["Menos material, mais verdade."]),

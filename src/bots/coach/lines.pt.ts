@@ -303,6 +303,14 @@ export const LINES_PT: Phased = {
             when({ who: "player" }, ["Isso, rei no cantinho."]),
             byDefault(["Roquei! Repare: rei seguro e torre em jogo."]),
         ),
+        badFork: match(
+            when({ who: "player" }, ["Boa ideia o garfo! Só confira antes se a peça que ataca não cai."]),
+            byDefault(["Opa, meu garfo não funcionou! Veja: quem ataca também precisa estar seguro."]),
+        ),
+        badCheck: match(
+            when({ who: "player" }, ["Cuidado com o xeque só pelo xeque: veja quem pode capturar."]),
+            byDefault(["Xeque afobado meu. Nem todo xeque ajuda."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem damas! Agora o rei pode passear.", "Damas trocadas. Hora da técnica."]),
             byDefault([
