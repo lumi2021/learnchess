@@ -99,3 +99,16 @@ test('todos os puzzles do banco têm solução', () => {
     }
   }
 });
+
+test('melhor lance: toda linha do banco é legal na posição', () => {
+  const list = JSON.parse(readFileSync(new URL('../src/app/best.json', import.meta.url), 'utf8'));
+  assert.ok(list.length >= 60);
+  for (const { fen, line } of list) {
+    const p = at(fen);
+    for (const san of line) {
+      const m = p.legalMoves().find((x) => p.san(x) === san);
+      assert.ok(m, fen + ' ' + san);
+      p.make(m);
+    }
+  }
+});

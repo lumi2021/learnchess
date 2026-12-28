@@ -1,7 +1,7 @@
 /* Aba de puzzles: categorias e o desafio em andamento. */
 import { resumeGame } from '../app/game';
-import { dueMistakes, findMistake, mistakes } from '../app/mistake-list';
-import { closePuzzle, count, dueIn, forget, GROUPS, hint, openPuzzle, reveal, solvedCount } from '../app/puzzle';
+import { bankOf } from '../app/mistake-list';
+import { closePuzzle, count, dueIn, forget, GROUPS, hint, openPuzzle, reveal, SEQUENCE, solvedCount } from '../app/puzzle';
 import { bestScore, openRead } from '../app/read';
 import { S } from '../app/state';
 import type { PuzzleKind } from '../app/types';
@@ -14,7 +14,8 @@ import { ReadPane } from './ReadPane';
 function summary(k: PuzzleKind) {
   const m = t().puzzle;
   if (k === 'read') return m.best(bestScore());
-  if (k === 'mine') return count(k) ? m.mineCount(dueMistakes().length, mistakes().length) : m.noMistakes;
+  const own = bankOf(k);
+  if (own) return count(k) ? m.mineCount(own.due().length, count(k)) : k === 'mine' ? m.noMistakes : m.noGames;
   const due = dueIn(k);
   return m.progress(solvedCount(k), count(k)) + (due ? ' · ' + m.due(due) : '');
 }
@@ -43,7 +44,10 @@ function Menu() {
 function Active() {
   const m = t().puzzle, p = S.puzzle!, info = m.kinds[p.kind], solving = p.status === 'solving';
   const task = p.kind === 'mate' ? m.mateIn(p.mateIn) : info.task;
-  const item = p.id ? findMistake(p.id) : undefined;
+  const item = p.id ? bankOf(p.kind)?.find(p.id) : undefined;
+  const sequence = p.kind === 'best' || p.kind === 'games';
+  /* nos momentos decisivos o lance da partida pode ser a resposta: só aparece no fim */
+  const played = item && (p.kind === 'mine' || !solving);
   return (
     <>
       <div className="form">
@@ -53,7 +57,8 @@ function Active() {
           <span>{m.playing(p.side === 0)}</span>
         </div>
         <p className="pz-task">{task}</p>
-        {item && <p className="note">{m.youPlayed(item.played, t().cls[item.cls])}</p>}
+        {sequence && solving && <p className="note">{m.moveOf(p.step + 1, SEQUENCE)}</p>}
+        {played && <p className="note">{m.youPlayed(item.played, t().cls[item.cls])}</p>}
         {p.message && <p className={'pz-msg' + (p.status === 'done' && !p.failed ? ' ok' : '')} role="status">{tr(p.message)}</p>}
       </div>
       <div className="rv-bar pz-bar">
