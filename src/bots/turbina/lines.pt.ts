@@ -1,5 +1,6 @@
 import { inARow } from "../cues";
-import type { Lines } from "../types";
+import { byDefault, has, match, when } from "../match";
+import type { Phased } from "../types";
 
 const init_sequence = inARow([
     '[    0.000000] Engine Chess Engine v0.1.0 initializing...',
@@ -24,59 +25,51 @@ const init_sequence = inARow([
     '[    0.000315] Engine is ready.',
 ]);
 
-export const LINES_PT: Lines = {
-    start: [
-        init_sequence,
-        "Olá, humano. Isso foi uma saudação. Acertei?",
-        "Sistemas prontos. Ventoinha ligada. Pode vir.",
-        "Protocolo de simpatia ativado: como foi o seu dia?",
-        "Prometo não usar mais que um núcleo. Talvez.",
-    ],
+export const LINES_PT: Phased = {
+    phased: true,
     opening: {
-        "default": {
-            me: ["Abertura identificada: {opening}. Tenho opiniões.", "{opening}. Carregando 16 meios-lances de teoria.", "Procurando por \"defesas para {opening}\"... 357.325 resultados encontrados.", "Executei: {opening}. Aguardando sua resposta."],
-            you: ["Abertura identificada: {opening}. Tenho opiniões.", "{opening}. Carregando 16 meios-lances de teoria.", "Procurando por \"defesas para {opening}\"... 357.325 resultados encontrados.", "Entrada detectada: você jogou {opening}."],
-        },
-        "gambit": {
-            me: ["{opening}. Peão alocado como isca. Não é bug."],
-            you: ["Gambito recebido. Calculando se peão grátis é golpe."],
-        },
-        "defense": {
-            me: ["{opening}. Firewall ativado."],
-            you: ["{opening}. Firewall adversário identificado."],
-        },
+        start: [
+            init_sequence,
+            "Olá, humano. Isso foi uma saudação. Acertei?",
+            "Sistemas prontos. Ventoinha ligada. Pode vir.",
+            "Protocolo de simpatia ativado: como foi o seu dia?",
+            "Prometo não usar mais que um núcleo. Talvez.",
+        ],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. Peão alocado como isca. Não é bug."]),
+            when({ openingKind: "gambit", who: "player" }, ["Gambito recebido. Calculando se peão grátis é golpe."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. Firewall ativado."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. Firewall adversário identificado."]),
+            when({ who: "bot" }, ["Abertura identificada: {opening}. Tenho opiniões.", "{opening}. Carregando 16 meios-lances de teoria.", "Procurando por \"defesas para {opening}\"... 357.325 resultados encontrados.", "Executei: {opening}. Aguardando sua resposta."]),
+            when({ who: "player" }, ["Abertura identificada: {opening}. Tenho opiniões.", "{opening}. Carregando 16 meios-lances de teoria.", "Procurando por \"defesas para {opening}\"... 357.325 resultados encontrados.", "Entrada detectada: você jogou {opening}."]),
+        ),
     },
-    thinking: {
-        winning: [
-            "Probabilidade de vitória: confortável.",
-            "Posso continuar o dia todo. Literalmente.",
-            "A barra de avaliação gosta de mim.",
-        ],
-        losing: [
-            "Isso não estava nas simulações.",
-            "Ativando modo teimosia.",
-            "Alguém andou estudando.",
-        ],
-        default: [
-            "Examinando algumas centenas de milhares de possibilidades. Coisa pouca.",
-            'Humanos dizem "hmm" agora. Hmm.',
-            "Sua posição é… interessante. Me ensinaram a dizer isso.",
-            "Descartando as ideias ruins. São muitas.",
-            "Profundidade aumentando.",
-            "Achei um lance bom. Procurando um melhor.",
-            "Se eu tivesse dedos, estaria tamborilando.",
-            "Comparando linhas. A terceira é divertida.",
-            "Não estou com pressa. Na verdade não sinto pressa.",
-            "Recalculando, porque você me surpreendeu um pouco.",
-        ],
-    },
-    idle: {
-        waiting: [
-            "Aguardando entrada do usuário…",
-            "Posso esperar. Não envelheço.",
-            "Se ajudar: todos os seus lances legais são legais.",
-        ],
-        default: [
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, [
+                "Probabilidade de vitória: confortável.",
+                "Posso continuar o dia todo. Literalmente.",
+                "A barra de avaliação gosta de mim.",
+            ]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, [
+                "Isso não estava nas simulações.",
+                "Ativando modo teimosia.",
+                "Alguém andou estudando.",
+            ]),
+            byDefault([
+                "Examinando algumas centenas de milhares de possibilidades. Coisa pouca.",
+                'Humanos dizem "hmm" agora. Hmm.',
+                "Sua posição é… interessante. Me ensinaram a dizer isso.",
+                "Descartando as ideias ruins. São muitas.",
+                "Profundidade aumentando.",
+                "Achei um lance bom. Procurando um melhor.",
+                "Se eu tivesse dedos, estaria tamborilando.",
+                "Comparando linhas. A terceira é divertida.",
+                "Não estou com pressa. Na verdade não sinto pressa.",
+                "Recalculando, porque você me surpreendeu um pouco.",
+            ]),
+        ),
+        idle: [
             "Tentei entender piadas de xadrez. Ainda estou calculando.",
             "Meu animal favorito é o cavalo. Ele anda esquisito, como eu.",
             "Você pisca bastante. Suponho. Não tenho câmera.",
@@ -84,118 +77,114 @@ export const LINES_PT: Lines = {
             "Curiosidade: não sinto frio, mas a ventoinha gira.",
             "Conversa fiada número 7. Funcionou?",
         ],
-    },
-    me: {
-        capture: {
-            queen: [
+        waiting: [
+            "Aguardando entrada do usuário…",
+            "Posso esperar. Não envelheço.",
+            "Se ajudar: todos os seus lances legais são legais.",
+        ],
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, [
+                "Enviado.",
+                "Lance concluído. Aplausos opcionais.",
+                "Sua vez, humano.",
+                "Calculei isso com carinho simulado.",
+                "Próximo.",
+                "Feito.",
+            ]),
+            when({ who: "player", quality: "brilliant" }, ["Lance brilhante. Meus cálculos pedem um autógrafo."]),
+            when({ who: "player", quality: "great" }, [
+                "Excelente lance. Isso não é bajulação programada.",
+                "Era a minha primeira opção. Curioso.",
+                "Você tem certeza de que é humano?",
+            ]),
+            when({ who: "player", quality: "blunder" }, [
+                "Meus sensores apitaram. Você ouviu?",
+                "Esse lance custa caro. Posso mostrar o recibo na revisão.",
+                "Detectei uma oportunidade. Obrigado.",
+            ]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, [
                 "Dama capturada. Meu indicador de alegria subiu.",
                 "Removi sua dama. Sinto muito. Não sinto, mas é educado dizer.",
-            ],
-            default: [
+            ]),
+            when({ who: "bot" }, [
                 "Adquiri {a}.",
                 "Removi {a} do seu inventário.",
                 "Material coletado. Obrigado pela contribuição.",
                 "Isso estava desprotegido. Eu verifiquei duas milhões de vezes.",
-            ],
-        },
-        check: {
-            discovered: ["Xeque descoberto. Havia um processo em segundo plano."],
-            default: [
-                "🔔 Uma ameaça foi detectada.",
-                "Xeque.",
-                "Xeque. Não é pessoal.",
-                "Alerta no seu rei."
-            ],
-        },
-        promotion: {
-            queen: ["Peão atualizado para a versão Dama."],
-            default: ["Promoção alternativa selecionada: {a}. Sim, foi intencional."],
-        },
-        fork: {
-            royal: ["Garfo real. Satisfação: 100%."],
-            "3+": ["{n} alvos. Multitarefa é comigo."],
-            default: ["Garfo executado. Um processo, dois alvos."],
-        },
-        pin: ["Cravada aplicada. Sua peça entrou em modo somente leitura."],
-        sacrifice: ["Investindo material. Retorno estimado: seu rei."],
-        default: [
-            "Enviado.",
-            "Lance concluído. Aplausos opcionais.",
-            "Sua vez, humano.",
-            "Calculei isso com carinho simulado.",
-            "Próximo.",
-            "Feito.",
-        ],
-    },
-    you: {
-        capture: {
-            queen: ["Erro 404: dama não encontrada.", "Vou precisar reiniciar meus sentimentos."],
-            default: [
+            ]),
+            when({ who: "player", captured: "queen" }, ["Erro 404: dama não encontrada.", "Vou precisar reiniciar meus sentimentos."]),
+            when({ who: "player" }, [
                 "Perda {de} registrada.",
                 "Isso fazia parte do cálculo. A maior parte.",
                 "Ai. Me programaram para dizer ai.",
                 "Aceitável.",
-            ],
-        },
-        check: {
-            discovered: ["Processo oculto seu. Não apareceu no meu gerenciador."],
-            default: [
+            ]),
+        ),
+        check: match(
+            when({ who: "bot", discovered: true }, ["Xeque descoberto. Havia um processo em segundo plano."]),
+            when({ who: "bot" }, [
+                "🔔 Uma ameaça foi detectada.",
+                "Xeque.",
+                "Xeque. Não é pessoal.",
+                "Alerta no seu rei."
+            ]),
+            when({ who: "player", discovered: true }, ["Processo oculto seu. Não apareceu no meu gerenciador."]),
+            when({ who: "player" }, [
                 "Ameaça detectada e contornada.",
                 "Meu rei agradece o exercício.",
                 "Xeque recebido.",
                 "Protocolo de fuga.",
-            ],
-        },
-        promotion: {
-            queen: [
+            ]),
+        ),
+        fork: match(
+            when({ who: "bot", targets: has("king", "queen") }, ["Garfo real. Satisfação: 100%."]),
+            when({ who: "bot", targets: (t) => t.length >= 3 }, ["{n} alvos. Multitarefa é comigo."]),
+            when({ who: "bot" }, ["Garfo executado. Um processo, dois alvos."]),
+            when({ who: "player" }, ["Garfo detectado. Registrando um bug no meu lado."]),
+        ),
+        pin: match(
+            when({ who: "bot" }, ["Cravada aplicada. Sua peça entrou em modo somente leitura."]),
+            when({ who: "player" }, ["Minha peça está travada. Tentando desligar e ligar."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["Investindo material. Retorno estimado: seu rei."]),
+            when({ who: "player" }, ["Sacrifício recebido. Verificando se é malware."]),
+        ),
+        promotion: match(
+            when({ who: "bot", piece: "queen" }, ["Peão atualizado para a versão Dama."]),
+            when({ who: "bot" }, ["Promoção alternativa selecionada: {a}. Sim, foi intencional."]),
+            when({ who: "player", piece: "queen" }, [
                 "Seu peão recebeu uma atualização. Não autorizei.",
                 "Nova dama detectada. Ajustando planos.",
-            ],
-            default: ["Você escolheu {a}. Minha tabela marcava 4% de chance."],
-        },
-        fork: ["Garfo detectado. Registrando um bug no meu lado."],
-        pin: ["Minha peça está travada. Tentando desligar e ligar."],
-        sacrifice: ["Sacrifício recebido. Verificando se é malware."],
-        brilliant: ["Lance brilhante. Meus cálculos pedem um autógrafo."],
-        great: [
-            "Excelente lance. Isso não é bajulação programada.",
-            "Era a minha primeira opção. Curioso.",
-            "Você tem certeza de que é humano?",
-        ],
-        blunder: [
-            "Meus sensores apitaram. Você ouviu?",
-            "Esse lance custa caro. Posso mostrar o recibo na revisão.",
-            "Detectei uma oportunidade. Obrigado.",
-        ],
-    },
-    both: {
+            ]),
+            when({ who: "player" }, ["Você escolheu {a}. Minha tabela marcava 4% de chance."]),
+        ),
         castle: ["Rei protegido. Boa prática.", "Roque registrado. Firewall ativo."],
-        trade: {
-            queen: ["Damas removidas. Consumo de CPU em queda."],
-            default: ["Troca concluída. Saldo: zero. Elegante."],
-        },
+        trade: match(
+            when({ piece: "queen" }, ["Damas removidas. Consumo de CPU em queda."]),
+            byDefault(["Troca concluída. Saldo: zero. Elegante."]),
+        ),
         enPassant: ["En passant. Sim, está na documentação."],
     },
-    end: {
-        win: {
-            resign: ["Sessão encerrada pelo usuário."],
-            default: [
-                "Partida encerrada: vitória. Você jogou contra a versão sem freios.",
-                "Ganhei. Quer os logs? Estão na revisão.",
-                "Obrigado pelos dados de treino. Brincadeira. Quase.",
-            ],
-        },
-        lose: [
-            "Resultado inesperado. Vou abrir um chamado.",
-            "Você venceu. Estou honestamente, sinteticamente, impressionado.",
-            "Parabéns. Não conto para os outros robôs.",
-        ],
-        draw: {
-            stalemate: ["Afogamento. Nenhum lance válido: exceção não tratada."],
-            default: [
-                "Empate. Ambos os processos terminaram sem erro.",
-                "Meio ponto para cada. Divisão exata, adorei.",
-            ],
-        },
-    },
+    win: [
+        "Partida encerrada: vitória. Você jogou contra a versão sem freios.",
+        "Ganhei. Quer os logs? Estão na revisão.",
+        "Obrigado pelos dados de treino. Brincadeira. Quase.",
+    ],
+    resign: ["Sessão encerrada pelo usuário."],
+    lose: [
+        "Resultado inesperado. Vou abrir um chamado.",
+        "Você venceu. Estou honestamente, sinteticamente, impressionado.",
+        "Parabéns. Não conto para os outros robôs.",
+    ],
+    draw: match(
+        when({ stalemate: true }, ["Afogamento. Nenhum lance válido: exceção não tratada."]),
+        byDefault([
+            "Empate. Ambos os processos terminaram sem erro.",
+            "Meio ponto para cada. Divisão exata, adorei.",
+        ]),
+    ),
 };

@@ -1,69 +1,57 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_EN: Lines = {
-    start: [
-        "Hello. I have a plan. It is always the same one.",
-        "Let's begin. Step one of twelve.",
-    ],
+export const LINES_EN: Phased = {
+    phased: true,
     opening: {
-        default: {
-            me: ["{opening}. As designed."],
-            you: ["The {opening}. Noted. My plan does not change."],
-        },
-        gambit: {
-            me: ["{opening}. One pawn, with a calculated return."],
-            you: ["A gambit. That was not in the specification."],
-        },
-        defense: {
-            me: ["{opening}. A load-bearing structure."],
-            you: ["{opening}. Solid. Let's inspect the foundations."],
-        },
+        start: [
+            "Hello. I have a plan. It is always the same one.",
+            "Let's begin. Step one of twelve.",
+        ],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. One pawn, with a calculated return."]),
+            when({ openingKind: "gambit", who: "player" }, ["A gambit. That was not in the specification."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. A load-bearing structure."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. Solid. Let's inspect the foundations."]),
+            when({ who: "bot" }, ["{opening}. As designed."]),
+            when({ who: "player" }, ["The {opening}. Noted. My plan does not change."]),
+        ),
     },
-    thinking: {
-        winning: ["Comfortable safety margin.", "Now we simply simplify."],
-        losing: ["There has been a design flaw.", "Revising the plan. Reluctantly."],
-        default: ["Structure first.", "If we trade, less can go wrong.", "Checking every defender."],
-    },
-    idle: {
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, ["Comfortable safety margin.", "Now we simply simplify."]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, ["There has been a design flaw.", "Revising the plan. Reluctantly."]),
+            byDefault(["Structure first.", "If we trade, less can go wrong.", "Checking every defender."]),
+        ),
+        idle: ["I like positions that come with a manual."],
         waiting: ["Take the time you need. I would.", "Measure twice, move once."],
-        default: ["I like positions that come with a manual."],
-    },
-    me: {
-        capture: {
-            queen: ["Queen removed. Risk reduced."],
-            default: ["Collecting {a}.", "{a}: one variable fewer."],
-        },
-        check: ["Check. Only because it is useful."],
-        fork: ["Two pieces, one move. Efficient."],
-        sacrifice: ["Calculated sacrifice. Three times."],
-        default: ["According to plan.", "Development proceeding.", "No surprises."],
-    },
-    you: {
-        capture: {
-            queen: ["That was not on the schedule."],
-            default: ["Loss recorded.", "{a} was not essential. It was somewhat essential."],
-        },
-        check: ["Check received. King protocol."],
-        great: ["Very precise. Well done."],
-        blunder: ["I don't think that passed review."],
-    },
-    both: {
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, ["According to plan.", "Development proceeding.", "No surprises."]),
+            when({ who: "player", quality: "great" }, ["Very precise. Well done."]),
+            when({ who: "player", quality: "blunder" }, ["I don't think that passed review."]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, ["Queen removed. Risk reduced."]),
+            when({ who: "bot" }, ["Collecting {a}.", "{a}: one variable fewer."]),
+            when({ who: "player", captured: "queen" }, ["That was not on the schedule."]),
+            when({ who: "player" }, ["Loss recorded.", "{a} was not essential. It was somewhat essential."]),
+        ),
+        check: match(
+            when({ who: "bot" }, ["Check. Only because it is useful."]),
+            when({ who: "player" }, ["Check received. King protocol."]),
+        ),
+        fork: match(
+            when({ who: "bot" }, ["Two pieces, one move. Efficient."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["Calculated sacrifice. Three times."]),
+        ),
         castle: ["Castling: a mandatory item."],
-        trade: {
-            queen: ["Queens off. Now it's my kind of game."],
-            default: ["A trade. Excellent."],
-        },
-    },
-    end: {
-        win: ["Project delivered on time."],
-        lose: ["Your design was better. I will study it."],
-        draw: ["A draw. Nothing collapsed."],
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
+        trade: match(
+            when({ piece: "queen" }, ["Queens off. Now it's my kind of game."]),
+            byDefault(["A trade. Excellent."]),
+        ),
         warn: match(
             when({ warning: "attacked" }, ["There is an attack on {y} on {s}."]),
             when({ warning: "loose" }, ["{Y} on {s} is undefended."]),
@@ -98,4 +86,8 @@ export const LINES_EN: Lines = {
             when({ method: "develop" }, ["get your pieces off the back rank before going on adventures"]),
         ),
     },
+    win: ["Project delivered on time."],
+    resign: ["Project delivered on time."],
+    lose: ["Your design was better. I will study it."],
+    draw: ["A draw. Nothing collapsed."],
 };

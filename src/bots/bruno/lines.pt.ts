@@ -1,60 +1,52 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, has, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_PT: Lines = {
-    start: [
-        "e aí! avisando logo: eu vou pra cima",
-        "joga rápido que eu não tenho paciência",
-        "hoje tem sacrifício, pode anotar",
-        "beleza, cadê seu rei? só pra saber",
-    ],
+export const LINES_PT: Phased = {
+    phased: true,
     opening: {
-        "e4 e5 f4": ["GAMBITO DO REI. melhor abertura já inventada"],
-        "d4 d5": ["d4 d5… que começo mais parado"],
-        "default": {
-            me: ["{opening}! agora sim, sem enrolação", "{opening}. apertem os cintos", "TOMA {opening}! segura essa"],
-            you: ["{opening}! agora sim, sem enrolação", "{opening}. apertem os cintos", "ah, você veio de {opening}? pode vir"],
-        },
-        "gambit": {
-            me: ["{opening}! PEÃO DE PRESENTE, pega aí"],
-            you: ["um gambito seu? agora eu respeito"],
-        },
-        "defense": {
-            me: ["{opening}. defendendo, eu? é só pra atacar depois"],
-            you: ["{opening}? vai se esconder já no começo?"],
-        },
+        start: [
+            "e aí! avisando logo: eu vou pra cima",
+            "joga rápido que eu não tenho paciência",
+            "hoje tem sacrifício, pode anotar",
+            "beleza, cadê seu rei? só pra saber",
+        ],
+        opening: match(
+            when({ line: "e4 e5 f4" }, ["GAMBITO DO REI. melhor abertura já inventada"]),
+            when({ line: "d4 d5" }, ["d4 d5… que começo mais parado"]),
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}! PEÃO DE PRESENTE, pega aí"]),
+            when({ openingKind: "gambit", who: "player" }, ["um gambito seu? agora eu respeito"]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. defendendo, eu? é só pra atacar depois"]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}? vai se esconder já no começo?"]),
+            when({ who: "bot" }, ["{opening}! agora sim, sem enrolação", "{opening}. apertem os cintos", "TOMA {opening}! segura essa"]),
+            when({ who: "player" }, ["{opening}! agora sim, sem enrolação", "{opening}. apertem os cintos", "ah, você veio de {opening}? pode vir"]),
+        ),
     },
-    thinking: {
-        winning: [
-            "falta pouco, hein",
-            "quer abandonar pra poupar tempo?",
-            "tá gostoso de jogar essa",
-        ],
-        losing: [
-            "quanto pior, mais eu ataco",
-            "uma chance. só preciso de uma",
-            "não tá morto quem dá xeque",
-        ],
-        default: [
-            "onde que eu bato agora…",
-            "tem um ataque aqui, tô sentindo",
-            "se eu jogar tudo pro lado do seu rei…",
-            "defender? não conheço",
-            "calma que tá vindo",
-            "essa peça minha tá muito parada",
-            "dá pra sacrificar alguma coisa? sempre dá",
-            "peraí, tô escolhendo a violência",
-            "cavalo, bispo, dama… todo mundo pra frente",
-            "hmm, muito quieto isso aqui",
-        ],
-    },
-    idle: {
-        waiting: [
-            "tá esperando o quê? 👀",
-            "joga, joga, joga",
-            "enquanto você pensa eu planejo três ataques",
-        ],
-        default: [
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, [
+                "falta pouco, hein",
+                "quer abandonar pra poupar tempo?",
+                "tá gostoso de jogar essa",
+            ]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, [
+                "quanto pior, mais eu ataco",
+                "uma chance. só preciso de uma",
+                "não tá morto quem dá xeque",
+            ]),
+            byDefault([
+                "onde que eu bato agora…",
+                "tem um ataque aqui, tô sentindo",
+                "se eu jogar tudo pro lado do seu rei…",
+                "defender? não conheço",
+                "calma que tá vindo",
+                "essa peça minha tá muito parada",
+                "dá pra sacrificar alguma coisa? sempre dá",
+                "peraí, tô escolhendo a violência",
+                "cavalo, bispo, dama… todo mundo pra frente",
+                "hmm, muito quieto isso aqui",
+            ]),
+        ),
+        idle: [
             "jogar parado me dá sono",
             "no futebol eu também sou atacante",
             "roque é coisa de quem tem medo",
@@ -62,97 +54,73 @@ export const LINES_PT: Lines = {
             "um dia eu aprendo final. não hoje",
             "meu treinador falou pra eu defender. despedi ele",
         ],
-    },
-    me: {
-        capture: {
-            queen: ["A DAMA! acabou, pode fechar", "sua dama foi dar uma volta. sem volta"],
-            default: ["{A} já era", "licença, {a} é meu", "BOOM", "limpando o caminho"],
-        },
-        check: {
-            discovered: ["xeque surpresa, pela porta dos fundos"],
-            default: ["xeque! anda, anda", "xeque. seu rei tá suando", "toc toc"],
-        },
-        promotion: {
-            queen: ["mais uma dama pro ataque!"],
-            default: ["{A}. mais uma arma no ataque"],
-        },
-        fork: {
-            royal: ["rei e dama no mesmo golpe. ACABOU"],
-            "3+": ["{n} alvos de uma vez. isso é que é ataque"],
-            default: ["GARFO! escolhe quem morre"],
-        },
-        pin: ["fica quietinha aí que já volto pra te pegar"],
-        sacrifice: ["SACRIFÍCIO! agora é que fica bom"],
-        default: [
-            "segura essa",
-            "vai, se vira",
-            "agora esquentou",
-            "não pisca",
-            "toma",
-            "mais um passo",
+        waiting: [
+            "tá esperando o quê? 👀",
+            "joga, joga, joga",
+            "enquanto você pensa eu planejo três ataques",
         ],
-    },
-    you: {
-        capture: {
-            queen: ["ok, isso complica um pouco o ataque", "quem precisa de dama. eu. eu preciso"],
-            default: [
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, [
+                "segura essa",
+                "vai, se vira",
+                "agora esquentou",
+                "não pisca",
+                "toma",
+                "mais um passo",
+            ]),
+            when({ who: "player", quality: "brilliant" }, ["ok. essa foi absurda. me ensina depois"]),
+            when({ who: "player", quality: "great" }, ["tá… essa doeu", "boa. odiei", "ok, você sabe o que tá fazendo"]),
+            when({ who: "player", quality: "blunder" }, ["ih, abriu a porteira", "presente? aceito", "essa você vai querer de volta"]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, ["A DAMA! acabou, pode fechar", "sua dama foi dar uma volta. sem volta"]),
+            when({ who: "bot" }, ["{A} já era", "licença, {a} é meu", "BOOM", "limpando o caminho"]),
+            when({ who: "player", captured: "queen" }, ["ok, isso complica um pouco o ataque", "quem precisa de dama. eu. eu preciso"]),
+            when({ who: "player" }, [
                 "relaxa, foi sacrifício. agora foi",
                 "fica com {a}, eu quero é o rei",
                 "ai. tá, essa eu não vi",
                 "detalhe",
-            ],
-        },
-        check: {
-            discovered: ["emboscada! essa eu respeito"],
-            default: [
+            ]),
+        ),
+        check: match(
+            when({ who: "bot", discovered: true }, ["xeque surpresa, pela porta dos fundos"]),
+            when({ who: "bot" }, ["xeque! anda, anda", "xeque. seu rei tá suando", "toc toc"]),
+            when({ who: "player", discovered: true }, ["emboscada! essa eu respeito"]),
+            when({ who: "player" }, [
                 "ô, o atacante aqui sou eu",
                 "ousado",
                 "tá, já saio. e volto",
                 "meu rei nem tava fazendo nada",
-            ],
-        },
-        promotion: {
-            queen: ["dama nova? mais uma pra eu caçar", "aí você forçou"],
-            default: ["{a}? sem dama? que ousadia estranha"],
-        },
-        fork: ["tá, garfo bonito. vou morder de volta"],
-        pin: ["me prendeu? eu odeio ficar parado"],
-        sacrifice: ["sacrificou em cima de mim? eu que faço isso aqui"],
-        brilliant: ["ok. essa foi absurda. me ensina depois"],
-        great: ["tá… essa doeu", "boa. odiei", "ok, você sabe o que tá fazendo"],
-        blunder: ["ih, abriu a porteira", "presente? aceito", "essa você vai querer de volta"],
-    },
-    both: {
+            ]),
+        ),
+        fork: match(
+            when({ who: "bot", targets: has("king", "queen") }, ["rei e dama no mesmo golpe. ACABOU"]),
+            when({ who: "bot", targets: (t) => t.length >= 3 }, ["{n} alvos de uma vez. isso é que é ataque"]),
+            when({ who: "bot" }, ["GARFO! escolhe quem morre"]),
+            when({ who: "player" }, ["tá, garfo bonito. vou morder de volta"]),
+        ),
+        pin: match(
+            when({ who: "bot" }, ["fica quietinha aí que já volto pra te pegar"]),
+            when({ who: "player" }, ["me prendeu? eu odeio ficar parado"]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["SACRIFÍCIO! agora é que fica bom"]),
+            when({ who: "player" }, ["sacrificou em cima de mim? eu que faço isso aqui"]),
+        ),
+        promotion: match(
+            when({ who: "bot", piece: "queen" }, ["mais uma dama pro ataque!"]),
+            when({ who: "bot" }, ["{A}. mais uma arma no ataque"]),
+            when({ who: "player", piece: "queen" }, ["dama nova? mais uma pra eu caçar", "aí você forçou"]),
+            when({ who: "player" }, ["{a}? sem dama? que ousadia estranha"]),
+        ),
         castle: ["se escondeu, é? eu vou aí", "roque não te salva"],
-        trade: {
-            queen: ["sem damas? agora eu vou ter que pensar. droga"],
-            default: ["troquei. menos conversa, mais espaço pra atacar"],
-        },
+        trade: match(
+            when({ piece: "queen" }, ["sem damas? agora eu vou ter que pensar. droga"]),
+            byDefault(["troquei. menos conversa, mais espaço pra atacar"]),
+        ),
         enPassant: ["en passant, passou levou"],
-    },
-    end: {
-        win: {
-            resign: ["já largou? eu nem tinha começado"],
-            default: [
-                "FALEI. pra cima deles",
-                "ataque nunca falha (quando dá certo)",
-                "revanche quando quiser, campeão",
-            ],
-        },
-        lose: [
-            'fui com tudo. o problema foi o "tudo"',
-            "bem defendido, confesso",
-            "de novo. agora eu ataco mais",
-        ],
-        draw: {
-            stalemate: ["afogado?! eu tava ATACANDO"],
-            default: ["empate? que coisa sem graça", "ninguém caiu. quero outra"],
-        },
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
         warn: match(
             when({ warning: "attacked" }, ["Vai deixar {y} em {s} aí? Por mim tudo bem.", "{Y} em {s}. Só avisando que eu vi."]),
             when({ warning: "loose" }, ["{Y} em {s} está sem guarda. Que coragem."]),
@@ -187,4 +155,19 @@ export const LINES_PT: Lines = {
             when({ method: "develop" }, ["tire suas peças da primeira fileira antes de procurar aventuras"]),
         ),
     },
+    win: [
+        "FALEI. pra cima deles",
+        "ataque nunca falha (quando dá certo)",
+        "revanche quando quiser, campeão",
+    ],
+    resign: ["já largou? eu nem tinha começado"],
+    lose: [
+        'fui com tudo. o problema foi o "tudo"',
+        "bem defendido, confesso",
+        "de novo. agora eu ataco mais",
+    ],
+    draw: match(
+        when({ stalemate: true }, ["afogado?! eu tava ATACANDO"]),
+        byDefault(["empate? que coisa sem graça", "ninguém caiu. quero outra"]),
+    ),
 };

@@ -39,6 +39,7 @@ export interface Facts extends Ctx {
     playerLoosePiece?: PieceName;   // a mais valiosa delas
     botLoosePiece?: PieceName;
     free?: boolean;         // a captura não pode ser retomada
+    royalDiagonal?: boolean;   // seu rei e sua dama na mesma diagonal
     stalemate?: boolean;
     line?: string;          // lances da abertura; o padrão é um começo ('e4 c6')
     /* tempo, em ms. Sem relógio, os relógios valem Infinity */

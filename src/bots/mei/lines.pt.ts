@@ -1,76 +1,64 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_PT: Lines = {
-    start: [
-        "Oi. Pode jogar o meio-jogo, eu espero no final.",
-        "Boa partida. Vou tirando o que sobra.",
-    ],
+export const LINES_PT: Phased = {
+    phased: true,
     opening: {
-        default: {
-            me: ["{opening}. Conheço o final que sai daqui."],
-            you: ["{opening}. Ok. Vamos ver onde os peões terminam."],
-        },
-        gambit: {
-            me: ["{opening}. Peão agora, atividade depois."],
-            you: ["Um gambito. No final, um peão é muita coisa."],
-        },
-        defense: {
-            me: ["{opening}. Estrutura boa envelhece bem."],
-            you: ["{opening}. Esse final costuma ser longo."],
-        },
-    },
-    thinking: {
-        winning: ["Isto já é um exercício de livro.", "Só falta técnica."],
-        losing: ["Torre ativa vale um peão. Vamos ver.", "Tem fortaleza aqui? Acho que tem."],
-        default: [
-            "Trocar ou não trocar…",
-            "Qual peça sua eu quero deixar no tabuleiro?",
-            "Rei no centro quando der.",
+        start: [
+            "Oi. Pode jogar o meio-jogo, eu espero no final.",
+            "Boa partida. Vou tirando o que sobra.",
         ],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. Peão agora, atividade depois."]),
+            when({ openingKind: "gambit", who: "player" }, ["Um gambito. No final, um peão é muita coisa."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. Estrutura boa envelhece bem."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. Esse final costuma ser longo."]),
+            when({ who: "bot" }, ["{opening}. Conheço o final que sai daqui."]),
+            when({ who: "player" }, ["{opening}. Ok. Vamos ver onde os peões terminam."]),
+        ),
     },
-    idle: {
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, ["Isto já é um exercício de livro.", "Só falta técnica."]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, ["Torre ativa vale um peão. Vamos ver.", "Tem fortaleza aqui? Acho que tem."]),
+            byDefault([
+                "Trocar ou não trocar…",
+                "Qual peça sua eu quero deixar no tabuleiro?",
+                "Rei no centro quando der.",
+            ]),
+        ),
+        idle: ["O lado com o rei ativo quase sempre ri por último."],
         waiting: [
             "Cada peão que anda é uma decisão para o final.",
             "Sem pressa. Finais premiam calma.",
         ],
-        default: ["O lado com o rei ativo quase sempre ri por último."],
-    },
-    me: {
-        capture: {
-            queen: ["Damas fora do caminho."],
-            default: ["{a}. Um a menos para atrapalhar.", "Levo {a}. Conta para o final."],
-        },
-        check: ["Xeque, para ganhar um tempo."],
-        fork: ["Dois alvos. Escolha qual salvar."],
-        sacrifice: ["Material por um peão passado. Vale."],
-        default: ["Melhorando.", "Devagar.", "Agora essa peça serve."],
-    },
-    you: {
-        capture: {
-            queen: ["Sem a dama. Final difícil, mas é final."],
-            default: ["Ok, boa.", "{a} fazia falta. Vou compensar com atividade."],
-        },
-        check: ["O rei já ia sair mesmo."],
-        great: ["Muito bom. Isso muda o final inteiro."],
-        blunder: ["No final isso vai aparecer."],
-    },
-    both: {
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, ["Melhorando.", "Devagar.", "Agora essa peça serve."]),
+            when({ who: "player", quality: "great" }, ["Muito bom. Isso muda o final inteiro."]),
+            when({ who: "player", quality: "blunder" }, ["No final isso vai aparecer."]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, ["Damas fora do caminho."]),
+            when({ who: "bot" }, ["{a}. Um a menos para atrapalhar.", "Levo {a}. Conta para o final."]),
+            when({ who: "player", captured: "queen" }, ["Sem a dama. Final difícil, mas é final."]),
+            when({ who: "player" }, ["Ok, boa.", "{a} fazia falta. Vou compensar com atividade."]),
+        ),
+        check: match(
+            when({ who: "bot" }, ["Xeque, para ganhar um tempo."]),
+            when({ who: "player" }, ["O rei já ia sair mesmo."]),
+        ),
+        fork: match(
+            when({ who: "bot" }, ["Dois alvos. Escolha qual salvar."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["Material por um peão passado. Vale."]),
+        ),
         castle: ["Roque. Depois o rei volta a trabalhar."],
-        trade: {
-            queen: ["Perfeito, sem damas."],
-            default: ["Menos material, mais verdade."],
-        },
-    },
-    end: {
-        win: ["Convertido. Obrigada pelo jogo."],
-        lose: ["Você defendeu e ganhou. Impressionante."],
-        draw: ["Empate teórico. Acontece."],
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
+        trade: match(
+            when({ piece: "queen" }, ["Perfeito, sem damas."]),
+            byDefault(["Menos material, mais verdade."]),
+        ),
         warn: match(
             when({ warning: "attacked" }, ["Há um ataque contra {y} em {s}."]),
             when({ warning: "loose" }, ["{Y} em {s} está sem defesa."]),
@@ -105,4 +93,8 @@ export const LINES_PT: Lines = {
             when({ method: "develop" }, ["tire suas peças da primeira fileira antes de procurar aventuras"]),
         ),
     },
+    win: ["Convertido. Obrigada pelo jogo."],
+    resign: ["Convertido. Obrigada pelo jogo."],
+    lose: ["Você defendeu e ganhou. Impressionante."],
+    draw: ["Empate teórico. Acontece."],
 };

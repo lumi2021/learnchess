@@ -1,76 +1,64 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_EN: Lines = {
-    start: ["Ciao! First you sit down, then we play.", "I made coffee. Start whenever you like."],
+export const LINES_EN: Phased = {
+    phased: true,
     opening: {
-        default: {
-            me: ["{opening}. Just like my husband played it."],
-            you: [
+        start: ["Ciao! First you sit down, then we play.", "I made coffee. Start whenever you like."],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. I borrowed a pawn. No, gave. I gave a pawn."]),
+            when({ openingKind: "gambit", who: "player" }, ["Giving me pawns? You don't eat enough, that's the problem."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. Door locked, window shut."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. Careful. I like that in a young person."]),
+            when({ who: "bot" }, ["{opening}. Just like my husband played it."]),
+            when({ who: "player" }, [
                 "The {opening}? How modern.",
                 "Ah, the {opening}. I saw that one on television.",
-            ],
-        },
-        gambit: {
-            me: ["{opening}. I borrowed a pawn. No, gave. I gave a pawn."],
-            you: ["Giving me pawns? You don't eat enough, that's the problem."],
-        },
-        defense: {
-            me: ["{opening}. Door locked, window shut."],
-            you: ["{opening}. Careful. I like that in a young person."],
-        },
+            ]),
+        ),
     },
-    thinking: {
-        winning: [
-            "It's going so well I might bake a cake.",
-            "If you want to resign, there are snacks in the kitchen.",
-        ],
-        losing: ["Mamma mia.", "I raised four children, I'm not giving up over this."],
-        default: [
-            "First put the king to bed, then the rest.",
-            "Now where did I put my knight?",
-            "One little moment…",
-        ],
-    },
-    idle: {
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, [
+                "It's going so well I might bake a cake.",
+                "If you want to resign, there are snacks in the kitchen.",
+            ]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, ["Mamma mia.", "I raised four children, I'm not giving up over this."]),
+            byDefault([
+                "First put the king to bed, then the rest.",
+                "Now where did I put my knight?",
+                "One little moment…",
+            ]),
+        ),
+        idle: ["In my town we play in the square until dark."],
         waiting: ["Eat something while you think.", "No rush, the sauce takes longer than this."],
-        default: ["In my town we play in the square until dark."],
-    },
-    me: {
-        capture: {
-            queen: ["The queen! She goes on the sideboard."],
-            default: ["I'll keep {a} so you don't lose it.", "Excuse me, {a}."],
-        },
-        check: ["Check, my dear."],
-        fork: ["Look, I set the table for two."],
-        sacrifice: ["It was a present. Or I forgot it there. You'll never know."],
-        default: ["There.", "Your turn, sweetheart.", "Slowly but surely."],
-    },
-    you: {
-        capture: {
-            queen: ["My queen! Today of all days."],
-            default: ["Keep it, I had two. Didn't I?", "Oh, {a}…"],
-        },
-        check: ["Checking a grandmother? Such nerve."],
-        great: ["What a lovely move. Who do you take after?"],
-        blunder: ["Oh dear. Are you sure you've eaten today?"],
-    },
-    both: {
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, ["There.", "Your turn, sweetheart.", "Slowly but surely."]),
+            when({ who: "player", quality: "great" }, ["What a lovely move. Who do you take after?"]),
+            when({ who: "player", quality: "blunder" }, ["Oh dear. Are you sure you've eaten today?"]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, ["The queen! She goes on the sideboard."]),
+            when({ who: "bot" }, ["I'll keep {a} so you don't lose it.", "Excuse me, {a}."]),
+            when({ who: "player", captured: "queen" }, ["My queen! Today of all days."]),
+            when({ who: "player" }, ["Keep it, I had two. Didn't I?", "Oh, {a}…"]),
+        ),
+        check: match(
+            when({ who: "bot" }, ["Check, my dear."]),
+            when({ who: "player" }, ["Checking a grandmother? Such nerve."]),
+        ),
+        fork: match(
+            when({ who: "bot" }, ["Look, I set the table for two."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["It was a present. Or I forgot it there. You'll never know."]),
+        ),
         castle: ["Castling. The king is tucked in."],
-        trade: {
-            queen: ["Both queens went outside to chat."],
-            default: ["One for you, one for me."],
-        },
-    },
-    end: {
-        win: ["I won! Now eat."],
-        lose: ["Well done! I'll tell the neighbour."],
-        draw: ["A draw. Nobody cries, everybody has dinner."],
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
+        trade: match(
+            when({ piece: "queen" }, ["Both queens went outside to chat."]),
+            byDefault(["One for you, one for me."]),
+        ),
         warn: match(
             when({ warning: "attacked" }, ["Careful: {y} on {s} is in danger!", "Hey, look at {s}. I don’t want to take {y} like that."]),
             when({ warning: "loose" }, ["{Y} on {s} is all alone. Nothing defends it.", "I’d take a peek at {s}: {y} has no protection."]),
@@ -105,4 +93,8 @@ export const LINES_EN: Lines = {
             when({ method: "develop" }, ["get your pieces off the back rank before going on adventures"]),
         ),
     },
+    win: ["I won! Now eat."],
+    resign: ["I won! Now eat."],
+    lose: ["Well done! I'll tell the neighbour."],
+    draw: ["A draw. Nobody cries, everybody has dinner."],
 };

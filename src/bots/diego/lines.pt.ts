@@ -1,78 +1,68 @@
-import { match, otherwise, over, under, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, match, otherwise, over, under, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_PT: Lines = {
-    start: ["Che, vamos jogar ou vamos fazer contabilidade?", "Aviso: eu não conto peões."],
+export const LINES_PT: Phased = {
+    phased: true,
     opening: {
-        default: {
-            me: ["{opening}. Aperte o cinto."],
-            you: ["{opening}? Tranquilo demais, vou temperar."],
-        },
-        gambit: {
-            me: ["{opening}! Pega o peão, não seja tímido."],
-            you: ["Um gambito seu? Agora somos amigos."],
-        },
-        defense: {
-            me: ["{opening}. Defendo só o tempo de armar o ataque."],
-            you: ["{opening}? Vai construir um muro? Eu trago a marreta."],
-        },
+        start: ["Che, vamos jogar ou vamos fazer contabilidade?", "Aviso: eu não conto peões."],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}! Pega o peão, não seja tímido."]),
+            when({ openingKind: "gambit", who: "player" }, ["Um gambito seu? Agora somos amigos."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. Defendo só o tempo de armar o ataque."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}? Vai construir um muro? Eu trago a marreta."]),
+            when({ who: "bot" }, ["{opening}. Aperte o cinto."]),
+            when({ who: "player" }, ["{opening}? Tranquilo demais, vou temperar."]),
+        ),
     },
-    thinking: {
-        winning: ["Golaço chegando.", "Isso já é festa."],
-        losing: ["Material é ilusão. Quase toda.", "Ainda tem jogo até o último minuto."],
-        default: [
-            "Onde está o seu rei? Ah, ali.",
-            "Sacrificar ou sacrificar mais?",
-            "Essa diagonal está me chamando.",
-        ],
-    },
-    idle: {
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, ["Golaço chegando.", "Isso já é festa."]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, ["Material é ilusão. Quase toda.", "Ainda tem jogo até o último minuto."]),
+            byDefault([
+                "Onde está o seu rei? Ah, ali.",
+                "Sacrificar ou sacrificar mais?",
+                "Essa diagonal está me chamando.",
+            ]),
+        ),
+        idle: ["No meu clube, quem troca damas paga o café."],
         waiting: ["Ataca, não dorme.", "O mate esfria."],
-        default: ["No meu clube, quem troca damas paga o café."],
-    },
-    me: {
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, ["Pimenta.", "Mais um no ataque.", "Olha que bonito."]),
+            when({ who: "player", quality: "great" }, ["Uh! Esse eu aplaudo."]),
+            when({ who: "player", quality: "blunder" }, ["Ay, ay, ay. Isso não se faz com você mesmo."]),
+        ),
         capture: match(
-            when({ piece: "queen", by: "pawn" }, ["Um peão! Um humilde peão levou a dama!"]),
-            when({ piece: ["rook", "queen"], clock: under(20_000) }, ["Sem tempo para comemorar! Joga, joga!"]),
-            when({ piece: "queen", material: over(500) }, ["Agora é só festa. Nem sei perder essa."]),
-            when({ piece: "queen" }, ["La dama! Que noite."]),
-            when({ when: (f) => f.plies < 16 }, ["Mal começou e já estou levando {a}!"]),
-            otherwise(["{a} é meu, por enquanto.", "Até eu aceito presente."]),
+            when({ who: "bot" }, match(
+                when({ piece: "queen", by: "pawn" }, ["Um peão! Um humilde peão levou a dama!"]),
+                when({ piece: ["rook", "queen"], clock: under(20_000) }, ["Sem tempo para comemorar! Joga, joga!"]),
+                when({ piece: "queen", material: over(500) }, ["Agora é só festa. Nem sei perder essa."]),
+                when({ piece: "queen" }, ["La dama! Que noite."]),
+                when({ when: (f) => f.plies < 16 }, ["Mal começou e já estou levando {a}!"]),
+                otherwise(["{a} é meu, por enquanto.", "Até eu aceito presente."]),
+            )),
+            when({ who: "player", captured: "queen" }, ["Não! Ela não! Agora é drama."]),
+            when({ who: "player" }, ["Peça a mais, peça a menos.", "Bem, {a} estava atrapalhando mesmo."]),
         ),
         check: match(
-            when({ piece: ["rook", "queen"] }, ["Jaque, e ainda levo {a}!"]),
-            when({ by: "pawn" }, ["Xeque de peão. Isso é humilhante, né?"]),
-            otherwise(["Jaque!", "Xeque, e tem mais de onde veio."]),
+            when({ who: "bot" }, match(
+                when({ piece: ["rook", "queen"] }, ["Jaque, e ainda levo {a}!"]),
+                when({ by: "pawn" }, ["Xeque de peão. Isso é humilhante, né?"]),
+                otherwise(["Jaque!", "Xeque, e tem mais de onde veio."]),
+            )),
+            when({ who: "player" }, ["Meu rei gosta de passear."]),
         ),
-        fork: ["Dois de uma vez, como um bom drible."],
-        sacrifice: ["Toma, é seu. O ataque é meu."],
-        default: ["Pimenta.", "Mais um no ataque.", "Olha que bonito."],
-    },
-    you: {
-        capture: {
-            queen: ["Não! Ela não! Agora é drama."],
-            default: ["Peça a mais, peça a menos.", "Bem, {a} estava atrapalhando mesmo."],
-        },
-        check: ["Meu rei gosta de passear."],
-        great: ["Uh! Esse eu aplaudo."],
-        blunder: ["Ay, ay, ay. Isso não se faz com você mesmo."],
-    },
-    both: {
+        fork: match(
+            when({ who: "bot" }, ["Dois de uma vez, como um bom drible."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["Toma, é seu. O ataque é meu."]),
+        ),
         castle: ["Roque. Está ficando sério, ou chato."],
-        trade: {
-            queen: ["Sem damas? Que triste."],
-            default: ["Trocas, trocas… eu queria fogo."],
-        },
-    },
-    end: {
-        win: ["Gol! Obrigado pelo jogo."],
-        lose: ["Me pegou. Revanche, sempre revanche."],
-        draw: ["Empate com esse fogo todo? Injusto."],
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
+        trade: match(
+            when({ piece: "queen" }, ["Sem damas? Que triste."]),
+            byDefault(["Trocas, trocas… eu queria fogo."]),
+        ),
         warn: match(
             when({ warning: "attacked" }, ["Vai deixar {y} em {s} aí? Por mim tudo bem.", "{Y} em {s}. Só avisando que eu vi."]),
             when({ warning: "loose" }, ["{Y} em {s} está sem guarda. Que coragem."]),
@@ -107,4 +97,8 @@ export const LINES_PT: Lines = {
             when({ method: "develop" }, ["tire suas peças da primeira fileira antes de procurar aventuras"]),
         ),
     },
+    win: ["Gol! Obrigado pelo jogo."],
+    resign: ["Gol! Obrigado pelo jogo."],
+    lose: ["Me pegou. Revanche, sempre revanche."],
+    draw: ["Empate com esse fogo todo? Injusto."],
 };

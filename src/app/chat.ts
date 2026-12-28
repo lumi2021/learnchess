@@ -219,9 +219,14 @@ function boardFacts(material: number): Partial<Facts> {
   const trading = !!S.plies[S.plies.length - 1]?.cap;   // a retomada ainda pode vir
   return {
     ...(trading ? {} : { balance: material >= 100 ? 'ahead' : material <= -100 ? 'behind' : 'even' }),
-    botLoose: mine.length, playerLoose: yours.length,
+    botLoose: mine.length, playerLoose: yours.length, royalDiagonal: royalDiagonal(),
     botLoosePiece: mine[0] && PIECES[mine[0].piece], playerLoosePiece: yours[0] && PIECES[yours[0].piece],
   };
+}
+function royalDiagonal() {
+  const at = (t: number) => S.pos.board.indexOf(t | (S.human << 3));
+  const k = at(Chess.K), q = at(Chess.Q);
+  return k >= 0 && q >= 0 && Math.abs((k & 7) - (q & 7)) === Math.abs((k >> 3) - (q >> 3));
 }
 /* a engine já vê mate? de quem */
 function mateSide(): 'bot' | 'player' | null {

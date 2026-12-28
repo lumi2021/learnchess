@@ -1,80 +1,68 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_EN: Lines = {
-    start: [
-        "Namaste. Make yourself at home in the centre.",
-        "Take whatever you like. We'll talk later.",
-    ],
+export const LINES_EN: Phased = {
+    phased: true,
     opening: {
-        default: {
-            me: ["{opening}. The bishop on the long diagonal sees far."],
-            you: ["The {opening}. Thank you for giving me a target."],
-        },
-        gambit: {
-            me: ["{opening}. A pawn for an open diagonal."],
-            you: ["A gambit. Accepting is also counterattacking."],
-        },
-        defense: {
-            me: ["{opening}. Stepping back is only the start of the leap."],
-            you: ["{opening}. Patient like me. Interesting."],
-        },
-    },
-    thinking: {
-        winning: ["The diagonal has done its job.", "Your centre can no longer hold itself up."],
-        losing: [
-            "The position still has resources.",
-            "The bigger the centre, the bigger the target.",
+        start: [
+            "Namaste. Make yourself at home in the centre.",
+            "Take whatever you like. We'll talk later.",
         ],
-        default: [
-            "Control from a distance…",
-            "When to break? Not yet.",
-            "That pawn went a little too far.",
-        ],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. A pawn for an open diagonal."]),
+            when({ openingKind: "gambit", who: "player" }, ["A gambit. Accepting is also counterattacking."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. Stepping back is only the start of the leap."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. Patient like me. Interesting."]),
+            when({ who: "bot" }, ["{opening}. The bishop on the long diagonal sees far."]),
+            when({ who: "player" }, ["The {opening}. Thank you for giving me a target."]),
+        ),
     },
-    idle: {
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, ["The diagonal has done its job.", "Your centre can no longer hold itself up."]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, [
+                "The position still has resources.",
+                "The bigger the centre, the bigger the target.",
+            ]),
+            byDefault([
+                "Control from a distance…",
+                "When to break? Not yet.",
+                "That pawn went a little too far.",
+            ]),
+        ),
+        idle: ["Pawns don't move backwards. Remember that."],
         waiting: ["Think about the move you cannot take back.", "No hurry. Tension suits me."],
-        default: ["Pawns don't move backwards. Remember that."],
-    },
-    me: {
-        capture: {
-            queen: ["The queen. The centre was hers, after all."],
-            default: ["{a} was far from home.", "I'll take {a}, respectfully."],
-        },
-        check: ["Check, from a distance."],
-        fork: ["Two pieces that went too far."],
-        sacrifice: ["I give material and keep the squares."],
-        default: [
-            "The diagonal thanks you.",
-            "Waiting is a move.",
-            "Your centre is interesting. For me.",
-        ],
-    },
-    you: {
-        capture: {
-            queen: ["I lost the queen. The diagonal remains."],
-            default: ["Well spotted.", "{a} is gone. Recalculating the counterattack."],
-        },
-        check: ["The king takes a walk."],
-        great: ["Excellent. You didn't give in to the tension."],
-        blunder: ["That pawn is never coming back."],
-    },
-    both: {
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, [
+                "The diagonal thanks you.",
+                "Waiting is a move.",
+                "Your centre is interesting. For me.",
+            ]),
+            when({ who: "player", quality: "great" }, ["Excellent. You didn't give in to the tension."]),
+            when({ who: "player", quality: "blunder" }, ["That pawn is never coming back."]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, ["The queen. The centre was hers, after all."]),
+            when({ who: "bot" }, ["{a} was far from home.", "I'll take {a}, respectfully."]),
+            when({ who: "player", captured: "queen" }, ["I lost the queen. The diagonal remains."]),
+            when({ who: "player" }, ["Well spotted.", "{a} is gone. Recalculating the counterattack."]),
+        ),
+        check: match(
+            when({ who: "bot" }, ["Check, from a distance."]),
+            when({ who: "player" }, ["The king takes a walk."]),
+        ),
+        fork: match(
+            when({ who: "bot" }, ["Two pieces that went too far."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["I give material and keep the squares."]),
+        ),
         castle: ["My king behind the bishop, just how I like it."],
-        trade: {
-            queen: ["Without queens, the diagonals rule."],
-            default: ["A trade. Structure is what counts."],
-        },
-    },
-    end: {
-        win: ["The centre fell. Thank you for the game."],
-        lose: ["Your centre held. Well deserved."],
-        draw: ["A draw. The tension never resolved."],
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
+        trade: match(
+            when({ piece: "queen" }, ["Without queens, the diagonals rule."]),
+            byDefault(["A trade. Structure is what counts."]),
+        ),
         warn: match(
             when({ warning: "attacked" }, ["There is an attack on {y} on {s}."]),
             when({ warning: "loose" }, ["{Y} on {s} is undefended."]),
@@ -109,4 +97,8 @@ export const LINES_EN: Lines = {
             when({ method: "develop" }, ["get your pieces off the back rank before going on adventures"]),
         ),
     },
+    win: ["The centre fell. Thank you for the game."],
+    resign: ["The centre fell. Thank you for the game."],
+    lose: ["Your centre held. Well deserved."],
+    draw: ["A draw. The tension never resolved."],
 };

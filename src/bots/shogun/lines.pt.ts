@@ -1,6 +1,6 @@
 import { inARow } from "../cues";
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, has, match, when } from "../match";
+import type { Phased } from "../types";
 
 const meme = inARow(
     [
@@ -20,187 +20,161 @@ const meme = inARow(
     { lastOnMove: true },
 );
 
-export const LINES_PT: Lines = {
-    start: [
-        "Às armas! E rápido, que o dia é curto.",
-        "O shogun chegou. Prepare sua defesa.",
-        "Bora! Já pensei nos três primeiros lances e no vigésimo.",
-        "Sem cerimônia. Quero ver sua tática.",
-        "Eu jogo para vencer todas as batalhas online.",
-    ],
+export const LINES_PT: Phased = {
+    phased: true,
     opening: {
-        "default": {
-            me: ["{opening}. Joguei mil vezes, literalmente.", "{opening}. Bora acelerar.", "{opening}. Minha. Acompanha se conseguir."],
-            you: ["{opening}. Joguei mil vezes, literalmente.", "{opening}. Bora acelerar.", "{opening} sua. Ótimo, conheço os dois lados."],
-        },
-        "gambit": {
-            me: ["{opening}. Peão por velocidade. Negócio fechado."],
-            you: ["Gambito? Aceito a correria."],
-        },
-        "defense": {
-            me: ["{opening}. Seguro primeiro, contra-ataco depois."],
-            you: ["{opening}. Defendendo? Vou acelerar."],
-        },
+        start: [
+            "Às armas! E rápido, que o dia é curto.",
+            "O shogun chegou. Prepare sua defesa.",
+            "Bora! Já pensei nos três primeiros lances e no vigésimo.",
+            "Sem cerimônia. Quero ver sua tática.",
+            "Eu jogo para vencer todas as batalhas online.",
+        ],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. Peão por velocidade. Negócio fechado."]),
+            when({ openingKind: "gambit", who: "player" }, ["Gambito? Aceito a correria."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. Seguro primeiro, contra-ataco depois."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. Defendendo? Vou acelerar."]),
+            when({ who: "bot" }, ["{opening}. Joguei mil vezes, literalmente.", "{opening}. Bora acelerar.", "{opening}. Minha. Acompanha se conseguir."]),
+            when({ who: "player" }, ["{opening}. Joguei mil vezes, literalmente.", "{opening}. Bora acelerar.", "{opening} sua. Ótimo, conheço os dois lados."]),
+        ),
     },
-    thinking: {
-        losing: [
-            "É agora que a batalha começa.",
-            "Uma cilada resolve isso.",
-            "Enquanto houver peças, haverá complicações.",
-            "Ok, temos um problema.",
-            "Isso não é nada bom.",
-            "Preciso de alguma coisa. Qualquer coisa.",
-            "Tem que haver algum truque aqui.",
-            "Ainda estamos jogando. Ainda estamos jogando.",
-        ],
-        winning: [
-            "Cerco fechado.",
-            "Sem piedade e sem pressa. Bom, sem piedade.",
-            "Era pra ser difícil?",
-            "Nem estou me esforçando tanto.",
-            "Isso está ficando complicado pra você.",
-            "Cadê a resistência?",
-            meme,
-        ],
-        deep: [
-            "Tá, se eu capturo, você captura, eu capturo...",
-            "Tem muita coisa acontecendo aqui.",
-            "Calma, calma. Deixa eu cozinhar.",
-            "Estou vendo a sequência inteira.",
-            "Isso está ficando complicado.",
-            meme,
-        ],
-        default: [
-            "Cada peça tem seu propósito.",
-            "Tem um truque aqui. Tem, tem, tem.",
-            "Se eu avançar ali, você só tem um lance.",
-            "Peça parada é soldado dormindo.",
-            "Posição ruim? Ótimo, mais diversão.",
-            "Calculando em velocidade máxima.",
-            "Estou calculando. Obviamente.",
-            "Ok, ok, ok… e se o cavalo?",
-            "Defender? Claro. Mas revidando.",
-            "Vou te fazer escolher. Uma vez atrás da outra.",
-            meme,
-        ],
-    },
-    idle: {
-        waiting: [
-            "O exército está ficando impaciente.",
-            "Tic, tac.",
-            "Bora! Vamos, vamos, manda ver!",
-        ],
-        default: [
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, [
+                "Cerco fechado.",
+                "Sem piedade e sem pressa. Bom, sem piedade.",
+                "Era pra ser difícil?",
+                "Nem estou me esforçando tanto.",
+                "Isso está ficando complicado pra você.",
+                "Cadê a resistência?",
+                meme,
+            ]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, [
+                "É agora que a batalha começa.",
+                "Uma cilada resolve isso.",
+                "Enquanto houver peças, haverá complicações.",
+                "Ok, temos um problema.",
+                "Isso não é nada bom.",
+                "Preciso de alguma coisa. Qualquer coisa.",
+                "Tem que haver algum truque aqui.",
+                "Ainda estamos jogando. Ainda estamos jogando.",
+            ]),
+            when({ deep: true }, [
+                "Tá, se eu capturo, você captura, eu capturo...",
+                "Tem muita coisa acontecendo aqui.",
+                "Calma, calma. Deixa eu cozinhar.",
+                "Estou vendo a sequência inteira.",
+                "Isso está ficando complicado.",
+                meme,
+            ]),
+            byDefault([
+                "Cada peça tem seu propósito.",
+                "Tem um truque aqui. Tem, tem, tem.",
+                "Se eu avançar ali, você só tem um lance.",
+                "Peça parada é soldado dormindo.",
+                "Posição ruim? Ótimo, mais diversão.",
+                "Calculando em velocidade máxima.",
+                "Estou calculando. Obviamente.",
+                "Ok, ok, ok… e se o cavalo?",
+                "Defender? Claro. Mas revidando.",
+                "Vou te fazer escolher. Uma vez atrás da outra.",
+                meme,
+            ]),
+        ),
+        idle: [
             "Xadrez rápido é como esgrima.",
             "Se a posição está calma, alguém vai estragar. Eu.",
             "Um bom general defende atacando.",
             "A melhor defesa? Fazer o outro se defender.",
             "Você respira entre os lances? Curioso.",
         ],
-    },
-    me: {
-        capture: {
-            queen: ["A dama inimiga caiu! Toquem os tambores.", "Sua dama se rendeu ao shogunato."],
-            default: [
+        waiting: [
+            "O exército está ficando impaciente.",
+            "Tic, tac.",
+            "Bora! Vamos, vamos, manda ver!",
+        ],
+        move: match(
+            when({ who: "bot", quality: "brilliant" }, [
+                "É DISSO QUE EU ESTOU FALANDO!",
+                "Calculado. Completamente calculado.",
+                "Lindo. Simplesmente lindo.",
+                "É por isso que jogamos xadrez.",
+            ]),
+            when({ who: "bot", quality: "mistake" }, []),
+            when({ who: "bot" }, [
+                "Sua vez. Encontre o único lance.",
+                "Resolve essa.",
+                "O relógio também é uma arma.",
+                "Avante!",
+                "Parece inofensivo, né?",
+                "Próximo problema a caminho.",
+            ]),
+            when({ who: "player", quality: "brilliant" }, ["Isso foi lendário."]),
+            when({ who: "player", quality: "great" }, ["Achou o único lance. Respeito.", "Golpe de mestre. Gostei."]),
+            when({ who: "player", quality: "blunder" }, [
+                "Eita! A muralha abriu.",
+                "Isso aí é presente de guerra.",
+                "Tá de brincadeira comigo?",
+            ]),
+            when({ who: "player", quality: "unexpected" }, [
+                "Opa, quê?",
+                "Não vi essa chegando.",
+                "Ok, isso é interessante de verdade.",
+                "Pera, pera.",
+                "CHAT, VOCÊS VIRAM ISSO?",
+            ]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, ["A dama inimiga caiu! Toquem os tambores.", "Sua dama se rendeu ao shogunato."]),
+            when({ who: "bot" }, [
                 "{A} capturado. A campanha continua.",
                 "Levei {a}. Nem parei pra olhar. Mentira, olhei.",
                 "Tributo recebido: {a}.",
-            ],
-        },
-        check: {
-            discovered: ["Ataque pelas costas. Perfeitamente legal."],
-            default: ["Xeque! Corre.", "Xeque. Vem mais.", "Xeque, e olha o que abriu atrás."],
-        },
-        promotion: {
-            queen: ["Um ashigaru virou general!"],
-            default: ["{A}! O general mais adequado."],
-        },
-        fork: {
-            royal: ["O rei e a dama, num golpe só! Lendário."],
-            "3+": ["{n} inimigos cercados de uma vez."],
-            default: ["Um golpe, duas cabeças!"],
-        },
-        pin: ["Cravado! Ninguém sai do lugar."],
-        sacrifice: ["Carga total! Que caiam alguns."],
-        brilliant: [
-            "É DISSO QUE EU ESTOU FALANDO!",
-            "Calculado. Completamente calculado.",
-            "Lindo. Simplesmente lindo.",
-            "É por isso que jogamos xadrez.",
-        ],
-        default: [
-            "Sua vez. Encontre o único lance.",
-            "Resolve essa.",
-            "O relógio também é uma arma.",
-            "Avante!",
-            "Parece inofensivo, né?",
-            "Próximo problema a caminho.",
-        ],
-    },
-    you: {
-        capture: {
-            queen: ["Sem dama, mas com toda a honra. E muitos truques."],
-            default: [
+            ]),
+            when({ who: "player", captured: "queen" }, ["Sem dama, mas com toda a honra. E muitos truques."]),
+            when({ who: "player" }, [
                 "Perdi {a}. Agora fiquei perigoso.",
                 "Era uma isca. Talvez.",
                 "Tudo bem, um samurai a menos.",
                 "Xadrez é um jogo difícil.",
-            ],
-        },
-        check: {
-            discovered: ["Sua emboscada. Muito bem montada."],
-            default: [
+            ]),
+        ),
+        check: match(
+            when({ who: "bot", discovered: true }, ["Ataque pelas costas. Perfeitamente legal."]),
+            when({ who: "bot" }, ["Xeque! Corre.", "Xeque. Vem mais.", "Xeque, e olha o que abriu atrás."]),
+            when({ who: "player", discovered: true }, ["Sua emboscada. Muito bem montada."]),
+            when({ who: "player" }, [
                 "Bela investida.",
                 "Já saio e já contra-ataco.",
                 "O shogun não treme.",
                 "Ok, contra-ataque.",
-            ],
-        },
-        promotion: ["{a}? Truque de mestre ou de circo? Gosto dos dois."],
-        fork: ["Garfo em mim? Agora é pessoal."],
-        pin: ["Você me amarrou. Vou me soltar com os dentes."],
-        sacrifice: ["Ofereceu um soldado? Aceito, e fico de olho."],
-        unexpected: [
-            "Opa, quê?",
-            "Não vi essa chegando.",
-            "Ok, isso é interessante de verdade.",
-            "Pera, pera.",
-            "CHAT, VOCÊS VIRAM ISSO?",
-        ],
-        brilliant: ["Isso foi lendário."],
-        great: ["Achou o único lance. Respeito.", "Golpe de mestre. Gostei."],
-        blunder: [
-            "Eita! A muralha abriu.",
-            "Isso aí é presente de guerra.",
-            "Tá de brincadeira comigo?",
-        ],
-    },
-    both: {
-        trade: {
-            queen: ["As damas saíram. A infantaria decide."],
-            default: ["Troca de reféns concluída."],
-        },
+            ]),
+        ),
+        fork: match(
+            when({ who: "bot", targets: has("king", "queen") }, ["O rei e a dama, num golpe só! Lendário."]),
+            when({ who: "bot", targets: (t) => t.length >= 3 }, ["{n} inimigos cercados de uma vez."]),
+            when({ who: "bot" }, ["Um golpe, duas cabeças!"]),
+            when({ who: "player" }, ["Garfo em mim? Agora é pessoal."]),
+        ),
+        pin: match(
+            when({ who: "bot" }, ["Cravado! Ninguém sai do lugar."]),
+            when({ who: "player" }, ["Você me amarrou. Vou me soltar com os dentes."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["Carga total! Que caiam alguns."]),
+            when({ who: "player" }, ["Ofereceu um soldado? Aceito, e fico de olho."]),
+        ),
+        promotion: match(
+            when({ who: "bot", piece: "queen" }, ["Um ashigaru virou general!"]),
+            when({ who: "bot" }, ["{A}! O general mais adequado."]),
+            when({ who: "player" }, ["{a}? Truque de mestre ou de circo? Gosto dos dois."]),
+        ),
+        trade: match(
+            when({ piece: "queen" }, ["As damas saíram. A infantaria decide."]),
+            byDefault(["Troca de reféns concluída."]),
+        ),
         enPassant: ["En passant, golpe de ninja."],
-    },
-    end: {
-        win: {
-            resign: ["Rendição aceita com respeito."],
-            default: ["Vitória! Próxima batalha?", "O campo é nosso. Boa luta."],
-        },
-        lose: [
-            "Caí com honra. Revanche, e rápido.",
-            "Você venceu o shogun. Anote a data.",
-            "Literalmente não me importo. Revanche.",
-        ],
-        draw: {
-            stalemate: ["Cercado, sem lances, e ainda invicto."],
-            default: ["Trégua. Desta vez."],
-        },
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
         warn: match(
             when({ warning: "attacked" }, ["Vai deixar {y} em {s} aí? Por mim tudo bem.", "{Y} em {s}. Só avisando que eu vi."]),
             when({ warning: "loose" }, ["{Y} em {s} está sem guarda. Que coragem."]),
@@ -235,4 +209,15 @@ export const LINES_PT: Lines = {
             when({ method: "develop" }, ["tire suas peças da primeira fileira antes de procurar aventuras"]),
         ),
     },
+    win: ["Vitória! Próxima batalha?", "O campo é nosso. Boa luta."],
+    resign: ["Rendição aceita com respeito."],
+    lose: [
+        "Caí com honra. Revanche, e rápido.",
+        "Você venceu o shogun. Anote a data.",
+        "Literalmente não me importo. Revanche.",
+    ],
+    draw: match(
+        when({ stalemate: true }, ["Cercado, sem lances, e ainda invicto."]),
+        byDefault(["Trégua. Desta vez."]),
+    ),
 };

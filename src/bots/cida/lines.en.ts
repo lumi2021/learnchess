@@ -1,58 +1,50 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, has, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_EN: Lines = {
-    start: [
-        "hello, dear. sit down, i made coffee",
-        "no rushing, my soap opera isn’t on till later",
-        "oh, it’s been a while… my grandson taught me",
-        "have you eaten? then let’s begin",
-    ],
+export const LINES_EN: Phased = {
+    phased: true,
     opening: {
-        "default": {
-            me: ["look, the {opening}. my grandson never stops about it", "this is the {opening}, isn’t it? i read it in a magazine", "I did the {opening}, my grandson taught me"],
-            you: ["look, the {opening}. my grandson never stops about it", "this is the {opening}, isn’t it? i read it in a magazine", "you did the {opening}, didn't you? how fancy"],
-        },
-        "gambit": {
-            me: ["{opening}: take the little pawn, it is a gift"],
-            you: ["giving pawns away, dear? are you sure?"],
-        },
-        "defense": {
-            me: ["{opening}. first I lock the door"],
-            you: ["{opening}. what a careful game you play"],
-        },
+        start: [
+            "hello, dear. sit down, i made coffee",
+            "no rushing, my soap opera isn’t on till later",
+            "oh, it’s been a while… my grandson taught me",
+            "have you eaten? then let’s begin",
+        ],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}: take the little pawn, it is a gift"]),
+            when({ openingKind: "gambit", who: "player" }, ["giving pawns away, dear? are you sure?"]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. first I lock the door"]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. what a careful game you play"]),
+            when({ who: "bot" }, ["look, the {opening}. my grandson never stops about it", "this is the {opening}, isn’t it? i read it in a magazine", "I did the {opening}, my grandson taught me"]),
+            when({ who: "player" }, ["look, the {opening}. my grandson never stops about it", "this is the {opening}, isn’t it? i read it in a magazine", "you did the {opening}, didn't you? how fancy"]),
+        ),
     },
-    thinking: {
-        winning: [
-            "little by little granny’s getting there",
-            "a biscuit to cheer you up?",
-            "don’t be sad, it’s not over",
-        ],
-        losing: [
-            "you’re unstoppable today",
-            "granny’s been through worse",
-            "i’ll shut the windows and wait",
-        ],
-        default: [
-            "let me put my glasses on",
-            "hold on, granny’s looking",
-            "if i move this one, who looks after that one?",
-            "hmm… i don’t want to leave anyone alone",
-            "my late husband had a good move here, what was it…",
-            "one minute, sweetheart",
-            "i’ll play it safe",
-            "that looks like a trap to me",
-            "oh, this knight confuses me",
-            "where was i… ah",
-        ],
-    },
-    idle: {
-        waiting: [
-            "no hurry, i’ll get on with my knitting",
-            "everything all right?",
-            "the coffee’s getting cold",
-        ],
-        default: [
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, [
+                "little by little granny’s getting there",
+                "a biscuit to cheer you up?",
+                "don’t be sad, it’s not over",
+            ]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, [
+                "you’re unstoppable today",
+                "granny’s been through worse",
+                "i’ll shut the windows and wait",
+            ]),
+            byDefault([
+                "let me put my glasses on",
+                "hold on, granny’s looking",
+                "if i move this one, who looks after that one?",
+                "hmm… i don’t want to leave anyone alone",
+                "my late husband had a good move here, what was it…",
+                "one minute, sweetheart",
+                "i’ll play it safe",
+                "that looks like a trap to me",
+                "oh, this knight confuses me",
+                "where was i… ah",
+            ]),
+        ),
+        idle: [
             "my plants look gorgeous this year",
             "you need to eat more",
             "in my day we played in the square",
@@ -60,119 +52,95 @@ export const LINES_EN: Lines = {
             "my cat knocked this board over twice yesterday",
             "tell me how life’s going afterwards",
         ],
-    },
-    me: {
-        capture: {
-            queen: [
+        waiting: [
+            "no hurry, i’ll get on with my knitting",
+            "everything all right?",
+            "the coffee’s getting cold",
+        ],
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, [
+                "there you go, dear",
+                "slow and steady",
+                "i think everyone’s protected now",
+                "your turn, love",
+                "you stay there nice and quiet",
+                "tucked away safe",
+            ]),
+            when({ who: "player", quality: "brilliant" }, ["my, what a gorgeous move, i'll tell the girls"]),
+            when({ who: "player", quality: "great" }, [
+                "what a lovely move!",
+                "you’re playing very well",
+                "who taught you? i want their number",
+            ]),
+            when({ who: "player", quality: "blunder" }, [
+                "are you sure, dear? well, too late",
+                "oh love, i think you got distracted",
+                "i’ll take it, refusing would be rude",
+            ]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, [
                 "goodness, your queen! sure you don’t want it back?",
                 "oh, i took the queen. i’ll bake you a cake to make up for it",
-            ],
-            default: [
+            ]),
+            when({ who: "bot" }, [
                 "sorry, dear, {a} was just lying about",
                 "i’ll keep {a} in my apron pocket",
                 "even i saw that one",
                 "now don’t be upset",
-            ],
-        },
-        check: {
-            discovered: ["look who was behind the curtain: check"],
-            default: ["excuse me: check", "check, dear, nothing personal", "mind your king"],
-        },
-        promotion: {
-            queen: ["look, my boy graduated!"],
-            default: ["i'll take {a}, queens are a lot of work"],
-        },
-        fork: {
-            royal: ["oh, i caught the king and queen together. what a couple"],
-            "3+": ["{n} at once, dear. granny’s still got it"],
-            default: ["oh, i caught two at once, how rude of me"],
-        },
-        pin: ["sit tight, you can't get up"],
-        sacrifice: ["take this one, love, i have a plan. i think"],
-        default: [
-            "there you go, dear",
-            "slow and steady",
-            "i think everyone’s protected now",
-            "your turn, love",
-            "you stay there nice and quiet",
-            "tucked away safe",
-        ],
-    },
-    you: {
-        capture: {
-            queen: ["oh no, my queen… now i’m hurt", "without the queen the house falls apart"],
-            default: [
+            ]),
+            when({ who: "player", captured: "queen" }, ["oh no, my queen… now i’m hurt", "without the queen the house falls apart"]),
+            when({ who: "player" }, [
                 "oh, {a}… i was so fond of it",
                 "poor thing",
                 "look at that, i got distracted",
                 "never mind, off you go",
-            ],
-        },
-        check: {
-            discovered: ["goodness, that one was hiding!"],
-            default: [
+            ]),
+        ),
+        check: match(
+            when({ who: "bot", discovered: true }, ["look who was behind the curtain: check"]),
+            when({ who: "bot" }, ["excuse me: check", "check, dear, nothing personal", "mind your king"]),
+            when({ who: "player", discovered: true }, ["goodness, that one was hiding!"]),
+            when({ who: "player" }, [
                 "leave my old man alone",
                 "oh, you gave me a fright!",
                 "cheeky child",
                 "wait, he walks slowly",
-            ],
-        },
-        promotion: {
-            queen: [
+            ]),
+        ),
+        fork: match(
+            when({ who: "bot", targets: has("king", "queen") }, ["oh, i caught the king and queen together. what a couple"]),
+            when({ who: "bot", targets: (t) => t.length >= 3 }, ["{n} at once, dear. granny’s still got it"]),
+            when({ who: "bot" }, ["oh, i caught two at once, how rude of me"]),
+            when({ who: "player" }, ["two at once? granny can't take it"]),
+        ),
+        pin: match(
+            when({ who: "bot" }, ["sit tight, you can't get up"]),
+            when({ who: "player" }, ["my boy is stuck, he can't move out of the way"]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["take this one, love, i have a plan. i think"]),
+            when({ who: "player" }, ["giving pieces away? are you feverish?"]),
+        ),
+        promotion: match(
+            when({ who: "bot", piece: "queen" }, ["look, my boy graduated!"]),
+            when({ who: "bot" }, ["i'll take {a}, queens are a lot of work"]),
+            when({ who: "player", piece: "queen" }, [
                 "that little pawn grew up, i’m proud (and it isn’t even mine)",
                 "another queen? where will we put her",
-            ],
-            default: ["{a}? how modest, i like it"],
-        },
-        fork: ["two at once? granny can't take it"],
-        pin: ["my boy is stuck, he can't move out of the way"],
-        sacrifice: ["giving pieces away? are you feverish?"],
-        brilliant: ["my, what a gorgeous move, i'll tell the girls"],
-        great: [
-            "what a lovely move!",
-            "you’re playing very well",
-            "who taught you? i want their number",
-        ],
-        blunder: [
-            "are you sure, dear? well, too late",
-            "oh love, i think you got distracted",
-            "i’ll take it, refusing would be rude",
-        ],
-    },
-    both: {
+            ]),
+            when({ who: "player" }, ["{a}? how modest, i like it"]),
+        ),
         castle: [
             "that’s it, bring the king in from the cold",
             "nicely tucked in, just how i like it",
         ],
-        trade: {
-            queen: ["both queens left together for tea"],
-            default: ["we swapped, like stickers. nobody's sad now"],
-        },
+        trade: match(
+            when({ piece: "queen" }, ["both queens left together for tea"]),
+            byDefault(["we swapped, like stickers. nobody's sad now"]),
+        ),
         enPassant: ["that's en passant, my grandson swore it counts"],
-    },
-    end: {
-        win: {
-            resign: ["leaving? take some cake with you"],
-            default: [
-                "i won! but you still get cake",
-                "slowly, but we got there",
-                "come back next week for a rematch",
-            ],
-        },
-        lose: [
-            "well done, dear. you earned it",
-            "i lost, but the company was lovely",
-            "you play beautifully",
-        ],
-        draw: {
-            stalemate: ["stalemate. nobody wins, everyone gets dinner"],
-            default: ["nobody got hurt, thank goodness", "a draw. everyone goes home happy"],
-        },
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
         warn: match(
             when({ warning: "attacked" }, ["Careful: {y} on {s} is in danger!", "Hey, look at {s}. I don’t want to take {y} like that."]),
             when({ warning: "loose" }, ["{Y} on {s} is all alone. Nothing defends it.", "I’d take a peek at {s}: {y} has no protection."]),
@@ -207,4 +175,19 @@ export const LINES_EN: Lines = {
             when({ method: "develop" }, ["get your pieces off the back rank before going on adventures"]),
         ),
     },
+    win: [
+        "i won! but you still get cake",
+        "slowly, but we got there",
+        "come back next week for a rematch",
+    ],
+    resign: ["leaving? take some cake with you"],
+    lose: [
+        "well done, dear. you earned it",
+        "i lost, but the company was lovely",
+        "you play beautifully",
+    ],
+    draw: match(
+        when({ stalemate: true }, ["stalemate. nobody wins, everyone gets dinner"]),
+        byDefault(["nobody got hurt, thank goodness", "a draw. everyone goes home happy"]),
+    ),
 };

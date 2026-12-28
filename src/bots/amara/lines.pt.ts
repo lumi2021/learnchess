@@ -1,70 +1,58 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_PT: Lines = {
-    start: ["Boa tarde. A palavra é sua.", "Vamos aos fatos."],
+export const LINES_PT: Phased = {
+    phased: true,
     opening: {
-        default: {
-            me: ["{opening}. Registrado nos autos."],
-            you: ["{opening}. Vejamos se a tese se sustenta."],
-        },
-        gambit: {
-            me: ["{opening}. Ofereço um acordo: um peão pela pressão."],
-            you: ["Um gambito. Prova espontânea, aceito examinar."],
-        },
-        defense: {
-            me: ["{opening}. Minha defesa é preliminar."],
-            you: ["{opening}. Cautela. Não vai bastar descansar."],
-        },
+        start: ["Boa tarde. A palavra é sua.", "Vamos aos fatos."],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. Ofereço um acordo: um peão pela pressão."]),
+            when({ openingKind: "gambit", who: "player" }, ["Um gambito. Prova espontânea, aceito examinar."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. Minha defesa é preliminar."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. Cautela. Não vai bastar descansar."]),
+            when({ who: "bot" }, ["{opening}. Registrado nos autos."]),
+            when({ who: "player" }, ["{opening}. Vejamos se a tese se sustenta."]),
+        ),
     },
-    thinking: {
-        winning: ["Caso quase encerrado.", "Cada casa sua agora é uma concessão."],
-        losing: ["Vou recorrer.", "Ainda não houve sentença."],
-        default: [
-            "Qual é o seu plano? Vou indeferir.",
-            "Minha pior peça pede a palavra.",
-            "Sem pressa: quem tem a pressão espera.",
-        ],
-    },
-    idle: {
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, ["Caso quase encerrado.", "Cada casa sua agora é uma concessão."]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, ["Vou recorrer.", "Ainda não houve sentença."]),
+            byDefault([
+                "Qual é o seu plano? Vou indeferir.",
+                "Minha pior peça pede a palavra.",
+                "Sem pressa: quem tem a pressão espera.",
+            ]),
+        ),
+        idle: ["Uma pequena vantagem, bem argumentada, basta."],
         waiting: ["O silêncio não conta a seu favor.", "Pode pensar. O prazo é seu."],
-        default: ["Uma pequena vantagem, bem argumentada, basta."],
-    },
-    me: {
-        capture: {
-            queen: ["A dama. Testemunha principal dispensada."],
-            default: ["{a}, anexado como prova.", "Fico com {a}. Sem objeções?"],
-        },
-        check: ["Xeque. Responda à pergunta."],
-        fork: ["Duas acusações de uma vez."],
-        sacrifice: ["Abro mão do material, não da causa."],
-        default: ["Objeção.", "Menos uma casa para você.", "Com calma se condena."],
-    },
-    you: {
-        capture: {
-            queen: ["Perdi a dama. Peço um recesso."],
-            default: ["Ponto para a outra parte.", "{a} não mudará a sentença. Espero."],
-        },
-        check: ["O rei comparece."],
-        great: ["Argumento excelente. Sem réplica imediata."],
-        blunder: ["Isso foi uma confissão."],
-    },
-    both: {
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, ["Objeção.", "Menos uma casa para você.", "Com calma se condena."]),
+            when({ who: "player", quality: "great" }, ["Argumento excelente. Sem réplica imediata."]),
+            when({ who: "player", quality: "blunder" }, ["Isso foi uma confissão."]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, ["A dama. Testemunha principal dispensada."]),
+            when({ who: "bot" }, ["{a}, anexado como prova.", "Fico com {a}. Sem objeções?"]),
+            when({ who: "player", captured: "queen" }, ["Perdi a dama. Peço um recesso."]),
+            when({ who: "player" }, ["Ponto para a outra parte.", "{a} não mudará a sentença. Espero."]),
+        ),
+        check: match(
+            when({ who: "bot" }, ["Xeque. Responda à pergunta."]),
+            when({ who: "player" }, ["O rei comparece."]),
+        ),
+        fork: match(
+            when({ who: "bot" }, ["Duas acusações de uma vez."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["Abro mão do material, não da causa."]),
+        ),
         castle: ["Rei sob custódia protetora."],
-        trade: {
-            queen: ["Sem as damas, decidem os detalhes."],
-            default: ["Uma troca que me interessa."],
-        },
-    },
-    end: {
-        win: ["Sentença proferida. Foi um bom debate."],
-        lose: ["Você venceu a causa. Com mérito."],
-        draw: ["Empate: acordo entre as partes."],
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
+        trade: match(
+            when({ piece: "queen" }, ["Sem as damas, decidem os detalhes."]),
+            byDefault(["Uma troca que me interessa."]),
+        ),
         warn: match(
             when({ warning: "attacked" }, ["Há um ataque contra {y} em {s}."]),
             when({ warning: "loose" }, ["{Y} em {s} está sem defesa."]),
@@ -99,4 +87,8 @@ export const LINES_PT: Lines = {
             when({ method: "develop" }, ["tire suas peças da primeira fileira antes de procurar aventuras"]),
         ),
     },
+    win: ["Sentença proferida. Foi um bom debate."],
+    resign: ["Sentença proferida. Foi um bom debate."],
+    lose: ["Você venceu a causa. Com mérito."],
+    draw: ["Empate: acordo entre as partes."],
 };

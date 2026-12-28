@@ -1,70 +1,58 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_PT: Lines = {
-    start: ["Namastê. Fique à vontade no centro.", "Ocupe o que quiser. Depois conversamos."],
+export const LINES_PT: Phased = {
+    phased: true,
     opening: {
-        default: {
-            me: ["{opening}. O bispo na grande diagonal vê longe."],
-            you: ["{opening}. Obrigado por me dar um alvo."],
-        },
-        gambit: {
-            me: ["{opening}. Um peão pela diagonal aberta."],
-            you: ["Um gambito. Aceitar também é contra-atacar."],
-        },
-        defense: {
-            me: ["{opening}. Recuar é só o começo do salto."],
-            you: ["{opening}. Paciente como eu. Interessante."],
-        },
+        start: ["Namastê. Fique à vontade no centro.", "Ocupe o que quiser. Depois conversamos."],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. Um peão pela diagonal aberta."]),
+            when({ openingKind: "gambit", who: "player" }, ["Um gambito. Aceitar também é contra-atacar."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. Recuar é só o começo do salto."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. Paciente como eu. Interessante."]),
+            when({ who: "bot" }, ["{opening}. O bispo na grande diagonal vê longe."]),
+            when({ who: "player" }, ["{opening}. Obrigado por me dar um alvo."]),
+        ),
     },
-    thinking: {
-        winning: ["A diagonal fez o trabalho dela.", "Seu centro já não se sustenta."],
-        losing: ["Ainda há recursos na posição.", "Quanto maior o centro, maior o alvo."],
-        default: ["Controlar de longe…", "Quando romper? Ainda não.", "Esse peão avançou demais."],
-    },
-    idle: {
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, ["A diagonal fez o trabalho dela.", "Seu centro já não se sustenta."]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, ["Ainda há recursos na posição.", "Quanto maior o centro, maior o alvo."]),
+            byDefault(["Controlar de longe…", "Quando romper? Ainda não.", "Esse peão avançou demais."]),
+        ),
+        idle: ["Peão não anda para trás. Guarde isso."],
         waiting: ["Pense no lance que você não pode desfazer.", "Sem pressa. A tensão me favorece."],
-        default: ["Peão não anda para trás. Guarde isso."],
-    },
-    me: {
-        capture: {
-            queen: ["A dama. O centro era dela, afinal."],
-            default: ["{a} estava longe de casa.", "Recolho {a}, com respeito."],
-        },
-        check: ["Xeque, de longe."],
-        fork: ["Duas peças avançadas demais."],
-        sacrifice: ["Entrego material, fico com as casas."],
-        default: [
-            "A diagonal agradece.",
-            "Esperar é um lance.",
-            "Seu centro está interessante. Para mim.",
-        ],
-    },
-    you: {
-        capture: {
-            queen: ["Perdi a dama. A diagonal continua."],
-            default: ["Bem visto.", "{a} se foi. Recalculando o contra-ataque."],
-        },
-        check: ["O rei dá um passeio."],
-        great: ["Excelente. Você não caiu na tensão."],
-        blunder: ["Esse peão não volta mais."],
-    },
-    both: {
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, [
+                "A diagonal agradece.",
+                "Esperar é um lance.",
+                "Seu centro está interessante. Para mim.",
+            ]),
+            when({ who: "player", quality: "great" }, ["Excelente. Você não caiu na tensão."]),
+            when({ who: "player", quality: "blunder" }, ["Esse peão não volta mais."]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, ["A dama. O centro era dela, afinal."]),
+            when({ who: "bot" }, ["{a} estava longe de casa.", "Recolho {a}, com respeito."]),
+            when({ who: "player", captured: "queen" }, ["Perdi a dama. A diagonal continua."]),
+            when({ who: "player" }, ["Bem visto.", "{a} se foi. Recalculando o contra-ataque."]),
+        ),
+        check: match(
+            when({ who: "bot" }, ["Xeque, de longe."]),
+            when({ who: "player" }, ["O rei dá um passeio."]),
+        ),
+        fork: match(
+            when({ who: "bot" }, ["Duas peças avançadas demais."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["Entrego material, fico com as casas."]),
+        ),
         castle: ["Meu rei atrás do bispo, como gosto."],
-        trade: {
-            queen: ["Sem damas, as diagonais mandam."],
-            default: ["Uma troca. A estrutura é que importa."],
-        },
-    },
-    end: {
-        win: ["O centro caiu. Obrigado pela partida."],
-        lose: ["Seu centro resistiu. Merecido."],
-        draw: ["Empate. A tensão nunca se resolveu."],
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
+        trade: match(
+            when({ piece: "queen" }, ["Sem damas, as diagonais mandam."]),
+            byDefault(["Uma troca. A estrutura é que importa."]),
+        ),
         warn: match(
             when({ warning: "attacked" }, ["Há um ataque contra {y} em {s}."]),
             when({ warning: "loose" }, ["{Y} em {s} está sem defesa."]),
@@ -99,4 +87,8 @@ export const LINES_PT: Lines = {
             when({ method: "develop" }, ["tire suas peças da primeira fileira antes de procurar aventuras"]),
         ),
     },
+    win: ["O centro caiu. Obrigado pela partida."],
+    resign: ["O centro caiu. Obrigado pela partida."],
+    lose: ["Seu centro resistiu. Merecido."],
+    draw: ["Empate. A tensão nunca se resolveu."],
 };

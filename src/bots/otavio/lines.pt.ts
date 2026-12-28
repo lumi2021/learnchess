@@ -1,58 +1,50 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { also, any, byDefault, has, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_PT: Lines = {
-    start: [
-        "Bom dia. Ou boa noite, já perdi a conta.",
-        "Sente-se. Dei aula trinta anos, prometo não dar nota.",
-        "Vamos com calma que o final é comprido.",
-        "Aperte a minha mão. Pronto, agora vale.",
-    ],
+export const LINES_PT: Phased = {
+    phased: true,
     opening: {
-        "default": {
-            me: ["{opening}… ensinei muito isso.", "Joguei {opening}. Observe a ideia por trás."],
-            you: ["{opening}. Boa escolha para quem gosta de pensar.", "{opening}… ensinei muito isso.", "Você conduziu a {opening}. Muito bem."],
-        },
-        "gambit": {
-            me: ["{opening}. Dou um peão para ensinar o valor do tempo."],
-            you: ["Um gambito. Ousadia tem seu preço, e seu prêmio."],
-        },
-        "defense": {
-            me: ["{opening}. A boa defesa é uma arte paciente."],
-            you: ["{opening}. Defender bem já é jogar bem."],
-        },
+        start: [
+            "Bom dia. Ou boa noite, já perdi a conta.",
+            "Sente-se. Dei aula trinta anos, prometo não dar nota.",
+            "Vamos com calma que o final é comprido.",
+            "Aperte a minha mão. Pronto, agora vale.",
+        ],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. Dou um peão para ensinar o valor do tempo."]),
+            when({ openingKind: "gambit", who: "player" }, ["Um gambito. Ousadia tem seu preço, e seu prêmio."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. A boa defesa é uma arte paciente."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. Defender bem já é jogar bem."]),
+            when({ who: "bot" }, ["{opening}… ensinei muito isso.", "Joguei {opening}. Observe a ideia por trás."]),
+            when({ who: "player" }, ["{opening}. Boa escolha para quem gosta de pensar.", "{opening}… ensinei muito isso.", "Você conduziu a {opening}. Muito bem."]),
+        ),
     },
-    thinking: {
-        winning: [
-            "Agora é técnica.",
-            "Com essa vantagem, eu troco tudo e vou para casa.",
-            "Resista, é assim que se aprende.",
-        ],
-        losing: [
-            "Final perdido é final mal jogado. Ainda dá.",
-            "Você está me dando uma aula.",
-            "Vou complicar o que puder.",
-        ],
-        default: [
-            "Deixe-me ver…",
-            "Antes de atacar, contar os defensores.",
-            "Se trocarmos tudo, quem fica melhor? Eu, espero.",
-            "Essa estrutura de peões me interessa.",
-            "Já vi essa posição num torneio em 1987. Perdi.",
-            "Qual é a sua ideia, hein?",
-            "Paciência…",
-            "Um lance simples costuma bastar.",
-            "Onde o meu rei vai estar daqui a vinte lances?",
-            "Não caio nessa. Acho.",
-        ],
-    },
-    idle: {
-        waiting: [
-            "Sem pressa. Eu tenho a aposentadoria inteira.",
-            "Pensar muito é bom. Cochilar já não sei.",
-            "Quando achar um bom lance, procure um melhor.",
-        ],
-        default: [
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, [
+                "Agora é técnica.",
+                "Com essa vantagem, eu troco tudo e vou para casa.",
+                "Resista, é assim que se aprende.",
+            ]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, [
+                "Final perdido é final mal jogado. Ainda dá.",
+                "Você está me dando uma aula.",
+                "Vou complicar o que puder.",
+            ]),
+            byDefault([
+                "Deixe-me ver…",
+                "Antes de atacar, contar os defensores.",
+                "Se trocarmos tudo, quem fica melhor? Eu, espero.",
+                "Essa estrutura de peões me interessa.",
+                "Já vi essa posição num torneio em 1987. Perdi.",
+                "Qual é a sua ideia, hein?",
+                "Paciência…",
+                "Um lance simples costuma bastar.",
+                "Onde o meu rei vai estar daqui a vinte lances?",
+                "Não caio nessa. Acho.",
+            ]),
+        ),
+        idle: [
             "Peão passado é uma promessa.",
             "Meus alunos me chamavam de Professor Troca-Troca. Não entendo.",
             "Na praça aqui perto ainda jogam com relógio de corda.",
@@ -60,129 +52,104 @@ export const LINES_PT: Lines = {
             "Cavalo na borda é tristeza.",
             "Gosto de uma partida sem barulho.",
         ],
-    },
-    me: {
-        capture: {
-            queen: [
+        waiting: [
+            "Sem pressa. Eu tenho a aposentadoria inteira.",
+            "Pensar muito é bom. Cochilar já não sei.",
+            "Quando achar um bom lance, procure um melhor.",
+        ],
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, [
+                "Pense com calma.",
+                "Simples e honesto.",
+                "Agora é com você.",
+                "Sem fogos de artifício.",
+                "Há um detalhe nesse lance. Procure.",
+                "Assim dorme-se tranquilo.",
+            ]),
+            when({ who: "player", quality: "brilliant" }, ["Brilhante. Trinta anos de aula e eu aplaudo de pé."]),
+            when({ who: "player", quality: "great" }, [
+                "Excelente. Excelente mesmo.",
+                "Esse eu não teria achado.",
+                "Nota dez. Mas eu disse que não daria nota.",
+            ]),
+            when({ who: "player", quality: "blunder" }, [
+                "Volte um instante e olhe de novo. Não pode voltar, mas olhe.",
+                "Esse lance vai custar caro.",
+                "Pressa é a mãe do erro.",
+            ]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, [
                 "A dama! Agora podemos conversar sobre o final.",
                 "Sua dama saiu mais cedo. Vamos sentir falta.",
-            ],
-            default: [
-                "Fico com {a}. Menos peças, menos confusão.",
-                "Estava desprotegido, o material. Acontece.",
-                "Obrigado {por}.",
-                "Uma troca favorável é um bom dia.",
-            ],
-        },
-        check: {
-            discovered: ["Ataque descoberto: a peça de trás é a protagonista."],
-            default: [
-                "Xeque.",
-                "Xeque. Com os meus cumprimentos.",
-                "O seu rei precisa caminhar um pouco.",
-            ],
-        },
-        promotion: {
-            queen: ["E o peãozinho chegou lá. Como sempre digo."],
-            default: ["Subpromoção: {a}. Elegante quando é necessário."],
-        },
-        fork: {
-            royal: ["Garfo real. Meu livro inteiro em um lance."],
-            "3+": ["{n} peças sob ataque. Geometria, meus caros."],
-            default: ["O velho garfo. Nunca sai de moda."],
-        },
-        pin: ["Cravada. Uma peça presa trabalha pela metade."],
-        sacrifice: ["Um investimento. Sacrifício sem cálculo é doação."],
-        default: [
-            "Pense com calma.",
-            "Simples e honesto.",
-            "Agora é com você.",
-            "Sem fogos de artifício.",
-            "Há um detalhe nesse lance. Procure.",
-            "Assim dorme-se tranquilo.",
-        ],
-    },
-    you: {
-        capture: {
-            queen: [
+            ]),
+            when({ who: "bot" }, match(
+                also({ free: true }, ["Estava desprotegido, o material. Acontece."]),
+                any([
+                    "Fico com {a}. Menos peças, menos confusão.",
+                    "Obrigado {por}.",
+                    "Uma troca favorável é um bom dia.",
+                ]),
+            )),
+            when({ who: "player", captured: "queen" }, [
                 "Hm. Isso foi descuido meu, e dos grandes.",
                 "Sem dama o jogo fica… instrutivo.",
-            ],
-            default: [
+            ]),
+            when({ who: "player" }, [
                 "Bem visto.",
                 "Lá se vai {a}. Trinta anos de magistério para isso.",
                 "Essa eu deixei passar. Anote: até professor erra.",
                 "Compensação? Vamos procurar.",
-            ],
-        },
-        check: {
-            discovered: ["Boa descoberta. Sempre olhe quem está atrás."],
-            default: [
+            ]),
+        ),
+        check: match(
+            when({ who: "bot", discovered: true }, ["Ataque descoberto: a peça de trás é a protagonista."]),
+            when({ who: "bot" }, [
+                "Xeque.",
+                "Xeque. Com os meus cumprimentos.",
+                "O seu rei precisa caminhar um pouco.",
+            ]),
+            when({ who: "player", discovered: true }, ["Boa descoberta. Sempre olhe quem está atrás."]),
+            when({ who: "player" }, [
                 "O rei também se exercita.",
                 "Um xeque não é um plano.",
                 "Pois não.",
                 "Lá vai o velho rei.",
-            ],
-        },
-        promotion: {
-            queen: [
+            ]),
+        ),
+        fork: match(
+            when({ who: "bot", targets: has("king", "queen") }, ["Garfo real. Meu livro inteiro em um lance."]),
+            when({ who: "bot", targets: (t) => t.length >= 3 }, ["{n} peças sob ataque. Geometria, meus caros."]),
+            when({ who: "bot" }, ["O velho garfo. Nunca sai de moda."]),
+            when({ who: "player" }, ["Um garfo. Eu ensinei a evitar isso, que vergonha."]),
+        ),
+        pin: match(
+            when({ who: "bot" }, ["Cravada. Uma peça presa trabalha pela metade."]),
+            when({ who: "player" }, ["Cravou-me. Vou soltar com paciência."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["Um investimento. Sacrifício sem cálculo é doação."]),
+            when({ who: "player" }, ["Sacrificou? Mostre-me a compensação."]),
+        ),
+        promotion: match(
+            when({ who: "bot", piece: "queen" }, ["E o peãozinho chegou lá. Como sempre digo."]),
+            when({ who: "bot" }, ["Subpromoção: {a}. Elegante quando é necessário."]),
+            when({ who: "player", piece: "queen" }, [
                 "Belo peão. Eu devia tê-lo parado antes.",
                 "Essa é a minha própria lição voltada contra mim.",
-            ],
-            default: ["{a}? Espero que tenha um bom motivo, e acho que tem."],
-        },
-        fork: ["Um garfo. Eu ensinei a evitar isso, que vergonha."],
-        pin: ["Cravou-me. Vou soltar com paciência."],
-        sacrifice: ["Sacrificou? Mostre-me a compensação."],
-        brilliant: ["Brilhante. Trinta anos de aula e eu aplaudo de pé."],
-        great: [
-            "Excelente. Excelente mesmo.",
-            "Esse eu não teria achado.",
-            "Nota dez. Mas eu disse que não daria nota.",
-        ],
-        blunder: [
-            "Volte um instante e olhe de novo. Não pode voltar, mas olhe.",
-            "Esse lance vai custar caro.",
-            "Pressa é a mãe do erro.",
-        ],
-    },
-    both: {
+            ]),
+            when({ who: "player" }, ["{a}? Espero que tenha um bom motivo, e acho que tem."]),
+        ),
         castle: [
             "Roque na hora certa. Alguém lhe ensinou bem.",
             "Reis guardados. Agora começa o jogo.",
         ],
-        trade: {
-            queen: ["Damas fora. Enfim, o meu terreno."],
-            default: ["Troca limpa. A posição fala mais alto agora."],
-        },
+        trade: match(
+            when({ piece: "queen" }, ["Damas fora. Enfim, o meu terreno."]),
+            byDefault(["Troca limpa. A posição fala mais alto agora."]),
+        ),
         enPassant: ["En passant. Metade dos meus alunos jurava ser trapaça."],
-    },
-    end: {
-        win: {
-            resign: ["Abandonou. Uma decisão madura. Vamos analisar?"],
-            default: [
-                "O final decide. Sempre decide.",
-                "Boa luta. Estude seus finais de peão.",
-                "Obrigado pela partida. Volte, você está melhorando.",
-            ],
-        },
-        lose: [
-            "Parabéns. O aluno passou o professor.",
-            "Muito bem jogado. Vou rever essa em casa.",
-            "Aprendi uma hoje. Obrigado.",
-        ],
-        draw: {
-            stalemate: ["Afogamento. A última lição do lado mais fraco."],
-            default: [
-                "Um empate honesto vale mais que uma vitória de sorte.",
-                "Empate. Ambos aprovados.",
-            ],
-        },
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
         warn: match(
             when({ warning: "attacked" }, ["Atenção: {y} em {s} está na mira. Defenda, saia ou ache algo maior.", "Antes do seu plano, olhe {s}: tem ataque em {y}."]),
             when({ warning: "loose" }, ["{Y} em {s} não tem nenhum defensor. Peça solta é alvo de tática.", "Repare: ninguém protege {y} em {s}."]),
@@ -217,4 +184,22 @@ export const LINES_PT: Lines = {
             when({ method: "develop" }, ["tire suas peças da primeira fileira antes de procurar aventuras"]),
         ),
     },
+    win: [
+        "O final decide. Sempre decide.",
+        "Boa luta. Estude seus finais de peão.",
+        "Obrigado pela partida. Volte, você está melhorando.",
+    ],
+    resign: ["Abandonou. Uma decisão madura. Vamos analisar?"],
+    lose: [
+        "Parabéns. O aluno passou o professor.",
+        "Muito bem jogado. Vou rever essa em casa.",
+        "Aprendi uma hoje. Obrigado.",
+    ],
+    draw: match(
+        when({ stalemate: true }, ["Afogamento. A última lição do lado mais fraco."]),
+        byDefault([
+            "Um empate honesto vale mais que uma vitória de sorte.",
+            "Empate. Ambos aprovados.",
+        ]),
+    ),
 };

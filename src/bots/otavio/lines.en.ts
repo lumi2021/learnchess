@@ -1,58 +1,50 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { also, any, byDefault, has, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_EN: Lines = {
-    start: [
-        "Good morning. Or evening, I’ve lost count.",
-        "Sit down. I taught for thirty years, I promise not to grade you.",
-        "Let’s take it easy, endgames are long.",
-        "Shake my hand. There, now it counts.",
-    ],
+export const LINES_EN: Phased = {
+    phased: true,
     opening: {
-        "default": {
-            me: ["{opening}… I taught that a lot.", "I played the {opening}. Watch the idea behind it."],
-            you: ["The {opening}. A good choice for thinkers.", "{opening}… I taught that a lot.", "You steered into the {opening}. Very good."],
-        },
-        "gambit": {
-            me: ["{opening}. I give a pawn to teach the value of time."],
-            you: ["A gambit. Daring has its price, and its prize."],
-        },
-        "defense": {
-            me: ["{opening}. Good defense is a patient art."],
-            you: ["{opening}. To defend well is to play well."],
-        },
+        start: [
+            "Good morning. Or evening, I’ve lost count.",
+            "Sit down. I taught for thirty years, I promise not to grade you.",
+            "Let’s take it easy, endgames are long.",
+            "Shake my hand. There, now it counts.",
+        ],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. I give a pawn to teach the value of time."]),
+            when({ openingKind: "gambit", who: "player" }, ["A gambit. Daring has its price, and its prize."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. Good defense is a patient art."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. To defend well is to play well."]),
+            when({ who: "bot" }, ["{opening}… I taught that a lot.", "I played the {opening}. Watch the idea behind it."]),
+            when({ who: "player" }, ["The {opening}. A good choice for thinkers.", "{opening}… I taught that a lot.", "You steered into the {opening}. Very good."]),
+        ),
     },
-    thinking: {
-        winning: [
-            "Now it’s technique.",
-            "With this edge I trade everything and go home.",
-            "Hang in there, that’s how one learns.",
-        ],
-        losing: [
-            "A lost endgame is a badly played one. There’s still time.",
-            "You’re giving me a lesson.",
-            "I’ll complicate whatever I can.",
-        ],
-        default: [
-            "Let me see…",
-            "Before attacking, count the defenders.",
-            "If we trade everything, who’s better? Me, I hope.",
-            "This pawn structure interests me.",
-            "I saw this position at a tournament in 1987. I lost.",
-            "What’s your idea, hm?",
-            "Patience…",
-            "A simple move is usually enough.",
-            "Where will my king be in twenty moves?",
-            "I won’t fall for that. I think.",
-        ],
-    },
-    idle: {
-        waiting: [
-            "No hurry. I have my whole retirement.",
-            "Thinking a lot is good. Napping, I’m not sure.",
-            "When you find a good move, look for a better one.",
-        ],
-        default: [
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, [
+                "Now it’s technique.",
+                "With this edge I trade everything and go home.",
+                "Hang in there, that’s how one learns.",
+            ]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, [
+                "A lost endgame is a badly played one. There’s still time.",
+                "You’re giving me a lesson.",
+                "I’ll complicate whatever I can.",
+            ]),
+            byDefault([
+                "Let me see…",
+                "Before attacking, count the defenders.",
+                "If we trade everything, who’s better? Me, I hope.",
+                "This pawn structure interests me.",
+                "I saw this position at a tournament in 1987. I lost.",
+                "What’s your idea, hm?",
+                "Patience…",
+                "A simple move is usually enough.",
+                "Where will my king be in twenty moves?",
+                "I won’t fall for that. I think.",
+            ]),
+        ),
+        idle: [
             "A passed pawn is a promise.",
             "My students called me Professor Swap. I can’t think why.",
             "In the square nearby they still use wind-up clocks.",
@@ -60,122 +52,100 @@ export const LINES_EN: Lines = {
             "A knight on the rim is a sad sight.",
             "I like a quiet game.",
         ],
-    },
-    me: {
-        capture: {
-            queen: [
+        waiting: [
+            "No hurry. I have my whole retirement.",
+            "Thinking a lot is good. Napping, I’m not sure.",
+            "When you find a good move, look for a better one.",
+        ],
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, [
+                "Take your time.",
+                "Simple and honest.",
+                "Over to you.",
+                "No fireworks.",
+                "There’s a detail in that move. Find it.",
+                "A move you can sleep on.",
+            ]),
+            when({ who: "player", quality: "brilliant" }, ["Brilliant. Thirty years teaching and I stand to applaud."]),
+            when({ who: "player", quality: "great" }, [
+                "Excellent. Truly.",
+                "I wouldn’t have found that.",
+                "Ten out of ten. I did say I wouldn’t grade.",
+            ]),
+            when({ who: "player", quality: "blunder" }, [
+                "Go back and look again. You can’t go back, but look.",
+                "That one will cost you, young one.",
+                "Haste is the mother of mistakes.",
+            ]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, [
                 "The queen! Now we can talk about the endgame.",
                 "Your queen left early. She’ll be missed.",
-            ],
-            default: [
-                "I’ll have {a}. Fewer pieces, less confusion.",
-                "It was undefended. It happens.",
-                "Thank you {por}.",
-                "A good trade makes a good day.",
-            ],
-        },
-        check: {
-            discovered: ["A discovery: the piece behind is the star."],
-            default: ["Check.", "Check. With my compliments.", "Your king needs a little walk."],
-        },
-        promotion: {
-            queen: ["And the little pawn made it. As I always say."],
-            default: ["Underpromotion: {a}. Elegant when needed."],
-        },
-        fork: {
-            royal: ["A royal fork. My whole textbook in one move."],
-            "3+": ["{n} pieces under attack. Geometry, my friends."],
-            default: ["The old fork. Never out of fashion."],
-        },
-        pin: ["A pin. A pinned piece works half time."],
-        sacrifice: ["An investment. A sacrifice without calculation is a donation."],
-        default: [
-            "Take your time.",
-            "Simple and honest.",
-            "Over to you.",
-            "No fireworks.",
-            "There’s a detail in that move. Find it.",
-            "A move you can sleep on.",
-        ],
-    },
-    you: {
-        capture: {
-            queen: [
+            ]),
+            when({ who: "bot" }, match(
+                also({ free: true }, ["It was undefended. It happens."]),
+                any([
+                    "I’ll have {a}. Fewer pieces, less confusion.",
+                    "Thank you {por}.",
+                    "A good trade makes a good day.",
+                ]),
+            )),
+            when({ who: "player", captured: "queen" }, [
                 "Hm. That was careless of me, very.",
                 "Without a queen the game gets… instructive.",
-            ],
-            default: [
+            ]),
+            when({ who: "player" }, [
                 "Well spotted.",
                 "There goes {a}. Thirty years of teaching for this.",
                 "I let that one slip. Note: teachers err too.",
                 "Compensation? Let’s look for it.",
-            ],
-        },
-        check: {
-            discovered: ["Nice discovery. Always check who's behind."],
-            default: [
+            ]),
+        ),
+        check: match(
+            when({ who: "bot", discovered: true }, ["A discovery: the piece behind is the star."]),
+            when({ who: "bot" }, ["Check.", "Check. With my compliments.", "Your king needs a little walk."]),
+            when({ who: "player", discovered: true }, ["Nice discovery. Always check who's behind."]),
+            when({ who: "player" }, [
                 "Kings need exercise too.",
                 "A check is not a plan.",
                 "As you wish.",
                 "Off goes the old king.",
-            ],
-        },
-        promotion: {
-            queen: [
+            ]),
+        ),
+        fork: match(
+            when({ who: "bot", targets: has("king", "queen") }, ["A royal fork. My whole textbook in one move."]),
+            when({ who: "bot", targets: (t) => t.length >= 3 }, ["{n} pieces under attack. Geometry, my friends."]),
+            when({ who: "bot" }, ["The old fork. Never out of fashion."]),
+            when({ who: "player" }, ["A fork. I taught people to avoid that. Shameful."]),
+        ),
+        pin: match(
+            when({ who: "bot" }, ["A pin. A pinned piece works half time."]),
+            when({ who: "player" }, ["You pinned me. I'll untie it patiently."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["An investment. A sacrifice without calculation is a donation."]),
+            when({ who: "player" }, ["A sacrifice? Show me the compensation."]),
+        ),
+        promotion: match(
+            when({ who: "bot", piece: "queen" }, ["And the little pawn made it. As I always say."]),
+            when({ who: "bot" }, ["Underpromotion: {a}. Elegant when needed."]),
+            when({ who: "player", piece: "queen" }, [
                 "Fine pawn. I should have stopped it earlier.",
                 "That’s my own lesson turned against me.",
-            ],
-            default: ["{a}? I hope you have a reason, and I think you do."],
-        },
-        fork: ["A fork. I taught people to avoid that. Shameful."],
-        pin: ["You pinned me. I'll untie it patiently."],
-        sacrifice: ["A sacrifice? Show me the compensation."],
-        brilliant: ["Brilliant. Thirty years teaching and I stand to applaud."],
-        great: [
-            "Excellent. Truly.",
-            "I wouldn’t have found that.",
-            "Ten out of ten. I did say I wouldn’t grade.",
-        ],
-        blunder: [
-            "Go back and look again. You can’t go back, but look.",
-            "That one will cost you, young one.",
-            "Haste is the mother of mistakes.",
-        ],
-    },
-    both: {
+            ]),
+            when({ who: "player" }, ["{a}? I hope you have a reason, and I think you do."]),
+        ),
         castle: [
             "Castled at the right time. Someone taught you well.",
             "Kings tucked away. Now the game begins.",
         ],
-        trade: {
-            queen: ["Queens off. My territory at last."],
-            default: ["A clean trade. The position speaks louder now."],
-        },
+        trade: match(
+            when({ piece: "queen" }, ["Queens off. My territory at last."]),
+            byDefault(["A clean trade. The position speaks louder now."]),
+        ),
         enPassant: ["En passant. Half my pupils swore it was cheating."],
-    },
-    end: {
-        win: {
-            resign: ["Resigned. A mature decision. Shall we review it?"],
-            default: [
-                "The endgame decides. It always does.",
-                "Good fight. Study your pawn endings.",
-                "Thank you for the game. Come back, you’re improving.",
-            ],
-        },
-        lose: [
-            "Congratulations. The pupil has passed the teacher.",
-            "Very well played. I’ll go over this at home.",
-            "I learned something today. Thank you.",
-        ],
-        draw: {
-            stalemate: ["Stalemate. The weaker side's last lesson."],
-            default: ["An honest draw beats a lucky win.", "A draw. We both pass."],
-        },
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
         warn: match(
             when({ warning: "attacked" }, ["Careful: {y} on {s} is under attack. Defend it, move it, or find something bigger.", "Before your own plan, look at {s}: {y} is attacked."]),
             when({ warning: "loose" }, ["{Y} on {s} has no defender. Loose pieces invite tactics.", "Notice: nothing protects {y} on {s}."]),
@@ -210,4 +180,19 @@ export const LINES_EN: Lines = {
             when({ method: "develop" }, ["get your pieces off the back rank before going on adventures"]),
         ),
     },
+    win: [
+        "The endgame decides. It always does.",
+        "Good fight. Study your pawn endings.",
+        "Thank you for the game. Come back, you’re improving.",
+    ],
+    resign: ["Resigned. A mature decision. Shall we review it?"],
+    lose: [
+        "Congratulations. The pupil has passed the teacher.",
+        "Very well played. I’ll go over this at home.",
+        "I learned something today. Thank you.",
+    ],
+    draw: match(
+        when({ stalemate: true }, ["Stalemate. The weaker side's last lesson."]),
+        byDefault(["An honest draw beats a lucky win.", "A draw. We both pass."]),
+    ),
 };

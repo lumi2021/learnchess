@@ -1,60 +1,52 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { also, any, byDefault, has, match, over, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_PT: Lines = {
-    start: [
-        "oi! acabei de ver um vídeo de 40 minutos sobre abertura, tô perigosa",
-        "boa partida! por favor joga a linha que eu estudei",
-        "bora. abri meu caderninho",
-        "se você jogar 1. b3 eu vou embora",
-    ],
+export const LINES_PT: Phased = {
+    phased: true,
     opening: {
-        "e4 e5 Nf3 Nc6 Bc4": ["a Italiana! essa eu sei de cor até o lance 8"],
-        "e4 c5": ["siciliana. o vídeo tinha 3 horas, vi 12 minutos"],
-        "default": {
-            me: ["aaaa {opening}! isso eu sei", "{opening}. fiz resumo disso, pode vir", "consegui fazer {opening}!! igual no resumo"],
-            you: ["aaaa {opening}! isso eu sei", "{opening}. fiz resumo disso, pode vir", "você fez {opening}! peraí que eu lembro dessa"],
-        },
-        "gambit": {
-            me: ["{opening}: dei um peão de propósito, juro"],
-            you: ["gambito?? isso cai na prova?"],
-        },
-        "defense": {
-            me: ["fui de {opening}, a mais segura que eu sei"],
-            you: ["{opening}. você estudou essa, né"],
-        },
+        start: [
+            "oi! acabei de ver um vídeo de 40 minutos sobre abertura, tô perigosa",
+            "boa partida! por favor joga a linha que eu estudei",
+            "bora. abri meu caderninho",
+            "se você jogar 1. b3 eu vou embora",
+        ],
+        opening: match(
+            when({ line: "e4 e5 Nf3 Nc6 Bc4" }, ["a Italiana! essa eu sei de cor até o lance 8"]),
+            when({ line: "e4 c5" }, ["siciliana. o vídeo tinha 3 horas, vi 12 minutos"]),
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}: dei um peão de propósito, juro"]),
+            when({ openingKind: "gambit", who: "player" }, ["gambito?? isso cai na prova?"]),
+            when({ openingKind: "defense", who: "bot" }, ["fui de {opening}, a mais segura que eu sei"]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. você estudou essa, né"]),
+            when({ who: "bot" }, ["aaaa {opening}! isso eu sei", "{opening}. fiz resumo disso, pode vir", "consegui fazer {opening}!! igual no resumo"]),
+            when({ who: "player" }, ["aaaa {opening}! isso eu sei", "{opening}. fiz resumo disso, pode vir", "você fez {opening}! peraí que eu lembro dessa"]),
+        ),
     },
-    thinking: {
-        winning: [
-            "se eu entregar essa eu desinstalo",
-            "calma, Lia, sem afobar",
-            "tô gostando muito dessa partida",
-        ],
-        losing: [
-            "preciso ver a parte 2 do vídeo",
-            "ainda tem jogo, eu acho, espero",
-            "ok, modo sobrevivência",
-        ],
-        default: [
-            "o que o cara do vídeo faria aqui…",
-            "controlar o centro, desenvolver, rocar. ok",
-            "isso eu já vi em algum lugar",
-            "saí da teoria, socorro",
-            "deixa eu calcular direito dessa vez",
-            "se eu vou ali, você vem aqui, aí eu… esqueci",
-            "qual peça minha tá dormindo?",
-            "tem uma ideia, mas não confio nela",
-            "peça defendida, peça defendida, peça… opa",
-            "preciso de um plano. qualquer um",
-        ],
-    },
-    idle: {
-        waiting: [
-            "tá estudando a posição ou o celular?",
-            "enquanto isso vou rever minhas anotações",
-            "sem pressão. mas tô curiosa",
-        ],
-        default: [
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, [
+                "se eu entregar essa eu desinstalo",
+                "calma, Lia, sem afobar",
+                "tô gostando muito dessa partida",
+            ]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, [
+                "preciso ver a parte 2 do vídeo",
+                "ainda tem jogo, eu acho, espero",
+                "ok, modo sobrevivência",
+            ]),
+            byDefault([
+                "o que o cara do vídeo faria aqui…",
+                "controlar o centro, desenvolver, rocar. ok",
+                "isso eu já vi em algum lugar",
+                "saí da teoria, socorro",
+                "deixa eu calcular direito dessa vez",
+                "se eu vou ali, você vem aqui, aí eu… esqueci",
+                "qual peça minha tá dormindo?",
+                "tem uma ideia, mas não confio nela",
+                "peça defendida, peça defendida, peça… opa",
+                "preciso de um plano. qualquer um",
+            ]),
+        ),
+        idle: [
             "final de torre é o tema do vídeo que eu nunca abro",
             "meu rating subiu 30 pontos essa semana e desceu 45",
             "você tem uma abertura favorita?",
@@ -62,116 +54,94 @@ export const LINES_PT: Lines = {
             "café + xadrez = tremedeira",
             "jurei que hoje ia calcular com calma",
         ],
-    },
-    me: {
-        capture: {
-            queen: [
+        waiting: [
+            "tá estudando a posição ou o celular?",
+            "enquanto isso vou rever minhas anotações",
+            "sem pressão. mas tô curiosa",
+        ],
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, [
+                "acho que é isso",
+                "joguei com convicção, sem garantia",
+                "anotado",
+                "sua vez (seja gentil)",
+                "lance de livro. de algum livro",
+                "não me orgulho, mas tá jogado",
+            ]),
+            when({ who: "player", quality: "brilliant" }, ["isso foi brilhante de verdade. vou printar"]),
+            when({ who: "player", quality: "great" }, ["vou anotar esse no caderninho", "que raiva de lance bom", "isso é nível de vídeo"]),
+            when({ who: "player", quality: "blunder" }, match(
+                also({ playerLoose: over(0) }, ["peraí… isso tá solto?"]),
+                any([
+                    "acho que achei uma coisa. não me apressa",
+                    "tem certeza? porque eu tô vendo algo",
+                ]),
+            )),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, [
                 "EU PEGUEI A DAMA. vou printar pro grupo",
                 "pausa. sua dama. eu preciso respirar",
-            ],
-            default: [
+            ]),
+            when({ who: "bot" }, [
                 "{A}! isso tava no vídeo",
                 "calculei duas vezes: {a} era meu",
                 "desculpa {por}, foi mais forte que eu",
                 "ok, isso deu certo??",
-            ],
-        },
-        check: {
-            discovered: ["xeque descoberto! descoberto por mim também, agora"],
-            default: [
-                "xeque! com respeito",
-                "xeque. falei baixinho pra não assustar",
-                "olha o xeque",
-            ],
-        },
-        promotion: {
-            queen: ["peão promovido!! isso nunca acontece comigo"],
-            default: ["subpromoção: {a}. sempre quis fazer isso"],
-        },
-        fork: {
-            royal: ["GARFO REAL. eu fiz um garfo real. vou emoldurar"],
-            "3+": ["{n} peças?! isso nem tava no vídeo"],
-            default: ["UM GARFO. um garfo meu, não em mim!"],
-        },
-        pin: ["cravada! essa eu estudei"],
-        sacrifice: ["sacrifiquei. se der errado, foi de propósito mesmo assim"],
-        default: [
-            "acho que é isso",
-            "joguei com convicção, sem garantia",
-            "anotado",
-            "sua vez (seja gentil)",
-            "lance de livro. de algum livro",
-            "não me orgulho, mas tá jogado",
-        ],
-    },
-    you: {
-        capture: {
-            queen: ["não. não não não. a dama não", "vou fingir que foi gambito"],
-            default: [
+            ]),
+            when({ who: "player", captured: "queen" }, ["não. não não não. a dama não", "vou fingir que foi gambito"]),
+            when({ who: "player" }, [
                 "ah, {a}. não, tudo bem, eu só estudei tanto",
                 "como que eu não vi {a}?",
                 "vou culpar os óculos",
                 "isso não tava no roteiro",
-            ],
-        },
-        check: {
-            discovered: ["descoberto... eu devia ter visto a peça de trás"],
-            default: [
+            ]),
+        ),
+        check: match(
+            when({ who: "bot", discovered: true }, ["xeque descoberto! descoberto por mim também, agora"]),
+            when({ who: "bot" }, [
+                "xeque! com respeito",
+                "xeque. falei baixinho pra não assustar",
+                "olha o xeque",
+            ]),
+            when({ who: "player", discovered: true }, ["descoberto... eu devia ter visto a peça de trás"]),
+            when({ who: "player" }, [
                 "ok, respira",
                 "eu devia ter rocado",
                 "xeque? já? tá cedo",
                 "meu rei quer deixar registrado o protesto",
-            ],
-        },
-        promotion: {
-            queen: ["deixei o peão passar, né. clássico", "ok, agora complicou de verdade"],
-            default: ["{a}?? você viu algo que eu não vi, né"],
-        },
-        fork: ["o garfo. meu eterno inimigo"],
-        pin: ["tô cravada. emocionalmente também"],
-        sacrifice: ["um sacrifício contra mim? pânico controlado"],
-        brilliant: ["isso foi brilhante de verdade. vou printar"],
-        great: ["vou anotar esse no caderninho", "que raiva de lance bom", "isso é nível de vídeo"],
-        blunder: [
-            "peraí… isso tá solto?",
-            "acho que achei uma coisa. não me apressa",
-            "tem certeza? porque eu tô vendo algo",
-        ],
-    },
-    both: {
+            ]),
+        ),
+        fork: match(
+            when({ who: "bot", targets: has("king", "queen") }, ["GARFO REAL. eu fiz um garfo real. vou emoldurar"]),
+            when({ who: "bot", targets: (t) => t.length >= 3 }, ["{n} peças?! isso nem tava no vídeo"]),
+            when({ who: "bot" }, ["UM GARFO. um garfo meu, não em mim!"]),
+            when({ who: "player" }, ["o garfo. meu eterno inimigo"]),
+        ),
+        pin: match(
+            when({ who: "bot" }, ["cravada! essa eu estudei"]),
+            when({ who: "player" }, ["tô cravada. emocionalmente também"]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["sacrifiquei. se der errado, foi de propósito mesmo assim"]),
+            when({ who: "player" }, ["um sacrifício contra mim? pânico controlado"]),
+        ),
+        promotion: match(
+            when({ who: "bot", piece: "queen" }, ["peão promovido!! isso nunca acontece comigo"]),
+            when({ who: "bot" }, ["subpromoção: {a}. sempre quis fazer isso"]),
+            when({ who: "player", piece: "queen" }, ["deixei o peão passar, né. clássico", "ok, agora complicou de verdade"]),
+            when({ who: "player" }, ["{a}?? você viu algo que eu não vi, né"]),
+        ),
         castle: [
             "roque: o único conselho que eu sigo sempre",
             "rei em segurança, coração tranquilo",
         ],
-        trade: {
-            queen: ["sem damas. agora é final. não vi essa aula"],
-            default: ["troca feita. o vídeo dizia pra trocar quando... esqueci"],
-        },
+        trade: match(
+            when({ piece: "queen" }, ["sem damas. agora é final. não vi essa aula"]),
+            byDefault(["troca feita. o vídeo dizia pra trocar quando... esqueci"]),
+        ),
         enPassant: ["EN PASSANT. o dia chegou"],
-    },
-    end: {
-        win: {
-            resign: ["desistiu? de mim? ninguém nunca fez isso"],
-            default: [
-                "GANHEI! o estudo compensa",
-                "vou mandar essa pro meu grupo",
-                "boa partida! juro que achei que ia perder",
-            ],
-        },
-        lose: [
-            "jogou demais. vou rever onde desandou",
-            "aff, o meio-jogo de novo",
-            "ok, próximo vídeo: tudo",
-        ],
-        draw: {
-            stalemate: ["afogamento!! eu sabia que ia estragar"],
-            default: ["empate! aceito feliz", "justo. as duas sofremos"],
-        },
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
         warn: match(
             when({ warning: "attacked" }, ["Cuidado: {y} em {s} está em perigo!", "Ei, olha {s}. Não quero levar {y} assim."]),
             when({ warning: "loose" }, ["{Y} em {s} está sem companhia. Ninguém defende.", "Eu daria uma olhadinha em {s}: {y} está sem proteção."]),
@@ -206,4 +176,19 @@ export const LINES_PT: Lines = {
             when({ method: "develop" }, ["tire suas peças da primeira fileira antes de procurar aventuras"]),
         ),
     },
+    win: [
+        "GANHEI! o estudo compensa",
+        "vou mandar essa pro meu grupo",
+        "boa partida! juro que achei que ia perder",
+    ],
+    resign: ["desistiu? de mim? ninguém nunca fez isso"],
+    lose: [
+        "jogou demais. vou rever onde desandou",
+        "aff, o meio-jogo de novo",
+        "ok, próximo vídeo: tudo",
+    ],
+    draw: match(
+        when({ stalemate: true }, ["afogamento!! eu sabia que ia estragar"]),
+        byDefault(["empate! aceito feliz", "justo. as duas sofremos"]),
+    ),
 };

@@ -1,70 +1,58 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_EN: Lines = {
-    start: ["Good afternoon. The floor is yours.", "Let's get to the facts."],
+export const LINES_EN: Phased = {
+    phased: true,
     opening: {
-        default: {
-            me: ["{opening}. Entered into the record."],
-            you: ["The {opening}. Let's see if your case holds."],
-        },
-        gambit: {
-            me: ["{opening}. I offer a settlement: a pawn for pressure."],
-            you: ["A gambit. Voluntary evidence, I'll examine it."],
-        },
-        defense: {
-            me: ["{opening}. My defence is only preliminary."],
-            you: ["{opening}. Caution. Resting your case won't be enough."],
-        },
+        start: ["Good afternoon. The floor is yours.", "Let's get to the facts."],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. I offer a settlement: a pawn for pressure."]),
+            when({ openingKind: "gambit", who: "player" }, ["A gambit. Voluntary evidence, I'll examine it."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. My defence is only preliminary."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. Caution. Resting your case won't be enough."]),
+            when({ who: "bot" }, ["{opening}. Entered into the record."]),
+            when({ who: "player" }, ["The {opening}. Let's see if your case holds."]),
+        ),
     },
-    thinking: {
-        winning: ["The case is nearly closed.", "Every square of yours is now a concession."],
-        losing: ["I'll appeal.", "There's no verdict yet."],
-        default: [
-            "What is your plan? Overruled.",
-            "My worst piece requests the floor.",
-            "No rush: whoever holds the pressure can wait.",
-        ],
-    },
-    idle: {
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, ["The case is nearly closed.", "Every square of yours is now a concession."]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, ["I'll appeal.", "There's no verdict yet."]),
+            byDefault([
+                "What is your plan? Overruled.",
+                "My worst piece requests the floor.",
+                "No rush: whoever holds the pressure can wait.",
+            ]),
+        ),
+        idle: ["A small edge, well argued, is enough."],
         waiting: ["Silence doesn't count in your favour.", "Take your time. The deadline is yours."],
-        default: ["A small edge, well argued, is enough."],
-    },
-    me: {
-        capture: {
-            queen: ["The queen. Key witness dismissed."],
-            default: ["{a}, filed as evidence.", "I'll take {a}. No objections?"],
-        },
-        check: ["Check. Answer the question."],
-        fork: ["Two charges at once."],
-        sacrifice: ["I waive the material, not the case."],
-        default: ["Objection.", "One square fewer for you.", "Verdicts are reached calmly."],
-    },
-    you: {
-        capture: {
-            queen: ["I've lost the queen. I request a recess."],
-            default: ["Point to the other side.", "{a} won't change the verdict. I hope."],
-        },
-        check: ["The king appears in court."],
-        great: ["Excellent argument. No immediate rebuttal."],
-        blunder: ["That was a confession."],
-    },
-    both: {
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, ["Objection.", "One square fewer for you.", "Verdicts are reached calmly."]),
+            when({ who: "player", quality: "great" }, ["Excellent argument. No immediate rebuttal."]),
+            when({ who: "player", quality: "blunder" }, ["That was a confession."]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, ["The queen. Key witness dismissed."]),
+            when({ who: "bot" }, ["{a}, filed as evidence.", "I'll take {a}. No objections?"]),
+            when({ who: "player", captured: "queen" }, ["I've lost the queen. I request a recess."]),
+            when({ who: "player" }, ["Point to the other side.", "{a} won't change the verdict. I hope."]),
+        ),
+        check: match(
+            when({ who: "bot" }, ["Check. Answer the question."]),
+            when({ who: "player" }, ["The king appears in court."]),
+        ),
+        fork: match(
+            when({ who: "bot" }, ["Two charges at once."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["I waive the material, not the case."]),
+        ),
         castle: ["King in protective custody."],
-        trade: {
-            queen: ["Without queens, the details decide."],
-            default: ["A trade that suits me."],
-        },
-    },
-    end: {
-        win: ["Verdict delivered. A good debate."],
-        lose: ["You won the case. On merit."],
-        draw: ["A draw: settled out of court."],
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
+        trade: match(
+            when({ piece: "queen" }, ["Without queens, the details decide."]),
+            byDefault(["A trade that suits me."]),
+        ),
         warn: match(
             when({ warning: "attacked" }, ["There is an attack on {y} on {s}."]),
             when({ warning: "loose" }, ["{Y} on {s} is undefended."]),
@@ -99,4 +87,8 @@ export const LINES_EN: Lines = {
             when({ method: "develop" }, ["get your pieces off the back rank before going on adventures"]),
         ),
     },
+    win: ["Verdict delivered. A good debate."],
+    resign: ["Verdict delivered. A good debate."],
+    lose: ["You won the case. On merit."],
+    draw: ["A draw: settled out of court."],
 };

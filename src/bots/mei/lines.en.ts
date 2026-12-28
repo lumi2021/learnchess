@@ -1,76 +1,64 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { byDefault, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_EN: Lines = {
-    start: [
-        "Hi. Play the middlegame, I'll wait for you in the ending.",
-        "Good game. I'll just clear away the extras.",
-    ],
+export const LINES_EN: Phased = {
+    phased: true,
     opening: {
-        default: {
-            me: ["{opening}. I know the ending this leads to."],
-            you: ["The {opening}. Ok. Let's see where the pawns end up."],
-        },
-        gambit: {
-            me: ["{opening}. A pawn now, activity later."],
-            you: ["A gambit. In an ending, one pawn is a lot."],
-        },
-        defense: {
-            me: ["{opening}. A good structure ages well."],
-            you: ["{opening}. This one usually leads to a long ending."],
-        },
-    },
-    thinking: {
-        winning: ["This is a textbook exercise now.", "Only technique left."],
-        losing: [
-            "An active rook is worth a pawn. Let's see.",
-            "Is there a fortress here? I think so.",
+        start: [
+            "Hi. Play the middlegame, I'll wait for you in the ending.",
+            "Good game. I'll just clear away the extras.",
         ],
-        default: [
-            "To trade or not…",
-            "Which of your pieces do I want to keep on the board?",
-            "King to the centre when possible.",
-        ],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. A pawn now, activity later."]),
+            when({ openingKind: "gambit", who: "player" }, ["A gambit. In an ending, one pawn is a lot."]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. A good structure ages well."]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. This one usually leads to a long ending."]),
+            when({ who: "bot" }, ["{opening}. I know the ending this leads to."]),
+            when({ who: "player" }, ["The {opening}. Ok. Let's see where the pawns end up."]),
+        ),
     },
-    idle: {
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, ["This is a textbook exercise now.", "Only technique left."]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, [
+                "An active rook is worth a pawn. Let's see.",
+                "Is there a fortress here? I think so.",
+            ]),
+            byDefault([
+                "To trade or not…",
+                "Which of your pieces do I want to keep on the board?",
+                "King to the centre when possible.",
+            ]),
+        ),
+        idle: ["The side with the active king usually laughs last."],
         waiting: ["Every pawn move is a decision for the ending.", "No rush. Endings reward calm."],
-        default: ["The side with the active king usually laughs last."],
-    },
-    me: {
-        capture: {
-            queen: ["Queens out of the way."],
-            default: ["{a}. One less thing in the way.", "I'll take {a}. It counts in the ending."],
-        },
-        check: ["Check, to gain a tempo."],
-        fork: ["Two targets. Pick one to save."],
-        sacrifice: ["Material for a passed pawn. Worth it."],
-        default: ["Improving.", "Slowly.", "Now that piece is useful."],
-    },
-    you: {
-        capture: {
-            queen: ["No queen. A hard ending, but still an ending."],
-            default: ["Ok, nice.", "I needed {a}. I'll make up for it with activity."],
-        },
-        check: ["The king was coming out anyway."],
-        great: ["Very good. That changes the whole ending."],
-        blunder: ["That will show up in the ending."],
-    },
-    both: {
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, ["Improving.", "Slowly.", "Now that piece is useful."]),
+            when({ who: "player", quality: "great" }, ["Very good. That changes the whole ending."]),
+            when({ who: "player", quality: "blunder" }, ["That will show up in the ending."]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, ["Queens out of the way."]),
+            when({ who: "bot" }, ["{a}. One less thing in the way.", "I'll take {a}. It counts in the ending."]),
+            when({ who: "player", captured: "queen" }, ["No queen. A hard ending, but still an ending."]),
+            when({ who: "player" }, ["Ok, nice.", "I needed {a}. I'll make up for it with activity."]),
+        ),
+        check: match(
+            when({ who: "bot" }, ["Check, to gain a tempo."]),
+            when({ who: "player" }, ["The king was coming out anyway."]),
+        ),
+        fork: match(
+            when({ who: "bot" }, ["Two targets. Pick one to save."]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["Material for a passed pawn. Worth it."]),
+        ),
         castle: ["Castling. Later the king goes back to work."],
-        trade: {
-            queen: ["Perfect, no queens."],
-            default: ["Less material, more truth."],
-        },
-    },
-    end: {
-        win: ["Converted. Thanks for the game."],
-        lose: ["You defended and won. Impressive."],
-        draw: ["A theoretical draw. It happens."],
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
+        trade: match(
+            when({ piece: "queen" }, ["Perfect, no queens."]),
+            byDefault(["Less material, more truth."]),
+        ),
         warn: match(
             when({ warning: "attacked" }, ["There is an attack on {y} on {s}."]),
             when({ warning: "loose" }, ["{Y} on {s} is undefended."]),
@@ -105,4 +93,8 @@ export const LINES_EN: Lines = {
             when({ method: "develop" }, ["get your pieces off the back rank before going on adventures"]),
         ),
     },
+    win: ["Converted. Thanks for the game."],
+    resign: ["Converted. Thanks for the game."],
+    lose: ["You defended and won. Impressive."],
+    draw: ["A theoretical draw. It happens."],
 };

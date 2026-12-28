@@ -1,58 +1,52 @@
-import { match, when } from "../match";
-import type { Lines } from "../types";
+import { also, any, byDefault, has, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const LINES_EN: Lines = {
-    start: [
-        "hi. heads up: loose pieces don’t last around me",
-        "ready? i did 200 puzzles this morning",
-        "let’s see how you defend",
-        "play what you like. i enjoy chaos",
-    ],
+export const LINES_EN: Phased = {
+    phased: true,
     opening: {
-        "default": {
-            me: ["{opening}. just how i like it: sharp", "it’s the {opening}. know the traps?", "I went {opening}. watch for traps"],
-            you: ["{opening}. just how i like it: sharp", "it’s the {opening}. know the traps?", "you went {opening}. hope you know why"],
-        },
-        "gambit": {
-            me: ["{opening}. there is the pawn. and there is the catch"],
-            you: ["your gambit. I accept the challenge"],
-        },
-        "defense": {
-            me: ["{opening}. defense now, tactics later"],
-            you: ["{opening}. defenses still have holes"],
-        },
+        start: [
+            "hi. heads up: loose pieces don’t last around me",
+            "ready? i did 200 puzzles this morning",
+            "let’s see how you defend",
+            "play what you like. i enjoy chaos",
+        ],
+        opening: match(
+            when({ openingKind: "gambit", who: "bot" }, ["{opening}. there is the pawn. and there is the catch"]),
+            when({ openingKind: "gambit", who: "player" }, ["your gambit. I accept the challenge"]),
+            when({ openingKind: "defense", who: "bot" }, ["{opening}. defense now, tactics later"]),
+            when({ openingKind: "defense", who: "player" }, ["{opening}. defenses still have holes"]),
+            when({ who: "bot" }, ["{opening}. just how i like it: sharp", "it’s the {opening}. know the traps?", "I went {opening}. watch for traps"]),
+            when({ who: "player" }, ["{opening}. just how i like it: sharp", "it’s the {opening}. know the traps?", "you went {opening}. hope you know why"]),
+        ),
     },
-    thinking: {
-        winning: [
-            "now i just mustn’t get carried away",
-            "you’re running out of road",
-            "i’ll finish it in style",
-        ],
-        losing: [
-            "one tactic turns this around",
-            "don’t relax, i bite when cornered",
-            "ok, i need a tactical miracle",
-        ],
-        default: [
-            "there’s a tactic here, there always is",
-            "your king and queen on one diagonal… interesting",
-            "if the knight hops there…",
-            "calculating. don’t interrupt",
-            "checks, captures, threats. in that order",
-            "that piece of yours is defended only once, huh",
-            "almost. one tempo short",
-            "what if i give the rook? no… maybe",
-            "did you leave that on purpose?",
-            "i like this position",
-        ],
-    },
-    idle: {
-        waiting: [
-            "looking for my mistake? good luck",
-            "the clock has no mercy",
-            "the longer you think, the more i see",
-        ],
-        default: [
+    any: {
+        thinking: match(
+            when({ standing: "winning", balance: "ahead" }, [
+                "now i just mustn’t get carried away",
+                "you’re running out of road",
+                "i’ll finish it in style",
+            ]),
+            when({ standing: ["losing", "desperate"], balance: "behind" }, [
+                "one tactic turns this around",
+                "don’t relax, i bite when cornered",
+                "ok, i need a tactical miracle",
+            ]),
+            byDefault(match(
+                also({ royalDiagonal: true }, ["your king and queen on one diagonal… interesting"]),
+                any([
+                    "there’s a tactic here, there always is",
+                    "if the knight hops there…",
+                    "calculating. don’t interrupt",
+                    "checks, captures, threats. in that order",
+                    "that piece of yours is defended only once, huh",
+                    "almost. one tempo short",
+                    "what if i give the rook? no… maybe",
+                    "did you leave that on purpose?",
+                    "i like this position",
+                ]),
+            )),
+        ),
+        idle: [
             "the pin is the most beautiful thing in chess",
             "i do puzzles on the bus, missed my stop twice",
             "an endgame is tactics with fewer people",
@@ -60,109 +54,91 @@ export const LINES_EN: Lines = {
             "how many moves do you calculate?",
             "too quiet before a sacrifice",
         ],
-    },
-    me: {
-        capture: {
-            queen: [
+        waiting: [
+            "looking for my mistake? good luck",
+            "the clock has no mercy",
+            "the longer you think, the more i see",
+        ],
+        move: match(
+            when({ who: "bot", quality: ["brilliant", "mistake"] }, []),
+            when({ who: "bot" }, [
+                "find the threat",
+                "your turn. look carefully",
+                "there’s a catch",
+                "laying the ground",
+                "a quiet one, but it bites",
+                "go ahead",
+            ]),
+            when({ who: "player", quality: "brilliant" }, ["brilliant. really. i'm jealous"]),
+            when({ who: "player", quality: "great" }, ["didn’t see that. honestly", "good defence. annoying", "ok, you’re dangerous"]),
+            when({ who: "player", quality: "blunder" }, [
+                "oh… there’s a fork in that, you know",
+                "not there",
+                "did you see what i saw? guess not",
+            ]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, [
                 "and there goes the queen. the rest is paperwork",
                 "fork, pin or distraction, whatever: the queen’s mine",
-            ],
-            default: [
-                "{A} falls. saw it three moves ago",
-                "thanks {por}",
-                "pinned, pulled, done",
-                "loose piece, my piece",
-            ],
-        },
-        check: {
-            discovered: ["discovered. two threats for the price of one"],
-            default: [
-                "check, and there’s more",
-                "check. choose your square well",
-                "first of a series",
-            ],
-        },
-        promotion: {
-            queen: ["new queen. quick mate now"],
-            default: ["{a}, because a queen couldn't deliver that blow"],
-        },
-        fork: {
-            royal: ["royal fork. my favourite move in the universe"],
-            "3+": ["{n} pieces hanging off one move. gorgeous"],
-            default: ["fork. my favourite word"],
-        },
-        pin: ["pinned. now i pile on"],
-        sacrifice: ["material is a detail. watch the lines open"],
-        default: [
-            "find the threat",
-            "your turn. look carefully",
-            "there’s a catch",
-            "laying the ground",
-            "a quiet one, but it bites",
-            "go ahead",
-        ],
-    },
-    you: {
-        capture: {
-            queen: ["miscounted. badly", "ok, no queen. i’ve got pride and two knights"],
-            default: [
+            ]),
+            when({ who: "bot" }, match(
+                also({ free: true }, ["loose piece, my piece"]),
+                any([
+                    "{A} falls. saw it three moves ago",
+                    "thanks {por}",
+                    "pinned, pulled, done",
+                ]),
+            )),
+            when({ who: "player", captured: "queen" }, ["miscounted. badly", "ok, no queen. i’ve got pride and two knights"]),
+            when({ who: "player" }, [
                 "fine, {a}. but watch what comes now",
                 "i didn’t calculate that",
                 "well found, honestly",
                 "i traded {a} for initiative. that’s my story",
-            ],
-        },
-        check: {
-            discovered: ["clean discovery. wish i'd played it"],
-            default: [
+            ]),
+        ),
+        check: match(
+            when({ who: "bot", discovered: true }, ["discovered. two threats for the price of one"]),
+            when({ who: "bot" }, [
+                "check, and there’s more",
+                "check. choose your square well",
+                "first of a series",
+            ]),
+            when({ who: "player", discovered: true }, ["clean discovery. wish i'd played it"]),
+            when({ who: "player" }, [
                 "pretty check, no future",
                 "ok, stepping out",
                 "you calculate too, huh",
                 "saw it coming",
-            ],
-        },
-        promotion: {
-            queen: ["i let it through. unforgivable", "ok, queen race"],
-            default: ["{a}? hm. looking for the trap"],
-        },
-        fork: ["ok, that fork was good. noted"],
-        pin: ["pinning me? looking for the counterpunch"],
-        sacrifice: ["a sacrifice? love it. i'll find the hole"],
-        brilliant: ["brilliant. really. i'm jealous"],
-        great: ["didn’t see that. honestly", "good defence. annoying", "ok, you’re dangerous"],
-        blunder: [
-            "oh… there’s a fork in that, you know",
-            "not there",
-            "did you see what i saw? guess not",
-        ],
-    },
-    both: {
+            ]),
+        ),
+        fork: match(
+            when({ who: "bot", targets: has("king", "queen") }, ["royal fork. my favourite move in the universe"]),
+            when({ who: "bot", targets: (t) => t.length >= 3 }, ["{n} pieces hanging off one move. gorgeous"]),
+            when({ who: "bot" }, ["fork. my favourite word"]),
+            when({ who: "player" }, ["ok, that fork was good. noted"]),
+        ),
+        pin: match(
+            when({ who: "bot" }, ["pinned. now i pile on"]),
+            when({ who: "player" }, ["pinning me? looking for the counterpunch"]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, ["material is a detail. watch the lines open"]),
+            when({ who: "player" }, ["a sacrifice? love it. i'll find the hole"]),
+        ),
+        promotion: match(
+            when({ who: "bot", piece: "queen" }, ["new queen. quick mate now"]),
+            when({ who: "bot" }, ["{a}, because a queen couldn't deliver that blow"]),
+            when({ who: "player", piece: "queen" }, ["i let it through. unforgivable", "ok, queen race"]),
+            when({ who: "player" }, ["{a}? hm. looking for the trap"]),
+        ),
         castle: ["you castled where i wanted", "now i know where to aim"],
-        trade: {
-            queen: ["no queens, tactics carry on"],
-            default: ["calculated trade. what's left is my best"],
-        },
+        trade: match(
+            when({ piece: "queen" }, ["no queens, tactics carry on"]),
+            byDefault(["calculated trade. what's left is my best"]),
+        ),
         enPassant: ["tactical en passant, the rarest kind"],
-    },
-    end: {
-        win: {
-            resign: ["you resigned before the best part"],
-            default: [
-                "tactics settle it",
-                "good game. look at the move where the piece got loose",
-                "another? you make a fight of it",
-            ],
-        },
-        lose: ["got too eager", "deserved. i’ll check my calculation", "rematch. now."],
-        draw: {
-            stalemate: ["stalemate. the cruellest tactic there is"],
-            default: ["one tempo short. just one", "a draw, but a fun one"],
-        },
-    },
-    /* avisos e dicas de plano (quanto cada bot fala: COACHING em ../advice.ts).
-       warn: {y} "seu cavalo", {Y} com maiúscula, {s} casa, {m} "meu cavalo", {y2} {s2} segunda peça do garfo
-       plan: {s} casa, {f} coluna | explain junta {plan} com {counter} */
-    advice: {
         warn: match(
             when({ warning: "attacked" }, ["Leaving {y} on {s} there? Fine by me.", "{Y} on {s}. Just saying I saw it."]),
             when({ warning: "loose" }, ["{Y} on {s} has no guard. Brave."]),
@@ -197,4 +173,15 @@ export const LINES_EN: Lines = {
             when({ method: "develop" }, ["get your pieces off the back rank before going on adventures"]),
         ),
     },
+    win: [
+        "tactics settle it",
+        "good game. look at the move where the piece got loose",
+        "another? you make a fight of it",
+    ],
+    resign: ["you resigned before the best part"],
+    lose: ["got too eager", "deserved. i’ll check my calculation", "rematch. now."],
+    draw: match(
+        when({ stalemate: true }, ["stalemate. the cruellest tactic there is"]),
+        byDefault(["one tempo short. just one", "a draw, but a fun one"]),
+    ),
 };
