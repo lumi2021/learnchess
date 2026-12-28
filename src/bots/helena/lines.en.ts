@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -20,6 +20,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Solid. I will have to work."]),
             when({ who: "bot" }, ["{opening}. I played this a lot in tournaments.", "Ah, the {opening}. Let’s see how far you know it.", "I went into the {opening}. I know the plans well."]),
             when({ who: "player" }, ["{opening}. I played this a lot in tournaments.", "Ah, the {opening}. Let’s see how far you know it.", "You chose the {opening}. Let's see your preparation."]),
+        ),
+        thinking: [
+            "No rush to get creative. Pieces come out first.",
+            "The opening already tells me how you like to play.",
+        ],
+        idle: [
+            "In simuls, this is when I could still smile.",
+        ],
+        waiting: [
+            "Choose the piece's square, not just the move.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["One of your pieces is unprotected. I don't usually let that slide."]),
+            any([
+                "Now the game really begins.",
+            ]),
+        ),
+        idle: [
+            "A bad plan still beats no plan. Almost always.",
+        ],
+        waiting: [
+            "Before you decide: what did I threaten?",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["A material edge. I don't need anything pretty."]),
+            any([
+                "Endgame. Every tempo counts now.",
+            ]),
+        ),
+        idle: [
+            "I won a regional title in endings like this. Lost some too.",
+        ],
+        waiting: [
+            "Use your clock. Endgames deserve it.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "There's a mate. I'll touch the piece calmly.",
+            ]),
+            when({ mating: "player" }, [
+                "That one got past me. Let me look properly.",
+            ]),
         ),
     },
     any: {

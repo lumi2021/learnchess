@@ -20,6 +20,54 @@ export const LINES_EN: Phased = {
             when({ who: "bot" }, ["aaaa it’s the {opening}! i know this one", "{opening}. i made notes on this, bring it on", "I did the {opening}!! just like my notes"]),
             when({ who: "player" }, ["aaaa it’s the {opening}! i know this one", "{opening}. i made notes on this, bring it on", "you did the {opening}! hold on, I remember this one"]),
         ),
+        thinking: [
+            "ok, develop, control the centre, castle. ok",
+            "this part was in the video! i think",
+        ],
+        idle: [
+            "so far so good, nobody say anything",
+        ],
+        waiting: [
+            "your turn! please play a move from the video",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["wait, is nobody watching that piece of yours?"]),
+            any([
+                "the video ended here. now it's on me",
+            ]),
+        ),
+        idle: [
+            "the middlegame is the part nobody explains properly",
+        ],
+        waiting: [
+            "go ahead and think, i'm lost too",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["i'm up material, don't blunder it, don't blunder it"]),
+            any([
+                "endgame. i should've watched that video",
+            ]),
+        ),
+        idle: [
+            "king to the centre, right? the guy said that",
+        ],
+        waiting: [
+            "breathe. i'm breathing too",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "OH MY GOD i found a mate",
+            ]),
+            when({ mating: "player" }, [
+                "help, there's no video for this",
+            ]),
+        ),
     },
     any: {
         thinking: match(

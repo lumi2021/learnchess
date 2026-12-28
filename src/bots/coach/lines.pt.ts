@@ -44,12 +44,58 @@ export const LINES_PT: Phased = {
                 "Você entrou em {opening}. Ótima chance de aprender o plano.",
             ]),
         ),
+        thinking: [
+            "Começo de partida: centro, peças menores, rei seguro. Nessa ordem de atenção.",
+            "Qual peça sua ainda não saiu de casa? A minha eu estou vendo.",
+        ],
+        idle: [
+            "Abertura boa não precisa de truque, precisa de desenvolvimento.",
+        ],
+        waiting: [
+            "Na dúvida, desenvolva uma peça nova.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Exercício: ache a sua peça que está sem defensor."]),
+            any([
+                "Meio-jogo! Hora de ter um plano. Qual é o seu?",
+            ]),
+        ),
+        idle: [
+            "Sem plano? Melhore a pior peça. Sempre funciona.",
+        ],
+        waiting: [
+            "Faça a lista: xeques, capturas, ameaças.",
+        ],
     },
     endgame: {
-        thinking: [
-            "Final! Ativa o rei, ele agora é uma peça forte.",
-            "No final, peão passado vale ouro. Cuida dos seus.",
+        thinking: match(
+            also({ balance: "ahead" }, ["Com material a mais, a receita é simplificar com cuidado."]),
+            any([
+                "Final! Rei para o centro e conte os tempos.",
+            ]),
+            any([
+                "Final! Ativa o rei, ele agora é uma peça forte.",
+                "No final, peão passado vale ouro. Cuida dos seus.",
+            ]),
+        ),
+        idle: [
+            "Peão passado deve andar. Guarde essa.",
         ],
+        waiting: [
+            "Final é cálculo. Vale gastar um tempinho.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Tem mate na posição. Olho no meu próximo lance.",
+            ]),
+            when({ mating: "player" }, [
+                "Opa, meu rei está em apuros. Você viu o porquê?",
+            ]),
+        ),
     },
     any: {
         enter: [

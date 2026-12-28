@@ -1,4 +1,4 @@
-import { byDefault, match, when } from "../match";
+import { also, any, byDefault, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -15,6 +15,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Solid. Let's inspect the foundations."]),
             when({ who: "bot" }, ["{opening}. As designed."]),
             when({ who: "player" }, ["The {opening}. Noted. My plan does not change."]),
+        ),
+        thinking: [
+            "Step two: repeat step one.",
+            "Assembly is proceeding per the manual.",
+        ],
+        idle: [
+            "The structure doesn't depend on what you do. Almost.",
+        ],
+        waiting: [
+            "No rush. There's slack in the schedule.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["I detected an unsupported piece of yours. Design flaw."]),
+            any([
+                "Foundation done. Now the upper floors.",
+            ]),
+        ),
+        idle: [
+            "A calculated risk is still a risk. Declined.",
+        ],
+        waiting: [
+            "Check the load before you move.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["Material surplus recorded. Simplify."]),
+            any([
+                "Finishing phase.",
+            ]),
+        ),
+        idle: [
+            "Few pieces. Few variables. Excellent.",
+        ],
+        waiting: [
+            "Inspect every square. I'll wait.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Final sequence located. Executing.",
+            ]),
+            when({ mating: "player" }, [
+                "Structural alert around my king.",
+            ]),
         ),
     },
     any: {

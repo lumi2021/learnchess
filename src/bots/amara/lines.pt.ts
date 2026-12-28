@@ -1,4 +1,4 @@
-import { byDefault, match, when } from "../match";
+import { also, any, byDefault, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -12,6 +12,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Cautela. Não vai bastar descansar."]),
             when({ who: "bot" }, ["{opening}. Registrado nos autos."]),
             when({ who: "player" }, ["{opening}. Vejamos se a tese se sustenta."]),
+        ),
+        thinking: [
+            "Abrimos a sessão. Escolha as palavras com cuidado.",
+            "Primeiras peças, primeiros argumentos.",
+        ],
+        idle: [
+            "Toda abertura é uma declaração inicial. A sua está registrada.",
+        ],
+        waiting: [
+            "Consultando os autos? Fique à vontade.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Há uma peça sua sem defesa. A acusação agradece."]),
+            any([
+                "Agora começa o interrogatório.",
+            ]),
+        ),
+        idle: [
+            "Pressão não é pressa. É método.",
+        ],
+        waiting: [
+            "Responda à pergunta. Qual é o lance?",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["Tenho o material e o tempo. O caso é meu."]),
+            any([
+                "Alegações finais. Cada peão é uma prova.",
+            ]),
+        ),
+        idle: [
+            "No final, não há recurso para peão perdido.",
+        ],
+        waiting: [
+            "O tribunal aguarda.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Tenho o veredito. Falta só ler.",
+            ]),
+            when({ mating: "player" }, [
+                "Objeção. Preciso reexaminar isso.",
+            ]),
         ),
     },
     any: {

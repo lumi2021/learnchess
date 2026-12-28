@@ -1,4 +1,4 @@
-import { byDefault, match, when } from "../match";
+import { also, any, byDefault, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -12,6 +12,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Sólido. Vamos ver as fundações."]),
             when({ who: "bot" }, ["{opening}. Conforme o projeto."]),
             when({ who: "player" }, ["{opening}. Anotado. Meu plano não muda."]),
+        ),
+        thinking: [
+            "Passo dois: repetir o passo um.",
+            "A montagem segue o manual.",
+        ],
+        idle: [
+            "A estrutura não depende do que você faz. Quase.",
+        ],
+        waiting: [
+            "Sem pressa. O cronograma tem folga.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Detectei uma peça sua sem suporte. Falha de projeto."]),
+            any([
+                "Fundação pronta. Agora os andares.",
+            ]),
+        ),
+        idle: [
+            "Risco calculado ainda é risco. Recuso.",
+        ],
+        waiting: [
+            "Revise as cargas antes de mover.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["Excedente de material registrado. Simplificar."]),
+            any([
+                "Fase de acabamento.",
+            ]),
+        ),
+        idle: [
+            "Poucas peças. Poucas variáveis. Ótimo.",
+        ],
+        waiting: [
+            "Inspecione cada casa. Eu aguardo.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Sequência final localizada. Executando.",
+            ]),
+            when({ mating: "player" }, [
+                "Alerta estrutural no meu rei.",
+            ]),
         ),
     },
     any: {

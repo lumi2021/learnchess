@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -17,6 +17,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Você quer uma estrutura firme."]),
             when({ who: "bot" }, ["{opening}. Tenho boas lembranças disso.", "{opening}, então. Há muitos planos aqui.", "Escolhi {opening}. Gosto do que ela pede."]),
             when({ who: "player" }, ["{opening}. Tenho boas lembranças disso.", "{opening}, então. Há muitos planos aqui.", "Então você trouxe {opening}. Com prazer."]),
+        ),
+        thinking: [
+            "Primeiro, uma posição saudável.",
+            "Cada peça em seu lugar. Sem exageros.",
+        ],
+        idle: [
+            "Meu avô começava devagar. Eu também.",
+        ],
+        waiting: [
+            "Não há motivo para pressa tão cedo.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Há uma peça sua desprotegida. Pense nela."]),
+            any([
+                "O jogo pede paciência agora.",
+            ]),
+        ),
+        idle: [
+            "A água parada reflete melhor.",
+        ],
+        waiting: [
+            "Olhe primeiro o que eu quero.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["Tenho menos material. Ainda tenho paciência."]),
+            any([
+                "Um final. Gosto de finais.",
+            ]),
+        ),
+        idle: [
+            "O rei caminha devagar, mas chega.",
+        ],
+        waiting: [
+            "O silêncio ajuda. Pense.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "A partida está chegando ao fim.",
+            ]),
+            when({ mating: "player" }, [
+                "Entendo. Preciso olhar com cuidado.",
+            ]),
         ),
     },
     any: {

@@ -1,4 +1,4 @@
-import { byDefault, match, when } from "../match";
+import { also, any, byDefault, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -15,6 +15,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. This one usually leads to a long ending."]),
             when({ who: "bot" }, ["{opening}. I know the ending this leads to."]),
             when({ who: "player" }, ["The {opening}. Ok. Let's see where the pawns end up."]),
+        ),
+        thinking: [
+            "I'm already thinking about the endgame.",
+            "Good structure now pays off later.",
+        ],
+        idle: [
+            "The opening passes. The pawns remain.",
+        ],
+        waiting: [
+            "Think about your pawns before moving them.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["That undefended piece of yours could shorten things."]),
+            any([
+                "My moment is getting close.",
+            ]),
+        ),
+        idle: [
+            "Every trade is a question: who comes out better?",
+        ],
+        waiting: [
+            "No rush. The endgame will come.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["Enough of an edge. Only technique remains."]),
+            any([
+                "Now we're talking. This is where I live.",
+            ]),
+        ),
+        idle: [
+            "Opposition, triangulation, patience.",
+        ],
+        waiting: [
+            "Count your king's tempi.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "The endgame ended sooner than planned.",
+            ]),
+            when({ mating: "player" }, [
+                "I didn't foresee that. Recalculating.",
+            ]),
         ),
     },
     any: {

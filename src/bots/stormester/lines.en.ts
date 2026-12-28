@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -19,15 +19,61 @@ export const LINES_EN: Phased = {
             when({ who: "bot" }, ["{opening}. That’ll do.", "{opening}. We can leave it whenever.", "{opening}. My choice. Any would do."]),
             when({ who: "player" }, ["{opening}. That’ll do.", "{opening}. We can leave it whenever.", "{opening}. Your choice. Fine."]),
         ),
+        thinking: [
+            "Nothing special yet. Just a solid start.",
+            "The opening is only the road to the snow.",
+        ],
+        idle: [
+            "I don't want an edge yet. I want a game.",
+        ],
+        waiting: [
+            "It's early. Save your clock.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["One of your pieces is out in the cold with no shelter."]),
+            any([
+                "A little space, a little ice.",
+            ]),
+        ),
+        idle: [
+            "Sometimes the best move changes nothing.",
+        ],
+        waiting: [
+            "Find your worst piece in the meantime.",
+        ],
     },
     endgame: {
-        thinking: [
-            "This is where the game begins.",
-            "The king belongs in the center.",
-            "Pawns are becoming important.",
-            "Every tempo matters now.",
-            "The simplest position is often the hardest.",
+        thinking: match(
+            also({ balance: "ahead" }, ["I'm up material. I'll take it slowly."]),
+            any([
+                "Now the real winter.",
+            ]),
+            any([
+                "This is where the game begins.",
+                "The king belongs in the center.",
+                "Pawns are becoming important.",
+                "Every tempo matters now.",
+                "The simplest position is often the hardest.",
+            ]),
+        ),
+        idle: [
+            "Any endgame can be played for a very long time.",
         ],
+        waiting: [
+            "Snow is in no hurry.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Thin ice. On your side.",
+            ]),
+            when({ mating: "player" }, [
+                "A blizzard heading my way. Let's see.",
+            ]),
+        ),
     },
     any: {
         thinking: match(

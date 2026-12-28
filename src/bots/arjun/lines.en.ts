@@ -1,4 +1,4 @@
-import { byDefault, match, when } from "../match";
+import { also, any, byDefault, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -15,6 +15,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Patient like me. Interesting."]),
             when({ who: "bot" }, ["{opening}. The bishop on the long diagonal sees far."]),
             when({ who: "player" }, ["The {opening}. Thank you for giving me a target."]),
+        ),
+        thinking: [
+            "The bishops wake up first.",
+            "Take the centre. For now.",
+        ],
+        idle: [
+            "Advance early and you create targets early.",
+        ],
+        waiting: [
+            "Watch the diagonals while you think.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["One of your pieces lost its support. The diagonal smiles."]),
+            any([
+                "The tension is ripe. Almost time to break.",
+            ]),
+        ),
+        idle: [
+            "A big centre is pretty. And heavy to carry.",
+        ],
+        waiting: [
+            "Every move you make leaves a square behind.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["I came out with extra material. Calm and precision."]),
+            any([
+                "Fewer pieces, more truth in the squares.",
+            ]),
+        ),
+        idle: [
+            "In the endgame, the king is the last teacher.",
+        ],
+        waiting: [
+            "Breathe. The board is wider now.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "The end is already drawn on the diagonal.",
+            ]),
+            when({ mating: "player" }, [
+                "Interesting. My king needs some quiet.",
+            ]),
         ),
     },
     any: {

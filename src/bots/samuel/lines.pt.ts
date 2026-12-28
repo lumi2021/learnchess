@@ -1,5 +1,5 @@
 import { inARow, inOrder } from "../cues";
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 const lyrics = [
@@ -52,6 +52,54 @@ export const LINES_PT: Phased = {
                 "Ah, {opening}. Fui eu que dei a ideia pro cara que inventou.",
                 "{opening}, variante das 3 da manhã. Só iniciados.",
                 "{opening} da sua parte? Ensinei você direitinho.",
+            ]),
+        ),
+        thinking: [
+            "Isso ainda é preparação caseira. Da casa de outra pessoa.",
+            "*abre um livro de aberturas de cabeça para baixo*",
+        ],
+        idle: [
+            "Na abertura eu jogo por instinto. Instinto de quem chutou.",
+        ],
+        waiting: [
+            "Pode consultar sua teoria. Eu consulto a minha imaginação.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Sua peça está solta. Eu vi. Juro que vi sozinho."]),
+            any([
+                "Entramos no meio-jogo, onde eu brilho. Teoricamente.",
+            ]),
+        ),
+        idle: [
+            "*faz cara de quem calculou vinte lances*",
+        ],
+        waiting: [
+            "Não se preocupe, eu também estaria intimidado comigo.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["Você tem mais material. Exatamente como eu planejei."]),
+            any([
+                "Final. Estudei todos. Os dois.",
+            ]),
+        ),
+        idle: [
+            "O rei é uma peça de ataque. Li isso numa camiseta.",
+        ],
+        waiting: [
+            "Calcule à vontade. Eu já desisti de calcular. De tanto saber.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "MATE. Eu vi. Eu. Com os meus olhos.",
+            ]),
+            when({ mating: "player" }, [
+                "Isso é o que os profissionais chamam de… socorro.",
             ]),
         ),
     },

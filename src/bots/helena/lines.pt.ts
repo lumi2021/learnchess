@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -20,6 +20,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Sólido. Vou ter que trabalhar."]),
             when({ who: "bot" }, ["{opening}. Joguei muito isso em torneio.", "Ah, {opening}. Vamos ver até onde você sabe a teoria.", "Entrei na {opening}. Conheço bem os planos."]),
             when({ who: "player" }, ["{opening}. Joguei muito isso em torneio.", "Ah, {opening}. Vamos ver até onde você sabe a teoria.", "Você escolheu {opening}. Vejamos a preparação."]),
+        ),
+        thinking: [
+            "Sem pressa de inventar. Primeiro as peças saem.",
+            "A abertura já me diz como você gosta de jogar.",
+        ],
+        idle: [
+            "Na simultânea, é aqui que eu ainda conseguia sorrir.",
+        ],
+        waiting: [
+            "Escolha a casa da peça, não só o lance.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Tem uma peça sua sem proteção. Eu não costumo deixar passar."]),
+            any([
+                "Agora a partida começa de verdade.",
+            ]),
+        ),
+        idle: [
+            "Plano ruim ainda é melhor que plano nenhum. Quase sempre.",
+        ],
+        waiting: [
+            "Antes de decidir: o que eu ameacei?",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["Vantagem material. Não preciso de nada bonito."]),
+            any([
+                "Final. Agora cada tempo conta.",
+            ]),
+        ),
+        idle: [
+            "Ganhei campeonato regional em finais assim. Perdi também.",
+        ],
+        waiting: [
+            "Use o relógio. Final merece.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Tem mate. Vou tocar a peça com calma.",
+            ]),
+            when({ mating: "player" }, [
+                "Essa passou por mim. Deixa eu ver direito.",
+            ]),
         ),
     },
     any: {

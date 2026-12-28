@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -17,6 +17,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["\"{opening}\"... você tá com medo de mim?"]),
             when({ who: "bot" }, ["isso tem nome? \"{opening}\"? chique", "olha, saiu um tal de \"{opening}\" sem querer", "eu fiz um tal de \"{opening}\"! palmas pra mim"]),
             when({ who: "player" }, ["isso tem nome? \"{opening}\"? chique", "olha, saiu um tal de \"{opening}\" sem querer", "você fez \"{opening}\"? foi querendo?"]),
+        ),
+        thinking: [
+            "primeiro o peão do meio! alguém me falou isso",
+            "vou tirar o cavalo pra passear",
+        ],
+        idle: [
+            "começo é a parte que eu sei. eu acho",
+        ],
+        waiting: [
+            "sua vez sua vez sua vez",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["essa sua pecinha tá sozinha! posso?"]),
+            any([
+                "nossa, tem peça em todo lugar",
+            ]),
+        ),
+        idle: [
+            "eu tava pensando em lanche",
+        ],
+        waiting: [
+            "conta até dez. eu te ajudo: um, dois…",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["eu tenho mais pecinhas que você!!"]),
+            any([
+                "o tabuleiro ficou grandão",
+            ]),
+        ),
+        idle: [
+            "o rei pode andar? ele tá tão quietinho",
+        ],
+        waiting: [
+            "ainda tá aí?",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "peraí… isso é mate?? vai ser mate!!",
+            ]),
+            when({ mating: "player" }, [
+                "ué por que meu rei tá tremendo",
+            ]),
         ),
     },
     any: {

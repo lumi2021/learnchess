@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -17,6 +17,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. what a careful game you play"]),
             when({ who: "bot" }, ["look, the {opening}. my grandson never stops about it", "this is the {opening}, isn’t it? i read it in a magazine", "I did the {opening}, my grandson taught me"]),
             when({ who: "player" }, ["look, the {opening}. my grandson never stops about it", "this is the {opening}, isn’t it? i read it in a magazine", "you did the {opening}, didn't you? how fancy"]),
+        ),
+        thinking: [
+            "first we tidy up the house, dear",
+            "i'll send the kids out, one at a time",
+        ],
+        idle: [
+            "the start of a game is like the start of lunch: no rushing",
+        ],
+        waiting: [
+            "take your time, the beans are on the stove",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["your little one is out on the street alone"]),
+            any([
+                "now i have to look after everybody",
+            ]),
+        ),
+        idle: [
+            "as long as the family's together, we're fine",
+        ],
+        waiting: [
+            "want a biscuit while you think?",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["some of mine were taken. i've got my eye on you"]),
+            any([
+                "this house is getting empty…",
+            ]),
+        ),
+        idle: [
+            "the little pawns grew up and want to go out",
+        ],
+        waiting: [
+            "don't you doze off now",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "oh dear, i think playtime's over",
+            ]),
+            when({ mating: "player" }, [
+                "goodness me, where are my glasses?",
+            ]),
         ),
     },
     any: {

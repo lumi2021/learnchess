@@ -1,4 +1,4 @@
-import { also, any, byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -17,6 +17,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Defender bem já é jogar bem."]),
             when({ who: "bot" }, ["{opening}… ensinei muito isso.", "Joguei {opening}. Observe a ideia por trás."]),
             when({ who: "player" }, ["{opening}. Boa escolha para quem gosta de pensar.", "{opening}… ensinei muito isso.", "Você conduziu a {opening}. Muito bem."]),
+        ),
+        thinking: [
+            "Primeira lição: quem sai correndo na abertura tropeça.",
+            "Vou armando devagar, o final é logo ali. Mentira, é longe.",
+        ],
+        idle: [
+            "Abertura nunca foi a minha matéria favorita.",
+        ],
+        waiting: [
+            "Pense, que eu não vou recolher a prova.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Tem peça sua sem defensor. Nota na margem."]),
+            any([
+                "Cada troca me aproxima de casa.",
+            ]),
+        ),
+        idle: [
+            "No meu tempo, o meio-jogo tinha cafezinho.",
+        ],
+        waiting: [
+            "Faça o rascunho antes da resposta.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["Estou devendo material. Os juros são baixos no final."]),
+            any([
+                "Chegamos! Agora preste atenção na aula.",
+            ]),
+        ),
+        idle: [
+            "Quadrado do peão. Se não sabe, hoje aprende.",
+        ],
+        waiting: [
+            "A sineta ainda não tocou.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Pode anotar: está chegando o fim da aula.",
+            ]),
+            when({ mating: "player" }, [
+                "Ora essa. O aluno preparou a lição.",
+            ]),
         ),
     },
     any: {

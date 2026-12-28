@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -19,15 +19,61 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, ["{opening}. Serve.", "{opening}. Podemos sair dela quando quiser.", "{opening}. Escolha minha. Qualquer uma serviria."]),
             when({ who: "player" }, ["{opening}. Serve.", "{opening}. Podemos sair dela quando quiser.", "{opening}. Sua escolha. Tudo bem."]),
         ),
+        thinking: [
+            "Nada de especial ainda. Só um começo sólido.",
+            "A abertura é só o caminho até a neve.",
+        ],
+        idle: [
+            "Não quero vantagem agora. Quero uma partida.",
+        ],
+        waiting: [
+            "É cedo. Economize o relógio.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Uma peça sua está ao relento, sem abrigo."]),
+            any([
+                "Um pouco de espaço, um pouco de gelo.",
+            ]),
+        ),
+        idle: [
+            "Às vezes o melhor lance não muda nada.",
+        ],
+        waiting: [
+            "Procure a sua pior peça enquanto isso.",
+        ],
     },
     endgame: {
-        thinking: [
-            "É aqui que a partida começa.",
-            "O rei pertence ao centro.",
-            "Os peões estão começando a importar.",
-            "Agora cada tempo conta.",
-            "A posição mais simples costuma ser a mais difícil.",
+        thinking: match(
+            also({ balance: "ahead" }, ["Sobrou material. Vou levar devagar."]),
+            any([
+                "Agora o inverno de verdade.",
+            ]),
+            any([
+                "É aqui que a partida começa.",
+                "O rei pertence ao centro.",
+                "Os peões estão começando a importar.",
+                "Agora cada tempo conta.",
+                "A posição mais simples costuma ser a mais difícil.",
+            ]),
+        ),
+        idle: [
+            "Um final igual ainda dá para jogar muito tempo. Ou desigual.",
         ],
+        waiting: [
+            "A neve não tem pressa.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Gelo fino. Do seu lado.",
+            ]),
+            when({ mating: "player" }, [
+                "Uma nevasca na minha direção. Vamos ver.",
+            ]),
+        ),
     },
     any: {
         thinking: match(

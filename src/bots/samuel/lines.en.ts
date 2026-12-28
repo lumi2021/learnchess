@@ -1,5 +1,5 @@
 import { inARow, inOrder } from "../cues";
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 const lyrics = [
@@ -45,6 +45,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Lock yourself in, I have the key."]),
             when({ who: "bot" }, ["Ah, {opening}. I gave the guy who invented it the idea.", "{opening}, the 3 a.m. variation. Initiates only.", "{opening}. Credit me, I played that."]),
             when({ who: "player" }, ["Ah, {opening}. I gave the guy who invented it the idea.", "{opening}, the 3 a.m. variation. Initiates only.", "The {opening} from you? I taught you well."]),
+        ),
+        thinking: [
+            "This is still home preparation. From someone else's home.",
+            "*opens an opening book upside down*",
+        ],
+        idle: [
+            "In the opening I play on instinct. A guesser's instinct.",
+        ],
+        waiting: [
+            "Go check your theory. I'll check my imagination.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Your piece is loose. I saw it. I swear I saw it myself."]),
+            any([
+                "We've reached the middlegame, where I shine. In theory.",
+            ]),
+        ),
+        idle: [
+            "*makes the face of someone who calculated twenty moves*",
+        ],
+        waiting: [
+            "Don't worry, I'd be intimidated by me too.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["You have more material. Exactly as I planned."]),
+            any([
+                "Endgame. I've studied them all. Both of them.",
+            ]),
+        ),
+        idle: [
+            "The king is an attacking piece. I read it on a shirt.",
+        ],
+        waiting: [
+            "Calculate all you like. I've stopped calculating. I know too much.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "MATE. I saw it. Me. With my own eyes.",
+            ]),
+            when({ mating: "player" }, [
+                "This is what professionals call… help.",
+            ]),
         ),
     },
     any: {

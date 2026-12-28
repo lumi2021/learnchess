@@ -1,5 +1,5 @@
 import { inARow } from "../cues";
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 const init_sequence = inARow([
@@ -42,6 +42,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Firewall adversário identificado."]),
             when({ who: "bot" }, ["Abertura identificada: {opening}. Tenho opiniões.", "{opening}. Carregando 16 meios-lances de teoria.", "Procurando por \"defesas para {opening}\"... 357.325 resultados encontrados.", "Executei: {opening}. Aguardando sua resposta."]),
             when({ who: "player" }, ["Abertura identificada: {opening}. Tenho opiniões.", "{opening}. Carregando 16 meios-lances de teoria.", "Procurando por \"defesas para {opening}\"... 357.325 resultados encontrados.", "Entrada detectada: você jogou {opening}."]),
+        ),
+        thinking: [
+            "Carregando livro de aberturas. Mentira, sempre esteve carregado.",
+            "Fase inicial detectada. Simulando entusiasmo.",
+        ],
+        idle: [
+            "Fato: a posição inicial é a única que você não errou.",
+        ],
+        waiting: [
+            "Aguardando. Barra de progresso imaginária: 3%.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Informação: uma peça sua está sem defensor. De nada."]),
+            any([
+                "Complexidade subindo. Ventoinha também.",
+            ]),
+        ),
+        idle: [
+            "Aprendi que humanos gostam de elogios. Belo cotovelo.",
+        ],
+        waiting: [
+            "Processe com calma. Seu processador é orgânico.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["Superávit de material. Tom de voz humilde ativado."]),
+            any([
+                "Poucas peças. Agora eu enxergo muito longe.",
+            ]),
+        ),
+        idle: [
+            "Modo final de jogo. O nome não é meu, é do xadrez.",
+        ],
+        waiting: [
+            "Ainda online? Enviando ping.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Mate calculado. Fingindo suspense.",
+            ]),
+            when({ mating: "player" }, [
+                "Erro de autoconfiança. Recalculando.",
+            ]),
         ),
     },
     any: {

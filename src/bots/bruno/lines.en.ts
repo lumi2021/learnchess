@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -19,6 +19,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}? hiding already?"]),
             when({ who: "bot" }, ["{opening}! now we’re talking", "we’re in the {opening}. seatbelts on", "HAVE THE {opening}! handle that"]),
             when({ who: "player" }, ["{opening}! now we’re talking", "we’re in the {opening}. seatbelts on", "oh, you brought the {opening}? come on"]),
+        ),
+        thinking: [
+            "developing fast 'cause i wanna hit already",
+            "which piece gets to your king first?",
+        ],
+        idle: [
+            "the opening is just the line before the fight",
+        ],
+        waiting: [
+            "come on, it's just the start, no need to suffer",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["you got a piece just sitting there 👀"]),
+            any([
+                "now it's good. now we brawl",
+            ]),
+        ),
+        idle: [
+            "no trades. i want everyone attacking",
+        ],
+        waiting: [
+            "take too long and i'll attack in my head",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["spent too many pieces. would do it again"]),
+            any([
+                "endgame... ok, i gotta think now. ugh",
+            ]),
+        ),
+        idle: [
+            "a running pawn is an attack too",
+        ],
+        waiting: [
+            "wake up, there's still a fight",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "IT'S OVER IT'S OVER. found the mate",
+            ]),
+            when({ mating: "player" }, [
+                "wait. who left my king naked?",
+            ]),
         ),
     },
     any: {

@@ -1,4 +1,4 @@
-import { byDefault, match, when } from "../match";
+import { also, any, byDefault, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -14,6 +14,54 @@ export const LINES_EN: Phased = {
             when({ who: "player" }, [
                 "The {opening}? How modern.",
                 "Ah, the {opening}. I saw that one on television.",
+            ]),
+        ),
+        thinking: [
+            "First the bishop looks at f7, like my husband taught me.",
+            "Slowly, we're only setting the table.",
+        ],
+        idle: [
+            "Every good game starts like a good sauce: slowly.",
+        ],
+        waiting: [
+            "Want a cannoli while you choose?",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Caro, you forgot a piece. I know how that goes."]),
+            any([
+                "Now the sauce starts to boil.",
+            ]),
+        ),
+        idle: [
+            "Where are my glasses? Oh, on my head.",
+        ],
+        waiting: [
+            "Think, think. Nobody leaves before dessert.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["I saved more pieces than you. A homemaker's habit."]),
+            any([
+                "Not many left at the table.",
+            ]),
+        ),
+        idle: [
+            "In the endgame the king gets out of his armchair.",
+        ],
+        waiting: [
+            "Mangia something, you're thinking too hard.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Oh, what a shame. Dinner's over.",
+            ]),
+            when({ mating: "player" }, [
+                "Mamma mia, my king!",
             ]),
         ),
     },

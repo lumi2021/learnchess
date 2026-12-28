@@ -1,5 +1,5 @@
 import { inARow } from "../cues";
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 const meme = inARow(
@@ -37,6 +37,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Defending? I will speed up."]),
             when({ who: "bot" }, ["{opening}. Played it a thousand times, literally.", "{opening}. Let’s speed up.", "{opening}. Mine. Keep up if you can."]),
             when({ who: "player" }, ["{opening}. Played it a thousand times, literally.", "{opening}. Let’s speed up.", "Your {opening}. Great, I know both sides."]),
+        ),
+        thinking: [
+            "Army on the march! Knights first.",
+            "Deploying the troops. Quickly.",
+        ],
+        idle: [
+            "War begins before the first blow.",
+        ],
+        waiting: [
+            "Have your generals decided?",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["One of your soldiers has no escort."]),
+            any([
+                "The battlefield is open. Just how I like it.",
+            ]),
+        ),
+        idle: [
+            "Initiative is a sword. You don't keep it sheathed.",
+        ],
+        waiting: [
+            "Decide, the enemy won't wait!",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["I'm outnumbered. All the better."]),
+            any([
+                "The last warriors. Bring it on.",
+            ]),
+        ),
+        idle: [
+            "Every pawn is a samurai with a dream.",
+        ],
+        waiting: [
+            "Tick, tock. The field is empty, and so is my patience.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "The final blow is ready!",
+            ]),
+            when({ mating: "player" }, [
+                "My castle is besieged. Interesting!",
+            ]),
         ),
     },
     any: {

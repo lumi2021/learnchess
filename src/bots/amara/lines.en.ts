@@ -1,4 +1,4 @@
-import { byDefault, match, when } from "../match";
+import { also, any, byDefault, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -12,6 +12,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Caution. Resting your case won't be enough."]),
             when({ who: "bot" }, ["{opening}. Entered into the record."]),
             when({ who: "player" }, ["The {opening}. Let's see if your case holds."]),
+        ),
+        thinking: [
+            "Court is in session. Choose your words carefully.",
+            "First pieces, first arguments.",
+        ],
+        idle: [
+            "Every opening is an opening statement. Yours is on record.",
+        ],
+        waiting: [
+            "Checking the files? Take your time.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["One of your pieces has no defence. The prosecution thanks you."]),
+            any([
+                "Now the cross-examination begins.",
+            ]),
+        ),
+        idle: [
+            "Pressure isn't haste. It's method.",
+        ],
+        waiting: [
+            "Answer the question. What's your move?",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["I have the material and the time. The case is mine."]),
+            any([
+                "Closing arguments. Every pawn is evidence.",
+            ]),
+        ),
+        idle: [
+            "In the endgame, there's no appeal for a lost pawn.",
+        ],
+        waiting: [
+            "The court is waiting.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "I have the verdict. I just need to read it.",
+            ]),
+            when({ mating: "player" }, [
+                "Objection. I need to look at this again.",
+            ]),
         ),
     },
     any: {

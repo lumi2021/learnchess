@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -21,6 +21,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. you protect yourself. from what, exactly?"]),
             when({ who: "bot" }, ["{opening}. i was there before it had a name.", "{opening}. an old song. i purr along.", "{opening}. I unrolled it like a ball of yarn."]),
             when({ who: "player" }, ["{opening}. i was there before it had a name.", "{opening}. an old song. i purr along.", "{opening}. it was you who opened that box."]),
+        ),
+        thinking: [
+            "*nudges a pawn with a paw, not looking*",
+            "every universe starts out tidy. i fix that.",
+        ],
+        idle: [
+            "the first moves are the ones time repeats most. and understands least.",
+        ],
+        waiting: [
+            "choose. the other choices will sleep with me.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["one of your little things is alone at the edge of the table."]),
+            any([
+                "the yarn is tangled. delicious.",
+            ]),
+        ),
+        idle: [
+            "*knocks a possibility off the shelf*",
+        ],
+        waiting: [
+            "between your thought and your hand fits an empire.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["i kept more toys. prrr."]),
+            any([
+                "few remain. they whisper louder.",
+            ]),
+        ),
+        idle: [
+            "in the end, every king walks alone.",
+        ],
+        waiting: [
+            "the night is long. i can see in it.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "the box is almost open. don't look.",
+            ]),
+            when({ mating: "player" }, [
+                "*ears back* one of my lives has just been mentioned.",
+            ]),
         ),
     },
     any: {

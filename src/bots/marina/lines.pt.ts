@@ -1,4 +1,4 @@
-import { also, any, byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -17,6 +17,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. defesa ainda deixa buraco"]),
             when({ who: "bot" }, ["{opening}. vamos ver quem conhece melhor", "deu {opening}. conhece as armadilhas?", "fui de {opening}. olho nas armadilhas"]),
             when({ who: "player" }, ["{opening}. vamos ver quem conhece melhor", "deu {opening}. conhece as armadilhas?", "você foi de {opening}. espero que saiba o porquê"]),
+        ),
+        thinking: [
+            "desenvolvendo com um olho nas diagonais",
+            "toda tática começa com uma peça bem colocada",
+        ],
+        idle: [
+            "abertura é só o aquecimento das táticas",
+        ],
+        waiting: [
+            "vai, me dá um alvo",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["peça solta detectada. anotada. desejada"]),
+            any([
+                "agora sim. tabuleiro cheio de possibilidades",
+            ]),
+        ),
+        idle: [
+            "cavalo no centro é um garfo esperando acontecer",
+        ],
+        waiting: [
+            "confere os xeques antes de soltar",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["tô com menos material. ainda tenho truques"]),
+            any([
+                "menos peças, táticas mais afiadas",
+            ]),
+        ),
+        idle: [
+            "peão passado também dá tática",
+        ],
+        waiting: [
+            "calcula até o fim, eu vou calcular",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "mate na posição. o melhor tema de todos",
+            ]),
+            when({ mating: "player" }, [
+                "eita. agora sou eu o problema a resolver",
+            ]),
         ),
     },
     any: {

@@ -1,5 +1,5 @@
 import { inARow } from "../cues";
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 const meme = inARow(
@@ -37,6 +37,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Defendendo? Vou acelerar."]),
             when({ who: "bot" }, ["{opening}. Joguei mil vezes, literalmente.", "{opening}. Bora acelerar.", "{opening}. Minha. Acompanha se conseguir."]),
             when({ who: "player" }, ["{opening}. Joguei mil vezes, literalmente.", "{opening}. Bora acelerar.", "{opening} sua. Ótimo, conheço os dois lados."]),
+        ),
+        thinking: [
+            "Exército em marcha! Cavalos na frente.",
+            "Posicionando as tropas. Rápido.",
+        ],
+        idle: [
+            "A guerra começa antes do primeiro golpe.",
+        ],
+        waiting: [
+            "Seus generais já decidiram?",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Um soldado seu está sem escolta."]),
+            any([
+                "Campo de batalha aberto. Do jeito que eu gosto.",
+            ]),
+        ),
+        idle: [
+            "Iniciativa é uma espada. Não se guarda.",
+        ],
+        waiting: [
+            "Decida, o inimigo não espera!",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["Estou em menor número. Melhor assim."]),
+            any([
+                "Os últimos guerreiros. Que venha.",
+            ]),
+        ),
+        idle: [
+            "Cada peão é um samurai com um sonho.",
+        ],
+        waiting: [
+            "Tic, tac. O campo está vazio, não a minha paciência. Mentira, também.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Golpe final preparado!",
+            ]),
+            when({ mating: "player" }, [
+                "Meu castelo está cercado. Interessante!",
+            ]),
         ),
     },
     any: {

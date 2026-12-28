@@ -1,4 +1,4 @@
-import { also, any, byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -17,6 +17,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. To defend well is to play well."]),
             when({ who: "bot" }, ["{opening}… I taught that a lot.", "I played the {opening}. Watch the idea behind it."]),
             when({ who: "player" }, ["The {opening}. A good choice for thinkers.", "{opening}… I taught that a lot.", "You steered into the {opening}. Very good."]),
+        ),
+        thinking: [
+            "Lesson one: whoever sprints in the opening trips.",
+            "Setting up slowly, the endgame is just ahead. No, it's far.",
+        ],
+        idle: [
+            "Openings were never my favourite subject.",
+        ],
+        waiting: [
+            "Think, I won't be collecting the test.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["One of your pieces has no defender. A note in the margin."]),
+            any([
+                "Every trade brings me closer to home.",
+            ]),
+        ),
+        idle: [
+            "In my day, the middlegame came with coffee.",
+        ],
+        waiting: [
+            "Draft it before you answer.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["I owe some material. Interest is low in endgames."]),
+            any([
+                "We're here! Now pay attention to the lesson.",
+            ]),
+        ),
+        idle: [
+            "The square of the pawn. If you don't know it, you will today.",
+        ],
+        waiting: [
+            "The bell hasn't rung yet.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Write it down: class is nearly over.",
+            ]),
+            when({ mating: "player" }, [
+                "Well now. The student did the homework.",
+            ]),
         ),
     },
     any: {

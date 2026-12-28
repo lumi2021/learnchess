@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -19,6 +19,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}? vai se esconder já no começo?"]),
             when({ who: "bot" }, ["{opening}! agora sim, sem enrolação", "{opening}. apertem os cintos", "TOMA {opening}! segura essa"]),
             when({ who: "player" }, ["{opening}! agora sim, sem enrolação", "{opening}. apertem os cintos", "ah, você veio de {opening}? pode vir"]),
+        ),
+        thinking: [
+            "desenvolvendo rapidinho que eu quero bater logo",
+            "qual peça chega primeiro no seu rei?",
+        ],
+        idle: [
+            "abertura é só a fila antes da briga",
+        ],
+        waiting: [
+            "vai, é só o começo, não precisa sofrer",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["tem peça sua dando sopa hein 👀"]),
+            any([
+                "agora ficou bom. agora é porrada",
+            ]),
+        ),
+        idle: [
+            "troca não. quero todo mundo atacando",
+        ],
+        waiting: [
+            "se demorar muito eu ataco em pensamento",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["gastei peça demais. faria de novo"]),
+            any([
+                "final... tá, vou ter que pensar. que saco",
+            ]),
+        ),
+        idle: [
+            "peão correndo também é ataque",
+        ],
+        waiting: [
+            "acorda que ainda dá briga",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "ACABOU ACABOU ACABOU. achei o mate",
+            ]),
+            when({ mating: "player" }, [
+                "ué. quem deixou meu rei pelado?",
+            ]),
         ),
     },
     any: {

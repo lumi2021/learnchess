@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -17,6 +17,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. You want a firm structure."]),
             when({ who: "bot" }, ["{opening}. I’m fond of it.", "We’ve reached the {opening}. Many plans here.", "I chose the {opening}. I like what it asks for."]),
             when({ who: "player" }, ["{opening}. I’m fond of it.", "We’ve reached the {opening}. Many plans here.", "So you brought the {opening}. With pleasure."]),
+        ),
+        thinking: [
+            "First, a healthy position.",
+            "Each piece in its place. Nothing excessive.",
+        ],
+        idle: [
+            "My grandfather started slowly. So do I.",
+        ],
+        waiting: [
+            "No reason to hurry this early.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["One of your pieces is unprotected. Give it a thought."]),
+            any([
+                "The game asks for patience now.",
+            ]),
+        ),
+        idle: [
+            "Still water reflects best.",
+        ],
+        waiting: [
+            "Look first at what I want.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["I have less material. I still have patience."]),
+            any([
+                "An endgame. I like endgames.",
+            ]),
+        ),
+        idle: [
+            "The king walks slowly, but he gets there.",
+        ],
+        waiting: [
+            "Silence helps. Think.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "The game is reaching its end.",
+            ]),
+            when({ mating: "player" }, [
+                "I see. I must look carefully.",
+            ]),
         ),
     },
     any: {

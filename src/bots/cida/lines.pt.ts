@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -17,6 +17,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. tão cauteloso esse jogo seu"]),
             when({ who: "bot" }, ["olha, {opening}. meu neto vive falando nisso", "isso é {opening}, né? vi na revista", "fiz {opening}, meu neto me ensinou"]),
             when({ who: "player" }, ["olha, {opening}. meu neto vive falando nisso", "isso é {opening}, né? vi na revista", "você fez {opening}, né? que chique"]),
+        ),
+        thinking: [
+            "primeiro a gente arruma a casa, meu bem",
+            "vou pôr os meninos para fora, um de cada vez",
+        ],
+        idle: [
+            "começo de partida é igual começo de almoço: sem correria",
+        ],
+        waiting: [
+            "pensa com calma que o feijão tá no fogo",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["seu menino tá sozinho na rua, hein"]),
+            any([
+                "agora tem que cuidar de todo mundo",
+            ]),
+        ),
+        idle: [
+            "enquanto a família estiver junta, tá bom",
+        ],
+        waiting: [
+            "quer um biscoitinho enquanto pensa?",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["levaram alguns dos meus. tô de olho"]),
+            any([
+                "tá ficando vazia essa casa…",
+            ]),
+        ),
+        idle: [
+            "os peõezinhos cresceram, agora querem passear",
+        ],
+        waiting: [
+            "não vai cochilar, hein",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "ai, meu bem, acho que acabou a brincadeira",
+            ]),
+            when({ mating: "player" }, [
+                "virgem santa, cadê meus óculos?",
+            ]),
         ),
     },
     any: {

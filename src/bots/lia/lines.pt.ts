@@ -20,6 +20,54 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, ["aaaa {opening}! isso eu sei", "{opening}. fiz resumo disso, pode vir", "consegui fazer {opening}!! igual no resumo"]),
             when({ who: "player" }, ["aaaa {opening}! isso eu sei", "{opening}. fiz resumo disso, pode vir", "você fez {opening}! peraí que eu lembro dessa"]),
         ),
+        thinking: [
+            "ok, desenvolve, controla o centro, roca. ok",
+            "essa parte eu vi no vídeo! acho",
+        ],
+        idle: [
+            "até aqui tô indo bem, ninguém fala nada",
+        ],
+        waiting: [
+            "sua vez! por favor seja um lance do vídeo",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["peraí, essa sua peça tá sem ninguém cuidando?"]),
+            any([
+                "o vídeo acabou aqui. agora é comigo",
+            ]),
+        ),
+        idle: [
+            "meio-jogo é a parte que ninguém explica direito",
+        ],
+        waiting: [
+            "pensa aí, eu também tô perdida",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["tô com material a mais, não posso entregar, não posso entregar"]),
+            any([
+                "final. eu devia ter visto aquele vídeo",
+            ]),
+        ),
+        idle: [
+            "rei no centro, né? o cara falou isso",
+        ],
+        waiting: [
+            "respira. eu também tô respirando",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "MEU DEUS eu achei um mate",
+            ]),
+            when({ mating: "player" }, [
+                "socorro, não tem vídeo pra isso",
+            ]),
+        ),
     },
     any: {
         thinking: match(

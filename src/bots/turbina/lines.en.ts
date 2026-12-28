@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -18,6 +18,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Enemy firewall identified."]),
             when({ who: "bot" }, ["Opening identified: {opening}. I have opinions.", "{opening}. Loading 16 half-moves of theory.", "Searching for \"defences against {opening}\"... 357,325 results found.", "Executed: {opening}. Awaiting your reply."]),
             when({ who: "player" }, ["Opening identified: {opening}. I have opinions.", "{opening}. Loading 16 half-moves of theory.", "Searching for \"defences against {opening}\"... 357,325 results found.", "Input detected: you played the {opening}."]),
+        ),
+        thinking: [
+            "Loading opening book. Just kidding, it was always loaded.",
+            "Opening phase detected. Simulating enthusiasm.",
+        ],
+        idle: [
+            "Fact: the starting position is the only one you couldn't get wrong.",
+        ],
+        waiting: [
+            "Waiting. Imaginary progress bar: 3%.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Information: one of your pieces has no defender. You're welcome."]),
+            any([
+                "Complexity rising. So is the fan.",
+            ]),
+        ),
+        idle: [
+            "I learned humans like compliments. Nice elbow.",
+        ],
+        waiting: [
+            "Take your time processing. Your processor is organic.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["Material surplus. Humble tone activated."]),
+            any([
+                "Few pieces. Now I can see very far.",
+            ]),
+        ),
+        idle: [
+            "Endgame mode. The name isn't mine, it's chess.",
+        ],
+        waiting: [
+            "Still online? Sending a ping.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Mate calculated. Faking suspense.",
+            ]),
+            when({ mating: "player" }, [
+                "Confidence error. Recalculating.",
+            ]),
         ),
     },
     any: {

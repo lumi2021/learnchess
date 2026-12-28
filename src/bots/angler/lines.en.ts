@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -22,6 +22,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. You've dug in. I've got patience."]),
             when({ who: "bot" }, ["{opening}. I know every stone in this river.", "{opening}. Familiar waters.", "I set up the {opening}. Now we wait for the fish."]),
             when({ who: "player" }, ["{opening}. I know every stone in this river.", "{opening}. Familiar waters.", "You played the {opening}. Interesting bait."]),
+        ),
+        thinking: [
+            "First you pick your spot on the lake.",
+            "Setting up the bait. Easy now.",
+        ],
+        idle: [
+            "The start of a fishing trip is all quiet.",
+        ],
+        waiting: [
+            "The water's still. Have a look.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["One of your fish is swimming alone. Bad idea."]),
+            any([
+                "Now the fish start running out of room.",
+            ]),
+        ),
+        idle: [
+            "Pulling the line too early is for amateurs.",
+        ],
+        waiting: [
+            "Think it over. The net's already in the water.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["You took more fish. The day isn't over."]),
+            any([
+                "The lake's nearly empty. One on one now.",
+            ]),
+        ),
+        idle: [
+            "In the endgame, the king holds a rod too.",
+        ],
+        waiting: [
+            "Those who wait, catch.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Hooked. Now I just reel it in.",
+            ]),
+            when({ mating: "player" }, [
+                "Uh oh. That hook is pointing at me.",
+            ]),
         ),
     },
     any: {

@@ -27,12 +27,58 @@ export const LINES_EN: Phased = {
             when({ who: "bot" }, ["We're in the {opening}. So many good ideas here.", "I just went into the {opening}. Notice what it's trying to do."]),
             when({ who: "player" }, ["{opening}! Great choice. Remember: center, pieces, safe king.", "We're in the {opening}. So many good ideas here.", "{opening}. If you studied this, today is your day.", "You went into the {opening}. Great chance to learn the plan."]),
         ),
+        thinking: [
+            "Start of the game: centre, minor pieces, king safety. Keep an eye on all three.",
+            "Which of your pieces hasn't left home yet? I'm checking mine.",
+        ],
+        idle: [
+            "A good opening doesn't need tricks, it needs development.",
+        ],
+        waiting: [
+            "When in doubt, develop a new piece.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Exercise: find your piece that has no defender."]),
+            any([
+                "Middlegame! Time for a plan. What's yours?",
+            ]),
+        ),
+        idle: [
+            "No plan? Improve your worst piece. Always works.",
+        ],
+        waiting: [
+            "Make the list: checks, captures, threats.",
+        ],
     },
     endgame: {
-        thinking: [
-            "Endgame! Activate your king, it's a strong piece now.",
-            "In endgames passed pawns are gold. Look after yours.",
+        thinking: match(
+            also({ balance: "ahead" }, ["With extra material, the recipe is to simplify carefully."]),
+            any([
+                "Endgame! King to the centre and count the tempi.",
+            ]),
+            any([
+                "Endgame! Activate your king, it's a strong piece now.",
+                "In endgames passed pawns are gold. Look after yours.",
+            ]),
+        ),
+        idle: [
+            "Passed pawns must be pushed. Remember that one.",
         ],
+        waiting: [
+            "Endgames are calculation. Worth spending some time.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "There's a mate here. Watch my next move.",
+            ]),
+            when({ mating: "player" }, [
+                "Uh, my king is in trouble. Do you see why?",
+            ]),
+        ),
     },
     any: {
         enter: [

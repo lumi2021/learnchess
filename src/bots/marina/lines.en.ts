@@ -1,4 +1,4 @@
-import { also, any, byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -17,6 +17,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. defenses still have holes"]),
             when({ who: "bot" }, ["{opening}. just how i like it: sharp", "it’s the {opening}. know the traps?", "I went {opening}. watch for traps"]),
             when({ who: "player" }, ["{opening}. just how i like it: sharp", "it’s the {opening}. know the traps?", "you went {opening}. hope you know why"]),
+        ),
+        thinking: [
+            "developing with one eye on the diagonals",
+            "every tactic starts with a well placed piece",
+        ],
+        idle: [
+            "the opening is just the tactics warming up",
+        ],
+        waiting: [
+            "come on, give me a target",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["loose piece detected. noted. wanted"]),
+            any([
+                "now we're talking. a board full of chances",
+            ]),
+        ),
+        idle: [
+            "a centralised knight is a fork waiting to happen",
+        ],
+        waiting: [
+            "check the checks before you let go",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["i'm down material. still got tricks"]),
+            any([
+                "fewer pieces, sharper tactics",
+            ]),
+        ),
+        idle: [
+            "passed pawns make tactics too",
+        ],
+        waiting: [
+            "calculate to the end, i will",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "mate on the board. best motif of all",
+            ]),
+            when({ mating: "player" }, [
+                "yikes. now i'm the puzzle to solve",
+            ]),
         ),
     },
     any: {

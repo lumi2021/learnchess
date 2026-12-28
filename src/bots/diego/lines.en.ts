@@ -1,4 +1,4 @@
-import { byDefault, match, otherwise, over, under, when } from "../match";
+import { also, any, byDefault, match, otherwise, over, under, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -15,6 +15,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["The {opening}? Building a wall? I'll bring the hammer."]),
             when({ who: "bot" }, ["{opening}. Buckle up."]),
             when({ who: "player" }, ["The {opening}? Too quiet, let me spice it up."]),
+        ),
+        thinking: [
+            "Che, the first pawn is on the house.",
+            "Opening lines. The rest sorts itself out.",
+        ],
+        idle: [
+            "An opening without a sacrificed pawn is a barbecue with no meat.",
+        ],
+        waiting: [
+            "Come on, the bar closes early.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Che, that piece of yours has no company."]),
+            any([
+                "Now the music starts.",
+            ]),
+        ),
+        idle: [
+            "Defending is for patient people. I'm not one.",
+        ],
+        waiting: [
+            "Think fast, the attack is going cold.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["I spent the whole wallet on the attack. Worth the night."]),
+            any([
+                "An endgame… who invented this?",
+            ]),
+        ),
+        idle: [
+            "A passed pawn is my last tango.",
+        ],
+        waiting: [
+            "Any coffee left in this bar?",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Golazo coming up!",
+            ]),
+            when({ mating: "player" }, [
+                "Che, my king has no defenders.",
+            ]),
         ),
     },
     any: {

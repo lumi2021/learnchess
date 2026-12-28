@@ -1,4 +1,4 @@
-import { byDefault, match, when } from "../match";
+import { also, any, byDefault, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -12,6 +12,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Paciente como eu. Interessante."]),
             when({ who: "bot" }, ["{opening}. O bispo na grande diagonal vê longe."]),
             when({ who: "player" }, ["{opening}. Obrigado por me dar um alvo."]),
+        ),
+        thinking: [
+            "Os bispos acordam primeiro.",
+            "Pode pegar o centro. Por enquanto.",
+        ],
+        idle: [
+            "Quem avança cedo cria alvos cedo.",
+        ],
+        waiting: [
+            "Observe as diagonais enquanto pensa.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Uma peça sua ficou sem apoio. A diagonal sorri."]),
+            any([
+                "A tensão está madura. Quase hora de romper.",
+            ]),
+        ),
+        idle: [
+            "O centro grande é bonito. E pesado de carregar.",
+        ],
+        waiting: [
+            "Todo lance seu deixa uma casa para trás.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["Sobrou material do meu lado. Calma e precisão."]),
+            any([
+                "Menos peças, mais verdade nas casas.",
+            ]),
+        ),
+        idle: [
+            "No final, o rei é o último mestre.",
+        ],
+        waiting: [
+            "Respire. O tabuleiro está mais largo agora.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "O fim já está desenhado na diagonal.",
+            ]),
+            when({ mating: "player" }, [
+                "Interessante. Meu rei precisa de silêncio.",
+            ]),
         ),
     },
     any: {

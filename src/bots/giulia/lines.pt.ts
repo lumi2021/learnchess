@@ -1,4 +1,4 @@
-import { byDefault, match, when } from "../match";
+import { also, any, byDefault, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -15,6 +15,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Cuidadoso. Gosto disso num jovem."]),
             when({ who: "bot" }, ["{opening}. Como meu marido jogava."]),
             when({ who: "player" }, ["{opening}? Que moderno.", "Ah, {opening}. Essa eu já vi na televisão."]),
+        ),
+        thinking: [
+            "Primeiro o bispo olha para f7, como o meu marido ensinou.",
+            "Devagar, a gente está só pondo a mesa.",
+        ],
+        idle: [
+            "Toda boa partida começa como um bom molho: sem pressa.",
+        ],
+        waiting: [
+            "Quer um cannoli enquanto escolhe?",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Caro, você esqueceu uma peça. Eu conheço isso."]),
+            any([
+                "Agora o molho começa a ferver.",
+            ]),
+        ),
+        idle: [
+            "Cadê meus óculos? Ah, na minha cabeça.",
+        ],
+        waiting: [
+            "Pensa, pensa. Ninguém vai embora antes da sobremesa.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["Guardei mais peças que você. Coisa de dona de casa."]),
+            any([
+                "Sobrou pouca gente na mesa.",
+            ]),
+        ),
+        idle: [
+            "No final o rei levanta da poltrona.",
+        ],
+        waiting: [
+            "Mangia alguma coisa, está pensando muito.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Ai, que pena. Acabou o jantar.",
+            ]),
+            when({ mating: "player" }, [
+                "Mamma mia, meu rei!",
+            ]),
         ),
     },
     any: {

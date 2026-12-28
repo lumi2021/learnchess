@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_EN: Phased = {
@@ -17,6 +17,54 @@ export const LINES_EN: Phased = {
             when({ openingKind: "defense", who: "player" }, ["\"{opening}\"... are you scared of me?"]),
             when({ who: "bot" }, ["that has a name? \"{opening}\"? fancy", "look, i played something called {opening} by accident", "I made a \"{opening}\"! clap for me"]),
             when({ who: "player" }, ["that has a name? \"{opening}\"? fancy", "look, i played something called {opening} by accident", "you made a \"{opening}\"? on purpose?"]),
+        ),
+        thinking: [
+            "middle pawn first! somebody told me that",
+            "i'm taking the horsey for a walk",
+        ],
+        idle: [
+            "the beginning is the part i know. i think",
+        ],
+        waiting: [
+            "your turn your turn your turn",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["your little piece is all alone! can i?"]),
+            any([
+                "wow, there are pieces everywhere",
+            ]),
+        ),
+        idle: [
+            "i was thinking about snacks",
+        ],
+        waiting: [
+            "count to ten. i'll help: one, two…",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "ahead" }, ["i have more pieces than you!!"]),
+            any([
+                "the board got really big",
+            ]),
+        ),
+        idle: [
+            "can the king walk? he's so quiet",
+        ],
+        waiting: [
+            "you still there?",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "wait… is that mate?? it's gonna be mate!!",
+            ]),
+            when({ mating: "player" }, [
+                "huh why is my king shaking",
+            ]),
         ),
     },
     any: {

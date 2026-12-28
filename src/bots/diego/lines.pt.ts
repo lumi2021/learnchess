@@ -1,4 +1,4 @@
-import { byDefault, match, otherwise, over, under, when } from "../match";
+import { also, any, byDefault, match, otherwise, over, under, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -12,6 +12,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}? Vai construir um muro? Eu trago a marreta."]),
             when({ who: "bot" }, ["{opening}. Aperte o cinto."]),
             when({ who: "player" }, ["{opening}? Tranquilo demais, vou temperar."]),
+        ),
+        thinking: [
+            "Che, o primeiro peão é de cortesia.",
+            "Abrindo linhas. O resto se resolve depois.",
+        ],
+        idle: [
+            "Uma abertura sem peão sacrificado é um churrasco sem carne.",
+        ],
+        waiting: [
+            "Vamos, que o bar fecha cedo.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Che, essa peça sua está sem companhia."]),
+            any([
+                "Agora a música começa.",
+            ]),
+        ),
+        idle: [
+            "Defender é para quem tem paciência. Eu não tenho.",
+        ],
+        waiting: [
+            "Pensa rápido, que o ataque esfria.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["Gastei a carteira inteira no ataque. Valeu a noite."]),
+            any([
+                "Final… quem inventou isso?",
+            ]),
+        ),
+        idle: [
+            "Peão passado é o meu último tango.",
+        ],
+        waiting: [
+            "Ainda tem café nesse bar?",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Golazo à vista!",
+            ]),
+            when({ mating: "player" }, [
+                "Che, meu rei está sem zagueiro.",
+            ]),
         ),
     },
     any: {

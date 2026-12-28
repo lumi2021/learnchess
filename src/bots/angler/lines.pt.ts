@@ -1,4 +1,4 @@
-import { byDefault, has, match, when } from "../match";
+import { also, any, byDefault, has, match, over, when } from "../match";
 import type { Phased } from "../types";
 
 export const LINES_PT: Phased = {
@@ -22,6 +22,54 @@ export const LINES_PT: Phased = {
             when({ openingKind: "defense", who: "player" }, ["{opening}. Você se entocou. Paciência eu tenho."]),
             when({ who: "bot" }, ["{opening}. Conheço cada pedra desse rio.", "{opening}. Águas familiares.", "Armei {opening}. Agora é esperar o peixe."]),
             when({ who: "player" }, ["{opening}. Conheço cada pedra desse rio.", "{opening}. Águas familiares.", "Você jogou {opening}. Isca interessante."]),
+        ),
+        thinking: [
+            "Primeiro a gente escolhe o lugar no lago.",
+            "Arrumando a isca. Calma.",
+        ],
+        idle: [
+            "Começo de pescaria é só silêncio.",
+        ],
+        waiting: [
+            "A água está parada. Pode olhar.",
+        ],
+    },
+    middlegame: {
+        thinking: match(
+            also({ playerLoose: over(0) }, ["Tem um peixe seu nadando sozinho. Péssima ideia."]),
+            any([
+                "Agora os peixes começam a ficar sem espaço.",
+            ]),
+        ),
+        idle: [
+            "Puxar a linha cedo demais é coisa de amador.",
+        ],
+        waiting: [
+            "Pensa bem. A rede já está na água.",
+        ],
+    },
+    endgame: {
+        thinking: match(
+            also({ balance: "behind" }, ["Você levou mais peixe. O dia ainda não acabou."]),
+            any([
+                "Lago quase vazio. Agora é um contra um.",
+            ]),
+        ),
+        idle: [
+            "No final, o rei também pega na vara.",
+        ],
+        waiting: [
+            "Quem espera, fisga.",
+        ],
+    },
+    mating: {
+        thinking: match(
+            when({ mating: "bot" }, [
+                "Fisgou. Agora é só recolher a linha.",
+            ]),
+            when({ mating: "player" }, [
+                "Epa. Esse anzol está virado pra mim.",
+            ]),
         ),
     },
     any: {
