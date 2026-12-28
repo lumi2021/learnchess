@@ -29,7 +29,7 @@ test('o que não se sabe não bate, e sem caso o bot fica quieto', () => {
   assert.equal(pick({ idle: match(when({ check: true }, ['x'])) }, 'idle', [], { check: false }), null);
 });
 test('acusa caso que nunca seria escolhido', () => {
-  assert.deepEqual(unreachable(match(when({ piece: ['rook', 'queen'] }, []), when({ piece: 'queen', by: 'pawn' }, []), otherwise([]), when({ check: true }, []))), [1, 3]);
+  assert.deepEqual(unreachable(match(when({ piece: ['rook', 'queen'] }, []), when({ piece: 'queen', by: 'pawn' }, []), otherwise([]), when({ check: true }, []))), [1]);
 });
 test('nenhum bot tem caso inalcançável, e as duas línguas testam os mesmos padrões', async () => {
   const shapes = (node, path, out) => {

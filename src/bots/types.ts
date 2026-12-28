@@ -60,12 +60,21 @@ export interface Lines {
         trade?: Say<Piece>; // troca completada
         enPassant?: Say;
     };
+    advice?: { warn?: Say; explain?: Say; plan?: Say; counter?: Say };
     end?: {
         win?: Say<"resign">; // o bot venceu
         lose?: Say;
         draw?: Say<"stalemate">;
     };
 }
+
+/* ---------- formato por fases ----------
+   fase -> evento -> lista ou match(). "any" soma com a fase atual; os resultados ficam na raiz. Ver coach/evil.pt.ts */
+export type Event =
+    "start" | "enter" | "opening" | "thinking" | "idle" | "waiting" | "move" | "capture" | "check" | "fork" | "pin" |
+    "sacrifice" | "trap" | "promotion" | "castle" | "trade" | "enPassant" | "warn" | "explain" | "plan" | "counter";
+export type Phase = "opening" | "middlegame" | "endgame" | "mating" | "any";
+export type Phased = { phased: true } & { [P in Phase]?: { [E in Event]?: Say } } & { [R in "win" | "lose" | "resign" | "draw"]?: Say };
 
 /* o que um comportamento especial pode saber sobre a partida */
 export interface Ctx {
@@ -125,10 +134,8 @@ export interface Look {
     extras?: Extra[];
 }
 
-export type Tone = "teacher" | "kind" | "cocky" | "calm" | "riddle";
-/* o que o bot conta ao jogador (ver advice.ts): chance de avisar cada perigo e de explicar o próprio plano */
+/* chance de avisar cada perigo e de explicar o próprio plano (o texto fica em Lines.advice) */
 export interface Coaching {
-    tone: Tone;
     warn?: { attacked?: number; loose?: number; coming?: number };
     strategy?: number;
 }
@@ -136,7 +143,7 @@ export interface Coaching {
 /* outro "lado" do bot: muda a cara e/ou as falas. O que não for informado continua o do bot */
 export interface Persona {
     look?: Partial<Look>;
-    lines?: Record<Lang, Lines>; // substitui a árvore inteira
+    lines?: Record<Lang, Lines | Phased>; // substitui a árvore inteira
     coaching?: Coaching | null; // null = este lado não avisa nada
 }
 
@@ -149,7 +156,7 @@ export interface BotDef {
     bio: Record<Lang, string>;
     pace: number; // segundos que costuma pensar num lance
     profile: ChessNS.BotProfile;
-    lines: Record<Lang, Lines>;
+    lines: Record<Lang, Lines | Phased>;
     hooks?: Hooks;
     coaching?: Coaching; // sem isto, o bot não avisa nem explica o plano
     personas?: Record<string, Persona>;

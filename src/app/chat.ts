@@ -2,9 +2,9 @@
 import { getBot, type Ctx, type Mood } from '../bots';
 import { holdTime, type InARow, type Line } from '../bots/cues';
 import { pick } from '../bots/pick';
-import { isMatch, type Facts, type PieceName } from '../bots/match';
+import { isMatch, type Facts, type Match, type PieceName } from '../bots/match';
 import { dress } from '../bots/persona';
-import type { Piece } from '../bots/types';
+import type { Phased, Piece } from '../bots/types';
 import type { Lang, Text } from '../i18n';
 import { storage } from './config';
 import { liveEnabled, settledScore } from './live';
@@ -206,7 +206,30 @@ function playRow(key: string, row: InARow, english: string[], mood: Mood, v: Fil
 interface Said extends Fill { cases?: string[]; facts?: Partial<Facts> }
 /* o que os padrões das falas podem testar (ver bots/match.ts) */
 function factsOf(ctx: Ctx, extra: Partial<Facts>): Partial<Facts> {
-  return { check: false, targets: [], ...ctx, clock: ctx.clock || Infinity, ...extra };   // sem relógio não é "pouco tempo"
+  const clock = (color: number) => (S.tc.base ? S.clocks[color] : Infinity);   // sem relógio não é "pouco tempo"
+  const mate = mateSide();
+  return {
+    check: false, targets: [], ...ctx, clock: clock(S.human ^ 1), botClock: clock(S.human ^ 1), playerClock: clock(S.human),
+    moveTime, line: sans().join(' '), ...(mate ? { mating: mate } : {}), ...extra,
+  };
+}
+/* a engine já vê mate? de quem */
+function mateSide(): 'bot' | 'player' | null {
+  const n = S.plies.length, near = (score: number) => Math.abs(score) > Chess.MATE - 200;
+  const white = liveEnabled() ? settledScore(n) : null;
+  if (white !== null && near(white)) return (white > 0) === (S.human === 0) ? 'player' : 'bot';
+  if (expected && expected.plies >= n - 2 && near(expected.score)) return expected.score > 0 ? 'bot' : 'player';
+  return null;
+}
+let moveTime = 0, movedAt = 0;
+
+/* a fala de um aviso ou explicação de plano, nas duas línguas (com os marcadores ainda por preencher) */
+export function adviceLine(moment: string, facts: Partial<Facts>): Record<Lang, string> | null {
+  const { lines } = dressed(), known = factsOf(context(), facts);
+  const pt = pick(lines.pt, moment, [], known), en = pick(lines.en, moment, [], known);
+  if (!pt || !en) return null;
+  const i = draw(S.botId + ':' + pt.path, pt.list.length), line = pt.list[i], other = en.list[i % en.list.length];
+  return typeof line === 'string' && typeof other === 'string' ? { pt: line, en: other } : null;
 }
 /* fala sobre um momento; devolve false se o bot não tinha o que dizer */
 export function bubble(moment: string, { cases = [], facts, ...v }: Said = {}): boolean {
@@ -243,23 +266,31 @@ const hush = () => { if (advisedAt === S.plies.length) return; unqueue(); if (S.
 let openingSaid = new Set<string>(), balanceSaid = -99, spokeAt = 0;
 let expected: { score: number; plies: number } | null = null;
 export function greet() {
-  stopTimers(); unqueue(); advisedAt = -1; openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.errorAt = 0; S.persona = null; switchedAt = 0; S.chat = null; setPrevious(null);
+  stopTimers(); unqueue(); advisedAt = -1; moveTime = 0; movedAt = 0; openingSaid = new Set(); balanceSaid = -99; finale = null; expected = null; played.clear(); S.errorAt = 0; S.persona = null; switchedAt = 0; S.chat = null; setPrevious(null);
   if (S.mode === 'ai') bubble('start');
 }
 
 /* aberturas: as chaves específicas da árvore, da mais longa para a mais curta */
 function openingCases() {
-  const tree = dressed().lines.pt.opening;
-  if (!tree || Array.isArray(tree) || isMatch(tree)) return [];
+  const lines = dressed().lines.pt;
+  let keys: string[] = [];
+  if ('phased' in lines) {
+    const node = (lines as Phased).opening?.opening;
+    if (isMatch(node)) keys = [...new Set((node as Match).match.flatMap((c) => (typeof c.pattern.line === 'string' ? [c.pattern.line] : [])))];
+  } else {
+    const tree = lines.opening;
+    if (tree && !Array.isArray(tree) && !isMatch(tree)) keys = Object.keys(tree);
+  }
   const line = sans().join(' ') + ' ';
-  return Object.keys(tree).filter((k) => line.startsWith(k + ' ')).sort((a, b) => b.length - a.length);
+  return keys.filter((k) => line.startsWith(k + ' ')).sort((a, b) => b.length - a.length);
 }
 function sayOpening(ctx: Ctx) {
   const cases = openingCases(), key = cases[0] ?? 'default';
   if (openingSaid.has(key) || (!cases.length && (openingSaid.size || !ctx.opening || ctx.plies < 3))) return false;
   /* numa linha específica, quem concluiu é quem jogou o último lance dela */
   const by = cases.length ? sideOf((key.split(' ').length - 1) % 2) : ctx.openingBy;
-  if (!bubble('opening', { cases: [...cases, ...(ctx.openingKind ? [ctx.openingKind] : []), ...(by ? [by] : [])] })) return false;
+  const facts: Partial<Facts> = { who: by === 'me' ? 'bot' : by === 'you' ? 'player' : undefined };
+  if (!bubble('opening', { cases: [...cases, ...(ctx.openingKind ? [ctx.openingKind] : []), ...(by ? [by] : [])], facts })) return false;
   openingSaid.add(key);
   return true;
 }
@@ -333,6 +364,15 @@ function forkCases(ply: Ply) {
   };
 }
 
+/* era o único lance legal? (só dá para saber enquanto ele é o último) */
+function onlyMove(ply: Ply) {
+  if (S.plies[S.plies.length - 1] !== ply) return false;
+  S.pos.unmake();
+  const only = S.pos.legalMoves().length === 1;
+  S.pos.make(ply.m);
+  return only;
+}
+
 export function reactToMove(ply: Ply) {
   if (S.mode !== 'ai') return;
   const bot = ply.color !== S.human, taken = ply.cap & 7, big = Chess.VALUE[taken] >= 300;
@@ -356,7 +396,14 @@ export function reactToMove(ply: Ply) {
   /* o lance, para os padrões: quem moveu, o que caiu, se deu xeque */
   const letter = ply.san.startsWith('O-O') ? 'K' : 'NBRQK'.includes(ply.san[0]) ? ply.san[0] : 'P';
   const by = ({ P: 'pawn', N: 'knight', B: 'bishop', R: 'rook', Q: 'queen', K: 'king' } as Record<string, PieceName>)[letter];
-  const move: Partial<Facts> = { by, check: ply.san.includes('+') || ply.san.includes('#'), piece: taken ? PIECES[taken] : undefined };
+  const move: Partial<Facts> = {
+    by, moved: by, who: bot ? 'bot' : 'player', check: ply.san.includes('+') || ply.san.includes('#'),
+    piece: taken ? PIECES[taken] : undefined, captured: taken ? PIECES[taken] : undefined,
+    sacrificed: ply.motifs?.includes('sacrifice') ? by : undefined, quality: onlyMove(ply) ? 'onlyMove' : undefined,
+  };
+  const now = performance.now();
+  if (movedAt) moveTime = now - movedAt;
+  movedAt = now;
   const say = (moment: string, extra?: Said) => !spoke && (spoke = bubble(moment, { ...extra, facts: { ...move, ...extra?.facts } }));
   const mine = (what: string, extra?: Said) => say(side + '.' + what, extra);
   const piece = (p: number): Said => ({ piece: p, cases: [PIECES[p]], facts: { piece: PIECES[p] } });

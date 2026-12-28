@@ -1,94 +1,115 @@
-/* Goth.exe, a versão corrompida (quando a partida está contra você). */
+/* Goth.exe, a versão corrompida (quando a partida está contra você). Formato por fases:
+   fase (opening, middlegame, endgame, mating) ou any -> evento -> lista ou match(). Ver ../match.ts.
+   "any" soma com a fase atual. Condições que também dá para usar, por exemplo:
+     when({ who: "player", moveTime: over(30_000) }, [...])      // demorou mais de 30 s
+     when({ botClock: under(20_000) }, [...])                    // o bot com pouco tempo
+     when({ who: "player", quality: "onlyMove" }, [...])         // era o único lance */
 import { inARow } from "../cues";
-import type { Lines } from "../types";
+import { byDefault, has, match, when } from "../match";
+import type { Phased } from "../types";
 
-export const EVIL_EN: Lines = {
-    start: ["Class has started. You've already failed.", "Sit. Quiet. Play."],
-    enter: [
-        "Kindness is over. You play too badly to deserve it.",
-        "ERROR 0x00: patience not found.",
-        "Look at me. This position is your fault.",
-        "Now the real lesson. You won't like it.",
-        "I'm not a GM, but destroying you doesn't require it.",
-    ],
+export const EVIL_EN: Phased = {
+    phased: true,
     opening: {
-        default: {
-            me: ["{opening}. I built it. You watch."],
-            you: [
+        start: [
+            "Class has started. You've already failed.",
+            "Sit. Quiet. Play.",
+        ],
+        opening: match(
+            when({ line: "e4 e5 Nf3 Nc6 Bc4", who: "bot" }, [
+                "My Italian. f7 is your problem, and you are not even looking.",
+                "Italian. I play it on purpose. You answer on autopilot.",
+            ]),
+            when({ line: "e4 e5 Nf3 Nc6 Bc4", who: "player" }, [
+                "The Italian. f7 is begging and you don't even look.",
+                "The Italian on autopilot. Brain off.",
+            ]),
+            when({ line: "e4 c6", who: "bot" }, [
+                "Caro-Kann. Solid. Unlike your focus.",
+                "The Caro-Kann does not save those who do not think.",
+            ]),
+            when({ line: "e4 c6", who: "player" }, [
+                "Caro-Kann. Even your solid defense leaks.",
+                "The Caro-Kann can't save someone who won't think.",
+            ]),
+            when({ openingKind: "gambit", who: "bot" }, [
+                "{opening}. The pawn is the leash. Pull.",
+            ]),
+            when({ openingKind: "gambit", who: "player" }, [
+                "A gambit. From you. There goes the pawn, and your dignity.",
+            ]),
+            when({ openingKind: "defense", who: "bot" }, [
+                "{opening}. My wall. Go hit it.",
+            ]),
+            when({ openingKind: "defense", who: "player" }, [
+                "{opening}. Hiding already. Sensible.",
+            ]),
+            when({ openingKind: "attack", who: "bot" }, [
+                "{opening}. Count the pieces aimed at you.",
+            ]),
+            when({ openingKind: "attack", who: "player" }, [
+                "{opening}. Is that an attack? Cute.",
+            ]),
+            when({ openingKind: "system", who: "bot" }, [
+                "{opening}. I did not even need to look at you.",
+            ]),
+            when({ openingKind: "system", who: "player" }, [
+                "{opening}. Same moves, no thinking. Again.",
+            ]),
+            when({ who: "bot" }, [
+                "{opening}. I built it. You watch.",
+            ]),
+            when({ who: "player" }, [
                 "{opening}. You managed to ruin even the theory.",
                 "{opening}. You memorized the name. Only the name.",
                 "This was the {opening}, before you touched it.",
                 "{opening}. You memorized the name and forgot the rest.",
-            ],
-        },
-        "e4 c6": {
-            me: [
-                "Caro-Kann. Solid. Unlike your focus.",
-                "The Caro-Kann does not save those who do not think.",
-            ],
-            you: [
-                "Caro-Kann. Even your solid defense leaks.",
-                "The Caro-Kann can't save someone who won't think.",
-            ],
-        },
-        "e4 e5 Nf3 Nc6 Bc4": {
-            me: [
-                "My Italian. f7 is your problem, and you are not even looking.",
-                "Italian. I play it on purpose. You answer on autopilot.",
-            ],
-            you: [
-                "The Italian. f7 is begging and you don't even look.",
-                "The Italian on autopilot. Brain off.",
-            ],
-        },
-        gambit: {
-            me: ["{opening}. The pawn is the leash. Pull."],
-            you: ["A gambit. From you. There goes the pawn, and your dignity."],
-        },
-        defense: {
-            me: ["{opening}. My wall. Go hit it."],
-            you: ["{opening}. Hiding already. Sensible."],
-        },
-        attack: {
-            me: ["{opening}. Count the pieces aimed at you."],
-            you: ["{opening}. Is that an attack? Cute."],
-        },
-        system: {
-            me: ["{opening}. I did not even need to look at you."],
-            you: ["{opening}. Same moves, no thinking. Again."],
-        },
+            ]),
+        ),
     },
-    thinking: {
-        default: [
-            "I'm counting your weaknesses. This will take a while.",
-            "Which of your pieces is loose? Oh, several.",
-            "Did you have a plan? Doesn't look like it.",
-            "I don't even need to calculate. I do it for fun.",
-            "Your king is scared. It knows you.",
-            "Weak players only watch their own move. You don't even do that.",
-            "Find the we4kness. The we4kness is you.",
-            "Seu jogo tem uma fraqueza: você.",
-            "GRANDMASTER. GR4NDM4ST3R. Who said that word?",
-            "GRANDMASTER. GRANDMOTHER. Who said that word?",
-            "I don't need a title to humiliate you.",
-        ],
-        winning: [
-            "Ahead in material and in brains.",
-            "I'll trade everything and leave you staring.",
-            "I'll trade everything. And then i will trade you.",
-        ],
-        losing: [
-            "Extra material and a lost position. Useless even when ahead.",
-            "Keep the pieces. You don't know how to use them.",
-        ],
-        endgame: [
+    endgame: {
+        thinking: [
             "Endgame. Where the weak give up. Go ahead.",
             "Your king sits in the corner. As useless as its owner.",
         ],
-        deep: ["So many captures. You'll pick the wrong one.", "Calculate. Or pretend, as usual."],
     },
-    idle: {
-        default: [
+    any: {
+        enter: [
+            "Kindness is over. You play too badly to deserve it.",
+            "ERROR 0x00: patience not found.",
+            "Look at me. This position is your fault.",
+            "Now the real lesson. You won't like it.",
+            "I'm not a GM, but destroying you doesn't require it.",
+        ],
+        thinking: match(
+            when({ standing: "winning" }, [
+                "Ahead in material and in brains.",
+                "I'll trade everything and leave you staring.",
+                "I'll trade everything. And then i will trade you.",
+            ]),
+            when({ standing: ["losing", "desperate"] }, [
+                "Extra material and a lost position. Useless even when ahead.",
+                "Keep the pieces. You don't know how to use them.",
+            ]),
+            when({ deep: true }, [
+                "So many captures. You'll pick the wrong one.",
+                "Calculate. Or pretend, as usual.",
+            ]),
+            byDefault([
+                "I'm counting your weaknesses. This will take a while.",
+                "Which of your pieces is loose? Oh, several.",
+                "Did you have a plan? Doesn't look like it.",
+                "I don't even need to calculate. I do it for fun.",
+                "Your king is scared. It knows you.",
+                "Weak players only watch their own move. You don't even do that.",
+                "Find the we4kness. The we4kness is you.",
+                "Seu jogo tem uma fraqueza: você.",
+                "GRANDMASTER. GR4NDM4ST3R. Who said that word?",
+                "GRANDMASTER. GRANDMOTHER. Who said that word?",
+                "I don't need a title to humiliate you.",
+            ]),
+        ),
+        idle: [
             "Today's lesson: you.",
             "I've seen random bots play better.",
             "This content is sponsored by your suffering.",
@@ -101,26 +122,56 @@ export const EVIL_EN: Lines = {
             "I see your mouse on the worst move. Of course.",
             "Come on. Get the mistake over with.",
         ],
-    },
-    me: {
-        default: [
-            "{move}. Now suffer.",
-            "{move}. You didn't get it. As usual.",
-            "{move}. Another door shut in your face.",
-            "{move}. Try not to ruin everything.",
-        ],
-        capture: {
-            default: [
-                "{A}. You weren't using it anyway.",
-                "I took {a}. Thanks, sleepyhead.",
-                "Another donation. Such foolish generosity.",
-            ],
-            queen: [
+        move: match(
+            when({ who: "bot", quality: "brilliant" }, [
+                "Brilliant. A word nobody will use about you.",
+                "Applaud. That's the most you can do.",
+            ]),
+            when({ who: "bot", quality: "mistake" }, [
+                "That was on purpose. Shut up.",
+                "ERROR 0x1F. Deleting. You saw nothing.",
+            ]),
+            when({ who: "bot" }, [
+                "{move}. Now suffer.",
+                "{move}. You didn't get it. As usual.",
+                "{move}. Another door shut in your face.",
+                "{move}. Try not to ruin everything.",
+            ]),
+            when({ who: "player", quality: "brilliant" }, [
+                "Impossible. Checking for cheating...",
+                "Brilliant? You? ERROR.",
+            ]),
+            when({ who: "player", quality: "great" }, [
+                "A good move. Must have been an accident.",
+                "Correct. How rare.",
+            ]),
+            when({ who: "player", quality: "blunder" }, [
+                "WHAT WAS THAT? You're awful.",
+                "Blunder. The worst I've ever processed.",
+                "Do you play with your eyes closed? Answer me.",
+                "Give up your dreams. That's your teacher's advice.",
+                "I taught that in lesson 1, you airhead.",
+                "Unbelievable. You managed to get worse.",
+                "Moves like that won't make you a GM even by mistake. Me neither, but I hide it.",
+            ]),
+            when({ who: "player", quality: "mistake" }, [
+                "Wrong. Again.",
+                "A weak move from a weak player.",
+                "There was better. Anything was better.",
+                "You don't think, you guess.",
+            ]),
+            when({ who: "player", quality: "unexpected" }, [
+                "Hm. Not even the engine predicted something that bad.",
+                "What a weird move. Ugly, but weird.",
+            ]),
+        ),
+        capture: match(
+            when({ who: "bot", captured: "queen" }, [
                 "The queen. Close the game and go reflect.",
                 "You lost the queen. Impressively bad.",
                 "THE QUEEEEEN. Thumbnail material, with your crying face.",
-            ],
-            rook: [
+            ]),
+            when({ who: "bot", captured: "rook" }, [
                 "R00K. R00K. Served on a platter.",
                 "A free rook. You're terrible at this.",
                 "THE ROOOOOK! And you never saw it coming.",
@@ -135,150 +186,146 @@ export const EVIL_EN: Lines = {
                     "ROOK. ROOK. ROOK. ROOK.",
                     "ROOK. ROOK. ROOK. ROOK.",
                 ]),
-            ],
-        },
-        check: {
-            default: [
+            ]),
+            when({ who: "bot" }, [
+                "{A}. You weren't using it anyway.",
+                "I took {a}. Thanks, sleepyhead.",
+                "Another donation. Such foolish generosity.",
+            ]),
+            when({ who: "player", captured: "queen" }, [
+                "My queen. Beginner's luck.",
+                "MY QUEEN. You'll still manage to lose.",
+                "It was a SACRIFICE. Write it down. SACRIFICE.",
+            ]),
+            when({ who: "player", captured: "rook" }, [
+                "The rook. Big deal.",
+                "You took the r00k. You won't know what to do with it.",
+                "THE ROOOOK! Only I get to give that away.",
+            ]),
+            when({ who: "player" }, [
+                "You took {a}. Even a stopped clock is right.",
+                "A crumb. Enjoy it.",
+                "You captured. Won't help you.",
+            ]),
+        ),
+        check: match(
+            when({ who: "bot", discovered: true }, [
+                "Discovered check. You never see anything.",
+                "From behind. Like everything you don't look at.",
+            ]),
+            when({ who: "bot" }, [
                 "Check. Run.",
                 "Check. RUN.",
                 "Check. Your king deserved a better owner.",
                 "Check. Pick the least pathetic escape.",
-            ],
-            discovered: [
-                "Discovered check. You never see anything.",
-                "From behind. Like everything you don't look at.",
-            ],
-        },
-        fork: {
-            default: [
-                "FORK. {n} targets and zero vision from you.",
-                "A fork. Beginner pattern, and you fell.",
-            ],
-            royal: [
-                "King and queen together. What a disaster of a player.",
-                "ROYAL FORK. Your thumbnail of shame.",
-            ],
-        },
-        pin: ["Pinned. Stuck. Like your thinking.", "That piece is decoration now, genius."],
-        sacrifice: [
-            "Here. Take it. You won't know what to do with it.",
-            "SACRIFICE. Capture and regret.",
-            "THE ROOOOOK! Cry about it.",
-            "Queen, rook, whatever. Against you I have spare.",
-        ],
-        trap: ["There's bait there. You'll bite.", "Left it for free. For those who don't think."],
-        promotion: {
-            default: [
-                "Pawn promoted. You watched and did nothing.",
-                "One more piece to humiliate you.",
-            ],
-        },
-        mistake: ["That was on purpose. Shut up.", "ERROR 0x1F. Deleting. You saw nothing."],
-        brilliant: [
-            "Brilliant. A word nobody will use about you.",
-            "Applaud. That's the most you can do.",
-        ],
-    },
-    you: {
-        capture: {
-            default: [
-                "You took {a}. Even a stopped clock is right.",
-                "A crumb. Enjoy it.",
-                "You captured. Won't help you.",
-            ],
-            queen: [
-                "My queen. Beginner's luck.",
-                "MY QUEEN. You'll still manage to lose.",
-                "It was a SACRIFICE. Write it down. SACRIFICE.",
-            ],
-            rook: [
-                "The rook. Big deal.",
-                "You took the r00k. You won't know what to do with it.",
-                "THE ROOOOK! Only I get to give that away.",
-            ],
-        },
-        check: {
-            default: [
+            ]),
+            when({ who: "player" }, [
                 "A pointless check. Your specialty.",
                 "Cute. You think you're attacking.",
                 "A check with no plan. Typical.",
-            ],
-        },
-        fork: {
-            default: ["A fork. Who played that for you?", "You found one. Stopped clock again."],
-            royal: [
+            ]),
+        ),
+        fork: match(
+            when({ who: "bot", targets: has("king", "queen") }, [
+                "King and queen together. What a disaster of a player.",
+                "ROYAL FORK. Your thumbnail of shame.",
+            ]),
+            when({ who: "bot" }, [
+                "FORK. {n} targets and zero vision from you.",
+                "A fork. Beginner pattern, and you fell.",
+            ]),
+            when({ who: "player", targets: has("king", "queen") }, [
                 "Royal fork. That's getting cut from the video.",
                 "Luck. Pure, offensive luck.",
-            ],
-        },
-        pin: ["You pinned me. Don't get used to it.", "A pin. Want a trophy?"],
-        sacrifice: [
-            "A sacrifice, or did you forget the piece? You forgot.",
-            "Sacrificing what you can't defend.",
-            "A sacrifice? I do the sacrifices here, amateur.",
-        ],
-        trap: ["YOU FELL FOR IT. Such easy prey.", "Took the bait with both hands. Pathetic."],
-        unexpected: [
-            "Hm. Not even the engine predicted something that bad.",
-            "What a weird move. Ugly, but weird.",
-        ],
-        blunder: [
-            "WHAT WAS THAT? You're awful.",
-            "Blunder. The worst I've ever processed.",
-            "Do you play with your eyes closed? Answer me.",
-            "Give up your dreams. That's your teacher's advice.",
-            "I taught that in lesson 1, you airhead.",
-            "Unbelievable. You managed to get worse.",
-            "Moves like that won't make you a GM even by mistake. Me neither, but I hide it.",
-        ],
-        mistake: [
-            "Wrong. Again.",
-            "A weak move from a weak player.",
-            "There was better. Anything was better.",
-            "You don't think, you guess.",
-        ],
-        great: ["A good move. Must have been an accident.", "Correct. How rare."],
-        brilliant: ["Impossible. Checking for cheating...", "Brilliant? You? ERROR."],
-        promotion: {
-            default: [
+            ]),
+            when({ who: "player" }, [
+                "A fork. Who played that for you?",
+                "You found one. Stopped clock again.",
+            ]),
+        ),
+        pin: match(
+            when({ who: "bot" }, [
+                "Pinned. Stuck. Like your thinking.",
+                "That piece is decoration now, genius.",
+            ]),
+            when({ who: "player" }, [
+                "You pinned me. Don't get used to it.",
+                "A pin. Want a trophy?",
+            ]),
+        ),
+        sacrifice: match(
+            when({ who: "bot" }, [
+                "Here. Take it. You won't know what to do with it.",
+                "SACRIFICE. Capture and regret.",
+                "THE ROOOOOK! Cry about it.",
+                "Queen, rook, whatever. Against you I have spare.",
+            ]),
+            when({ who: "player" }, [
+                "A sacrifice, or did you forget the piece? You forgot.",
+                "Sacrificing what you can't defend.",
+                "A sacrifice? I do the sacrifices here, amateur.",
+            ]),
+        ),
+        trap: match(
+            when({ who: "bot" }, [
+                "There's bait there. You'll bite.",
+                "Left it for free. For those who don't think.",
+            ]),
+            when({ who: "player" }, [
+                "YOU FELL FOR IT. Such easy prey.",
+                "Took the bait with both hands. Pathetic.",
+            ]),
+        ),
+        promotion: match(
+            when({ who: "bot" }, [
+                "Pawn promoted. You watched and did nothing.",
+                "One more piece to humiliate you.",
+            ]),
+            when({ who: "player" }, [
                 "You promoted. Now try not to stalemate, genius.",
                 "A queen in your hands. What a waste.",
-            ],
-        },
-    },
-    both: {
+            ]),
+        ),
         castle: [
             "King hidden. I'll find it.",
             "Your king is hidding like you should be doing.",
-            "Castling. First thing you got right today?"
+            "Castling. First thing you got right today?",
         ],
-        trade: {
-            default: ["Traded. You got the worse end.", "Fewer pieces for you to hang."],
-            queen: ["No queens. No excuses.", "Now it's technique. You have none."],
-        },
-        enPassant: ["EN PASSANT. Bet you didn't even know it.", "A pawn vanished. Read the rules."],
-    },
-    end: {
-        win: {
-            default: [
-                "Checkmate. N̷e̷v̷e̷r̷ come back.",
-                "Done. Your homework: everything.",
-                "Checkmate. A GM couldn't do better.",
-            ],
-            resign: ["You resigned. First good decision today.", "You ran. Predictable."],
-        },
-        lose: [
-            "I will cut it from the video",
-            "No title AND no win.",
+        trade: match(
+            when({ captured: "queen" }, [
+                "No queens. No excuses.",
+                "Now it's technique. You have none.",
+            ]),
+            byDefault([
+                "Traded. You got the worse end.",
+                "Fewer pieces for you to hang.",
+            ]),
+        ),
+        enPassant: [
+            "EN PASSANT. Bet you didn't even know it.",
+            "A pawn vanished. Read the rules.",
         ],
-        draw: {
-            default: [
-                "A draw. Nobody learned anything. Especially you.",
-            ],
-            stalemate: [
-                "STALEMATE. Such talent for ruining things.",
-                "Stalemate. Lesson 3. You slept through it.",
-            ],
-        },
     },
+    win: [
+        "Checkmate. N̷e̷v̷e̷r̷ come back.",
+        "Done. Your homework: everything.",
+        "Checkmate. A GM couldn't do better.",
+    ],
+    resign: [
+        "You resigned. First good decision today.",
+        "You ran. Predictable.",
+    ],
+    lose: [
+        "I will cut it from the video",
+        "No title AND no win.",
+    ],
+    draw: match(
+        when({ stalemate: true }, [
+            "STALEMATE. Such talent for ruining things.",
+            "Stalemate. Lesson 3. You slept through it.",
+        ]),
+        byDefault([
+            "A draw. Nobody learned anything. Especially you.",
+        ]),
+    ),
 };

@@ -25,7 +25,19 @@ test('a persona troca só o que declara', () => {
   assert.deepEqual(dress(bot, 'x'), { look: { bg: 'b', skin: 's' }, lines: 'normais' });
   assert.equal(dress(bot, null).look.bg, 'a');
 });
-test('Goth.exe: os dois lados e as duas línguas cobrem os mesmos momentos', () => {
-  const expected = leaves(LINES_PT).map(([k]) => k).sort();
-  for (const tree of [LINES_EN, EVIL_PT, EVIL_EN]) assert.deepEqual(leaves(tree).map(([k]) => k).sort(), expected);
+test('Goth.exe: em cada lado, as duas línguas cobrem os mesmos momentos', () => {
+  for (const [pt, en] of [[LINES_PT, LINES_EN], [EVIL_PT, EVIL_EN]]) assert.deepEqual(leaves(en).map(([k]) => k.replace(/\.\d+/g, '')), leaves(pt).map(([k]) => k.replace(/\.\d+/g, '')));
+});
+
+test('formato por fases: a fase certa soma com "any" e os momentos do chat viram eventos', async () => {
+  const { pick } = await load('pick');
+  const say = (moment, facts, cases = []) => pick(EVIL_PT, moment, cases, facts)?.list ?? [];
+  const has = (list, text) => list.some((l) => typeof l === 'string' && l.includes(text));
+  assert.ok(has(say('me.capture', { captured: 'queen', pieces: 10, plies: 30 }), 'A dama.'));
+  assert.ok(has(say('you.capture', { captured: 'queen', pieces: 10, plies: 30 }), 'Minha dama'));
+  assert.ok(has(say('you.blunder', { pieces: 10, plies: 30 }), 'O QUE FOI ISSO'));
+  assert.ok(has(say('thinking', { pieces: 2, plies: 90 }), 'Final.'));
+  assert.ok(has(say('end.win', {}, ['resign']), 'Desistiu'));
+  for (const moment of ['start', 'enter', 'opening', 'idle', 'idle.waiting', 'me.default', 'me.check', 'me.fork', 'me.pin', 'me.sacrifice', 'me.trap', 'me.promotion', 'me.mistake', 'me.brilliant', 'you.great', 'you.brilliant', 'you.unexpected', 'you.mistake', 'both.castle', 'both.trade', 'both.enPassant', 'end.lose', 'end.draw'])
+    assert.ok(say(moment, { who: 'bot', pieces: 10, plies: 30 }).length, moment);
 });
