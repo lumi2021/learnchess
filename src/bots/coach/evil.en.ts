@@ -15,6 +15,17 @@ export const EVIL_EN: Phased = {
             "Class has started. You've already failed.",
             "Sit. Quiet. Play.",
         ],
+        thinking: [
+            "The opening. Anyone can fake it this far. Even you.",
+            "Develop your pieces. Lesson 1. I know you skipped it.",
+            "I've seen this position a thousand times. You clearly never have.",
+            "Picking how to wreck your opening.",
+        ],
+        idle: [
+            "Still in the opening and already stuck. A record.",
+            "The center is right there. In the middle. In case you're looking.",
+            "These are the first moves. Save the despair for later.",
+        ],
         opening: match(
             when({ line: "e4 e5 Nf3 Nc6 Bc4", who: "bot" }, [
                 "My Italian. f7 is your problem, and you are not even looking.",

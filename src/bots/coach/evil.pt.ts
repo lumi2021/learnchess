@@ -15,6 +15,17 @@ export const EVIL_PT: Phased = {
             "A aula começou. Você já está reprovado.",
             "Senta. Calado. Joga.",
         ],
+        thinking: [
+            "Abertura. Até aqui qualquer um finge que sabe. Até você.",
+            "Desenvolva as peças. Aula 1. Eu sei que você faltou.",
+            "Já vi essa posição mil vezes. Você, pelo visto, nenhuma.",
+            "Estou escolhendo como estragar a sua abertura.",
+        ],
+        idle: [
+            "Ainda na abertura e já travou. Recorde.",
+            "O centro está ali. No meio. Caso você esteja procurando.",
+            "São os primeiros lances. Guarde o desespero pra depois.",
+        ],
         opening: match(
             when({ line: "e4 e5 Nf3 Nc6 Bc4", who: "bot" }, [
                 "Italiana minha. f7 é seu problema, e você nem olha.",
