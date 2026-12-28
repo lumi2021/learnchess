@@ -116,6 +116,7 @@ export const LINES_PT: Phased = {
                 "Isso está ficando complicado.",
                 meme,
             ]),
+            also({ botHas: has("knight") }, ["Ok, ok, ok… e se o cavalo?"]),
             byDefault([
                 "Cada peça tem seu propósito.",
                 "Tem um truque aqui. Tem, tem, tem.",
@@ -124,7 +125,6 @@ export const LINES_PT: Phased = {
                 "Posição ruim? Ótimo, mais diversão.",
                 "Calculando em velocidade máxima.",
                 "Estou calculando. Obviamente.",
-                "Ok, ok, ok… e se o cavalo?",
                 "Defender? Claro. Mas revidando.",
                 "Vou te fazer escolher. Uma vez atrás da outra.",
                 meme,
@@ -176,7 +176,7 @@ export const LINES_PT: Phased = {
         capture: match(
             when({ who: "bot", captured: "queen" }, ["A dama inimiga caiu! Toquem os tambores.", "Sua dama se rendeu ao shogunato."]),
             when({ who: "bot" }, [
-                "{A} capturado. A campanha continua.",
+                "Capturei {a}. A campanha continua.",
                 "Levei {a}. Nem parei pra olhar. Mentira, olhei.",
                 "Tributo recebido: {a}.",
             ]),

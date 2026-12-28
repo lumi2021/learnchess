@@ -96,7 +96,10 @@ export const LINES_PT: Phased = {
         sacrifice: match(
             when({ who: "bot" }, ["Entrego material, fico com as casas."]),
         ),
-        castle: ["Meu rei atrás do bispo, como gosto."],
+        castle: match(
+            when({ who: "player" }, ["Seu rei se escondeu. As diagonais continuam abertas."]),
+            byDefault(["Meu rei atrás do bispo, como gosto."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem damas, as diagonais mandam."]),
             byDefault(["Uma troca. A estrutura é que importa."]),

@@ -25,6 +25,7 @@ export const LINES_PT: Phased = {
             "essa parte eu vi no vídeo! acho",
         ],
         idle: [
+            "você tem uma abertura favorita?",
             "até aqui tô indo bem, ninguém fala nada",
         ],
         waiting: [
@@ -97,7 +98,6 @@ export const LINES_PT: Phased = {
         idle: [
             "final de torre é o tema do vídeo que eu nunca abro",
             "meu rating subiu 30 pontos essa semana e desceu 45",
-            "você tem uma abertura favorita?",
             "eu sonho com garfo de cavalo. literalmente",
             "café + xadrez = tremedeira",
             "jurei que hoje ia calcular com calma",
@@ -134,7 +134,7 @@ export const LINES_PT: Phased = {
             ]),
             when({ who: "bot" }, [
                 "{A}! isso tava no vídeo",
-                "calculei duas vezes: {a} era meu",
+                "calculei duas vezes antes de levar {a}",
                 "desculpa {por}, foi mais forte que eu",
                 "ok, isso deu certo??",
             ]),
@@ -156,8 +156,8 @@ export const LINES_PT: Phased = {
             when({ who: "player", discovered: true }, ["descoberto... eu devia ter visto a peça de trás"]),
             when({ who: "player" }, [
                 "ok, respira",
-                "eu devia ter rocado",
-                "xeque? já? tá cedo",
+                "eu devia cuidar melhor desse rei",
+                "xeque? calma, deixa eu respirar",
                 "meu rei quer deixar registrado o protesto",
             ]),
         ),
@@ -181,10 +181,10 @@ export const LINES_PT: Phased = {
             when({ who: "player", piece: "queen" }, ["deixei o peão passar, né. clássico", "ok, agora complicou de verdade"]),
             when({ who: "player" }, ["{a}?? você viu algo que eu não vi, né"]),
         ),
-        castle: [
-            "roque: o único conselho que eu sigo sempre",
-            "rei em segurança, coração tranquilo",
-        ],
+        castle: match(
+            when({ who: "player" }, ["você rocou. eu anotei que era pra fazer isso", "ih, você roca certinho. viu o vídeo também?"]),
+            byDefault(["roque: o único conselho que eu sigo sempre", "rei em segurança, coração tranquilo"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["sem damas. agora é final. não vi essa aula"]),
             byDefault(["troca feita. o vídeo dizia pra trocar quando... esqueci"]),

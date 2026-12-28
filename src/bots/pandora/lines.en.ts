@@ -139,7 +139,7 @@ export const LINES_EN: Phased = {
             when({ who: "bot" }, [
                 "{a} returns to the box. all things return.",
                 "*knocks {a} off the edge of the world*",
-                "i did not take {a} from you. it was never yours.",
+                "i did not take {a} from you. i only returned it to silence.",
             ]),
             when({ who: "player", captured: "queen" }, ["you took my queen. would you take the moon too?"]),
             when({ who: "player" }, [

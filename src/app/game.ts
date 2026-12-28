@@ -78,12 +78,21 @@ function commitMove(m: number, byEngine: boolean, bait = 0) {
 let motifW: EngineWorker | null = null;
 function comment(ply: Ply) {
   if (S.over || !ply.motifs?.some((x) => Chess.UNSURE.includes(x))) { reactToMove(ply); return; }
-  const gid = S.gameId, n = S.plies.length;
+  const gid = S.gameId, n = S.plies.length, sure = ply.motifs.filter((x) => !Chess.UNSURE.includes(x));
+  const current = () => gid === S.gameId && S.plies[n - 1] === ply && S.plies.length === n && !S.over;
   if (!motifW) motifW = createWorker();
-  motifW.run({ type: 'motifs', startFen: S.startFen, moves: S.plies.map((p) => p.m) }).promise.then((res) => {
-    if (gid !== S.gameId || S.plies[n - 1] !== ply || S.plies.length !== n || S.over) return;
-    ply.motifs = res?.motifs ?? ply.motifs!.filter((x) => !Chess.UNSURE.includes(x));
+  let reacted = false;
+  const react = (motifs: typeof sure) => {
+    if (reacted || !current()) return;
+    reacted = true;
+    ply.motifs = motifs;
     reactToMove(ply);
+  };
+  /* captura e xeque não esperam a confirmação: o comentário atrasado perde a graça */
+  const hurry = ply.cap || ply.san.includes('+') ? setTimeout(() => react(sure), 600) : undefined;
+  motifW.run({ type: 'motifs', startFen: S.startFen, moves: S.plies.map((p) => p.m) }).promise.then((res) => {
+    clearTimeout(hurry);
+    react(res?.motifs ?? sure);
   });
 }
 

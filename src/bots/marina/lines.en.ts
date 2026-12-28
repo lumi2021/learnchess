@@ -81,14 +81,14 @@ export const LINES_EN: Phased = {
             ]),
             byDefault(match(
                 also({ royalDiagonal: true }, ["your king and queen on one diagonal… interesting"]),
+                also({ botHas: has("knight") }, ["if the knight hops there…"]),
+                also({ botHas: has("rook") }, ["what if i give the rook? no… maybe"]),
                 any([
                     "there’s a tactic here, there always is",
-                    "if the knight hops there…",
                     "calculating. don’t interrupt",
                     "checks, captures, threats. in that order",
                     "that piece of yours is defended only once, huh",
                     "almost. one tempo short",
-                    "what if i give the rook? no… maybe",
                     "did you leave that on purpose?",
                     "i like this position",
                 ]),
@@ -181,7 +181,10 @@ export const LINES_EN: Phased = {
             when({ who: "player", piece: "queen" }, ["i let it through. unforgivable", "ok, queen race"]),
             when({ who: "player" }, ["{a}? hm. looking for the trap"]),
         ),
-        castle: ["you castled where i wanted", "now i know where to aim"],
+        castle: match(
+            when({ who: "player" }, ["you castled where i wanted", "now i know where to aim"]),
+            byDefault(["my king leaves the stage. the party is on the other side", "king put away, tactics time"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["no queens, tactics carry on"]),
             byDefault(["calculated trade. what's left is my best"]),

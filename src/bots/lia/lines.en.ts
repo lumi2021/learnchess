@@ -25,6 +25,7 @@ export const LINES_EN: Phased = {
             "this part was in the video! i think",
         ],
         idle: [
+            "do you have a favourite opening?",
             "so far so good, nobody say anything",
         ],
         waiting: [
@@ -97,7 +98,6 @@ export const LINES_EN: Phased = {
         idle: [
             "rook endgames is the video i never open",
             "my rating went up 30 this week and down 45",
-            "do you have a favourite opening?",
             "i dream about knight forks. literally",
             "coffee + chess = the shakes",
             "i swore i’d calculate calmly today",
@@ -138,7 +138,7 @@ export const LINES_EN: Phased = {
             ]),
             when({ who: "bot" }, [
                 "{A}! that was in the video",
-                "checked twice: {a} was mine",
+                "checked twice before taking {a}",
                 "sorry about {a}, couldn’t help myself",
                 "wait, that worked??",
             ]),
@@ -160,8 +160,8 @@ export const LINES_EN: Phased = {
             when({ who: "player", discovered: true }, ["discovered... i should've seen the one behind"]),
             when({ who: "player" }, [
                 "ok, breathe",
-                "i should have castled",
-                "check? already? it’s early",
+                "i should look after this king better",
+                "check? hang on, let me breathe",
                 "my king would like to file a complaint",
             ]),
         ),
@@ -185,7 +185,10 @@ export const LINES_EN: Phased = {
             when({ who: "player", piece: "queen" }, ["i let the pawn through, didn’t i. classic", "ok, now it’s really complicated"]),
             when({ who: "player" }, ["{a}?? you saw something i didn't, right"]),
         ),
-        castle: ["castling: the one piece of advice i always follow", "king safe, heart calm"],
+        castle: match(
+            when({ who: "player" }, ["you castled. i wrote down that you’re supposed to", "oh, you castle properly. did you watch the video too?"]),
+            byDefault(["castling: the one piece of advice i always follow", "king safe, heart calm"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["no queens. endgame now. missed that class"]),
             byDefault(["trade done. the video said trade when... i forgot"]),

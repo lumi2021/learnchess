@@ -184,7 +184,11 @@ export const LINES_PT: Phased = {
             when({ who: "player", piece: "queen" }, ["Passou bonito esse peão.", "Ok, agora preciso trabalhar."]),
             when({ who: "player" }, ["{a}! Você viu alguma coisa específica. Gosto disso."]),
         ),
-        castle: ["Fez bem em rocar agora.", "Posições definidas. Agora é conteúdo."],
+        castle: match(
+            when({ who: "player" }, ["Fez bem em rocar agora."]),
+            byDefault(["Meu rei está resolvido."]),
+            any(["Posições definidas. Agora é conteúdo."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem damas o seu rei vira peça. O meu também."]),
             byDefault(["Troca no momento que me interessa."]),

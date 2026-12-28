@@ -79,6 +79,7 @@ export const LINES_PT: Phased = {
                 "a vó já passou por coisa pior",
                 "vou fechar as janelas e esperar",
             ]),
+            also({ playerHas: has("knight") }, ["ai, esse cavalo me confunde"]),
             byDefault([
                 "deixa eu pôr os óculos",
                 "calma que a vó tá olhando",
@@ -88,7 +89,6 @@ export const LINES_PT: Phased = {
                 "um minutinho, meu anjo",
                 "vou pelo seguro",
                 "isso aí tá com cara de armadilha",
-                "ai, esse cavalo me confunde",
                 "onde é que eu parei… ah",
             ]),
         ),
@@ -173,7 +173,11 @@ export const LINES_PT: Phased = {
             when({ who: "player", piece: "queen" }, ["cresceu o peãozinho, que orgulho (nem é meu)", "mais uma rainha? haja espaço"]),
             when({ who: "player" }, ["{a}? que modesto, gostei"]),
         ),
-        castle: ["isso, põe o rei pra dentro que tá frio", "bem guardadinho, assim que eu gosto"],
+        castle: match(
+            when({ who: "player" }, ["isso, põe o rei pra dentro que tá frio"]),
+            byDefault(["pronto, meu velhinho já tá no quarto"]),
+            any(["bem guardadinho, assim que eu gosto"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["as duas rainhas foram embora juntas, foram tomar chá"]),
             byDefault(["trocamos, como figurinha. agora ninguém fica triste"]),

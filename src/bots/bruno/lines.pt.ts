@@ -81,6 +81,7 @@ export const LINES_PT: Phased = {
                 "uma chance. só preciso de uma",
                 "não tá morto quem dá xeque",
             ]),
+            also({ botHas: has("knight", "bishop", "queen") }, ["cavalo, bispo, dama… todo mundo pra frente"]),
             byDefault([
                 "onde que eu bato agora…",
                 "tem um ataque aqui, tô sentindo",
@@ -90,7 +91,6 @@ export const LINES_PT: Phased = {
                 "essa peça minha tá muito parada",
                 "dá pra sacrificar alguma coisa? sempre dá",
                 "peraí, tô escolhendo a violência",
-                "cavalo, bispo, dama… todo mundo pra frente",
                 "hmm, muito quieto isso aqui",
             ]),
         ),
@@ -123,7 +123,7 @@ export const LINES_PT: Phased = {
         ),
         capture: match(
             when({ who: "bot", captured: "queen" }, ["A DAMA! acabou, pode fechar", "sua dama foi dar uma volta. sem volta"]),
-            when({ who: "bot" }, ["{A} já era", "licença, {a} é meu", "BOOM", "limpando o caminho"]),
+            when({ who: "bot" }, ["{A} já era", "licença que {a} vem comigo", "BOOM", "limpando o caminho"]),
             when({ who: "player", captured: "queen" }, ["ok, isso complica um pouco o ataque", "quem precisa de dama. eu. eu preciso"]),
             when({ who: "player" }, [
                 "relaxa, foi sacrifício. agora foi",
@@ -163,7 +163,10 @@ export const LINES_PT: Phased = {
             when({ who: "player", piece: "queen" }, ["dama nova? mais uma pra eu caçar", "aí você forçou"]),
             when({ who: "player" }, ["{a}? sem dama? que ousadia estranha"]),
         ),
-        castle: ["se escondeu, é? eu vou aí", "roque não te salva"],
+        castle: match(
+            when({ who: "player" }, ["se escondeu, é? eu vou aí", "roque não te salva"]),
+            byDefault(["roquei. agora a torre entra no ataque", "rei guardado, agora posso bagunçar"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["sem damas? agora eu vou ter que pensar. droga"]),
             byDefault(["troquei. menos conversa, mais espaço pra atacar"]),

@@ -79,6 +79,7 @@ export const LINES_EN: Phased = {
                 "granny’s been through worse",
                 "i’ll shut the windows and wait",
             ]),
+            also({ playerHas: has("knight") }, ["oh, this knight confuses me"]),
             byDefault([
                 "let me put my glasses on",
                 "hold on, granny’s looking",
@@ -88,7 +89,6 @@ export const LINES_EN: Phased = {
                 "one minute, sweetheart",
                 "i’ll play it safe",
                 "that looks like a trap to me",
-                "oh, this knight confuses me",
                 "where was i… ah",
             ]),
         ),
@@ -180,10 +180,11 @@ export const LINES_EN: Phased = {
             ]),
             when({ who: "player" }, ["{a}? how modest, i like it"]),
         ),
-        castle: [
-            "that’s it, bring the king in from the cold",
-            "nicely tucked in, just how i like it",
-        ],
+        castle: match(
+            when({ who: "player" }, ["that’s it, bring the king in from the cold"]),
+            byDefault(["there, my old man is in his room now"]),
+            any(["nicely tucked in, just how i like it"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["both queens left together for tea"]),
             byDefault(["we swapped, like stickers. nobody's sad now"]),

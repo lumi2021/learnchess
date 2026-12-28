@@ -185,10 +185,10 @@ export const LINES_EN: Phased = {
             ]),
             when({ who: "player" }, ["{a}? I hope you have a reason, and I think you do."]),
         ),
-        castle: [
-            "Castled at the right time. Someone taught you well.",
-            "Kings tucked away. Now the game begins.",
-        ],
+        castle: match(
+            when({ who: "player" }, ["Castled at the right time. Someone taught you well."]),
+            byDefault(["My king is already in the staff room."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Queens off. My territory at last."]),
             byDefault(["A clean trade. The position speaks louder now."]),

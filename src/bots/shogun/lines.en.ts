@@ -117,6 +117,7 @@ export const LINES_EN: Phased = {
                 "This is getting complicated.",
                 meme,
             ]),
+            also({ botHas: has("knight") }, ["Ok, ok, ok… what about the knight?"]),
             byDefault([
                 "Every piece has a purpose.",
                 "There’s a trick here. There is, there is.",
@@ -125,7 +126,6 @@ export const LINES_EN: Phased = {
                 "Bad position? Great, more fun.",
                 "Calculating at full speed.",
                 "I'm calculating. Obviously.",
-                "Ok, ok, ok… what about the knight?",
                 "Defend? Sure. But hit back.",
                 "I’ll make you choose. Over and over.",
                 meme,

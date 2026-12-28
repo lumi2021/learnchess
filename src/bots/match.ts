@@ -39,6 +39,8 @@ export interface Facts extends Ctx {
     playerLoosePiece?: PieceName;   // a mais valiosa delas
     botLoosePiece?: PieceName;
     free?: boolean;         // a captura não pode ser retomada
+    botHas?: PieceName[];    // que peças (cavalo, bispo, torre, dama) cada lado ainda tem
+    playerHas?: PieceName[];
     royalDiagonal?: boolean;   // seu rei e sua dama na mesma diagonal
     stalemate?: boolean;
     line?: string;          // lances da abertura; o padrão é um começo ('e4 c6')
@@ -55,7 +57,7 @@ type Matcher<T> = (value: T) => boolean;
 /* um valor, uma lista ("um destes") ou um teste */
 export type Test<T> = T | readonly T[] | Matcher<T>;
 export type Pattern = {
-    [K in keyof Facts]?: K extends 'targets' ? Matcher<PieceName[]> : Test<NonNullable<Facts[K]>>;
+    [K in keyof Facts]?: K extends 'targets' | 'botHas' | 'playerHas' ? Matcher<PieceName[]> : Test<NonNullable<Facts[K]>>;
 } & { when?: (facts: Facts) => boolean };
 
 export interface Case { pattern: Pattern; say: Say<string>; kind?: 'any' | 'default' | 'also' }
@@ -76,7 +78,7 @@ export const over = (n: number) => (v: number) => v > n;
 export const under = (n: number) => (v: number) => v < n;
 export const between = (min: number, max: number) => (v: number) => v >= min && v <= max;
 export const not = <T,>(...values: T[]) => (v: T) => !values.includes(v);
-/* para listas (targets): tem todos estes */
+/* para listas (targets, botHas, playerHas): tem todos estes */
 export const has = (...values: PieceName[]) => (list: PieceName[]) => values.every((v) => list.includes(v));
 
 export function matches(pattern: Pattern, facts: Partial<Facts>): boolean {

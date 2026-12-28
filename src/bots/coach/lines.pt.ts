@@ -143,6 +143,7 @@ export const LINES_PT: Phased = {
             ]),
             byDefault(match(
                 also({ playerLoose: 0 }, ["Deixa eu ver... você não deixou nada solto. Que coisa."]),
+                also({ botHas: has("rook") }, ["Será que dá pra sacrificar a torre aqui? Sempre vale olhar."]),
                 any([
                     "Hmm, boa pergunta você me fez com esse lance.",
                     "Primeiro os xeques, depois capturas, depois ameaças. Faz junto comigo!",
@@ -151,7 +152,6 @@ export const LINES_PT: Phased = {
                     "Enquanto eu calculo: o que você acha que eu vou fazer?",
                     "Que posição gostosa de estudar!",
                     "Um GM veria isso na hora. Eu vou precisar de um minutinho.",
-                    "Será que dá pra sacrificar a torre aqui? Sempre vale olhar.",
                     "Se eu jogar isso bem, são uns dois pontos de rating rumo ao GM.",
                 ]),
             )),
@@ -299,7 +299,10 @@ export const LINES_PT: Phased = {
                 "Dama nova! Cuidado com o afogamento.",
             ]),
         ),
-        castle: ["Roque! Rei guardado e torre em jogo.", "Isso, rei no cantinho."],
+        castle: match(
+            when({ who: "player" }, ["Isso, rei no cantinho."]),
+            byDefault(["Roquei! Repare: rei seguro e torre em jogo."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem damas! Agora o rei pode passear.", "Damas trocadas. Hora da técnica."]),
             byDefault([
@@ -312,7 +315,7 @@ export const LINES_PT: Phased = {
             also({ warning: "attacked" }, [
                 "Atenção: {y} em {s} está na mira. Defenda, saia ou ache algo maior.",
                 "Antes do seu plano, olhe {s}: tem ataque em {y}.",
-                "Pare um instante: {y} em {s} pode ser capturado. O que você faz a respeito?",
+                "Pare um instante: {y} em {s} está em perigo. O que você faz a respeito?",
                 "Exercício: quem está atacando {s}? E quem defende?",
                 "Ameaça no tabuleiro! Olhe para {s} antes de qualquer outra ideia.",
                 "Três saídas para {y} em {s}: fugir, defender ou contra-atacar.",

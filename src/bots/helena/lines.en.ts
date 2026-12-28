@@ -184,7 +184,11 @@ export const LINES_EN: Phased = {
             when({ who: "player", piece: "queen" }, ["That pawn got through nicely.", "Ok, now I have to work."]),
             when({ who: "player" }, ["{a}! You saw something specific. I like that."]),
         ),
-        castle: ["Good time to castle.", "Positions set. Now for the substance."],
+        castle: match(
+            when({ who: "player" }, ["Good time to castle."]),
+            byDefault(["My king is settled."]),
+            any(["Positions set. Now for the substance."]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Without queens your king becomes a piece. So does mine."]),
             byDefault(["A trade at the moment that suits me."]),

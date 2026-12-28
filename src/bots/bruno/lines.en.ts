@@ -77,6 +77,7 @@ export const LINES_EN: Phased = {
                 "one chance. i just need one",
                 "not dead while i can check",
             ]),
+            also({ botHas: has("knight", "bishop", "queen") }, ["knight, bishop, queen… everybody forward"]),
             byDefault([
                 "where do i hit next…",
                 "there’s an attack here, i can feel it",
@@ -86,7 +87,6 @@ export const LINES_EN: Phased = {
                 "that piece of mine is way too idle",
                 "can i sacrifice something? always",
                 "hang on, choosing violence",
-                "knight, bishop, queen… everybody forward",
                 "hmm, way too quiet in here",
             ]),
         ),
@@ -159,7 +159,10 @@ export const LINES_EN: Phased = {
             when({ who: "player", piece: "queen" }, ["a new queen? one more to hunt", "now you’re pushing it"]),
             when({ who: "player" }, ["{a}? no queen? weird flex"]),
         ),
-        castle: ["hiding, are we? i’m coming over", "castling won’t save you"],
+        castle: match(
+            when({ who: "player" }, ["hiding, are we? i’m coming over", "castling won’t save you"]),
+            byDefault(["castled. now the rook joins the attack", "king tucked away, now i can make a mess"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["no queens? now i have to think. great"]),
             byDefault(["traded. less chat, more room to attack"]),

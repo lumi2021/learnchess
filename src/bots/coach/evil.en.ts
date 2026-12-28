@@ -448,11 +448,10 @@ export const EVIL_EN: Phased = {
                 "A queen in your hands. What a waste.",
             ]),
         ),
-        castle: [
-            "King hidden. I'll find it.",
-            "Your king is hidding like you should be doing.",
-            "Castling. First thing you got right today?",
-        ],
+        castle: match(
+            when({ who: "player" }, ["King hidden. I'll find it.", "Your king is hiding. You should do the same.", "Castling. First thing you got right today?"]),
+            byDefault(["My king is put away. Yours I'm coming for.", "Castled. Try getting here."]),
+        ),
         trade: match(
             when({ captured: "queen" }, [
                 "No queens. No excuses.",

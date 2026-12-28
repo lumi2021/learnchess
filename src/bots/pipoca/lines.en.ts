@@ -172,10 +172,11 @@ export const LINES_EN: Phased = {
             ]),
             when({ who: "player" }, ["wait, you can pick {a}?? nobody told me"]),
         ),
-        castle: [
-            "the king jumped over the rook!! what is this magic",
-            "castling! learned it this week",
-        ],
+        castle: match(
+            when({ who: "player" }, ["you know the king jump too!"]),
+            byDefault(["castling! learned it this week"]),
+            any(["the king jumped over the rook!! what is this magic"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["bye queens. now nobody's the boss"]),
             byDefault(["fair trade! i think. counted on my fingers"]),

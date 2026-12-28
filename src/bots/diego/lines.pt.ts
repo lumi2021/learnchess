@@ -87,7 +87,7 @@ export const LINES_PT: Phased = {
                 when({ piece: "queen", material: over(500) }, ["Agora é só festa. Nem sei perder essa."]),
                 when({ piece: "queen" }, ["La dama! Que noite."]),
                 when({ when: (f) => f.plies < 16 }, ["Mal começou e já estou levando {a}!"]),
-                otherwise(["{a} é meu, por enquanto.", "Até eu aceito presente."]),
+                otherwise(["{a} fica comigo, por enquanto.", "Até eu aceito presente."]),
             )),
             when({ who: "player", captured: "queen" }, ["Não! Ela não! Agora é drama."]),
             when({ who: "player" }, ["Peça a mais, peça a menos.", "Bem, {a} estava atrapalhando mesmo."]),

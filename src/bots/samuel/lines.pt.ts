@@ -173,7 +173,7 @@ export const LINES_PT: Phased = {
             when({ who: "bot", captured: "queen" }, ["A DAMA. Eu sabia. Eu sempre soube. Alguém gravou?"]),
             when({ who: "bot", captured: "rook" }, ["THE ROOOOOOOK"]),
             when({ who: "bot" }, [
-                "{A} capturado, exatamente como planejei há onze lances.",
+                "Capturei {a}, exatamente como planejei há onze lances.",
                 "Isso se chama Gambito Reverso do Samuel. Você não conhece.",
                 "peguei {a} sem querer, vou dizer que foi querendo",
                 song_inorder,
@@ -242,7 +242,10 @@ export const LINES_PT: Phased = {
             when({ who: "player", piece: "queen" }, ["Promover é fácil. Difícil é ter estilo."]),
             when({ who: "player" }, ["{a}?? Isso nem pode. Pode? Eu sabia que podia."]),
         ),
-        castle: ["Covarde", "Roque! Sei fazer também. Acho que são duas torres de cada vez, né?"],
+        castle: match(
+            when({ who: "player" }, ["Covarde"]),
+            byDefault(["Roque! Sei fazer também. Acho que são duas torres de cada vez, né?"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["Sem damas. Agora é um final. Meu favorito. Como funciona?"]),
             byDefault([

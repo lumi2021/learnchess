@@ -82,7 +82,7 @@ export const LINES_PT: Phased = {
         ),
         capture: match(
             when({ who: "bot", captured: "queen" }, ["A dama. Testemunha principal dispensada."]),
-            when({ who: "bot" }, ["{a}, anexado como prova.", "Fico com {a}. Sem objeções?"]),
+            when({ who: "bot" }, ["{A} vai para os autos como prova.", "Fico com {a}. Sem objeções?"]),
             when({ who: "player", captured: "queen" }, ["Perdi a dama. Peço um recesso."]),
             when({ who: "player" }, ["Ponto para a outra parte.", "{a} não mudará a sentença. Espero."]),
         ),

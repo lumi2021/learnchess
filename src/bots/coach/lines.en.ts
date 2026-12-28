@@ -126,6 +126,7 @@ export const LINES_EN: Phased = {
             ]),
             byDefault(match(
                 also({ playerLoose: 0 }, ["Let me see... you left nothing hanging. How about that."]),
+                also({ botHas: has("rook") }, ["Can I sacrifice the rook here? Always worth a look."]),
                 any([
                     "Hmm, that move asks me a good question.",
                     "Checks first, then captures, then threats. Do it with me!",
@@ -134,7 +135,6 @@ export const LINES_EN: Phased = {
                     "While I calculate: what do you think I'll do?",
                     "What a lovely position to study!",
                     "A GM would see this instantly. I'll need a minute.",
-                    "Can I sacrifice the rook here? Always worth a look.",
                     "Play this well and that's two rating points toward GM.",
                 ]),
             )),
@@ -302,10 +302,10 @@ export const LINES_EN: Phased = {
                 "A new queen! Watch out for stalemate.",
             ]),
         ),
-        castle: [
-            "Castled! King safe and rook in play.",
-            "Good, king tucked away.",
-        ],
+        castle: match(
+            when({ who: "player" }, ["Good, king tucked away."]),
+            byDefault(["I castled! See: king safe and rook in play."]),
+        ),
         trade: match(
             when({ piece: "queen" }, [
                 "Queens off! The king can walk now.",

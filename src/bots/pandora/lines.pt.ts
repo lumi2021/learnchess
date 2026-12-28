@@ -142,7 +142,7 @@ export const LINES_PT: Phased = {
             when({ who: "bot" }, [
                 "{a} retorna à caixa. tudo retorna.",
                 "*derruba {a} da borda do mundo*",
-                "não tirei {a} de você. {a} nunca foi seu.",
+                "não tirei {a} de você. só devolvi ao silêncio.",
             ]),
             when({ who: "player", captured: "queen" }, ["você levou a minha dama. levaria a lua também?"]),
             when({ who: "player" }, [

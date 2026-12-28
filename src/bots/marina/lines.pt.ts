@@ -81,14 +81,14 @@ export const LINES_PT: Phased = {
             ]),
             byDefault(match(
                 also({ royalDiagonal: true }, ["seu rei e sua dama na mesma diagonal… interessante"]),
+                also({ botHas: has("knight") }, ["se o cavalo pular ali…"]),
+                also({ botHas: has("rook") }, ["e se eu entregar a torre? não… talvez"]),
                 any([
                     "tem tática aqui, sempre tem",
-                    "se o cavalo pular ali…",
                     "calculando. não interrompe",
                     "xeque, captura, ameaça. nessa ordem",
                     "essa peça sua tá defendida só uma vez, né",
                     "quase. falta um tempo",
-                    "e se eu entregar a torre? não… talvez",
                     "você deixou isso de propósito?",
                     "gostei dessa posição",
                 ]),
@@ -181,7 +181,10 @@ export const LINES_PT: Phased = {
             when({ who: "player", piece: "queen" }, ["deixei passar. imperdoável", "ok, corrida de damas"]),
             when({ who: "player" }, ["{a}? hm. procurando a armadilha"]),
         ),
-        castle: ["rocou pro lado que eu queria", "agora eu sei onde mirar"],
+        castle: match(
+            when({ who: "player" }, ["rocou pro lado que eu queria", "agora eu sei onde mirar"]),
+            byDefault(["meu rei sai de cena. a festa é do outro lado", "rei guardado, hora da tática"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["sem damas, a tática continua"]),
             byDefault(["troca calculada. a que sobra é a minha melhor"]),

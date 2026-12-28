@@ -157,7 +157,11 @@ export const LINES_PT: Phased = {
             when({ who: "player", piece: "queen" }, ["ei, isso é trapaça com etiqueta", "o peão virou dama?? pode isso??"]),
             when({ who: "player" }, ["ué, pode escolher {a}?? ninguém me contou"]),
         ),
-        castle: ["o rei pulou a torre!! que mágica é essa", "roque! aprendi essa semana"],
+        castle: match(
+            when({ who: "player" }, ["você também sabe o pulo do rei!"]),
+            byDefault(["roque! aprendi essa semana"]),
+            any(["o rei pulou a torre!! que mágica é essa"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["tchau damas. agora ninguém manda em ninguém"]),
             byDefault(["troca justa! eu acho. contei nos dedos"]),

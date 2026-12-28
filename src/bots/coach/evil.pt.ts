@@ -448,11 +448,10 @@ export const EVIL_PT: Phased = {
                 "Uma dama nas suas mãos. Desperdício.",
             ]),
         ),
-        castle: [
-            "Rei escondido. Eu acho ele.",
-            "Seu rei está se escondendo. Você deveria fazer o mesmo.",
-            "Roque. Primeira coisa certa hoje?",
-        ],
+        castle: match(
+            when({ who: "player" }, ["Rei escondido. Eu acho ele.", "Seu rei está se escondendo. Você deveria fazer o mesmo.", "Roque. Primeira coisa certa hoje?"]),
+            byDefault(["Meu rei está guardado. O seu eu vou buscar.", "Rocado. Tenta chegar aqui."]),
+        ),
         trade: match(
             when({ captured: "queen" }, [
                 "Sem damas. Sem desculpas.",

@@ -227,7 +227,10 @@ export const LINES_EN: Phased = {
             when({ who: "player", piece: "queen" }, ["Promoting is easy. Having style is the hard part."]),
             when({ who: "player" }, ["{a}?? That's not even allowed. Is it? I knew it was."]),
         ),
-        castle: ["Coward.", "Castling! I can do that too. It's two rooks at once, right?"],
+        castle: match(
+            when({ who: "player" }, ["Coward."]),
+            byDefault(["Castling! I can do that too. It's two rooks at once, right?"]),
+        ),
         trade: match(
             when({ piece: "queen" }, ["No queens. It's an endgame. My favourite. How does this work again?"]),
             byDefault([
