@@ -56,3 +56,15 @@ test('falas de material e de peça solta só entram quando é verdade', async ()
   assert.doesNotMatch(say('me.capture', { captured: 'rook', free: false }), /de graça/);
   assert.doesNotMatch(say('me.capture', { captured: 'knight', free: false }), /doação/);
 });
+
+test('avisos do coach: várias falas por caso, somando as da peça e as da fase', async () => {
+  const { pick } = await load('pick');
+  for (const tree of [LINES_PT, LINES_EN, EVIL_PT, EVIL_EN]) {
+    const n = (moment, facts) => pick(tree, moment, [], { pieces: 10, plies: 30, ...facts })?.list.length ?? 0;
+    for (const warning of ['attacked', 'loose', 'coming']) assert.ok(n('advice.warn', { warning }) >= 4, warning);
+    assert.ok(n('advice.warn', { warning: 'loose', piece: 'rook' }) > n('advice.warn', { warning: 'loose' }));
+    assert.ok(n('advice.warn', { warning: 'loose', pieces: 2, plies: 90 }) > n('advice.warn', { warning: 'loose' }));
+    for (const idea of ['kingAttack', 'storm', 'passer', 'outpost', 'file', 'fianchetto', 'break', 'weakPawn', 'develop']) assert.ok(n('advice.plan', { idea }) >= 3, idea);
+    for (const method of ['tradeAttacker', 'addDefender', 'centre', 'blockade', 'attackPasser', 'evict', 'tradeIt', 'contest', 'tradeGuard', 'pryShield', 'holdCentre', 'defendPawn', 'strikeCentre', 'develop']) assert.ok(n('advice.counter', { method }) >= 3, method);
+  }
+});

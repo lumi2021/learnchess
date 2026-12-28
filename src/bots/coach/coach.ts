@@ -69,7 +69,7 @@ export default {
     },
     lines: { pt: LINES_PT, en: LINES_EN },
     personas: {
-        evil: { look: { bg: "#050505", stare: true }, lines: { pt: EVIL_PT, en: EVIL_EN }, coaching: null },
+        evil: { look: { bg: "#050505", stare: true }, lines: { pt: EVIL_PT, en: EVIL_EN }, coaching: COACHING.bully },
     },
     persona: byWinChance({ below: "evil", margin: 15 }),
 } satisfies BotDef;

@@ -138,6 +138,7 @@ export interface Look {
 export interface Coaching {
     warn?: { attacked?: number; loose?: number; coming?: number };
     strategy?: number;
+    marks?: boolean; // false = não acende no tabuleiro as casas citadas
 }
 
 /* outro "lado" do bot: muda a cara e/ou as falas. O que não for informado continua o do bot */

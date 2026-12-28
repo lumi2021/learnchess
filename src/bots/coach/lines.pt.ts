@@ -5,6 +5,14 @@ import type { Phased } from "../types";
 export const LINES_PT: Phased = {
     phased: true,
     opening: {
+        warn: match(
+            also({ warning: "attacked" }, [
+                "Começo de jogo não é hora de perder material. Olhe {s}.",
+            ]),
+            also({ warning: "loose" }, [
+                "Na abertura, cada peça nova pode proteger outra. {Y} em {s} agradece.",
+            ]),
+        ),
         start: [
             "Vamos aprender juntos?",
             "Hoje ninguém sai sem aprender alguma coisa.",
@@ -56,6 +64,11 @@ export const LINES_PT: Phased = {
         ],
     },
     middlegame: {
+        warn: match(
+            also({ warning: "attacked" }, [
+                "No meio-jogo as ameaças vêm juntas. Resolva {s} sem criar outra fraqueza.",
+            ]),
+        ),
         thinking: match(
             also({ playerLoose: over(0) }, ["Exercício: ache a sua peça que está sem defensor."]),
             any([
@@ -70,6 +83,18 @@ export const LINES_PT: Phased = {
         ],
     },
     endgame: {
+        warn: match(
+            also({ warning: "attacked" }, [
+                "No final cada peça conta dobrado. Não entregue {y} em {s}.",
+            ]),
+            also({ warning: "loose" }, [
+                "No final, {y} em {s} sem defensor é presente para o rei adversário.",
+                "Final pede coordenação: peça que anda sozinha, como em {s}, se perde.",
+            ]),
+            also({ warning: "coming" }, [
+                "Final com rei exposto a garfo: cuidado com {s} e {s2}.",
+            ]),
+        ),
         thinking: match(
             also({ balance: "ahead" }, ["Com material a mais, a receita é simplificar com cuidado."]),
             any([
@@ -284,37 +309,225 @@ export const LINES_PT: Phased = {
         ),
         enPassant: ["En passant! Sempre fico feliz.", "A regra mais charmosa do xadrez!"],
         warn: match(
-            when({ warning: "attacked" }, ["Atenção: {y} em {s} está na mira. Defenda, saia ou ache algo maior.", "Antes do seu plano, olhe {s}: tem ataque em {y}."]),
-            when({ warning: "loose" }, ["{Y} em {s} não tem nenhum defensor. Peça solta é alvo de tática.", "Repare: ninguém protege {y} em {s}."]),
-            when({ warning: "coming" }, ["Se você não fizer nada, {m} consegue atacar {y} em {s} e {y2} em {s2} de uma vez. Ache a casa antes de mim."]),
+            also({ warning: "attacked" }, [
+                "Atenção: {y} em {s} está na mira. Defenda, saia ou ache algo maior.",
+                "Antes do seu plano, olhe {s}: tem ataque em {y}.",
+                "Pare um instante: {y} em {s} pode ser capturado. O que você faz a respeito?",
+                "Exercício: quem está atacando {s}? E quem defende?",
+                "Ameaça no tabuleiro! Olhe para {s} antes de qualquer outra ideia.",
+                "Três saídas para {y} em {s}: fugir, defender ou contra-atacar.",
+                "Eu acabei de criar um problema em {s}. Consegue ver qual?",
+            ]),
+            also({ warning: "attacked", piece: "queen" }, [
+                "Sua dama está sob ataque em {s}. Nada é mais urgente.",
+                "Cuidado com a dama! Atenção a {s}.",
+                "Dama atacada se salva primeiro e se discute depois. Veja {s}.",
+            ]),
+            also({ warning: "attacked", piece: "rook" }, [
+                "A torre em {s} está na mira. Torre vale caro.",
+                "Sua torre em {s}: dá para tirar, ou vale proteger?",
+                "Ataquei a torre em {s}. Procure uma coluna segura para ela.",
+            ]),
+            also({ warning: "attacked", piece: "knight" }, [
+                "Seu cavalo em {s} está sendo atacado. Para onde ele pode pular?",
+                "O cavalo em {s} corre perigo. Conte as casas seguras.",
+            ]),
+            also({ warning: "attacked", piece: "bishop" }, [
+                "Seu bispo em {s} está atacado. Tem diagonal para recuar?",
+                "Atenção ao bispo em {s}: recuar também é desenvolver um plano.",
+            ]),
+            also({ warning: "attacked", piece: "pawn" }, [
+                "Um peão seu em {s} está na mira. Pequeno, mas é material.",
+                "Olhe o peão de {s}. Vale defender ou vale trocar por atividade?",
+            ]),
+            also({ warning: "attacked", by: "pawn" }, [
+                "É um peão que está atacando {s}. Peça contra peão: quem sai é a peça.",
+                "Meu peão está perseguindo {y}. Defender não basta, tem que sair.",
+            ]),
+            also({ warning: "loose" }, [
+                "{Y} em {s} não tem nenhum defensor. Peça solta é alvo de tática.",
+                "Repare: ninguém protege {y} em {s}.",
+                "{Y} em {s} está sem defensor. Guarde a regra: peça solta cai.",
+                "Faça a chamada: alguém cuida de {s}? Não.",
+                "Ainda não há ataque, mas {y} em {s} está por conta própria.",
+                "Antes de atacar, amarre a retaguarda: veja {s}.",
+                "Se eu achar um xeque que também mire {s}, você vai lembrar desta aula.",
+            ]),
+            also({ warning: "loose", piece: "queen" }, [
+                "Sua dama em {s} passeia sem escolta. Perto do fim da aula isso vira problema.",
+            ]),
+            also({ warning: "loose", piece: "rook" }, [
+                "A torre em {s} está sem guarda. Torres gostam de trabalhar em dupla.",
+            ]),
+            also({ warning: "loose", piece: "knight" }, [
+                "Cavalo sem apoio em {s}. Um peão do lado faria companhia.",
+            ]),
+            also({ warning: "loose", piece: "bishop" }, [
+                "Bispo em {s} sem defensor. Ele atira de longe, mas também cai de longe.",
+            ]),
+            also({ warning: "coming" }, [
+                "Se você não fizer nada, {m} consegue atacar {y} em {s} e {y2} em {s2} de uma vez. Ache a casa antes de mim.",
+                "Lição de tática: estou preparando um ataque duplo contra {s} e {s2}. Impeça.",
+                "Repare em {s} e {s2}. Uma peça minha quer atacar as duas casas ao mesmo tempo.",
+                "Vem um garfo aí. Alvos: {y} e {y2}. Ache a casa de onde ele sai.",
+                "Antes do seu lance, procure a casa que enxerga {s} e {s2}. Eu já achei.",
+                "Dois alvos desalinhados não levam garfo. Os seus em {s} e {s2} estão alinhados demais.",
+            ]),
+            also({ warning: "coming", by: "knight" }, [
+                "É um salto de cavalo que me interessa: ele pegaria {s} e {s2}.",
+                "Desenhe os saltos em L. Há uma casa que toca {s} e {s2}.",
+            ]),
         ),
-        explain: ["Aula rápida: {plan}. Para me quebrar, {counter}.", "Vou abrir o jogo: {plan}. O remédio: {counter}."],
+        explain: [
+            "Aula rápida: {plan}. Para me quebrar, {counter}.",
+            "Vou abrir o jogo: {plan}. O remédio: {counter}.",
+            "Deixa eu abrir o caderno: {plan}. Sua resposta: {counter}.",
+            "Aluno bom sabe o que o outro quer. O que eu quero: {plan}. Como impedir: {counter}.",
+            "Momento de teoria: {plan}. Na prática, {counter}.",
+            "Vou pensar alto: {plan}. Se eu fosse você, {counter}.",
+            "Segredo de professor: {plan}. E o antídoto: {counter}.",
+        ],
         plan: match(
-            when({ idea: "kingAttack" }, ["estou juntando peças contra o seu rei"]),
-            when({ idea: "storm" }, ["meus peões vão marchar contra o seu rei"]),
-            when({ idea: "passer" }, ["minha aposta é um peão passado passando por {s}"]),
-            when({ idea: "outpost" }, ["quero meu cavalo plantado em {s}"]),
-            when({ idea: "file" }, ["quero mandar na coluna {f}"]),
-            when({ idea: "fianchetto" }, ["meu bispo em {s} é quem segura tudo pela diagonal grande"]),
-            when({ idea: "break" }, ["estou preparando uma ruptura de peões para abrir o jogo"]),
-            when({ idea: "weakPawn" }, ["estou mirando o seu peão de {s}"]),
-            when({ idea: "develop" }, ["quero terminar de desenvolver antes de você"]),
+            when({ idea: "kingAttack" }, [
+                "estou juntando peças contra o seu rei",
+                "o alvo é o seu rei, e estou trazendo gente para lá",
+                "quero mais atacantes do que defensores perto do seu rei",
+                "vou somar peças na ala do seu rei até algo ceder",
+            ]),
+            when({ idea: "storm" }, [
+                "meus peões vão marchar contra o seu rei",
+                "vou lançar os peões contra o abrigo do seu rei",
+                "quero abrir colunas na frente do seu rei empurrando peões",
+                "meus peões da ala vão avançar até rasgar a sua proteção",
+            ]),
+            when({ idea: "passer" }, [
+                "minha aposta é um peão passado passando por {s}",
+                "tudo gira em torno do meu peão passado em {s}",
+                "quero levar o peão de {s} até a última fileira",
+                "o peão passado em {s} vai ocupar as suas peças enquanto eu jogo",
+            ]),
+            when({ idea: "outpost" }, [
+                "quero meu cavalo plantado em {s}",
+                "achei um posto em {s}, onde peão seu quase não incomoda",
+                "a casa {s} é a casa dos sonhos do meu cavalo",
+                "vou instalar uma peça em {s} e jogar em volta dela",
+            ]),
+            when({ idea: "file" }, [
+                "quero mandar na coluna {f}",
+                "a coluna {f} está aberta, e quero ser o dono dela",
+                "minhas torres vão entrar pela coluna {f}",
+                "quero invadir o seu campo pela coluna {f}",
+            ]),
+            when({ idea: "fianchetto" }, [
+                "meu bispo em {s} é quem segura tudo pela diagonal grande",
+                "meu bispo em {s} manda na diagonal grande, e o resto se apoia nele",
+                "deixo você ocupar o centro e miro nele com o bispo de {s}",
+                "o bispo de {s} é ao mesmo tempo a minha defesa e o meu ataque",
+            ]),
+            when({ idea: "break" }, [
+                "estou preparando uma ruptura de peões para abrir o jogo",
+                "quero romper com um peão na hora certa e abrir linhas",
+                "a tensão dos peões está no ponto, e uma ruptura vem aí",
+                "vou desafiar o seu centro para as minhas peças respirarem",
+            ]),
+            when({ idea: "weakPawn" }, [
+                "estou mirando o seu peão de {s}",
+                "o peão de {s} é a sua fraqueza, e vou juntar peças contra ele",
+                "quero amarrar as suas peças à defesa do peão de {s}",
+                "o peão de {s} não anda e não se protege sozinho: é nele que eu vou",
+            ]),
+            when({ idea: "develop" }, [
+                "quero terminar de desenvolver antes de você",
+                "quero sair com todas as peças enquanto as suas dormem",
+                "estou correndo para desenvolver e rocar primeiro",
+                "minha vantagem vai ser tempo: mais peças trabalhando mais cedo",
+            ]),
         ),
         counter: match(
-            when({ method: "tradeAttacker" }, ["troque uma das peças que rondam o seu rei: sem atacantes não há ataque"]),
-            when({ method: "addDefender" }, ["traga mais um defensor para perto do seu rei"]),
-            when({ method: "centre" }, ["abra o jogo no centro: ataque na ala se responde no meio"]),
-            when({ method: "blockade" }, ["pare uma peça bem na frente desse peão: bloqueado, ele não anda"]),
-            when({ method: "attackPasser" }, ["comece a atacar esse peão antes que ele ande, e eu vou ter que gastar peças nele"]),
-            when({ method: "evict" }, ["um peão seu consegue tirar essa casa de mim. Procure qual"]),
-            when({ method: "tradeIt" }, ["dispute a casa com uma peça e me obrigue a trocar o cavalo"]),
-            when({ method: "contest" }, ["dispute a coluna com uma peça pesada sua"]),
-            when({ method: "tradeGuard" }, ["procure trocar esse bispo: sem ele, as casas em volta ficam fracas"]),
-            when({ method: "pryShield" }, ["avance o peão da ponta para arrombar o abrigo dele"]),
-            when({ method: "holdCentre" }, ["reforce o centro com mais um peão antes que eu rompa"]),
-            when({ method: "defendPawn" }, ["arrume um defensor para ele agora, antes que eu aumente a pressão"]),
-            when({ method: "strikeCentre" }, ["não me deixe ficar com o centro de graça: avance um peão central"]),
-            when({ method: "develop" }, ["tire suas peças da primeira fileira antes de procurar aventuras"]),
+            when({ method: "tradeAttacker" }, [
+                "troque uma das peças que rondam o seu rei: sem atacantes não há ataque",
+                "cada atacante que você trocar é um problema a menos perto do seu rei",
+                "ofereça trocas justamente para as peças que miram o seu rei",
+                "simplifique ali na frente do rei, sem dó",
+            ]),
+            when({ method: "addDefender" }, [
+                "traga mais um defensor para perto do seu rei",
+                "chame reforço: uma peça a mais perto do seu rei muda a conta",
+                "traga de volta uma peça que está passeando longe do rei",
+                "conte atacantes e defensores, e some um do seu lado",
+            ]),
+            when({ method: "centre" }, [
+                "abra o jogo no centro: ataque na ala se responde no meio",
+                "responda no centro: é o remédio clássico contra ataque na ala",
+                "rompa o centro, e o meu avanço vira fraqueza",
+                "não olhe só para a ala, ataque o meio com um peão",
+            ]),
+            when({ method: "blockade" }, [
+                "pare uma peça bem na frente desse peão: bloqueado, ele não anda",
+                "ponha uma peça na casa da frente do peão e deixe ela lá",
+                "bloqueie: um cavalo na frente de um peão passado é o melhor porteiro",
+                "não deixe o peão dar o próximo passo, sente uma peça na frente dele",
+            ]),
+            when({ method: "attackPasser" }, [
+                "comece a atacar esse peão antes que ele ande, e eu vou ter que gastar peças nele",
+                "ataque o peão agora, enquanto ele ainda depende de ajuda",
+                "cerque o peão: atacantes primeiro, captura depois",
+                "vire o peão passado em alvo, e quem fica preso sou eu",
+            ]),
+            when({ method: "evict" }, [
+                "um peão seu consegue tirar essa casa de mim. Procure qual",
+                "procure o peão que pode expulsar a minha peça dessa casa",
+                "peça boa se expulsa com peão, e você tem como",
+                "não aceite o visitante: um avanço de peão manda ele embora",
+            ]),
+            when({ method: "tradeIt" }, [
+                "dispute a casa com uma peça e me obrigue a trocar o cavalo",
+                "se não dá para expulsar, troque: mire uma peça nessa casa",
+                "ofereça uma peça sua pela que vai morar ali",
+                "conteste a casa e force a troca",
+            ]),
+            when({ method: "contest" }, [
+                "dispute a coluna com uma peça pesada sua",
+                "coloque uma torre ou a dama na mesma coluna",
+                "coluna aberta não se entrega: dispute com peça pesada",
+                "enfrente na coluna e ofereça a troca de torres",
+            ]),
+            when({ method: "tradeGuard" }, [
+                "procure trocar esse bispo: sem ele, as casas em volta ficam fracas",
+                "troque o meu bispo do fianqueto e as casas em volta ficam moles",
+                "ofereça o seu bispo da mesma cor de casa pelo meu",
+                "aquele bispo é o guarda da casa: tire o guarda",
+            ]),
+            when({ method: "pryShield" }, [
+                "avance o peão da ponta para arrombar o abrigo dele",
+                "use o peão da ponta como pé de cabra contra o abrigo",
+                "avance na lateral para abrir uma coluna contra mim",
+                "o fianqueto tem um gancho: mande o peão da torre até lá",
+            ]),
+            when({ method: "holdCentre" }, [
+                "reforce o centro com mais um peão antes que eu rompa",
+                "firme o centro com um peão antes que a ruptura venha",
+                "não deixe a tensão explodir a meu favor: reforce o meio",
+                "um peão de apoio no centro segura a minha ruptura",
+            ]),
+            when({ method: "defendPawn" }, [
+                "arrume um defensor para ele agora, antes que eu aumente a pressão",
+                "ponha um defensor naquele peão já",
+                "proteja o peão com a peça menos ocupada que você tiver",
+                "resolva a defesa agora, com calma, e não sob pressão depois",
+            ]),
+            when({ method: "strikeCentre" }, [
+                "não me deixe ficar com o centro de graça: avance um peão central",
+                "avance um peão central e dispute o meio comigo",
+                "centro de graça não: responda com o peão do rei ou da dama",
+                "ocupe o centro agora, antes de eu me instalar",
+            ]),
+            when({ method: "develop" }, [
+                "tire suas peças da primeira fileira antes de procurar aventuras",
+                "desenvolva um cavalo ou um bispo, e deixe as aventuras para depois",
+                "cada lance, uma peça nova: é assim que se acompanha",
+                "tire as peças de casa antes de mexer duas vezes na mesma",
+            ]),
         ),
     },
     win: [

@@ -63,13 +63,13 @@ export function giveAdvice(show: (marks: { sq: number; kind: string }[]) => void
       warned.add(key(warning));
       const text = warningText(warning);
       if (text) advise(text);
-      if (S.view === n) show([warning.sq, warning.sq2].filter((s) => s !== undefined).map((sq) => ({ sq, kind: 'hintloose' })));
+      if (S.view === n && c.marks !== false) show([warning.sq, warning.sq2].filter((s) => s !== undefined).map((sq) => ({ sq, kind: 'hintloose' })));
     } else if (res.counter) {
       explained.push(res.counter.idea.kind); explainedAt = n;
       const text = counterText(res.counter);
       if (text) advise(text);
       const sq = res.counter.idea.sq;
-      if (S.view === n && sq !== undefined) show([{ sq, kind: 'hintlook' }]);
+      if (S.view === n && sq !== undefined && c.marks !== false) show([{ sq, kind: 'hintlook' }]);
     }
   });
 }

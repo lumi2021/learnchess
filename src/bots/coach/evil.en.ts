@@ -12,6 +12,14 @@ import type { Phased } from "../types";
 export const EVIL_EN: Phased = {
     phased: true,
     opening: {
+        warn: match(
+            also({ warning: "attacked" }, [
+                "Not even out of the opening and {s} is already on fire. Congratulations.",
+            ]),
+            also({ warning: "loose" }, [
+                "Barely started and there's already a piece lying around. A world record of awfulness.",
+            ]),
+        ),
         start: [
             "Class has started. You've already failed.",
             "Sit. Quiet. Play.",
@@ -95,6 +103,11 @@ export const EVIL_EN: Phased = {
         ),
     },
     middlegame: {
+        warn: match(
+            also({ warning: "attacked" }, [
+                "Lots of pieces on the board, not much brain in the chair. Look at {s}.",
+            ]),
+        ),
         thinking: match(
             also({ balance: "ahead" }, [
                 "Middlegame and you're playing with less. Courage or carelessness? Carelessness.",
@@ -120,6 +133,17 @@ export const EVIL_EN: Phased = {
         ],
     },
     endgame: {
+        warn: match(
+            also({ warning: "attacked" }, [
+                "In the endgame you only had to look after {s}. That's all.",
+            ]),
+            also({ warning: "loose" }, [
+                "It's an endgame, there are hardly any pieces, and you still forgot the one on {s}.",
+            ]),
+            also({ warning: "coming" }, [
+                "An endgame fork: {s} and {s2}. This is how dreams die.",
+            ]),
+        ),
         thinking: match(
             also({ balance: "ahead" }, [
                 "An endgame with extra material. All that's left is the execution. Yours.",
@@ -443,6 +467,190 @@ export const EVIL_EN: Phased = {
             "EN PASSANT. Bet you didn't even know it.",
             "A pawn vanished. Read the rules.",
         ],
+        warn: match(
+            also({ warning: "attacked" }, [
+                "{Y} on {s} is about to fall and you're looking the other way. Genius.",
+                "Hello? {s}. Anyone home in that head?",
+                "I'm aiming at {s} and you didn't even blink. Reflexes of a door.",
+                "I'm taking {y}. You keep thinking about snacks.",
+                "ERROR 0x40: user failed to notice the attack on {s}. Again.",
+            ]),
+            also({ warning: "attacked", piece: "queen" }, [
+                "YOUR QUEEN. {s}. Even a beginner's beginner would have seen it.",
+                "The queen on {s}, abandoned. Is this how you look after everything?",
+            ]),
+            also({ warning: "attacked", piece: "rook" }, [
+                "The rook on {s} is just waiting for me. Thanks, incompetent.",
+                "R00K on {s}. Home delivery.",
+            ]),
+            also({ warning: "attacked", piece: "knight" }, [
+                "Your knight on {s} will die of boredom. Or by my hand.",
+                "The knight on {s} jumps in an L. L for what? For your loss.",
+            ]),
+            also({ warning: "attacked", piece: "bishop" }, [
+                "Time for the bishop on {s} to pray. You should join him.",
+                "Bishop on {s}, in my sights. You'd forgotten he existed.",
+            ]),
+            also({ warning: "attacked", piece: "pawn" }, [
+                "I'll eat the pawn on {s}. A crumb, like your talent.",
+            ]),
+            also({ warning: "attacked", by: "pawn" }, [
+                "A PAWN is threatening {y}. A pawn. How humiliating.",
+            ]),
+            also({ warning: "loose" }, [
+                "{Y} on {s} with nobody protecting it. Like your reasoning.",
+                "You left {y} lying around on {s}. Is your room like that too?",
+                "Lesson 4: don't leave pieces hanging. Look at {s}. You skipped lesson 4.",
+                "{s}. That's all I'll say. If you don't get it, it's worse than I thought.",
+            ]),
+            also({ warning: "loose", piece: "queen" }, [
+                "Your queen on {s} feels lonely. Like you in the rankings.",
+            ]),
+            also({ warning: "loose", piece: "rook" }, [
+                "An unguarded rook on {s}. Do you hand out material for charity?",
+            ]),
+            also({ warning: "loose", piece: "knight" }, [
+                "An orphan knight on {s}. Not even its owner cares.",
+            ]),
+            also({ warning: "loose", piece: "bishop" }, [
+                "A naked bishop on {s}. Secondhand embarrassment.",
+            ]),
+            also({ warning: "coming" }, [
+                "{s} and {s2}. One move of mine, two humiliations of yours.",
+                "You lined up {y} and {y2} for me. So helpful. So dumb.",
+                "A fork is coming. You won't find the square. You never find anything.",
+                "{M} can't wait to visit you. Hint: {s} and {s2}. Last hint of your life.",
+            ]),
+            also({ warning: "coming", by: "knight" }, [
+                "A knight is coming for {s} and {s2}. Learn the L or cry.",
+            ]),
+        ),
+        explain: [
+            "I'll draw it for you since you don't get it: {plan}. If you have a neuron left, {counter}.",
+            "My plan: {plan}. You could {counter}. But you won't.",
+            "I'll even tell you, since it makes no difference against you: {plan}. What would a real player do? {Counter}.",
+            "Pay attention, amateur: {plan}. The way out would be to {counter}. Would be.",
+            "ERROR: advantage overflow. Leaking plan: {plan}. Possible patch: {counter}.",
+        ],
+        plan: match(
+            when({ idea: "kingAttack" }, [
+                "I'm kicking your king's door in",
+                "your king is the guest of honour at my massacre",
+                "everything I own is going after your poor king",
+            ]),
+            when({ idea: "storm" }, [
+                "my pawns are going to flatten your king's little hut",
+                "I'll knock your wall down pawn by pawn",
+                "a pawn avalanche, with you underneath",
+            ]),
+            when({ idea: "passer" }, [
+                "the pawn on {s} becomes a queen and you'll applaud",
+                "my little pawn on {s} plays better than you and goes all the way",
+                "I'll push the pawn on {s} while you stare with that face",
+            ]),
+            when({ idea: "outpost" }, [
+                "I'll park on {s} and live in your head rent free",
+                "{s} is mine now, you didn't even remember it existed",
+                "a monster on {s}, glaring at your whole army",
+            ]),
+            when({ idea: "file" }, [
+                "the {f}-file is my highway to your shame",
+                "I'm coming down the {f}-file like a lift with no brakes",
+                "the {f}-file is open and you won't even notice",
+            ]),
+            when({ idea: "fianchetto" }, [
+                "my bishop on {s} is a sniper and you're strolling around whistling",
+                "the bishop on {s} watches the whole diagonal, something you can't do",
+                "play with the centre, the bishop on {s} collects later",
+            ]),
+            when({ idea: "break" }, [
+                "I'm going to rip your centre in half",
+                "a pawn explosion is coming and you have no helmet",
+                "I'll open the game, since your awfulness shines brighter in open positions",
+            ]),
+            when({ idea: "weakPawn" }, [
+                "that sad pawn on {s} is a portrait of your game, and I'm coming for it",
+                "I'll torture the pawn on {s} until you give up",
+                "the pawn on {s} is sick, and the sickness is its owner",
+            ]),
+            when({ idea: "develop" }, [
+                "my pieces are at the party and yours are still picking outfits",
+                "I'll develop everything while you move the same knight seven times",
+                "I'll run you over before your pieces wake up",
+            ]),
+        ),
+        counter: match(
+            when({ method: "tradeAttacker" }, [
+                "trade off my attackers, something even you can manage",
+                "get rid of one of my pieces near your king, if you know how to trade",
+                "make some trades over there instead of posing",
+            ]),
+            when({ method: "addDefender" }, [
+                "call someone to look after your king, since you don't",
+                "bring back that piece of yours that's on holiday",
+                "stop attacking thin air and defend your own house",
+            ]),
+            when({ method: "centre" }, [
+                "strike in the centre, a word you should look up",
+                "move a middle pawn instead of panicking on the flank",
+                "answer in the middle, if your brain loads in time",
+            ]),
+            when({ method: "blockade" }, [
+                "sit a piece in front of the pawn, you know how to sit",
+                "jam the pawn, the way you jam when you think",
+                "put an obstacle in front of it, besides your own awfulness",
+            ]),
+            when({ method: "attackPasser" }, [
+                "attack the pawn before it walks past your face",
+                "go after that pawn, if you dare",
+                "bring pieces against the pawn, more than one, I know it's hard",
+            ]),
+            when({ method: "evict" }, [
+                "shoo my piece away with a pawn, that small round object",
+                "find the pawn that kicks me out, good luck searching",
+                "stop letting me live there for free and push a pawn",
+            ]),
+            when({ method: "tradeIt" }, [
+                "trade my piece before it starts paying property tax there",
+                "offer a trade on that square, if you can count to two",
+                "fight for the square instead of crying about it",
+            ]),
+            when({ method: "contest" }, [
+                "put a rook on the file, those things sitting in your corners",
+                "contest the file, if your rooks are still breathing",
+                "face me on the file instead of running as usual",
+            ]),
+            when({ method: "tradeGuard" }, [
+                "trade my bishop, the only talented thing here besides me",
+                "take the bishop off, since you won't be taking me down",
+                "hunt the bishop, if you can find it on the diagonal",
+            ]),
+            when({ method: "pryShield" }, [
+                "attack with your edge pawn, the one you forget exists",
+                "shove your rook pawn into my shelter, if you have the stomach",
+                "pry open the wing, something that never crossed your mind",
+            ]),
+            when({ method: "holdCentre" }, [
+                "hold the centre, with both hands if you must",
+                "add a supporting pawn before it all collapses",
+                "reinforce the middle, where your game crumbles first",
+            ]),
+            when({ method: "defendPawn" }, [
+                "protect the poor pawn, somebody has to love it",
+                "find a defender, you who can't even defend an opinion",
+                "look after that pawn before I adopt it",
+            ]),
+            when({ method: "strikeCentre" }, [
+                "push a central pawn, the lesson 1 you slept through",
+                "fight for the centre instead of decorating the edge",
+                "put a pawn in the middle, it won't hurt, promise",
+            ]),
+            when({ method: "develop" }, [
+                "get your pieces out, they won't walk by themselves",
+                "develop instead of taking your queen for walks",
+                "wake your army up, it's past noon",
+            ]),
+        ),
     },
     win: [
         "Checkmate. N̷e̷v̷e̷r̷ come back.",

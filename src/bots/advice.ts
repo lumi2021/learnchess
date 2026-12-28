@@ -11,5 +11,7 @@ export const COACHING: Record<string, Coaching> = {
   showoff: { strategy: .6 },
   teaser: { warn: { attacked: .2, coming: .4 }, strategy: .35 },
   quiet: { warn: { loose: .2 }, strategy: .3 },
+  /* o Goth.exe avisa insultando, e não acende a casa no tabuleiro */
+  bully: { warn: { attacked: .45, loose: .35, coming: .5 }, strategy: .35, marks: false },
   cat: { warn: { attacked: .35, loose: .35, coming: .4 }, strategy: .35 },
 };

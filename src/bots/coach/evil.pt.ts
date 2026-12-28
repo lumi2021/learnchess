@@ -12,6 +12,14 @@ import type { Phased } from "../types";
 export const EVIL_PT: Phased = {
     phased: true,
     opening: {
+        warn: match(
+            also({ warning: "attacked" }, [
+                "Nem saiu da abertura e {s} já está pegando fogo. Parabéns.",
+            ]),
+            also({ warning: "loose" }, [
+                "Três lances de partida e já tem peça largada. Recorde mundial de ruindade.",
+            ]),
+        ),
         start: [
             "A aula começou. Você já está reprovado.",
             "Senta. Calado. Joga.",
@@ -95,6 +103,11 @@ export const EVIL_PT: Phased = {
         ),
     },
     middlegame: {
+        warn: match(
+            also({ warning: "attacked" }, [
+                "Muita peça no tabuleiro, pouco cérebro na cadeira. Olha {s}.",
+            ]),
+        ),
         thinking: match(
             also({ balance: "ahead" }, [
                 "Meio-jogo e você jogando com menos. Coragem ou descuido? Descuido.",
@@ -120,6 +133,17 @@ export const EVIL_PT: Phased = {
         ],
     },
     endgame: {
+        warn: match(
+            also({ warning: "attacked" }, [
+                "No final você só precisava cuidar de {s}. Só isso.",
+            ]),
+            also({ warning: "loose" }, [
+                "É final, tem quatro peças no tabuleiro, e você ainda esquece a de {s}.",
+            ]),
+            also({ warning: "coming" }, [
+                "Garfo no final: {s} e {s2}. É assim que sonhos morrem.",
+            ]),
+        ),
         thinking: match(
             also({ balance: "ahead" }, [
                 "Final com material a mais. Agora é só execução. A sua.",
@@ -443,6 +467,190 @@ export const EVIL_PT: Phased = {
             "EN PASSANT. Aposto que você nem conhecia.",
             "Sumiu um peão. Leia as regras.",
         ],
+        warn: match(
+            also({ warning: "attacked" }, [
+                "{Y} em {s} vai cair e você olhando para o outro lado. Gênio.",
+                "Alô? {s}. Tem alguém em casa nessa cabeça?",
+                "Estou mirando {s} e você nem piscou. Que reflexo de porta.",
+                "Vou levar {y}. Fica aí pensando no lanche.",
+                "ERRO 0x40: o usuário não percebeu o ataque em {s}. De novo.",
+            ]),
+            also({ warning: "attacked", piece: "queen" }, [
+                "SUA DAMA. {s}. Até uma capivara teria visto.",
+                "A dama em {s}, abandonada. Você cuida de tudo assim?",
+            ]),
+            also({ warning: "attacked", piece: "rook" }, [
+                "A torre em {s} está esperando eu passar. Obrigado, incompetente.",
+                "T0RR3 em {s}. Entrega a domicílio.",
+            ]),
+            also({ warning: "attacked", piece: "knight" }, [
+                "Seu cavalo em {s} vai morrer de tédio. Ou na minha mão.",
+                "O cavalo em {s} pula em L. L de quê? De você perdendo.",
+            ]),
+            also({ warning: "attacked", piece: "bishop" }, [
+                "O bispo em {s} vai rezar. Você devia rezar junto.",
+                "Bispo em {s}, na minha mira. Você nem lembrava dele.",
+            ]),
+            also({ warning: "attacked", piece: "pawn" }, [
+                "Vou comer o peão de {s}. Migalha, como o seu talento.",
+            ]),
+            also({ warning: "attacked", by: "pawn" }, [
+                "Um PEÃO está ameaçando {y}. Um peão. Que humilhação.",
+            ]),
+            also({ warning: "loose" }, [
+                "{Y} em {s} sem ninguém protegendo. Igual ao seu raciocínio.",
+                "Largou {y} em {s} e foi embora. Seu quarto também é assim?",
+                "Aula 4: não se larga peça. Olha {s}. Você faltou na aula 4.",
+                "{s}. Só vou dizer isso. Se não entender, o problema é pior do que eu pensava.",
+            ]),
+            also({ warning: "loose", piece: "queen" }, [
+                "Sua dama em {s} está se sentindo sozinha. Como você no ranking.",
+            ]),
+            also({ warning: "loose", piece: "rook" }, [
+                "Torre sem guarda em {s}. Você distribui material por caridade?",
+            ]),
+            also({ warning: "loose", piece: "knight" }, [
+                "Um cavalo órfão em {s}. Nem o dono quer saber dele.",
+            ]),
+            also({ warning: "loose", piece: "bishop" }, [
+                "Bispo pelado em {s}. Que vergonha alheia.",
+            ]),
+            also({ warning: "coming" }, [
+                "{s} e {s2}. Um lance meu, duas humilhações suas.",
+                "Você alinhou {y} e {y2} para mim. Que aluno prestativo. Que aluno burro.",
+                "Vem um garfo. Você não vai achar a casa. Você nunca acha nada.",
+                "{M} está ansioso para visitar você. Dica: {s} e {s2}. Última dica da sua vida.",
+            ]),
+            also({ warning: "coming", by: "knight" }, [
+                "Cavalo chegando em {s} e {s2}. Aprende o L ou chora.",
+            ]),
+        ),
+        explain: [
+            "Vou desenhar porque você não entende: {plan}. Se ainda tiver um neurônio, a sua tarefa é {counter}.",
+            "Meu plano: {plan}. Você poderia {counter}. Mas não vai.",
+            "Até conto, porque contra você não faz diferença: {plan}. O que um jogador de verdade faria? {Counter}.",
+            "Presta atenção, capivara: {plan}. A saída seria {counter}. Seria.",
+            "ERRO: excesso de vantagem. Vazando plano: {plan}. Remendo possível: {counter}.",
+        ],
+        plan: match(
+            when({ idea: "kingAttack" }, [
+                "vou arrombar a casa do seu rei",
+                "seu rei é o convidado de honra do meu massacre",
+                "tudo meu está indo atrás do seu rei, coitado",
+            ]),
+            when({ idea: "storm" }, [
+                "meus peões vão passar por cima da casinha do seu rei",
+                "vou derrubar o seu muro peão por peão",
+                "uma avalanche de peões, e você embaixo",
+            ]),
+            when({ idea: "passer" }, [
+                "o peão de {s} vai virar dama e você vai aplaudir",
+                "meu peãozinho em {s} joga melhor que você e vai até o fim",
+                "vou empurrar o peão de {s} enquanto você olha com essa cara",
+            ]),
+            when({ idea: "outpost" }, [
+                "vou estacionar em {s} e morar na sua cabeça sem pagar aluguel",
+                "a casa {s} agora é minha, você nem lembrava que existia",
+                "um monstro em {s}, olhando feio para todo o seu exército",
+            ]),
+            when({ idea: "file" }, [
+                "a coluna {f} é minha rodovia até a sua vergonha",
+                "vou descer pela coluna {f} como um elevador sem freio",
+                "a coluna {f} está aberta e você não vai nem notar",
+            ]),
+            when({ idea: "fianchetto" }, [
+                "meu bispo em {s} é um sniper, e você anda pela rua assobiando",
+                "o bispo de {s} vigia a diagonal inteira, coisa que você não sabe fazer",
+                "deixa o centro para você brincar, o bispo de {s} cobra depois",
+            ]),
+            when({ idea: "break" }, [
+                "vou rasgar o seu centro no meio",
+                "tem uma explosão de peões chegando e você sem capacete",
+                "vou abrir o jogo, porque em posição aberta sua ruindade brilha mais",
+            ]),
+            when({ idea: "weakPawn" }, [
+                "aquele peão coitado em {s} é o retrato do seu jogo, e vou buscá-lo",
+                "vou torturar o peão de {s} até você desistir",
+                "o peão de {s} está doente, e a doença é o dono",
+            ]),
+            when({ idea: "develop" }, [
+                "minhas peças já estão na festa e as suas ainda escolhendo roupa",
+                "vou desenvolver tudo enquanto você mexe o mesmo cavalo sete vezes",
+                "vou te atropelar antes das suas peças acordarem",
+            ]),
+        ),
+        counter: match(
+            when({ method: "tradeAttacker" }, [
+                "trocar os meus atacantes, coisa que até você consegue",
+                "se livrar de uma peça minha perto do seu rei, se souber como se troca",
+                "fazer umas trocas ali em vez de fazer pose",
+            ]),
+            when({ method: "addDefender" }, [
+                "chamar alguém para cuidar do rei, já que você não cuida",
+                "trazer uma peça de volta, essa que está de férias",
+                "parar de atacar o vento e defender a própria casa",
+            ]),
+            when({ method: "centre" }, [
+                "bater no centro, palavra que você deveria pesquisar",
+                "mexer um peão do meio em vez de entrar em pânico na ala",
+                "responder no meio, se o seu cérebro carregar a tempo",
+            ]),
+            when({ method: "blockade" }, [
+                "sentar uma peça na frente do peão, sentar você sabe",
+                "travar o peão, do jeito que você trava quando pensa",
+                "pôr um obstáculo na frente, além da sua própria ruindade",
+            ]),
+            when({ method: "attackPasser" }, [
+                "atacar o peão antes que ele passe na sua cara",
+                "ir para cima desse peão, se tiver coragem",
+                "juntar peças contra o peão, mais de uma, sei que é difícil",
+            ]),
+            when({ method: "evict" }, [
+                "enxotar a minha peça com um peão, esse objeto pequeno e redondo",
+                "achar o peão que me expulsa, boa sorte na busca",
+                "parar de me deixar morar aí de graça e avançar um peão",
+            ]),
+            when({ method: "tradeIt" }, [
+                "trocar a minha peça, antes que ela pague IPTU aí",
+                "oferecer uma troca naquela casa, se souber contar até dois",
+                "brigar pela casa em vez de chorar por ela",
+            ]),
+            when({ method: "contest" }, [
+                "pôr uma torre na coluna, aquelas que ficam paradas no canto",
+                "disputar a coluna, se as suas torres ainda respiram",
+                "enfrentar na coluna em vez de fugir como sempre",
+            ]),
+            when({ method: "tradeGuard" }, [
+                "trocar o meu bispo, o único aqui com talento além de mim",
+                "tirar o bispo do jogo, já que me vencer você não tira",
+                "caçar o bispo, se você conseguir achá-lo na diagonal",
+            ]),
+            when({ method: "pryShield" }, [
+                "atacar com o peão da ponta, aquele que você esquece que existe",
+                "meter o peão da torre no meu abrigo, se tiver estômago",
+                "abrir a lateral, coisa que nunca passou pela sua cabeça",
+            ]),
+            when({ method: "holdCentre" }, [
+                "segurar o centro, com as duas mãos se precisar",
+                "pôr um peão de apoio antes que tudo desabe",
+                "reforçar o meio, onde o seu jogo desmorona primeiro",
+            ]),
+            when({ method: "defendPawn" }, [
+                "proteger o coitado do peão, alguém precisa gostar dele",
+                "arrumar um defensor, você que não defende nem a própria opinião",
+                "cuidar desse peão antes que eu o adote",
+            ]),
+            when({ method: "strikeCentre" }, [
+                "avançar um peão central, a aula 1 que você dormiu",
+                "disputar o centro em vez de enfeitar a beirada",
+                "botar um peão no meio, não dói, juro",
+            ]),
+            when({ method: "develop" }, [
+                "tirar as peças de casa, elas não vão sozinhas",
+                "desenvolver em vez de passear com a dama",
+                "acordar o seu exército, já passou do meio-dia",
+            ]),
+        ),
     },
     win: [
         "Xeque-mate. N̷u̷n̷c̷a̷ volte.",
