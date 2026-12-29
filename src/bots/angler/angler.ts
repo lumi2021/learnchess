@@ -33,6 +33,7 @@ export default {
     coaching: COACHING.quiet,
     profile: {
         ...base,
+        tactician: 0.9,
         depth: 8,
         engineDepth: 12,
         discipline: 1,

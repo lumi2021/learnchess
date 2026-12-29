@@ -19,6 +19,7 @@ declare namespace ChessNS {
   interface BotProfile {
     depth: number; discipline: number; precision: number; tunnel: number; longSight: number;
     aggression: number; greed: number; trades: number; checks: number; tilt: number; composure: number; endgame: number;
+    tactician?: number;   // gosta de armar táticas (ver engine/themes.js)
     openings: { moves: string; weight: number; side?: 0 | 1 }[]; bookDepth: number;
     style?: Partial<Record<string, number>>; margin?: number; candidates?: number;   // ver engine/style.js
     daring?: number;        // cp a mais que aceita perder por um lance capcioso (só com style)
@@ -38,6 +39,8 @@ declare namespace ChessNS {
   interface ReadItem extends Rel { via?: number }
   interface Line { move: number; score: number; depth: number }
   interface Info { id: number; type: 'info'; depth: number; score: number; pv: number[]; nodes: number; time: number }
+  type ThemeName = 'fork' | 'pin' | 'skewer' | 'discovered' | 'doubleCheck' | 'backRank' | 'hanging';
+  interface Theme { theme: ThemeName; squares: number[] }
   type Motifs = string[] & { targets?: number[] };   // targets: peças atacadas no garfo
   interface Result {
     id: number; type: 'result'; error?: string;
@@ -82,6 +85,12 @@ declare const Chess: {
   CAP: number; EP: number; CASTLE: number; MATE: number;
   START_FEN: string;
   VALUE: number[];
+  Themes: {
+    find(pos: ChessNS.Position, move: number): ChessNS.Theme[];
+    inLine(pos: ChessNS.Position, line: number[]): (ChessNS.Theme & { at: number }) | null;
+    setups(pos: ChessNS.Position): (move: number) => number;
+    SETUP: number;
+  };
   motifs(pos: ChessNS.Position, move: number, prev?: { m: number; cap: number }): ChessNS.Motifs;
   confirmMotifs(pos: ChessNS.Position, move: number, list: string[]): string[];
   UNSURE: string[];

@@ -238,6 +238,11 @@ export const pt = {
     more: 'Peça de novo para mais uma pista.',
   },
   review: {
+    tactic: {
+      done: (theme: string, san: string) => 'Tática feita: ' + theme + ' (' + san + ').',
+      missed: (theme: string, san: string) => 'Tática perdida: ' + theme + ' com ' + san + '.',
+      allowed: (theme: string, san: string) => 'Tática permitida ao adversário: ' + theme + ' (' + san + ').',
+    },
     intro: 'O motor analisa cada posição da partida e classifica seus lances: brilhante, ótimo, capcioso, melhor, excelente, bom, imprecisão, erro e erro grave.',
     depth: 'Profundidade', depthHint: (main: boolean) => 'Rápida leva alguns segundos; profunda é mais precisa e demora ' + (main ? 'bem mais.' : 'cerca de 3 a 4 vezes mais.'),
     start: 'Analisar partida', needMoves: 'Jogue alguns lances ou carregue um PGN.',
@@ -269,11 +274,18 @@ export const pt = {
     failed: (san: string, mate: boolean) => san + ' não resolve' + (mate ? ': permite mate.' : '.') + ' Voltando a posição, tente outro lance.',
     bestWas: (san: string) => 'O melhor lance era ' + san + '.',
   },
+  themes: { fork: 'garfo', pin: 'cravada', skewer: 'espeto', discovered: 'xeque descoberto', doubleCheck: 'xeque duplo', backRank: 'mate na última fileira', hanging: 'peça solta' },
   puzzle: {
+    theme: {
+      done: (theme: string, _: string) => 'Tema: ' + theme + '. Na partida, você fez.',
+      missed: (theme: string, san: string) => 'Tema: ' + theme + '. Na partida, você deixou passar e jogou ' + san + '.',
+      allowed: (theme: string, san: string) => 'Tema: ' + theme + '. Na partida, o seu ' + san + ' permitiu isso ao adversário.',
+    },
     paused: 'A partida em andamento fica em pausa enquanto você resolve.', mine: 'Meus erros', bestMove: 'Melhor lance', reading: 'Ler o tabuleiro', tactics: 'Encontrar o lance',
     progress: (a: number, b: number) => a + ' de ' + b,
     kinds: {
       mine: { name: 'Meus erros', task: 'Encontre um lance melhor que o da partida.', why: '' },
+      themes: { name: 'Táticas das suas partidas', task: 'Há uma tática nesta posição. Ache o lance.', why: '' },
       games: { name: 'Das suas partidas', task: 'Ache o melhor lance neste momento decisivo.', why: '' },
       best: { name: 'Posições variadas', task: 'Ache o melhor lance. Aqui um é bem melhor que os outros.', why: '' },
       read: { name: 'Ler o tabuleiro', task: 'Marque tudo o que está acontecendo na posição, para os dois lados.', why: '' },

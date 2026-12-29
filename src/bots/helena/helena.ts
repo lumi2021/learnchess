@@ -18,6 +18,7 @@ export default {
     coaching: COACHING.strict,
     profile: {
         ...base,
+        tactician: 0.4,
         depth: 8,
         engineDepth: 6,
         discipline: 1,

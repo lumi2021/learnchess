@@ -6,7 +6,7 @@ import { cfg, REVIEW_PRESETS, setCfg, type ReviewDepth } from '../app/config';
 import { engineMode, poolSize } from '../app/engine-client';
 import { loadPgn, nav, refresh } from '../app/game';
 import { addMistake, hasMistake } from '../app/mistake-list';
-import { foundAt, isMistake } from '../app/mistakes';
+import { foundAt, isMistake, themesAt } from '../app/mistakes';
 import { isAnalyzed, PHASES, phaseGrade, reviewSide, visibleMoments } from '../app/report';
 import { positionAt, whiteScore } from '../app/live';
 import { cancelReview, jump, retry, showReviewBest, startReview } from '../app/review';
@@ -40,10 +40,12 @@ function Detail() {
   const bad = (BAD_RANK[c.cls] ?? 0) >= 1, mine = S.mode === 'pvp' || ply.color === S.human;
   /* contra o computador o erro entra sozinho; aqui você escolhe quais são seus */
   const found = S.mode === 'pvp' && isMistake(c.cls) ? foundAt(k, positionAt(k - 1)) : null;
+  const tactics = themesAt(k, positionAt(k - 1));
   return (
     <>
       <div className="rv-head"><Badge cls={c.cls} /><b>{ply.san}</b><span>{t().cls[c.cls]}</span></div>
       <p className="rv-text">{verdictText(k).text}</p>
+      {tactics.map((x) => <p key={x.how} className="rv-text">{m.tactic[x.how](t().themes[x.theme], x.first)}</p>)}
       {evals}
       <div className="rv-actions">
         {best && !['best', 'brilliant', 'great'].includes(c.cls) && (

@@ -18,6 +18,7 @@ export default {
     coaching: COACHING.friend,
     profile: {
         ...base,
+        tactician: 0.5,
         depth: 3,
         discipline: 0.65,
         precision: 0.5,

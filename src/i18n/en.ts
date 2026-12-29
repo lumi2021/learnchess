@@ -230,6 +230,11 @@ export const en: Messages = {
     more: 'Ask again for one more clue.',
   },
   review: {
+    tactic: {
+      done: (theme: string, san: string) => 'Tactic played: ' + theme + ' (' + san + ').',
+      missed: (theme: string, san: string) => 'Tactic missed: ' + theme + ' with ' + san + '.',
+      allowed: (theme: string, san: string) => 'Tactic allowed to the opponent: ' + theme + ' (' + san + ').',
+    },
     intro: 'The engine analyses every position of the game and classifies your moves: brilliant, great, tricky, best, excellent, good, inaccuracy, mistake and blunder.',
     depth: 'Depth', depthHint: (main) => 'Fast takes a few seconds; deep is more accurate and takes ' + (main ? 'much longer.' : 'about 3 to 4 times longer.'),
     start: 'Analyse game', needMoves: 'Play a few moves or load a PGN.',
@@ -261,11 +266,18 @@ export const en: Messages = {
     failed: (san, mate) => san + ' does not solve it' + (mate ? ': it allows mate.' : '.') + ' Going back, try another move.',
     bestWas: (san) => 'The best move was ' + san + '.',
   },
+  themes: { fork: 'fork', pin: 'pin', skewer: 'skewer', discovered: 'discovered check', doubleCheck: 'double check', backRank: 'back-rank mate', hanging: 'hanging piece' },
   puzzle: {
+    theme: {
+      done: (theme: string, _: string) => 'Theme: ' + theme + '. You played it in the game.',
+      missed: (theme: string, san: string) => 'Theme: ' + theme + '. In the game you missed it and played ' + san + '.',
+      allowed: (theme: string, san: string) => 'Theme: ' + theme + '. In the game your ' + san + ' allowed it.',
+    },
     paused: 'Your game is paused while you solve puzzles.', mine: 'My mistakes', bestMove: 'Best move', reading: 'Read the board', tactics: 'Find the move',
     progress: (a, b) => a + ' of ' + b,
     kinds: {
       mine: { name: 'My mistakes', task: 'Find a better move than the one from the game.', why: '' },
+      themes: { name: 'Tactics from your games', task: 'There is a tactic in this position. Find the move.', why: '' },
       games: { name: 'From your games', task: 'Find the best move in this critical moment.', why: '' },
       best: { name: 'Mixed positions', task: 'Find the best move. Here one is clearly better than the rest.', why: '' },
       read: { name: 'Read the board', task: 'Mark everything that is going on in the position, for both sides.', why: '' },

@@ -21,6 +21,7 @@ export default {
     coaching: COACHING.cat,
     profile: {
         ...base,
+        tactician: 0.8,
         depth: 8,
         engineDepth: 12,
         discipline: 1,

@@ -222,9 +222,11 @@ function choose(pos, p, ctx) {
     }
     return c.score >= best - margin - Math.max(0, c.plan);
   });
+  var setup = p.tactician ? C.Themes.setups(pos) : null;
   if (list.length > 1) list.forEach(function (c) {
     var f = features(pos, c.move, best, c.score, before), total = c.score + c.plan;
     if (c.tricky) total += daring;
+    if (setup) total += p.tactician * C.Themes.SETUP * setup(c.move);
     if (p.style.trap) { var t = c.trap !== undefined ? c.trap : trap(pos, c.move); f.trap = t ? Math.min(4, t.loss / 100) : 0; if (t) c.bait = t.bait; }
     for (var key in p.style) total += p.style[key] * f[key];
     total += (ctx.random || Math.random)() * 6;   // não repete sempre a mesma partida

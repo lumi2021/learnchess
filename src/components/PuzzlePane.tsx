@@ -45,7 +45,7 @@ function Active() {
   const m = t().puzzle, p = S.puzzle!, info = m.kinds[p.kind], solving = p.status === 'solving';
   const task = p.kind === 'mate' ? m.mateIn(p.mateIn) : info.task;
   const item = p.id ? bankOf(p.kind)?.find(p.id) : undefined;
-  const sequence = p.kind === 'best' || p.kind === 'games';
+  const sequence = p.kind === 'best' || p.kind === 'games' || p.kind === 'themes';
   /* nos momentos decisivos o lance da partida pode ser a resposta: só aparece no fim */
   const played = item && (p.kind === 'mine' || !solving);
   return (
@@ -58,7 +58,9 @@ function Active() {
         </div>
         <p className="pz-task">{task}</p>
         {sequence && solving && <p className="note">{m.moveOf(p.step + 1, SEQUENCE)}</p>}
-        {played && <p className="note">{m.youPlayed(item.played, t().cls[item.cls])}</p>}
+        {played && !item.theme && <p className="note">{m.youPlayed(item.played, t().cls[item.cls])}</p>}
+        {/* o nome do tema entregaria a resposta: só no fim */}
+        {!solving && item?.theme && item.how && <p className="note">{m.theme[item.how](t().themes[item.theme], item.played)}</p>}
         {p.message && <p className={'pz-msg' + (p.status === 'done' && !p.failed ? ' ok' : '')} role="status">{tr(p.message)}</p>}
       </div>
       <div className="rv-bar pz-bar">

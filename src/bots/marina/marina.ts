@@ -18,6 +18,7 @@ export default {
     coaching: COACHING.teaser,
     profile: {
         ...base,
+        tactician: 1,
         depth: 4,
         discipline: 0.75,
         precision: 0.75,

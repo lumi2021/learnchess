@@ -59,7 +59,7 @@ export interface Controller {
 }
 export interface TimeControl { label: string | null; base: number; inc: number }
 export type Tab = 'moves' | 'coach' | 'review' | 'puzzle' | 'opening' | 'bots' | 'new' | 'info';
-export type PuzzleKind = 'read' | 'mate' | 'capture' | 'fork' | 'brilliant' | 'mine' | 'best' | 'games';
+export type PuzzleKind = 'read' | 'mate' | 'capture' | 'fork' | 'brilliant' | 'mine' | 'best' | 'games' | 'themes';
 export interface ReadResult {
   accuracy: number; score: number; seconds: number; par: number;
   byType: Record<ChessNS.RelType, { right: number; total: number; wrong: number }>;

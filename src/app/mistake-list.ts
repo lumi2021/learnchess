@@ -1,5 +1,6 @@
-/* Posições das suas partidas, com a agenda de revisão de cada uma. São dois bancos:
-   "Meus erros" (onde você errou) e "Momentos decisivos" (onde um lance era bem melhor que os outros, acertando ou não). */
+/* Posições das suas partidas, com a agenda de revisão de cada uma. São três bancos:
+   "Meus erros" (onde você errou), "Momentos decisivos" (onde um lance era bem melhor que os outros, acertando ou não)
+   e "Táticas" (onde havia um tema tático: que você fez, perdeu ou permitiu). Só a posição é guardada, não a partida. */
 import { storage } from './config';
 import { failed, isDue, passed, type Review } from './srs';
 import type { ClsName } from './types';
@@ -12,9 +13,11 @@ export interface Mistake extends Review {
   cls: ClsName;
   accept?: string[]; // outros lances que também valem (o ótimo ou brilhante que você jogou)
   score: number;     // avaliação da posição para quem joga, com o melhor lance
+  theme?: ChessNS.ThemeName;
+  how?: 'done' | 'missed' | 'allowed';   // o que aconteceu com o tema na partida
   added: number;
 }
-export type Found = Pick<Mistake, 'fen' | 'played' | 'line' | 'cls' | 'score' | 'accept'>;
+export type Found = Pick<Mistake, 'fen' | 'played' | 'line' | 'cls' | 'score' | 'accept' | 'theme' | 'how'>;
 
 const MAX = 200;
 const idOf = (fen: string) => fen.split(' ').slice(0, 4).join(' ');
@@ -33,7 +36,7 @@ function bank(key: string) {
     add(found: Found, { deep = false, again = false } = {}, now = Date.now()) {
       const id = idOf(found.fen), old = find(id);
       if (old) {
-        if (deep) Object.assign(old, { line: found.line, score: found.score, cls: found.cls, played: found.played, accept: found.accept });
+        if (deep) Object.assign(old, { line: found.line, score: found.score, cls: found.cls, played: found.played, accept: found.accept, theme: found.theme, how: found.how });
         if (again) Object.assign(old, { step: 0, due: now });
       } else {
         list.push({ ...found, id, added: now, step: 0, due: now });
@@ -60,7 +63,8 @@ function bank(key: string) {
 
 const errors = bank('mistakes');
 export const decisive = bank('decisive');
+export const tactics = bank('themes');
 export const mistakes = errors.list, findMistake = errors.find, hasMistake = errors.has, dueMistakes = errors.due;
 export const addMistake = errors.add, removeMistake = errors.remove, gradeMistake = errors.grade, nextMistake = errors.next;
 /* o banco de cada tipo de puzzle que vem das partidas */
-export const bankOf = (kind: string) => (kind === 'mine' ? errors : kind === 'games' ? decisive : null);
+export const bankOf = (kind: string) => (kind === 'mine' ? errors : kind === 'games' ? decisive : kind === 'themes' ? tactics : null);

@@ -18,6 +18,7 @@ export default {
     coaching: COACHING.showoff,
     profile: {
         ...base,
+        tactician: 0.6,
         depth: 2,
         discipline: 0.3,
         precision: 0.55,

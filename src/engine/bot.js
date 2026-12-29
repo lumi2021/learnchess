@@ -16,7 +16,8 @@
      endgame     qualidade no final
      openings    [{ moves: "e4 c5", weight: 3 }] repertório, por média ponderada
      bookDepth   até quantos meios-lances segue a teoria depois do repertório
-     plans       preferências de longo prazo, ver plan.js */
+     plans       preferências de longo prazo, ver plan.js
+     tactician   gosta de armar garfos e espetos para o lance seguinte */
 (function (root) {
 'use strict';
 var C = root.Chess, MATE = C.MATE, INF = C.INF, CAP = C.CAP, EP = C.EP, VALUE = C.VALUE;
@@ -213,9 +214,10 @@ function choose(pos, p, ctx) {
   if (!moves.length) moves = legal;
 
   var eng = searcher(pos, p, blind, us), plans = C.Plan.active(p.plans, ctx.sans);
+  var setup = p.tactician ? C.Themes.setups(pos) : null;
   /* por onde começa a olhar: pela qualidade aparente (disciplinado) ou pelo que chama atenção */
   var cands = moves.map(function (m) {
-    var t = taste(pos, m, p) + C.Plan.score(pos, m, plans), quick = eng.value(m, 1, -INF) + t;
+    var t = taste(pos, m, p) + C.Plan.score(pos, m, plans) + (setup ? p.tactician * C.Themes.SETUP * setup(m) : 0), quick = eng.value(m, 1, -INF) + t;
     var eye = (((m >> 16) & CAP) ? 120 : 0) + rand() * 400;
     return { m: m, taste: t, score: quick, order: discipline * quick + (1 - discipline) * eye, seen: false };
   });

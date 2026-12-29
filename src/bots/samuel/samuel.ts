@@ -27,6 +27,7 @@ export default {
     },
     profile: {
         ...base,
+        tactician: 0.2,
         depth: 5,
         discipline: 0.95,
         precision: 0.7,

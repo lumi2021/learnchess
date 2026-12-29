@@ -17,12 +17,12 @@ import { emit } from './store';
 import type { Arrow, Controller, Mark, PuzzleKind, PuzzleState } from './types';
 
 interface Item { fen: string; n?: number; line?: string[]; score?: number; brilliant?: number }
-const BANK = { ...data, best } as unknown as Record<Exclude<PuzzleKind, 'read' | 'mine' | 'games'>, Item[]>;
+const BANK = { ...data, best } as unknown as Record<Exclude<PuzzleKind, 'read' | 'mine' | 'games' | 'themes'>, Item[]>;
 export const SEQUENCE = 3;   // nos modos de melhor lance, quantos lances seus se procura em cada posição
-const inSequence = (k: PuzzleKind) => k === 'best' || k === 'games';
+const inSequence = (k: PuzzleKind) => k === 'best' || k === 'games' || k === 'themes';
 
 export const GROUPS: { id: 'mine' | 'reading' | 'bestMove' | 'tactics'; kinds: PuzzleKind[] }[] = [
-  { id: 'mine', kinds: ['mine'] },
+  { id: 'mine', kinds: ['mine', 'themes'] },
   { id: 'bestMove', kinds: ['games', 'best'] },
   { id: 'reading', kinds: ['read'] },
   { id: 'tactics', kinds: ['mate', 'capture', 'fork', 'brilliant'] },
