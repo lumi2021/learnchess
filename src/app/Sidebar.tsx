@@ -1,5 +1,5 @@
 /* menu lateral só de ícones, como o do chess.com (o nome aparece ao passar o mouse); os ícones são próprios (contorno, uma cor só) */
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { Lang } from '../layers/types';
 import { t, type Key } from '../i18n';
 
@@ -21,6 +21,15 @@ export function Sidebar({ page, lang, onLang, theme, themes, onTheme, pieces, pi
   sound: boolean; onSound: (on: boolean) => void;
 }) {
   const [open, setOpen] = useState(false);
+  // o popup de ajustes fecha ao tocar fora dele ou trocar de tela
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: Event) => { if (!(e.target as Element).closest('.bottom')) setOpen(false); };
+    const close = () => setOpen(false);
+    addEventListener('pointerdown', outside);
+    addEventListener('hashchange', close);
+    return () => { removeEventListener('pointerdown', outside); removeEventListener('hashchange', close); };
+  }, [open]);
   return (
     <nav>
       <a className="logo" href="#/" aria-label="learnchess"><Icon name="logo" /><span>learnchess</span></a>

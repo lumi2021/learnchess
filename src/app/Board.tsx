@@ -87,7 +87,8 @@ export function Board({ moves, legal, flipped, check, onMove, hint, badge, fen, 
         const dragging = drag && p.square === selected;
         const { x, y } = dragging ? drag : place(p.square);
         return (
-          <div key={p.id} className={'piece' + (dragging ? ' dragging' : '')} style={{ transform: `translate(${x * 100}%, ${y * 100}%)` }}>
+          // a orientação entra na chave: ao girar, as peças são recriadas no lugar em vez de deslizar
+          <div key={(flipped ? 'b' : 'w') + p.id} className={'piece' + (dragging ? ' dragging' : '')} style={{ transform: `translate(${x * 100}%, ${y * 100}%)` }}>
             <Piece code={code(p.type, p.color)} />
           </div>
         );

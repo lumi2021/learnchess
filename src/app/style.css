@@ -268,11 +268,17 @@ a.back { display: block; text-align: center; padding: 8px; }
   .analysis { --board: min(100vw - var(--nav) - 2 * 220px - 62px, 100vh - 128px); }
 }
 @media (max-width: 899px) {
-  .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  nav { position: static; height: auto; margin: 6px; flex-direction: row; padding: 4px 8px; }
-  .logo { margin: 0 auto 0 0; padding: 0 8px; gap: 8px; }
-  .logo span { display: inline; font-size: 18px; }
-  nav .item[href="#/train/openings"], nav .item[href="#/puzzles"], nav .item[href="#/analysis"], nav .item[href="#/"] { display: flex; height: 36px; width: 40px; }
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  /* barra de cima: logo e botões do mesmo tamanho, repartindo a largura sem nunca estourar */
+  nav { position: relative; top: 0; height: auto; margin: 6px 8px; flex-direction: row; justify-content: space-between; gap: 2px; padding: 4px 8px; }
+  .logo { margin: 0; padding: 0; gap: 8px; }
+  .logo, nav .item, .bottom > button { flex: 0 1 44px; min-width: 0; height: auto; aspect-ratio: 1; }
+  .logo span { display: none; }
+  .bottom { display: contents; }
+  .bottom > button { align-items: center; padding: 0; }
+  .icon, .bottom .icon { width: 22px; height: 22px; flex: none; }
+  .logo .icon { width: 28px; height: 28px; }
+  .popup { left: auto; right: 0; bottom: auto; top: calc(100% + 6px); }
   .analysis .middle { width: calc(var(--board) + 30px); }
   .play.analysis { --board: min(100vw - 46px, 620px); display: flex; }
   .analysis .panel.info { order: 1; }
@@ -304,10 +310,6 @@ a.back { display: block; text-align: center; padding: 8px; }
   .analysis .side > .moves, .analysis .side > .summary, .analysis .side > .import, .analysis .side > .caption, .analysis .side > button { order: 2; }
   .analysis .side > .summary { max-height: none; }
   .analysis .side > .bot { display: none; }
-  nav .item { display: none; }
-  .bottom { margin: 0; flex-direction: row; }
-  .bottom > button { padding: 7px 8px; }
-  .popup { left: auto; right: 0; bottom: auto; top: 100%; }
   .play { --board: min(100vw - 16px, 640px); display: flex; justify-content: flex-start; flex-direction: column; padding: 8px; gap: 10px; }
   .panel { width: var(--board); height: auto; }
   .panel.side { display: contents; }
@@ -324,7 +326,17 @@ a.back { display: block; text-align: center; padding: 8px; }
   .moves { flex: none; max-height: 130px; }
   .roster { flex: none; overflow: visible; }
 }
-@media (max-width: 420px) { .logo span { display: none !important; } }
+@media (min-width: 600px) and (max-width: 899px) {
+  .logo { flex: none; margin-right: auto; padding: 0 8px; }
+  .logo span { display: inline; font-size: 18px; }
+}
+/* o tabuleiro do celular respeita também a altura (celular deitado) */
+@media (max-width: 899px) {
+  .play { --board: min(100vw - 16px, 640px, max(280px, 100dvh - 132px)); align-items: center; }
+  .play.analysis { --board: min(100vw - 46px, 620px, max(260px, 100dvh - 132px)); }
+  .analysis .side > *, .analysis .panel.info { width: calc(var(--board) + 30px); }
+  .analysis .side > .moves:empty { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { .piece { transition: none; } }
 
 /* treino de aberturas: o porquê de cada lance */
