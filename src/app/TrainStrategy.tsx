@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Lang } from '../layers/types';
 import { Board } from './Board';
 import type { Engine } from './game';
-import { t } from './i18n';
+import { t } from '../i18n';
 import { Attention, Options } from './Ideas';
 import { sfx } from './sound';
 import { TrainTabs } from './TrainTabs';
@@ -27,8 +27,8 @@ export function StrategyTraining({ engine, lang, sound }: { engine: Engine; lang
   return (
     <main className="play train">
       <aside className="panel info">
-        <h1>{t(lang, line.moves.length % 2 ? 'blackMoves' : 'whiteMoves')}</h1>
-        {position && position.status !== 'playing' && <div className="verdict"><p>{t(lang, position.status)}</p></div>}
+        <h1>{t(lang, line.moves.length % 2 ? 'puzzles.blackMoves' : 'puzzles.whiteMoves')}</h1>
+        {position && position.status !== 'playing' && <div className="verdict"><p>{t(lang, `end.${position.status}`)}</p></div>}
         <Attention ideas={ideas} lang={lang} />
         {position?.status === 'playing' && <Options ideas={ideas} lang={lang} onPlay={play} onHover={setHover} />}
       </aside>
@@ -37,14 +37,14 @@ export function StrategyTraining({ engine, lang, sound }: { engine: Engine; lang
       </section>
       <aside className="panel side">
         <TrainTabs lang={lang} current="strategy" />
-        <p className="caption">{t(lang, 'strategyHelp')}</p>
+        <p className="caption">{t(lang, 'strategy.help')}</p>
         <ol className="moves">
           {Array.from({ length: Math.ceil(line.sans.length / 2) }, (_, i) => <li key={i}><i>{i + 1}.</i><span>{line.sans[i * 2]}</span><span>{line.sans[i * 2 + 1]}</span></li>)}
         </ol>
         <div className="buttons">
-          <button onClick={() => back(0)} disabled={!line.moves.length}><b>⏮</b>{t(lang, 'first')}</button>
-          <button onClick={() => back(line.moves.length - 1)} disabled={!line.moves.length}><b>↩</b>{t(lang, 'undo')}</button>
-          <button onClick={() => setFlip(!flip)}><b>⇅</b>{t(lang, 'flip')}</button>
+          <button onClick={() => back(0)} disabled={!line.moves.length}><b>⏮</b>{t(lang, 'action.first')}</button>
+          <button onClick={() => back(line.moves.length - 1)} disabled={!line.moves.length}><b>↩</b>{t(lang, 'action.undo')}</button>
+          <button onClick={() => setFlip(!flip)}><b>⇅</b>{t(lang, 'action.flip')}</button>
         </div>
       </aside>
     </main>

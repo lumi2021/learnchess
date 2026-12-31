@@ -5,7 +5,7 @@ import { correct, keyOf, parseRelations, RELATIONS, score, type Item, type Relat
 import type { Lang } from '../layers/types';
 import { Board } from './Board';
 import { START, type Engine } from './game';
-import { t, type Key } from './i18n';
+import { t } from '../i18n';
 import { piecesAfter } from './position';
 import { sfx } from './sound';
 import { TrainTabs } from './TrainTabs';
@@ -118,15 +118,15 @@ export function ReadTraining({ engine, lang, sound }: { engine: Engine; lang: La
   return (
     <main className="play train">
       <aside className="panel info">
-        <h1>{t(lang, 'reading')}</h1>
+        <h1>{t(lang, 'training.reading')}</h1>
         <div className="verdict" aria-live="polite">
-          <h2>{watching ? t(lang, 'watching') : t(lang, turn)}</h2>
-          {watching && <p>{t(lang, 'watchHelp')}</p>}
-          {solving && <><p>{t(lang, 'markAll')}</p><p><b>{clock(seconds)}</b> · {round.marks.length} {t(lang, 'marked')}</p></>}
-          {round.result && <><p className="points"><b>{round.result.score}</b> {t(lang, 'points')}</p><p>{Math.round(round.result.accuracy * 100)}% {t(lang, 'right')} · {clock(round.result.seconds)}</p></>}
+          <h2>{watching ? t(lang, 'read.watching') : t(lang, `puzzles.${turn}`)}</h2>
+          {watching && <p>{t(lang, 'read.watchHelp')}</p>}
+          {solving && <><p>{t(lang, 'read.markAll')}</p><p><b>{clock(seconds)}</b> · {round.marks.length} {t(lang, 'read.marked')}</p></>}
+          {round.result && <><p className="points"><b>{round.result.score}</b> {t(lang, 'read.points')}</p><p>{Math.round(round.result.accuracy * 100)}% {t(lang, 'read.right')} · {clock(round.result.seconds)}</p></>}
         </div>
-        {!watching && <p className="caption">{t(lang, ('tip_' + tool) as Key)}</p>}
-        {session.rounds > 0 && <p className="caption">{session.rounds} × · {session.total} {t(lang, 'points')} · {t(lang, 'record')} {best()}</p>}
+        {!watching && <p className="caption">{t(lang, `read.tip.${tool}`)}</p>}
+        {session.rounds > 0 && <p className="caption">{session.rounds} × · {session.total} {t(lang, 'read.points')} · {t(lang, 'read.record')} {best()}</p>}
       </aside>
       <section className="middle">
         <Board moves={moves} legal={[]} flipped={flip} check={false} onMove={() => {}}>
@@ -163,20 +163,20 @@ export function ReadTraining({ engine, lang, sound }: { engine: Engine; lang: La
             const on = round.result ? focus === r : tool === r;
             return (
               <button key={r} className={on ? 'on' : ''} aria-pressed={on} onClick={() => { if (round.result) setFocus(focus === r ? null : r); else { setTool(r); setFrom(null); } }}>
-                <i style={{ background: COLOR[r] }} />{t(lang, r as Key)}
+                <i style={{ background: COLOR[r] }} />{t(lang, `read.tool.${r}`)}
                 {round.result && <small>{found}/{total}{extra > 0 && <b> +{extra}</b>}</small>}
               </button>
             );
           })}
         </div>
-        {round.result && <p className="caption">{t(lang, 'readLegend')}</p>}
+        {round.result && <p className="caption">{t(lang, 'read.legend')}</p>}
         <span className="grow" />
-        {solving && <button className="main-button" onClick={check}>{t(lang, 'verify')}</button>}
-        {round.result && <button className="main-button" onClick={resume}>{t(lang, 'keepWatching')}</button>}
+        {solving && <button className="main-button" onClick={check}>{t(lang, 'read.verify')}</button>}
+        {round.result && <button className="main-button" onClick={resume}>{t(lang, 'read.keepWatching')}</button>}
         <div className="buttons">
-          <button onClick={restart}><b>+</b>{t(lang, 'newGame')}</button>
-          <button onClick={() => { setRound((r) => ({ ...r, marks: [] })); setFrom(null); }} disabled={!solving || !round.marks.length}><b>✕</b>{t(lang, 'clear')}</button>
-          <button onClick={() => setFlip(!flip)}><b>⇅</b>{t(lang, 'flip')}</button>
+          <button onClick={restart}><b>+</b>{t(lang, 'action.newGame')}</button>
+          <button onClick={() => { setRound((r) => ({ ...r, marks: [] })); setFrom(null); }} disabled={!solving || !round.marks.length}><b>✕</b>{t(lang, 'action.clear')}</button>
+          <button onClick={() => setFlip(!flip)}><b>⇅</b>{t(lang, 'action.flip')}</button>
         </div>
       </aside>
     </main>

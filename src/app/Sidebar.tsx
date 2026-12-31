@@ -1,7 +1,7 @@
 /* menu lateral só de ícones, como o do chess.com (o nome aparece ao passar o mouse); os ícones são próprios (contorno, uma cor só) */
 import { useState, type ReactNode } from 'react';
 import type { Lang } from '../layers/types';
-import { t, type Key } from './i18n';
+import { t, type Key } from '../i18n';
 
 const LINE = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 const ICONS: Record<string, ReactNode> = {
@@ -24,23 +24,23 @@ export function Sidebar({ page, lang, onLang, theme, themes, onTheme, pieces, pi
   return (
     <nav>
       <a className="logo" href="#/" aria-label="learnchess"><Icon name="logo" /><span>learnchess</span></a>
-      <a className={'item' + (page === 'play' ? ' on' : '')} href="#/" aria-label={t(lang, 'play')}><Icon name="play" /><small>{t(lang, 'play')}</small></a>
-      <a className={'item' + (page === 'analysis' ? ' on' : '')} href="#/analysis" aria-label={t(lang, 'analysis')}><Icon name="analysis" /><small>{t(lang, 'analysis')}</small></a>
-      <a className={'item' + (page === 'puzzles' ? ' on' : '')} href="#/puzzles" aria-label={t(lang, 'puzzles')}><Icon name="puzzles" /><small>{t(lang, 'puzzles')}</small></a>
-      <a className={'item' + (page === 'train' ? ' on' : '')} href="#/train/openings" aria-label={t(lang, 'training')}><Icon name="training" /><small>{t(lang, 'training')}</small></a>
+      <a className={'item' + (page === 'play' ? ' on' : '')} href="#/" aria-label={t(lang, 'nav.play')}><Icon name="play" /><small>{t(lang, 'nav.play')}</small></a>
+      <a className={'item' + (page === 'analysis' ? ' on' : '')} href="#/analysis" aria-label={t(lang, 'nav.analysis')}><Icon name="analysis" /><small>{t(lang, 'nav.analysis')}</small></a>
+      <a className={'item' + (page === 'puzzles' ? ' on' : '')} href="#/puzzles" aria-label={t(lang, 'nav.puzzles')}><Icon name="puzzles" /><small>{t(lang, 'nav.puzzles')}</small></a>
+      <a className={'item' + (page === 'train' ? ' on' : '')} href="#/train/openings" aria-label={t(lang, 'nav.training')}><Icon name="training" /><small>{t(lang, 'nav.training')}</small></a>
       <div className="bottom">
         {open && (
           <div className="popup">
-            <label>{t(lang, 'board')}
-              <select value={theme} onChange={(e) => onTheme(e.target.value)}>{themes.map((b) => <option key={b} value={b}>{t(lang, b as Key)}</option>)}</select>
+            <label>{t(lang, 'settings.board')}
+              <select value={theme} onChange={(e) => onTheme(e.target.value)}>{themes.map((b) => <option key={b} value={b}>{t(lang, `boardTheme.${b}` as Key)}</option>)}</select>
             </label>
-            <label>{t(lang, 'pieces')}
-              <select value={pieces} onChange={(e) => onPieces(e.target.value)}>{pieceSets.map((p) => <option key={p} value={p}>{t(lang, p as Key)}</option>)}</select>
+            <label>{t(lang, 'settings.pieces')}
+              <select value={pieces} onChange={(e) => onPieces(e.target.value)}>{pieceSets.map((p) => <option key={p} value={p}>{t(lang, `pieceSet.${p}` as Key)}</option>)}</select>
             </label>
-            <label>{t(lang, 'sound')}<input type="checkbox" checked={sound} onChange={(e) => onSound(e.target.checked)} /></label>
+            <label>{t(lang, 'settings.sound')}<input type="checkbox" checked={sound} onChange={(e) => onSound(e.target.checked)} /></label>
           </div>
         )}
-        <button aria-expanded={open} title={t(lang, 'settings')} onClick={() => setOpen(!open)}><Icon name="settings" /></button>
+        <button aria-expanded={open} title={t(lang, 'settings.title')} onClick={() => setOpen(!open)}><Icon name="settings" /></button>
         <button title={lang === 'pt' ? 'English' : 'Português'} aria-label={lang === 'pt' ? 'English' : 'Português'} onClick={onLang}><Icon name="language" /></button>
       </div>
     </nav>

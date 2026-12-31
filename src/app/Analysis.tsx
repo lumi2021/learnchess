@@ -8,7 +8,7 @@ import { AnalysisSession } from './analysis';
 import { Board } from './Board';
 import { ClsIcon } from './ClsIcon';
 import type { Engine } from './game';
-import { t } from './i18n';
+import { t } from '../i18n';
 import { fromReview } from '../layers/puzzles';
 import { keepFound } from './puzzle-store';
 
@@ -58,25 +58,25 @@ export function AnalysisPage({ engine, lang }: { engine: Engine; lang: Lang }) {
   return (
     <main className="play analysis">
       <aside className="panel info">
-        <h1>{t(lang, 'thisMove')}</h1>
+        <h1>{t(lang, 'analysis.thisMove')}</h1>
         {opening && <p className="caption opening">{opening}</p>}
         <div className="verdict" aria-live="polite">
           {current && text ? (
             <>
               <h2><ClsIcon cls={current.cls} lang={lang} /> {current.san}: {MARKS[current.cls][lang]}</h2>
               {text.why.map((w) => <p key={w}>{w}</p>)}
-              {current.best && current.cls !== 'book' && <p>{t(lang, 'bestWas')} <b>{current.best}</b></p>}
+              {current.best && current.cls !== 'book' && <p>{t(lang, 'analysis.bestWas')} <b>{current.best}</b></p>}
               {text.idea && <p>{text.idea}</p>}
             </>
-          ) : <p>{view.error ? `${t(lang, 'badMove')} ${view.error}` : view.moves.length ? t(lang, 'pickMove') : t(lang, 'emptyAnalysis')}</p>}
+          ) : <p>{view.error ? `${t(lang, 'analysis.badMove')} ${view.error}` : view.moves.length ? t(lang, 'analysis.pickMove') : t(lang, 'analysis.empty')}</p>}
         </div>
         {current && text && (
           <div className="strategy">
             {/* quem responde ao lance escolhido */}
-            <h2>{t(lang, view.ply % 2 ? 'blackWants' : 'whiteWants')}</h2>
-            <p>{text.answer ?? t(lang, 'noPlan')}</p>
-            {current.reply && <p>{t(lang, 'likelyReply')} <b>{current.reply}</b></p>}
-            {current.line.length > 1 && <p className="line">{t(lang, 'expected')} {current.line.join(' ')}</p>}
+            <h2>{t(lang, view.ply % 2 ? 'analysis.blackWants' : 'analysis.whiteWants')}</h2>
+            <p>{text.answer ?? t(lang, 'analysis.noPlan')}</p>
+            {current.reply && <p>{t(lang, 'analysis.likelyReply')} <b>{current.reply}</b></p>}
+            {current.line.length > 1 && <p className="line">{t(lang, 'analysis.expected')} {current.line.join(' ')}</p>}
           </div>
         )}
       </aside>
@@ -91,12 +91,12 @@ export function AnalysisPage({ engine, lang }: { engine: Engine; lang: Lang }) {
         </div>
       </section>
       <aside className="panel side">
-        <h1>{t(lang, 'summary')}</h1>
+        <h1>{t(lang, 'analysis.summary')}</h1>
         <div className="summary">
           <div className="accuracy">
-            {([0, 1] as const).map((c) => <div key={c} className={c ? 'black' : 'white'}><small>{t(lang, c ? 'black' : 'white')}</small><strong>{accuracy(c)}</strong></div>)}
+            {([0, 1] as const).map((c) => <div key={c} className={c ? 'black' : 'white'}><small>{t(lang, c ? 'color.black' : 'color.white')}</small><strong>{accuracy(c)}</strong></div>)}
           </div>
-          <p className="caption">{t(lang, 'accuracy')}{view.reviewing && ` · ${t(lang, 'reviewing')} ${view.plies.length}/${view.moves.length}`}</p>
+          <p className="caption">{t(lang, 'analysis.accuracy')}{view.reviewing && ` · ${t(lang, 'analysis.reviewing')} ${view.plies.length}/${view.moves.length}`}</p>
           <table>
             <tbody>
               {CLS_ORDER.map((cls) => {
@@ -107,7 +107,7 @@ export function AnalysisPage({ engine, lang }: { engine: Engine; lang: Lang }) {
             </tbody>
           </table>
         </div>
-        {view.live && <p className="caption">{t(lang, 'depth')} {view.live.depth}</p>}
+        {view.live && <p className="caption">{t(lang, 'analysis.depth')} {view.live.depth}</p>}
         <ol className="moves">
           {rows.map((row, i) => (
             <li key={i}><i>{i + 1}.</i>
@@ -122,20 +122,20 @@ export function AnalysisPage({ engine, lang }: { engine: Engine; lang: Lang }) {
             </li>
           ))}
         </ol>
-        {view.variation && <button onClick={() => void session.backToGame()}>{t(lang, 'backToGame')}</button>}
+        {view.variation && <button onClick={() => void session.backToGame()}>{t(lang, 'analysis.backToGame')}</button>}
         <details className="import">
-          <summary>{t(lang, 'importGame')}</summary>
+          <summary>{t(lang, 'analysis.importGame')}</summary>
           <form onSubmit={(e) => { e.preventDefault(); void session.import(pgn).then((ok) => ok && setPgn('')); }}>
-            <textarea value={pgn} onChange={(e) => setPgn(e.target.value)} placeholder={t(lang, 'pastePgn')} aria-label={t(lang, 'pastePgn')} />
-            <button disabled={!pgn.trim()}>{t(lang, 'analyzeGame')}</button>
+            <textarea value={pgn} onChange={(e) => setPgn(e.target.value)} placeholder={t(lang, 'analysis.pastePgn')} aria-label={t(lang, 'analysis.pastePgn')} />
+            <button disabled={!pgn.trim()}>{t(lang, 'analysis.analyzeGame')}</button>
           </form>
         </details>
         <div className="buttons">
-          <button onClick={() => session.go(0)} aria-label={t(lang, 'first')}><b>⏮</b></button>
-          <button onClick={() => session.go(view.ply - 1)} aria-label={t(lang, 'previous')}><b>◀</b></button>
-          <button onClick={() => session.go(view.ply + 1)} aria-label={t(lang, 'next')}><b>▶</b></button>
-          <button onClick={() => session.go(view.moves.length)} aria-label={t(lang, 'last')}><b>⏭</b></button>
-          <button onClick={() => setFlipped(!flipped)} aria-label={t(lang, 'flip')}><b>⇅</b></button>
+          <button onClick={() => session.go(0)} aria-label={t(lang, 'action.first')}><b>⏮</b></button>
+          <button onClick={() => session.go(view.ply - 1)} aria-label={t(lang, 'action.previous')}><b>◀</b></button>
+          <button onClick={() => session.go(view.ply + 1)} aria-label={t(lang, 'action.next')}><b>▶</b></button>
+          <button onClick={() => session.go(view.moves.length)} aria-label={t(lang, 'action.last')}><b>⏭</b></button>
+          <button onClick={() => setFlipped(!flipped)} aria-label={t(lang, 'action.flip')}><b>⇅</b></button>
         </div>
       </aside>
     </main>

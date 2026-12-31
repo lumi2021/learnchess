@@ -4,7 +4,7 @@ import { bare, bookMoves, follow, nameAt, OPENINGS, pickLine, type Opening } fro
 import type { Lang } from '../layers/types';
 import { Board } from './Board';
 import { START, type Engine } from './game';
-import { t } from './i18n';
+import { t } from '../i18n';
 import { Attention, Options } from './Ideas';
 import { gradeLine, lineDue, mastered } from './puzzle-store';
 import { sfx } from './sound';
@@ -110,29 +110,29 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
   return (
     <main className="play train">
       <aside className="panel info">
-        <h1>{name ?? t(lang, 'openings')}</h1>
+        <h1>{name ?? t(lang, 'training.openings')}</h1>
         {line.sans.length > 0 && <p className="line">{numbered(line.sans)}</p>}
         {exploring ? (
           <>
             {book.length > 0 ? (
               <div className="ideas">
-                <h2>{t(lang, 'inBook')}</h2>
+                <h2>{t(lang, 'openings.inBook')}</h2>
                 {book.slice(0, 6).map((b) => (
                   <button key={b.san} onClick={() => playBook(b.san)}>
                     <b>{b.san}</b><span><em>{b.name[lang]}</em></span><small>{b.lines}</small>
                   </button>
                 ))}
               </div>
-            ) : line.sans.length > 0 && <p className="caption">{t(lang, 'outOfBook')}</p>}
+            ) : line.sans.length > 0 && <p className="caption">{t(lang, 'openings.outOfBook')}</p>}
             {position?.status === 'playing' && <Options ideas={ideas} lang={lang} onPlay={push} onHover={setHover} />}
             <Attention ideas={ideas} lang={lang} />
           </>
         ) : (
           <div className="verdict" aria-live="polite">
-            <h2>{done ? t(lang, mode === 'learn' ? 'lineSeen' : mistakes ? 'lineDone' : 'lineMastered') : yours ? t(lang, 'yourTurn') : t(lang, 'thinking')}</h2>
-            <p>{t(lang, mode === 'learn' ? 'learnHelp' : 'practiceHelp')}</p>
-            {wrong && <p className="error"><b>{wrong}</b> {t(lang, 'offBook')}</p>}
-            {done && mistakes > 0 && <p>{t(lang, 'mistakeCount')} {mistakes}</p>}
+            <h2>{done ? t(lang, mode === 'learn' ? 'openings.lineSeen' : mistakes ? 'openings.lineDone' : 'openings.lineMastered') : yours ? t(lang, 'game.yourTurn') : t(lang, 'game.thinking')}</h2>
+            <p>{t(lang, mode === 'learn' ? 'openings.learnHelp' : 'openings.practiceHelp')}</p>
+            {wrong && <p className="error"><b>{wrong}</b> {t(lang, 'openings.offBook')}</p>}
+            {done && mistakes > 0 && <p>{t(lang, 'openings.mistakeCount')} {mistakes}</p>}
           </div>
         )}
       </aside>
@@ -145,23 +145,23 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
         {opening ? (
           <>
             <div className="chosen">
-              <a href="#/train/openings">← {t(lang, 'allOpenings')}</a>
+              <a href="#/train/openings">← {t(lang, 'openings.all')}</a>
               <h2>{opening.name[lang]}</h2>
               <p className="line">{numbered(opening.seq)}</p>
-              <small>{opening.lines.filter((l) => known.has(l.join(' '))).length}/{opening.lines.length} {t(lang, 'linesMastered')}</small>
+              <small>{opening.lines.filter((l) => known.has(l.join(' '))).length}/{opening.lines.length} {t(lang, 'openings.linesMastered')}</small>
             </div>
             <div className="colors">
-              {(['explore', 'learn', 'practice'] as const).map((m) => <button key={m} className={mode === m ? 'on' : ''} aria-pressed={mode === m} onClick={() => drill(m)}>{t(lang, m)}</button>)}
+              {(['explore', 'learn', 'practice'] as const).map((m) => <button key={m} className={mode === m ? 'on' : ''} aria-pressed={mode === m} onClick={() => drill(m)}>{t(lang, `openings.mode.${m}`)}</button>)}
             </div>
             <div className="colors">
-              {(['white', 'black'] as const).map((c, i) => <button key={c} className={side === i ? 'on' : ''} aria-pressed={side === i} onClick={() => (exploring ? setSide(i) : drill(mode, i, true))}>{t(lang, c)}</button>)}
+              {(['white', 'black'] as const).map((c, i) => <button key={c} className={side === i ? 'on' : ''} aria-pressed={side === i} onClick={() => (exploring ? setSide(i) : drill(mode, i, true))}>{t(lang, `color.${c}`)}</button>)}
             </div>
             <span className="grow" />
-            {done && <button className="main-button" onClick={() => drill(mode)}>{t(lang, 'nextLine')}</button>}
+            {done && <button className="main-button" onClick={() => drill(mode)}>{t(lang, 'openings.nextLine')}</button>}
           </>
         ) : (
           <>
-            <input className="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t(lang, 'search')} aria-label={t(lang, 'search')} />
+            <input className="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t(lang, 'openings.search')} aria-label={t(lang, 'openings.search')} />
             <div className="openings">
               {list.map((o) => (
                 <a key={o.id} href={'#/train/openings/' + o.id} style={{ marginLeft: q ? 0 : Math.min(o.depth, 4) * 10 }}>
@@ -173,12 +173,12 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
           </>
         )}
         <div className="buttons">
-          {exploring && <button onClick={() => rewind(0)} disabled={!line.moves.length}><b>⏮</b>{t(lang, 'first')}</button>}
-          {exploring && <button onClick={() => rewind(line.moves.length - 1)} disabled={!line.moves.length}><b>↩</b>{t(lang, 'undo')}</button>}
-          {!exploring && <button onClick={() => { setHelp(help + 1); miss(); }} disabled={!yours || help > 1}><b>?</b>{t(lang, 'hint')}</button>}
-          {!exploring && <button onClick={() => drill(mode, side, true)}><b>⏮</b>{t(lang, 'again')}</button>}
-          {!exploring && <button onClick={() => drill(mode)}><b>⏭</b>{t(lang, 'skip')}</button>}
-          <button onClick={() => setSide(1 - side)} disabled={!exploring}><b>⇅</b>{t(lang, 'flip')}</button>
+          {exploring && <button onClick={() => rewind(0)} disabled={!line.moves.length}><b>⏮</b>{t(lang, 'action.first')}</button>}
+          {exploring && <button onClick={() => rewind(line.moves.length - 1)} disabled={!line.moves.length}><b>↩</b>{t(lang, 'action.undo')}</button>}
+          {!exploring && <button onClick={() => { setHelp(help + 1); miss(); }} disabled={!yours || help > 1}><b>?</b>{t(lang, 'action.hint')}</button>}
+          {!exploring && <button onClick={() => drill(mode, side, true)}><b>⏮</b>{t(lang, 'openings.again')}</button>}
+          {!exploring && <button onClick={() => drill(mode)}><b>⏭</b>{t(lang, 'action.skip')}</button>}
+          <button onClick={() => setSide(1 - side)} disabled={!exploring}><b>⇅</b>{t(lang, 'action.flip')}</button>
         </div>
       </aside>
     </main>

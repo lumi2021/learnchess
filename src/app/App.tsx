@@ -13,7 +13,7 @@ import type { BotDescriptor, Lang } from '../layers/types';
 import { Board } from './Board';
 import { Flag, countryName } from './Flag';
 import { BotGame, type Engine } from './game';
-import { nameOf, t, type Key } from './i18n';
+import { nameOf, t } from '../i18n';
 import { Figurine, PieceDefs } from './pieces';
 import { piecesAfter } from './position';
 import { Portrait } from './Portrait';
@@ -54,8 +54,8 @@ function useEngine() {
 function NoBots({ lang }: { lang: Lang }) {
   return (
     <main className="status">
-      <p>{t(lang, 'noBots')}</p>
-      <p><a href="#/train/openings">{t(lang, 'openings')}</a> · <a href="#/analysis">{t(lang, 'analysis')}</a></p>
+      <p>{t(lang, 'lobby.noBots')}</p>
+      <p><a href="#/train/openings">{t(lang, 'training.openings')}</a> · <a href="#/analysis">{t(lang, 'nav.analysis')}</a></p>
     </main>
   );
 }
@@ -74,24 +74,24 @@ function Lobby({ lang }: { lang: Lang }) {
       <section className="middle">
         <PlayerBar color={choice === 'b' ? 'w' : 'b'} moves={[]} active={false} avatar={<Portrait sheet={bot.portrait} face="neutral" size={44} />} name={who} />
         <Board moves={[]} legal={[]} flipped={choice === 'b'} check={false} onMove={() => {}} />
-        <PlayerBar color={choice === 'b' ? 'b' : 'w'} moves={[]} active={false} avatar={<div className="you">♟</div>} name={t(lang, 'you')} />
+        <PlayerBar color={choice === 'b' ? 'b' : 'w'} moves={[]} active={false} avatar={<div className="you">♟</div>} name={t(lang, 'game.you')} />
       </section>
       <aside className="panel side">
-        <h1>{t(lang, 'playBots')}</h1>
+        <h1>{t(lang, 'lobby.title')}</h1>
         <div className="roster">
           <section>
-            <h2>{t(lang, 'yourBot')}</h2>
+            <h2>{t(lang, 'custom.yourBot')}</h2>
             <div className="members">
               <button className={'member' + (bot === mine ? ' on' : '')} aria-pressed={bot === mine} onClick={() => setId('custom')}>
                 <Portrait sheet={mine.portrait} face="neutral" size={40} />
                 <span>{nameOf(mine.name, lang)}<small>?</small></span>
               </button>
-              <a className="member edit" href="#/custom"><b>✎</b><span>{t(lang, 'editBot')}</span></a>
+              <a className="member edit" href="#/custom"><b>✎</b><span>{t(lang, 'custom.edit')}</span></a>
             </div>
           </section>
           {CATEGORIES.map((category) => (
             <section key={category}>
-              <h2>{t(lang, category as Key)}</h2>
+              <h2>{t(lang, `category.${category}`)}</h2>
               <div className="members">
                 {BOTS.filter((b) => b.category === category).map((b) => (
                   <button key={b.id} className={'member' + (b === bot ? ' on' : '')} aria-pressed={b === bot} onClick={() => setId(b.id)}>
@@ -103,11 +103,11 @@ function Lobby({ lang }: { lang: Lang }) {
             </section>
           ))}
         </div>
-        <label className="time">{t(lang, 'clock')}
-          <select value={time} onChange={(e) => setTime(e.target.value)}>{CONTROLS_OF_TIME.map((c) => <option key={c} value={c}>{c === 'off' ? t(lang, 'noClock') : c}</option>)}</select>
+        <label className="time">{t(lang, 'clock.title')}
+          <select value={time} onChange={(e) => setTime(e.target.value)}>{CONTROLS_OF_TIME.map((c) => <option key={c} value={c}>{c === 'off' ? t(lang, 'clock.none') : c}</option>)}</select>
         </label>
         <Colors lang={lang} choice={choice} onChoice={setChoice} />
-        <a className="main-button" href={'#/play/' + bot.id}>{t(lang, 'play')}</a>
+        <a className="main-button" href={'#/play/' + bot.id}>{t(lang, 'nav.play')}</a>
       </aside>
     </main>
   );
@@ -119,7 +119,7 @@ function Stage({ bot, lang, name, face, speech, thinking }: { bot: BotDescriptor
     <aside className="panel info stage">
       <div className="who-is">
         <Portrait sheet={bot.portrait} face={face} size={112} />
-        <div className="plate"><h2>{name}</h2><small>{bot.rating} · {t(lang, bot.category as Key)}</small>{bot.country && <span className="nation"><Flag country={bot.country} lang={lang} />{countryName(bot.country, lang)}</span>}</div>
+        <div className="plate"><h2>{name}</h2><small>{bot.rating} · {t(lang, `category.${bot.category}`)}</small>{bot.country && <span className="nation"><Flag country={bot.country} lang={lang} />{countryName(bot.country, lang)}</span>}</div>
       </div>
       <p className={'bubble' + (speech || thinking ? '' : ' empty')} aria-live="polite">{speech ?? (thinking ? '…' : '')}</p>
     </aside>
@@ -129,7 +129,7 @@ function Stage({ bot, lang, name, face, speech, thinking }: { bot: BotDescriptor
 function Colors({ lang, choice, onChoice }: { lang: Lang; choice: string; onChoice: (c: string) => void }) {
   return (
     <div className="colors">
-      {([['w', 'white', '♔'], ['r', 'random', '?'], ['b', 'black', '♚']] as const).map(([value, key, icon]) => (
+      {([['w', 'color.white', '♔'], ['r', 'color.random', '?'], ['b', 'color.black', '♚']] as const).map(([value, key, icon]) => (
         <button key={value} className={choice === value ? 'on' : ''} aria-pressed={choice === value} onClick={() => onChoice(value)}><b>{icon}</b> {t(lang, key)}</button>
       ))}
     </div>
@@ -195,8 +195,8 @@ function Play({ engine, bot, lang, sound }: { engine: Engine; bot: BotDescriptor
   const clock = (color: 'w' | 'b') => view.clock && <Clock game={game} color={color} running={view.running === color} />;
   const bar = (color: 'w' | 'b') => color === botColor
     ? <PlayerBar color={color} moves={view.moves} active={!view.over && turn === color} clock={clock(color)} avatar={<Portrait sheet={bot.portrait} face={view.face} size={44} />}
-        name={<>{name} <em>({bot.rating})</em> <Flag country={bot.country} lang={lang} />{view.thinking && <small>{t(lang, 'thinking')}</small>}</>} />
-    : <PlayerBar color={color} moves={view.moves} active={!view.over && turn === color} clock={clock(color)} avatar={<div className="you">♟</div>} name={t(lang, 'you')} />;
+        name={<>{name} <em>({bot.rating})</em> <Flag country={bot.country} lang={lang} />{view.thinking && <small>{t(lang, 'game.thinking')}</small>}</>} />
+    : <PlayerBar color={color} moves={view.moves} active={!view.over && turn === color} clock={clock(color)} avatar={<div className="you">♟</div>} name={t(lang, 'game.you')} />;
   const rows = Array.from({ length: Math.ceil(view.sans.length / 2) }, (_, i) => view.sans.slice(i * 2, i * 2 + 2));
 
   return (
@@ -210,24 +210,24 @@ function Play({ engine, bot, lang, sound }: { engine: Engine; bot: BotDescriptor
         {bar(flipped ? 'b' : 'w')}
       </section>
       <aside className="panel side">
-        <h1>{t(lang, 'scoresheet')}</h1>
+        <h1>{t(lang, 'game.scoresheet')}</h1>
         <ol className="moves" ref={(el) => { if (el) el.scrollTop = el.scrollHeight; }}>
           {rows.map((r, i) => <li key={i}><i>{i + 1}.</i><span>{r[0]}</span><span>{r[1]}</span></li>)}
         </ol>
         {view.over && (
           <div className={'result ' + (view.over.winner ?? 'draw')}>
-            <strong>{t(lang, view.over.winner === 'player' ? 'youWin' : view.over.winner === 'bot' ? 'youLose' : 'draw')}</strong>
-            <small>{t(lang, view.over.why as Key)}</small>
+            <strong>{t(lang, view.over.winner === 'player' ? 'game.win' : view.over.winner === 'bot' ? 'game.lose' : 'game.draw')}</strong>
+            <small>{t(lang, `end.${view.over.why as Exclude<typeof view.over.why, 'playing'>}`)}</small>
           </div>
         )}
         {view.error && <p className="error">{view.error}</p>}
-        {view.over && <a className="main-button" href="#/analysis">{t(lang, 'analyzeGame')}</a>}
+        {view.over && <a className="main-button" href="#/analysis">{t(lang, 'analysis.analyzeGame')}</a>}
         <div className="buttons">
-          <a className="button" href="#/"><b>☰</b>{t(lang, 'others')}</a>
-          <button onClick={() => newGame()}><b>+</b>{t(lang, 'newGame')}</button>
-          <button onClick={() => void game.undo()} disabled={!view.moves.length || view.over?.why === 'timeout'}><b>↩</b>{t(lang, 'undo')}</button>
-          <button onClick={() => setFlip(!flip)}><b>⇅</b>{t(lang, 'flip')}</button>
-          <button onClick={() => game.resign()} disabled={!!view.over || !view.moves.length}><b>⚑</b>{t(lang, 'resign')}</button>
+          <a className="button" href="#/"><b>☰</b>{t(lang, 'lobby.others')}</a>
+          <button onClick={() => newGame()}><b>+</b>{t(lang, 'action.newGame')}</button>
+          <button onClick={() => void game.undo()} disabled={!view.moves.length || view.over?.why === 'timeout'}><b>↩</b>{t(lang, 'action.undo')}</button>
+          <button onClick={() => setFlip(!flip)}><b>⇅</b>{t(lang, 'action.flip')}</button>
+          <button onClick={() => game.resign()} disabled={!!view.over || !view.moves.length}><b>⚑</b>{t(lang, 'action.resign')}</button>
         </div>
       </aside>
     </main>
@@ -256,7 +256,7 @@ export function App() {
         : page === 'train' && engine ? <TrainingPage engine={engine} lang={language} sound={sound === 'on'} mode={id ?? 'openings'} item={item} />
         : page !== 'analysis' && page !== 'puzzles' && page !== 'train' && !bot ? <Lobby lang={language} />
         : engine && bot ? <Play key={bot.id} engine={engine} bot={bot} lang={language} sound={sound === 'on'} />
-          : <p className="status">{error ? `${t(language, 'failed')}: ${error}` : t(language, 'loading')}</p>}
+          : <p className="status">{error ? `${t(language, 'app.failed')}: ${error}` : t(language, 'app.loading')}</p>}
     </div>
   );
 }
