@@ -1,0 +1,42 @@
+name: Build
+on:
+  push:
+    branches: [ai/v2]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      # o engine.wasm não fica no repositório: é compilado aqui
+      - run: rustup target add wasm32-unknown-unknown
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            engine/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/src/**') }}
+          restore-keys: cargo-${{ runner.os }}-
+      - run: cargo test --release --manifest-path engine/Cargo.toml
+      - run: npm ci
+      - run: npm run wasm
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: learnchess
+          path: dist
+          if-no-files-found: error

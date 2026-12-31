@@ -1,0 +1,9 @@
+{
+  "net": "base-4787adbae43d.nnue",
+  "bots": {
+    "angler": "bots/angler-34c5640cfc51.bin",
+    "coach": "bots/coach-99b096401f79.bin",
+    "shogun": "bots/shogun-b6232b329415.bin",
+    "stormester": "bots/stormester-c3ed7fb7e087.bin"
+  }
+}

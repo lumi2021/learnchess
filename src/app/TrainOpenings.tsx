@@ -1,0 +1,186 @@
+/* Aberturas: explorar o livro, aprender uma linha com a seta e praticar de memória (com revisão espaçada). */
+import { useEffect, useState } from 'react';
+import { bare, bookMoves, follow, nameAt, OPENINGS, pickLine, type Opening } from '../layers/openings';
+import type { Lang } from '../layers/types';
+import { Board } from './Board';
+import { START, type Engine } from './game';
+import { t } from './i18n';
+import { Attention, Options } from './Ideas';
+import { gradeLine, lineDue, mastered } from './puzzle-store';
+import { sfx } from './sound';
+import { TrainTabs } from './TrainTabs';
+import { useIdeas, usePosition } from './use-position';
+
+type Mode = 'explore' | 'learn' | 'practice';
+interface Line { moves: string[]; sans: string[] }
+const EMPTY: Line = { moves: [], sans: [] };
+
+const numbered = (sans: string[]) => sans.map((s, i) => (i % 2 ? '' : i / 2 + 1 + '. ') + s).join(' ');
+const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const nextLine = (o: Opening, current: string[] | null) => pickLine(o, current, lineDue, (l) => mastered().has(l.join(' ')), Math.random);
+
+export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; lang: Lang; sound: boolean; id?: string }) {
+  const opening = OPENINGS.find((o) => o.id === id);
+  const [mode, setMode] = useState<Mode>('explore');
+  /* por padrão você joga o lado que fez o lance que dá nome à abertura */
+  const [side, setSide] = useState(opening ? (opening.seq.length + 1) % 2 : 0);
+  const [line, setLine] = useState<Line>(EMPTY);
+  const [target, setTarget] = useState<string[]>([]);
+  const [wrong, setWrong] = useState('');
+  const [mistakes, setMistakes] = useState(0);
+  const [help, setHelp] = useState(0);
+  const [hover, setHover] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+  const position = usePosition(engine, line.moves);
+  const exploring = !opening || mode === 'explore';
+  const ideas = useIdeas(engine, line.moves, exploring && position?.status === 'playing');
+  const done = !exploring && target.length > 0 && line.sans.length >= target.length;
+  const yours = !done && line.moves.length % 2 === side;
+  const expected = !exploring && !done ? position?.legal.find((m) => bare(m.san) === target[line.moves.length])?.uci ?? null : null;
+
+  /* explorar uma abertura começa já na posição dela */
+  useEffect(() => {
+    if (!opening) return;
+    let live = true;
+    void (async () => {
+      const moves: string[] = [], sans: string[] = [];
+      for (const san of opening.seq) {
+        const found = (await engine.legalMoves({ fen: START, moves })).find((m) => bare(m.san) === san);
+        if (!found || !live) break;
+        moves.push(found.uci);
+        sans.push(found.san);
+      }
+      if (live) setLine({ moves, sans });
+    })();
+    return () => { live = false; };
+  }, []);
+
+  const push = (uci: string) => {
+    const move = position?.legal.find((m) => m.uci === uci);
+    if (!move) return;
+    if (sound) sfx(/[+#]/.test(move.san) ? 'check' : move.san.includes('x') ? 'capture' : 'move');
+    setHover(null); setHelp(0); setWrong('');
+    setLine({ moves: [...line.moves, uci], sans: [...line.sans, move.san] });
+  };
+
+  /* o outro lado responde com o lance da linha */
+  useEffect(() => {
+    if (exploring || yours || !expected) return;
+    const timer = setTimeout(() => push(expected), 500);
+    return () => clearTimeout(timer);
+  }, [exploring, yours, expected]);
+
+  useEffect(() => {
+    if (!done) return;
+    if (mode === 'practice' && !mistakes) gradeLine(target, true);
+    if (sound) sfx('good');
+  }, [done]);
+
+  const miss = () => {
+    if (mode === 'practice' && !mistakes) gradeLine(target, false);
+    setMistakes((n) => n + 1);
+  };
+  const attempt = (uci: string) => {
+    if (exploring) return push(uci);
+    const move = position?.legal.find((m) => m.uci === uci);
+    if (!move || !yours) return;
+    const next = follow(opening!, target, [...line.sans, move.san]);
+    if (next) { setTarget(next); return push(uci); }
+    miss();
+    setWrong(move.san);
+    if (mistakes) setHelp(2);
+    if (sound) sfx('bad');
+  };
+  const drill = (wanted: Mode, color = side, keep = false) => {
+    setMode(wanted); setSide(color); setMistakes(0); setHelp(0); setWrong('');
+    if (wanted === 'explore') return;          // explora a partir do que está no tabuleiro
+    setLine(EMPTY);
+    setTarget(keep && target.length ? target : nextLine(opening!, target.length ? target : null));
+  };
+  const rewind = (n: number) => setLine({ moves: line.moves.slice(0, n), sans: line.sans.slice(0, n) });
+
+  const book = exploring ? bookMoves(line.sans) : [];
+  const name = nameAt(line.sans)?.[lang];
+  const arrow = exploring ? hover ?? ideas?.options[0]?.uci ?? null : yours && (mode === 'learn' || help > 1) ? expected : null;
+  const q = plain(query.trim());
+  const list = OPENINGS.filter((o) => !q || plain(o.name[lang]).includes(q) || plain(numbered(o.seq)).includes(q));
+  const known = mastered();
+  const playBook = (san: string) => { const m = position?.legal.find((x) => bare(x.san) === san); if (m) push(m.uci); };
+
+  return (
+    <main className="play train">
+      <aside className="panel info">
+        <h1>{name ?? t(lang, 'openings')}</h1>
+        {line.sans.length > 0 && <p className="line">{numbered(line.sans)}</p>}
+        {exploring ? (
+          <>
+            {book.length > 0 ? (
+              <div className="ideas">
+                <h2>{t(lang, 'inBook')}</h2>
+                {book.slice(0, 6).map((b) => (
+                  <button key={b.san} onClick={() => playBook(b.san)}>
+                    <b>{b.san}</b><span><em>{b.name[lang]}</em></span><small>{b.lines}</small>
+                  </button>
+                ))}
+              </div>
+            ) : line.sans.length > 0 && <p className="caption">{t(lang, 'outOfBook')}</p>}
+            {position?.status === 'playing' && <Options ideas={ideas} lang={lang} onPlay={push} onHover={setHover} />}
+            <Attention ideas={ideas} lang={lang} />
+          </>
+        ) : (
+          <div className="verdict" aria-live="polite">
+            <h2>{done ? t(lang, mode === 'learn' ? 'lineSeen' : mistakes ? 'lineDone' : 'lineMastered') : yours ? t(lang, 'yourTurn') : t(lang, 'thinking')}</h2>
+            <p>{t(lang, mode === 'learn' ? 'learnHelp' : 'practiceHelp')}</p>
+            {wrong && <p className="error"><b>{wrong}</b> {t(lang, 'offBook')}</p>}
+            {done && mistakes > 0 && <p>{t(lang, 'mistakeCount')} {mistakes}</p>}
+          </div>
+        )}
+      </aside>
+      <section className="middle">
+        <Board moves={line.moves} legal={exploring || yours ? position?.legal ?? [] : []} flipped={side === 1} check={!!position?.check} onMove={attempt}
+          hint={arrow} mark={!exploring && yours && help === 1 ? expected?.slice(0, 2) : null} />
+      </section>
+      <aside className="panel side">
+        <TrainTabs lang={lang} current="openings" />
+        {opening ? (
+          <>
+            <div className="chosen">
+              <a href="#/train/openings">← {t(lang, 'allOpenings')}</a>
+              <h2>{opening.name[lang]}</h2>
+              <p className="line">{numbered(opening.seq)}</p>
+              <small>{opening.lines.filter((l) => known.has(l.join(' '))).length}/{opening.lines.length} {t(lang, 'linesMastered')}</small>
+            </div>
+            <div className="colors">
+              {(['explore', 'learn', 'practice'] as const).map((m) => <button key={m} className={mode === m ? 'on' : ''} aria-pressed={mode === m} onClick={() => drill(m)}>{t(lang, m)}</button>)}
+            </div>
+            <div className="colors">
+              {(['white', 'black'] as const).map((c, i) => <button key={c} className={side === i ? 'on' : ''} aria-pressed={side === i} onClick={() => (exploring ? setSide(i) : drill(mode, i, true))}>{t(lang, c)}</button>)}
+            </div>
+            <span className="grow" />
+            {done && <button className="main-button" onClick={() => drill(mode)}>{t(lang, 'nextLine')}</button>}
+          </>
+        ) : (
+          <>
+            <input className="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t(lang, 'search')} aria-label={t(lang, 'search')} />
+            <div className="openings">
+              {list.map((o) => (
+                <a key={o.id} href={'#/train/openings/' + o.id} style={{ marginLeft: q ? 0 : Math.min(o.depth, 4) * 10 }}>
+                  <span>{o.name[lang]}<small>{numbered(o.seq)}</small></span>
+                  <i>{o.lines.filter((l) => known.has(l.join(' '))).length}/{o.lines.length}{o.lines.some(lineDue) && ' •'}</i>
+                </a>
+              ))}
+            </div>
+          </>
+        )}
+        <div className="buttons">
+          {exploring && <button onClick={() => rewind(0)} disabled={!line.moves.length}><b>⏮</b>{t(lang, 'first')}</button>}
+          {exploring && <button onClick={() => rewind(line.moves.length - 1)} disabled={!line.moves.length}><b>↩</b>{t(lang, 'undo')}</button>}
+          {!exploring && <button onClick={() => { setHelp(help + 1); miss(); }} disabled={!yours || help > 1}><b>?</b>{t(lang, 'hint')}</button>}
+          {!exploring && <button onClick={() => drill(mode, side, true)}><b>⏮</b>{t(lang, 'again')}</button>}
+          {!exploring && <button onClick={() => drill(mode)}><b>⏭</b>{t(lang, 'skip')}</button>}
+          <button onClick={() => setSide(1 - side)} disabled={!exploring}><b>⇅</b>{t(lang, 'flip')}</button>
+        </div>
+      </aside>
+    </main>
+  );
+}

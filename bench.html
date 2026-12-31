@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>learnchess — bancada da engine</title>
+  <style>body{font:15px system-ui;margin:16px;max-width:760px}input{width:100%;box-sizing:border-box}pre{background:#8882;padding:12px;white-space:pre-wrap}</style>
+</head>
+<body>
+  <h1>Bancada da engine</h1>
+  <p>Provisória, só para conferir a engine nova. A interface de verdade vem depois.</p>
+  <input id="fen" value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1">
+  <p><button id="go">Analisar</button> <button id="stop">Parar</button></p>
+  <pre id="out">carregando…</pre>
+  <script type="module" src="./src/bench.ts"></script>
+</body>
+</html>
