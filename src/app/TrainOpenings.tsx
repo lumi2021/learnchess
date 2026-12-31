@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { bare, bookMoves, follow, nameAt, OPENINGS, pickLine, type Opening } from '../layers/openings';
 import type { Lang } from '../layers/types';
 import { Board } from './Board';
+import { Explanation, ReachArrows } from './Explanation';
 import { START, type Engine } from './game';
 import { t } from '../i18n';
 import { Attention, Options } from './Ideas';
@@ -31,12 +32,18 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
   const [help, setHelp] = useState(0);
   const [hover, setHover] = useState<string | null>(null);
   const [query, setQuery] = useState('');
-  const position = usePosition(engine, line.moves);
+  const [cursor, setCursor] = useState<number | null>(null);      // explorando, um lance anterior em foco
+  const [read, setRead] = useState(0);                            // aprendendo, até onde você já continuou
   const exploring = !opening || mode === 'explore';
-  const ideas = useIdeas(engine, line.moves, exploring && position?.status === 'playing');
+  const at = exploring && cursor !== null ? Math.min(cursor, line.moves.length) : line.moves.length;
+  const moves = line.moves.slice(0, at), sans = line.sans.slice(0, at);
+  const position = usePosition(engine, moves);
+  const ideas = useIdeas(engine, moves, exploring && position?.status === 'playing');
   const done = !exploring && target.length > 0 && line.sans.length >= target.length;
-  const yours = !done && line.moves.length % 2 === side;
-  const expected = !exploring && !done ? position?.legal.find((m) => bare(m.san) === target[line.moves.length])?.uci ?? null : null;
+  const yours = !done && moves.length % 2 === side;
+  /* aprendendo, o adversário só responde depois que você leu e pediu */
+  const waiting = !exploring && mode === 'learn' && !done && !yours && line.moves.length > 0 && read < line.moves.length;
+  const expected = !exploring && !done ? position?.legal.find((m) => bare(m.san) === target[moves.length])?.uci ?? null : null;
 
   /* explorar uma abertura começa já na posição dela */
   useEffect(() => {
@@ -60,15 +67,16 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
     if (!move) return;
     if (sound) sfx(/[+#]/.test(move.san) ? 'check' : move.san.includes('x') ? 'capture' : 'move');
     setHover(null); setHelp(0); setWrong('');
-    setLine({ moves: [...line.moves, uci], sans: [...line.sans, move.san] });
+    setCursor(null);
+    setLine({ moves: [...moves, uci], sans: [...sans, move.san] });
   };
 
   /* o outro lado responde com o lance da linha */
   useEffect(() => {
-    if (exploring || yours || !expected) return;
+    if (exploring || yours || !expected || waiting) return;
     const timer = setTimeout(() => push(expected), 500);
     return () => clearTimeout(timer);
-  }, [exploring, yours, expected]);
+  }, [exploring, yours, expected, waiting]);
 
   useEffect(() => {
     if (!done) return;
@@ -84,7 +92,7 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
     if (exploring) return push(uci);
     const move = position?.legal.find((m) => m.uci === uci);
     if (!move || !yours) return;
-    const next = follow(opening!, target, [...line.sans, move.san]);
+    const next = follow(opening!, target, [...sans, move.san]);
     if (next) { setTarget(next); return push(uci); }
     miss();
     setWrong(move.san);
@@ -92,16 +100,16 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
     if (sound) sfx('bad');
   };
   const drill = (wanted: Mode, color = side, keep = false) => {
-    setMode(wanted); setSide(color); setMistakes(0); setHelp(0); setWrong('');
+    setMode(wanted); setSide(color); setCursor(null); setRead(0); setMistakes(0); setHelp(0); setWrong('');
     if (wanted === 'explore') return;          // explora a partir do que está no tabuleiro
     setLine(EMPTY);
     setTarget(keep && target.length ? target : nextLine(opening!, target.length ? target : null));
   };
-  const rewind = (n: number) => setLine({ moves: line.moves.slice(0, n), sans: line.sans.slice(0, n) });
+  const go = (n: number) => setCursor(Math.max(0, Math.min(n, line.moves.length)));
 
-  const book = exploring ? bookMoves(line.sans) : [];
-  const name = nameAt(line.sans)?.[lang];
-  const arrow = exploring ? hover ?? ideas?.options[0]?.uci ?? null : yours && (mode === 'learn' || help > 1) ? expected : null;
+  const book = exploring ? bookMoves(sans) : [];
+  const name = nameAt(sans)?.[lang];
+  const arrow = exploring ? hover : yours && (mode === 'learn' || help > 1) ? expected : null;
   const q = plain(query.trim());
   const list = OPENINGS.filter((o) => !q || plain(o.name[lang]).includes(q) || plain(numbered(o.seq)).includes(q));
   const known = mastered();
@@ -111,8 +119,27 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
     <main className="play train">
       <aside className="panel info">
         <h1>{name ?? t(lang, 'training.openings')}</h1>
-        {line.sans.length > 0 && <p className="line">{numbered(line.sans)}</p>}
-        {exploring ? (
+        {line.sans.length > 0 && (
+          <ol className="steps" aria-label={t(lang, 'explain.list')}>
+            {line.sans.map((san, i) => (
+              <li key={i}>
+                {i % 2 === 0 && <span>{i / 2 + 1}.</span>}
+                <button className={i === at - 1 ? 'on' : ''} disabled={!exploring} onClick={() => go(i + 1)}>{san}</button>
+              </li>
+            ))}
+          </ol>
+        )}
+        {!exploring && (
+          <div className="verdict">
+            <h2>{done ? t(lang, mode === 'learn' ? 'openings.lineSeen' : mistakes ? 'openings.lineDone' : 'openings.lineMastered') : yours || waiting ? t(lang, 'game.yourTurn') : t(lang, 'game.thinking')}</h2>
+            <p>{t(lang, mode === 'learn' ? 'openings.learnHelp' : 'openings.practiceHelp')}</p>
+            {wrong && <p className="error"><b>{wrong}</b> {t(lang, 'openings.offBook')}</p>}
+            {done && mistakes > 0 && <p>{t(lang, 'openings.mistakeCount')} {mistakes}</p>}
+            {waiting && <button className="main-button" onClick={() => setRead(line.moves.length)}>{t(lang, 'explain.next')}</button>}
+          </div>
+        )}
+        <Explanation moves={moves} sans={sans} lang={lang} breaking={mode !== 'practice' || exploring || done} onReply={exploring ? playBook : undefined} />
+        {exploring && (
           <>
             {book.length > 0 ? (
               <div className="ideas">
@@ -123,22 +150,20 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
                   </button>
                 ))}
               </div>
-            ) : line.sans.length > 0 && <p className="caption">{t(lang, 'openings.outOfBook')}</p>}
-            {position?.status === 'playing' && <Options ideas={ideas} lang={lang} onPlay={push} onHover={setHover} />}
-            <Attention ideas={ideas} lang={lang} />
+            ) : sans.length > 0 && <p className="caption">{t(lang, 'openings.outOfBook')}</p>}
+            <details className="engine">
+              <summary>{t(lang, 'explain.engine')}</summary>
+              {position?.status === 'playing' && <Options ideas={ideas} lang={lang} onPlay={push} onHover={setHover} />}
+              <Attention ideas={ideas} lang={lang} />
+            </details>
           </>
-        ) : (
-          <div className="verdict" aria-live="polite">
-            <h2>{done ? t(lang, mode === 'learn' ? 'openings.lineSeen' : mistakes ? 'openings.lineDone' : 'openings.lineMastered') : yours ? t(lang, 'game.yourTurn') : t(lang, 'game.thinking')}</h2>
-            <p>{t(lang, mode === 'learn' ? 'openings.learnHelp' : 'openings.practiceHelp')}</p>
-            {wrong && <p className="error"><b>{wrong}</b> {t(lang, 'openings.offBook')}</p>}
-            {done && mistakes > 0 && <p>{t(lang, 'openings.mistakeCount')} {mistakes}</p>}
-          </div>
         )}
       </aside>
       <section className="middle">
-        <Board moves={line.moves} legal={exploring || yours ? position?.legal ?? [] : []} flipped={side === 1} check={!!position?.check} onMove={attempt}
-          hint={arrow} mark={!exploring && yours && help === 1 ? expected?.slice(0, 2) : null} />
+        <Board moves={moves} legal={exploring || yours ? position?.legal ?? [] : []} flipped={side === 1} check={!!position?.check} onMove={attempt}
+          hint={arrow} mark={!exploring && yours && help === 1 ? expected?.slice(0, 2) : null}>
+          <ReachArrows moves={moves} flipped={side === 1} />
+        </Board>
       </section>
       <aside className="panel side">
         <TrainTabs lang={lang} current="openings" />
@@ -173,8 +198,9 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
           </>
         )}
         <div className="buttons">
-          {exploring && <button onClick={() => rewind(0)} disabled={!line.moves.length}><b>⏮</b>{t(lang, 'action.first')}</button>}
-          {exploring && <button onClick={() => rewind(line.moves.length - 1)} disabled={!line.moves.length}><b>↩</b>{t(lang, 'action.undo')}</button>}
+          {exploring && <button onClick={() => go(0)} disabled={!at}><b>⏮</b>{t(lang, 'action.first')}</button>}
+          {exploring && <button onClick={() => go(at - 1)} disabled={!at}><b>◀</b>{t(lang, 'action.previous')}</button>}
+          {exploring && <button onClick={() => go(at + 1)} disabled={at >= line.moves.length}><b>▶</b>{t(lang, 'action.next')}</button>}
           {!exploring && <button onClick={() => { setHelp(help + 1); miss(); }} disabled={!yours || help > 1}><b>?</b>{t(lang, 'action.hint')}</button>}
           {!exploring && <button onClick={() => drill(mode, side, true)}><b>⏮</b>{t(lang, 'openings.again')}</button>}
           {!exploring && <button onClick={() => drill(mode)}><b>⏭</b>{t(lang, 'action.skip')}</button>}

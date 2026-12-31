@@ -326,3 +326,29 @@ a.back { display: block; text-align: center; padding: 8px; }
 }
 @media (max-width: 420px) { .logo span { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .piece { transition: none; } }
+
+/* treino de aberturas: o porquê de cada lance */
+.steps { display: flex; flex-wrap: wrap; gap: 3px 4px; margin: 0; padding: 0; list-style: none; flex: none; }
+.steps li { display: flex; align-items: center; gap: 2px; font-size: 13px; }
+.steps span { opacity: .55; }
+.steps button { padding: 2px 6px; border-radius: 6px; background: none; box-shadow: none; font-size: 13px; }
+.steps button.on { background: var(--deep); color: var(--accent); }
+.steps button:disabled { opacity: 1; cursor: default; }
+.explain { flex: none; padding: 10px 12px; border-radius: 12px; background: var(--deep); }
+.explain h2 { margin: 0; font-size: 18px; color: var(--strong); }
+.explain h2 small { font-size: 12px; font-weight: 600; opacity: .6; }
+.explain h3 { margin: 10px 0 2px; font-size: 13px; color: var(--accent); }
+.explain p { margin: 2px 0; font-size: 14px; line-height: 1.45; overflow: visible; }
+.explain ul { margin: 2px 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.5; }
+.explain li.attack b { color: #ef6a5a; }
+.explain li.defend b { color: #7fbf6a; }
+.replies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.replies button { padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 800; }
+.engine { flex: none; }
+.engine summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+.verdict .main-button { width: 100%; margin-top: 6px; }
+.reach { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; opacity: .7; }
+.reach line { stroke-width: .08; stroke-linecap: round; }
+.reach circle { fill: none; stroke-width: .06; }
+.reach .attack line, .reach .attack circle { stroke: #e0483a; }
+.reach .defend line, .reach .defend circle { stroke: #4f9e45; }
