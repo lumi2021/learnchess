@@ -1,14 +1,15 @@
 name: Build
+# Todo push na ai/v2 e todo PR é compilado e testado.
+# Só uma tag de versão (v1.2.3) publica no GitHub Pages:  git tag v2.0.0 && git push origin v2.0.0
 on:
   push:
     branches: [ai/v2]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: build-${{ github.ref }}
@@ -17,11 +18,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -47,8 +43,24 @@ jobs:
           name: learnchess
           path: dist
           if-no-files-found: error
-      - uses: actions/upload-pages-artifact@v4
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+
+  deploy:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@v4
         id: deployment

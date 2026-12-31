@@ -32,6 +32,16 @@ Regras e busca + NNUE (Rust, em WASM, num Web Worker)
 Faltam: análise, puzzles, treino, o bot personalizado, relógio e os temas desvio, sobrecarga e lance
 intermediário.
 
+## Bots desativados
+
+Nenhum bot é carregado até o id dele entrar em `ENABLED`, em `src/bots/index.ts`. Os retratos são um
+placeholder (`public/portraits/placeholder.png`, 4 colunas × 3 linhas de 200px).
+
+## Publicando
+
+Push na `ai/v2` só compila e testa. O GitHub Pages só recebe tags de versão:
+`git tag v2.0.0 && git push origin v2.0.0`.
+
 ## Rodando
 
 ```sh

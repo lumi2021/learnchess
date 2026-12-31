@@ -1,7 +1,7 @@
 // Relógio e bot personalizado.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BOTS } from '../src/bots/index.ts';
+import { ALL_BOTS as BOTS } from '../src/bots/index.ts';
 import { clockText, parseControl, pressureOf } from '../src/layers/clock.ts';
 import { buildCustom, newCustom, sanitize } from '../src/layers/custom.ts';
 
@@ -23,6 +23,6 @@ test('bot personalizado: dados estragados caem no padrão', () => {
   assert.equal(custom.traits.calculation.noise, newCustom().traits.calculation.noise);
   const bot = buildCustom({ ...custom, look: 'bruno' }, BOTS);
   assert.equal(bot.id, 'custom');
-  assert.equal(bot.portrait.sheet, 'portraits/bruno.png');
+  assert.equal(bot.portrait.sheet, 'portraits/placeholder.png');
   assert.equal(bot.traits.calculation.depth, 10);
 });

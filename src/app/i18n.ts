@@ -91,6 +91,7 @@ const STRINGS = {
   tip_pin: { pt: 'Da peça que crava até o alvo, atravessando a cravada.', en: 'From the pinning piece to the target, through the pinned one.' },
   tip_loose: { pt: 'Toque na peça que ninguém protege (o rei não conta).', en: 'Tap the piece nobody protects (the king does not count).' },
   readLegend: { pt: 'Cheia: acertou. Tracejada: faltou. Preta: sobrou. Toque num tipo para filtrar.', en: 'Solid: right. Dashed: missed. Black: wrong. Tap a type to filter.' },
+  noBots: { pt: 'Os bots estão em retrabalho.', en: 'The bots are being reworked.' },
   yourBot: { pt: 'Seu bot', en: 'Your bot' },
   editBot: { pt: 'Personalizar', en: 'Customise' },
   botName: { pt: 'Nome', en: 'Name' },

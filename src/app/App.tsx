@@ -50,6 +50,16 @@ function useEngine() {
   return state;
 }
 
+/* enquanto nenhum bot está liberado (ver src/bots/index.ts), o lugar de jogar só avisa */
+function NoBots({ lang }: { lang: Lang }) {
+  return (
+    <main className="status">
+      <p>{t(lang, 'noBots')}</p>
+      <p><a href="#/train/openings">{t(lang, 'openings')}</a> · <a href="#/analysis">{t(lang, 'analysis')}</a></p>
+    </main>
+  );
+}
+
 /* escolha do adversário: o personagem no palco, o tabuleiro e a lista de sócios do clube */
 function Lobby({ lang }: { lang: Lang }) {
   const [id, setId] = useStored('lc-bot', BOTS[0].id);
@@ -231,7 +241,7 @@ export function App() {
   const [sound, setSound] = useStored('lc-sound', 'on');
   const [pieces, setPieces] = useStored('lc-pieces', 'classic');
   const { engine, error } = useEngine();
-  const bot = useMemo(() => (page !== 'play' ? undefined : id === 'custom' ? customBot() : BOTS.find((b) => b.id === id)), [page, id]);
+  const bot = useMemo(() => (page !== 'play' || !BOTS.length ? undefined : id === 'custom' ? customBot() : BOTS.find((b) => b.id === id)), [page, id]);
   const language = lang as Lang;
 
   return (
@@ -241,6 +251,7 @@ export function App() {
         sound={sound === 'on'} onSound={(on) => setSound(on ? 'on' : 'off')} />
       {page === 'analysis' && engine ? <AnalysisPage engine={engine} lang={language} />
         : page === 'puzzles' && engine ? <PuzzlesPage engine={engine} lang={language} sound={sound === 'on'} kind={KINDS.includes(id as Kind) ? (id as Kind) : 'mine'} />
+        : !BOTS.length && (page === 'custom' || !['analysis', 'puzzles', 'train'].includes(page)) ? <NoBots lang={language} />
         : page === 'custom' ? <CustomBotPage lang={language} />
         : page === 'train' && engine ? <TrainingPage engine={engine} lang={language} sound={sound === 'on'} mode={id ?? 'openings'} item={item} />
         : page !== 'analysis' && page !== 'puzzles' && page !== 'train' && !bot ? <Lobby lang={language} />

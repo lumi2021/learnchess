@@ -6,7 +6,7 @@ import { enginePort } from '../scripts/engine-port.mjs';
 import { instantiate } from '../src/engine/wasm.ts';
 import { positionCommand } from '../src/engine/protocol.ts';
 import { BotGame } from '../src/app/game.ts';
-import { BOTS } from '../src/bots/index.ts';
+import { ALL_BOTS as BOTS } from '../src/bots/index.ts';
 import { seeded } from '../scripts/bots-arena.mjs';
 
 async function fakeEngine() {

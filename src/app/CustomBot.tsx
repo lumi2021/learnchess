@@ -61,7 +61,7 @@ export function CustomBotPage({ lang }: { lang: Lang }) {
         <h1>{t(lang, 'yourBot')}</h1>
         <label className="field">{t(lang, 'network')}
           <select value={custom.net} onChange={(e) => change({ ...custom, net: e.target.value as CustomBot['net'] })}>
-            {NETS.map((n) => <option key={n} value={n}>{n === 'base' ? t(lang, 'netBase') : nameOf(BOTS.find((b) => b.id === n)!.name, lang)}</option>)}
+            {NETS.filter((n) => n === 'base' || BOTS.some((b) => b.id === n)).map((n) => <option key={n} value={n}>{n === 'base' ? t(lang, 'netBase') : nameOf(BOTS.find((b) => b.id === n)!.name, lang)}</option>)}
           </select>
         </label>
         <p className="caption">{t(lang, 'networkHelp')}</p>

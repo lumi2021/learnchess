@@ -6,7 +6,7 @@ import { enginePort } from '../scripts/engine-port.mjs';
 import { seeded } from '../scripts/bots-arena.mjs';
 import { botMove } from '../src/layers/play.ts';
 import { newMind } from '../src/layers/behaviour.ts';
-import { BOTS } from '../src/bots/index.ts';
+import { ALL_BOTS as BOTS } from '../src/bots/index.ts';
 import { pick } from '../src/bots/pick.ts';
 
 const engine = await enginePort();

@@ -21,7 +21,7 @@ export default {
   coaching: { warn: { loose: 0.2 }, strategy: 0.3 },
   book: async () => (await import('./book.ts')).default,
   portrait: {
-    sheet: 'portraits/mei.png',
+    sheet: 'portraits/placeholder.png',
     size: 200,
     columns: 4,
     faces: { neutral: 0, happy: 1, sad: 2, surprised: 3, thinking: 4, smug: 5, angry: 6 },
