@@ -1,5 +1,5 @@
 /* O livro de aberturas, em árvore: a chave são os lances em SAN e "*" é o nome do nó pai. */
-import { CARO_KANN, ENGLISH, FRENCH, ITALIAN, KINGS_GAMBIT, KINGS_INDIAN, LONDON, PIRC, QUEENS_GAMBIT, RUY_LOPEZ, SCANDINAVIAN, SCOTCH, SICILIAN, VIENNA, type Plan } from './plans.ts';
+import { CARO_KANN, ENGLISH, FRENCH, ITALIAN, KINGS_GAMBIT, KINGS_INDIAN, LONDON, PIRC, QUEENS_GAMBIT, RUY_LOPEZ, SCANDINAVIAN, SCOTCH, SICILIAN, VIENNA, type Plan } from './lessons.ts';
 
 export interface BookNode { name: string; en: string; theory?: false; plan?: Plan; variants?: Book }
 export type Book = Record<string, BookNode>;

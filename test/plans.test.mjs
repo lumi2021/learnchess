@@ -55,11 +55,10 @@ test('caminhos e alvos de todos os planos', async () => {
   assert.ok(done.size >= 15);
 });
 
-test('cada idioma tem um texto para cada passo', async () => {
-  const plans = await import('../src/training/plans.ts');
-  for (const lang of ['pt', 'en']) {
-    const texts = (await import(`../src/training/plans.${lang}.ts`)).default;
-    assert.deepEqual(Object.keys(texts).sort(), Object.keys(plans).sort());
-    for (const [id, plan] of Object.entries(plans)) assert.equal(texts[id].length, plan.steps.length, `${lang} ${id}`);
-  }
+test('os dois idiomas têm os mesmos textos', async () => {
+  const pt = (await import('../src/training/texts.pt.ts')).default;
+  const en = (await import('../src/training/texts.en.ts')).default;
+  assert.deepEqual(Object.keys(pt.notes), Object.keys(en.notes));
+  const steps = (t) => Object.entries(t.plans).map(([id, s]) => [id, s.length]);
+  assert.deepEqual(steps(pt), steps(en));
 });

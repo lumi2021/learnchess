@@ -2,7 +2,7 @@
 import { reach, type Reach } from '../layers/explain';
 import { bare } from '../layers/openings';
 import type { Lang } from '../layers/types';
-import { NOTES } from '../training/notes/index';
+import { NOTES } from '../training/lessons';
 import { t, type Key } from '../i18n';
 import { piecesAfter } from './position';
 

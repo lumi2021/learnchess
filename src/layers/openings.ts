@@ -1,7 +1,7 @@
 /* Livro de aberturas e regras do treino. O livro é uma árvore:
    "lances em SAN": { name, en, variants }, e "*" é o nome do nó pai. */
 import { BOOK, type Book } from '../training/book.ts';
-import type { Plan } from '../training/plans.ts';
+import type { Plan } from '../training/lessons.ts';
 import type { Text } from './types';
 
 export interface Opening {

@@ -1,6 +1,6 @@
 /* A proposta da abertura, passo a passo, e o desenho dos caminhos no tabuleiro. */
 import type { Lang } from '../layers/types';
-import type { Plan, Step } from '../training/plans';
+import type { Plan, Step } from '../training/lessons';
 import { t } from '../i18n';
 
 export function PlanSteps({ plan, name, lang, step, onStep }: {

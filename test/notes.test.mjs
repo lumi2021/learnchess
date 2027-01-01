@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { enginePort } from '../scripts/engine-port.mjs';
 import { reach } from '../src/layers/explain.ts';
 import { bare, OPENINGS } from '../src/layers/openings.ts';
-import { NOTES } from '../src/training/notes/index.ts';
+import { NOTES } from '../src/training/lessons.ts';
 
 const nodes = new Set(OPENINGS.flatMap((o) => o.lines.flatMap((l) => l.map((_, i) => l.slice(0, i + 1).join(' ')))));
 
