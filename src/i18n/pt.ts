@@ -142,6 +142,10 @@ export const PT = {
     quiet: 'Nada urgente nesta posição.',
     help: 'Jogue pelos dois lados e acompanhe o que a engine vê.',
   },
+  plan: {
+    show: 'Ver o plano da abertura',
+    close: 'Voltar à linha',
+  },
   openings: {
     inBook: 'No livro',
     outOfBook: 'Fora do livro de aberturas.',

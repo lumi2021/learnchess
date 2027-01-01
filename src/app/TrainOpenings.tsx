@@ -1,12 +1,13 @@
 /* Aberturas: explorar o livro, aprender uma linha com a seta e praticar de memória (com revisão espaçada). */
 import { useEffect, useState } from 'react';
-import { bare, bookMoves, follow, nameAt, OPENINGS, pickLine, type Opening } from '../layers/openings';
+import { bare, bookMoves, follow, nameAt, OPENINGS, pickLine, planAt, planMoves, type Opening } from '../layers/openings';
 import type { Lang } from '../layers/types';
 import { Board } from './Board';
 import { Explanation, ReachArrows } from './Explanation';
 import { START, type Engine } from './game';
 import { t } from '../i18n';
 import { Attention, Options } from './Ideas';
+import { PlanArrows, PlanSteps } from './Plan';
 import { gradeLine, lineDue, mastered } from './puzzle-store';
 import { sfx } from './sound';
 import { TrainTabs } from './TrainTabs';
@@ -34,6 +35,8 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
   const [query, setQuery] = useState('');
   const [cursor, setCursor] = useState<number | null>(null);      // explorando, um lance anterior em foco
   const [read, setRead] = useState(0);                            // aprendendo, até onde você já continuou
+  /* o passo do plano vale só para o lance em que foi aberto */
+  const [planStep, setPlanStep] = useState<{ key: string; index: number } | null>(null);
   const exploring = !opening || mode === 'explore';
   const at = exploring && cursor !== null ? Math.min(cursor, line.moves.length) : line.moves.length;
   const moves = line.moves.slice(0, at), sans = line.sans.slice(0, at);
@@ -44,6 +47,11 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
   /* aprendendo, o adversário só responde depois que você leu e pediu */
   const waiting = !exploring && mode === 'learn' && !done && !yours && line.moves.length > 0 && read < line.moves.length;
   const expected = !exploring && !done ? position?.legal.find((m) => bare(m.san) === target[moves.length])?.uci ?? null : null;
+
+  const planned = exploring || mode === 'learn' || done ? planAt(sans) : null;
+  const key = moves.join(' ');
+  const step = planned && planStep?.key === key ? planStep.index : null;
+  const shown = planned && step !== null ? planned.plan.steps[step] : null;
 
   /* explorar uma abertura começa já na posição dela */
   useEffect(() => {
@@ -138,6 +146,7 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
             {waiting && <button className="main-button" onClick={() => setRead(line.moves.length)}>{t(lang, 'explain.next')}</button>}
           </div>
         )}
+        {planned && <PlanSteps plan={planned.plan} name={planned.name[lang]} lang={lang} step={step} onStep={(index) => setPlanStep(index === null ? null : { key, index })} />}
         <Explanation moves={moves} sans={sans} lang={lang} breaking={mode !== 'practice' || exploring || done} onReply={exploring ? playBook : undefined} />
         {exploring && (
           <>
@@ -160,10 +169,16 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
         )}
       </aside>
       <section className="middle">
-        <Board moves={moves} legal={exploring || yours ? position?.legal ?? [] : []} flipped={side === 1} check={!!position?.check} onMove={attempt}
-          hint={arrow} mark={!exploring && yours && help === 1 ? expected?.slice(0, 2) : null}>
-          <ReachArrows moves={moves} flipped={side === 1} />
-        </Board>
+        {shown ? (
+          <Board moves={[...moves.slice(0, planned!.ply), ...planMoves(planned!.plan, step!)]} legal={[]} flipped={side === 1} check={false} onMove={attempt}>
+            <PlanArrows step={shown} flipped={side === 1} />
+          </Board>
+        ) : (
+          <Board moves={moves} legal={exploring || yours ? position?.legal ?? [] : []} flipped={side === 1} check={!!position?.check} onMove={attempt}
+            hint={arrow} mark={!exploring && yours && help === 1 ? expected?.slice(0, 2) : null}>
+            <ReachArrows moves={moves} flipped={side === 1} />
+          </Board>
+        )}
       </section>
       <aside className="panel side">
         <TrainTabs lang={lang} current="openings" />

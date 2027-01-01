@@ -364,3 +364,11 @@ a.back { display: block; text-align: center; padding: 8px; }
 .reach circle { fill: none; stroke-width: .06; }
 .reach .attack line, .reach .attack circle { stroke: #e0483a; }
 .reach .defend line, .reach .defend circle { stroke: #4f9e45; }
+
+/* plano da abertura */
+.plan-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.plan-arrows .aim line, .plan-arrows .aim circle { fill: none; stroke: #e0483a; stroke-width: .07; stroke-dasharray: .18 .12; }
+.plan-arrows .path line { stroke: #f0953f; stroke-width: .11; opacity: .85; }
+.plan-arrows .path polygon { fill: #f0953f; }
+.plan-arrows .path circle { fill: #26211d; }
+.plan-arrows .path text { fill: #fff; font-size: .26px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }

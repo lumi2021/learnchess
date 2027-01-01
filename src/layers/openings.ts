@@ -1,9 +1,9 @@
 /* Livro de aberturas e regras do treino. O livro é uma árvore:
    "lances em SAN": { name, en, variants }, e "*" é o nome do nó pai. */
-import tree from '../training/book.json' with { type: 'json' };
+import { BOOK, type Book } from '../training/book.ts';
+import type { Plan } from '../training/plans.ts';
 import type { Text } from './types';
 
-interface Node { name: string; en: string; variants?: Record<string, Node> }
 export interface Opening {
   id: string; seq: string[]; name: Text;
   depth: number;          // quantas aberturas "mães" ele tem, para recuar na lista
@@ -14,15 +14,15 @@ export const bare = (san: string) => san.replace(/[+#]/g, '');
 const starts = (seq: string[], prefix: string[]) => prefix.length <= seq.length && prefix.every((x, i) => seq[i] === x);
 const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f’']/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const ENTRIES: { seq: string[]; name: Text }[] = [];
-(function walk(nodes: Record<string, Node>, seq: string[], parent: Text) {
+const ENTRIES: { seq: string[]; name: Text; plan?: Plan }[] = [];
+(function walk(nodes: Book, seq: string[], parent: Text) {
   for (const [moves, node] of Object.entries(nodes)) {
     const full = [...seq, ...moves.split(' ').map(bare)];
     const name = { pt: node.name.replace('*', parent.pt), en: node.en.replace('*', parent.en) };
-    ENTRIES.push({ seq: full, name });
+    ENTRIES.push({ seq: full, name, plan: node.plan });
     if (node.variants) walk(node.variants, full, name);
   }
-})(tree as unknown as Record<string, Node>, [], { pt: '', en: '' });
+})(BOOK, [], { pt: '', en: '' });
 
 export const OPENINGS: Opening[] = (() => {
   const leaves = ENTRIES.filter((l) => !ENTRIES.some((o) => o.seq.length > l.seq.length && starts(o.seq, l.seq)));
@@ -44,6 +44,21 @@ export function nameAt(sans: string[]): Text | null {
   let best: (typeof ENTRIES)[number] | null = null;
   for (const e of ENTRIES) if (starts(played, e.seq) && e.seq.length > (best?.seq.length ?? 0)) best = e;
   return best?.name ?? null;
+}
+
+/* o plano da abertura mais específica que tem um, e em quantos lances ela se forma */
+export function planAt(sans: string[]): { plan: Plan; ply: number; name: Text } | null {
+  const played = sans.map(bare);
+  let best: (typeof ENTRIES)[number] | null = null;
+  for (const e of ENTRIES) if (e.plan && starts(played, e.seq) && e.seq.length > (best?.seq.length ?? 0)) best = e;
+  return best ? { plan: best.plan!, ply: best.seq.length, name: best.name } : null;
+}
+
+/* os lances já feitos no plano até o passo: os dos passos anteriores, voltando à base nas alternativas */
+export function planMoves(plan: Plan, index: number): string[] {
+  let moves: string[] = [];
+  plan.steps.slice(0, index).forEach((s) => { moves = s.reset ? [...s.path] : [...moves, ...s.path]; });
+  return plan.steps[index].reset ? [] : moves;
 }
 
 /* a partida ainda está dentro de alguma linha do livro? */

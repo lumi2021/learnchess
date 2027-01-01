@@ -144,6 +144,10 @@ export const EN: Dictionary = {
     quiet: 'Nothing urgent in this position.',
     help: 'Play both sides and follow what the engine sees.',
   },
+  plan: {
+    show: 'See the opening plan',
+    close: 'Back to the line',
+  },
   openings: {
     inBook: 'In the book',
     outOfBook: 'Out of the opening book.',
