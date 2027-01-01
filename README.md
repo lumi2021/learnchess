@@ -66,6 +66,19 @@ node scripts/match.mjs public/weights/base-*.nnue 40 150 2000   # mede a força
 node scripts/bots-arena.mjs 10                                  # bots de exemplo entre si
 ```
 
+### Medindo a análise
+
+Compara a revisão de partida da nossa engine com a do Stockfish (`scripts/analise-ref.json` tem a
+referência: 12 partidas, profundidade 16). Leva uns 12 minutos na profundidade 10.
+
+```sh
+npm run wasm
+node scripts/analise-bench.mjs                              # rede e engine atuais
+node scripts/analise-bench.mjs outra.nnue 12 outra.wasm     # outra rede, profundidade e engine
+SF=12 node scripts/analise-bench.mjs                        # o próprio Stockfish: o teto das métricas
+node scripts/analise-ref.mjs                                # refaz a referência
+```
+
 ### Camada de estilo de um bot
 
 ```sh
