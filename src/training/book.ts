@@ -1,5 +1,5 @@
 /* O livro de aberturas, em árvore: a chave são os lances em SAN e "*" é o nome do nó pai. */
-import { CARO_KANN, ENGLISH, FRENCH, ITALIAN, KINGS_GAMBIT, KINGS_INDIAN, LONDON, PIRC, QUEENS_GAMBIT, RUY_LOPEZ, SCANDINAVIAN, SCOTCH, SICILIAN, VIENNA, type Plan } from './lessons.ts';
+import { ALAPIN, ALEKHINE, BENKO, BENONI, BIRD, BLACKMAR, BUDAPEST, CARO_KANN, CATALAN, DANISH, DRAGON, DUTCH, ENGLISH, EVANS, FOUR_KNIGHTS, FRENCH, FRIED_LIVER, GRUNFELD, ITALIAN, KINGS_GAMBIT, KINGS_INDIAN, LARSEN, LONDON, MODERN, NAJDORF, NIMZO, PETROV, PHILIDOR, PIRC, QGA, QUEENS_GAMBIT, RETI, RUY_LOPEZ, SCANDINAVIAN, SCOTCH, SICILIAN, SLAV, SMITH_MORRA, TROMPOWSKY, VIENNA, type Plan } from './lessons.ts';
 
 export interface BookNode { name: string; en: string; theory?: false; plan?: Plan; variants?: Book }
 export type Book = Record<string, BookNode>;
@@ -11,7 +11,7 @@ export const BOOK: Book = {
         'Nc6': { name: 'Cavalo do Rei: Variante Normal', en: 'King\'s Knight: Normal Variation', variants: {
           'Bc4': { name: 'Abertura Italiana', en: 'Italian Game', plan: ITALIAN, variants: {
             'Bc5': { name: 'Giuoco Piano', en: 'Giuoco Piano', variants: {
-              'b4': { name: 'Gambito Evans', en: 'Evans Gambit', variants: {
+              'b4': { name: 'Gambito Evans', en: 'Evans Gambit', plan: EVANS, variants: {
                 'Bxb4 c3 Ba5 d4': { name: '*', en: '*' },
               } },
               'Bxf7+': { name: 'Gambito Jerome', en: 'Jerome Gambit', theory: false },
@@ -21,7 +21,7 @@ export const BOOK: Book = {
             'Nf6': { name: 'Defesa dos Dois Cavalos', en: 'Two Knights Defense', variants: {
               'd3': { name: 'Italiana: Giuoco Pianissimo', en: 'Italian: Giuoco Pianissimo' },
               'Ng5 Bc5': { name: 'Dois Cavalos: Contra-ataque Traxler', en: 'Two Knights: Traxler Counterattack' },
-              'Ng5 d5 exd5 Nxd5': { name: 'Dois Cavalos: Ataque Ng5', en: 'Two Knights: Knight Attack (Ng5)', variants: {
+              'Ng5 d5 exd5 Nxd5': { name: 'Dois Cavalos: Ataque Ng5', en: 'Two Knights: Knight Attack (Ng5)', plan: FRIED_LIVER, variants: {
                 'Nxf7': { name: 'Dois Cavalos: Ataque Fegatello (Fígado Frito)', en: 'Two Knights: Fried Liver Attack' },
               } },
             } },
@@ -48,7 +48,7 @@ export const BOOK: Book = {
             'exd4 Bc4': { name: 'Gambito Escocês', en: 'Scotch Gambit' },
           } },
           'Nc3': { name: 'Abertura dos Três Cavalos', en: 'Three Knights Opening', variants: {
-            'Nf6': { name: 'Abertura dos Quatro Cavalos', en: 'Four Knights Game', variants: {
+            'Nf6': { name: 'Abertura dos Quatro Cavalos', en: 'Four Knights Game', plan: FOUR_KNIGHTS, variants: {
               'Nxe5': { name: '*: Gambito Halloween', en: '*: Halloween Gambit', variants: {
                 'Nxe5 d4': { name: 'Gambito Halloween', en: 'Halloween Gambit' },
               } },
@@ -58,12 +58,12 @@ export const BOOK: Book = {
           'c3': { name: 'Abertura Ponziani', en: 'Ponziani Opening' },
           'g3': { name: 'Abertura Konstantinopolsky', en: 'Konstantinopolsky Opening' },
         } },
-        'Nf6': { name: 'Defesa Petrov (Russa)', en: 'Petrov\'s (Russian) Defense', variants: {
+        'Nf6': { name: 'Defesa Petrov (Russa)', en: 'Petrov\'s (Russian) Defense', plan: PETROV, variants: {
           'Nxe5 Nc6': { name: 'Gambito Stafford', en: 'Stafford Gambit' },
           'Nxe5 d6 Nxf7': { name: 'Gambito Cochrane', en: 'Cochrane Gambit' },
           'Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7 O-O Nc6': { name: 'Defesa Petrov: Linha Principal', en: 'Petrov\'s Defense: Main Line' },
         } },
-        'd6': { name: 'Defesa Philidor', en: 'Philidor Defense', variants: {
+        'd6': { name: 'Defesa Philidor', en: 'Philidor Defense', plan: PHILIDOR, variants: {
           'd4 Nf6 Nc3 Nbd7 Bc4 Be7': { name: 'Philidor: Variante Hanham', en: 'Philidor: Hanham Variation' },
         } },
         'd5': { name: 'Gambito do Elefante', en: 'Elephant Gambit' },
@@ -96,7 +96,7 @@ export const BOOK: Book = {
       'Qh5': { name: 'Ataque Wayward Queen', en: 'Wayward Queen Attack', theory: false },
       'Bb5': { name: 'Abertura Portuguesa', en: 'Portuguese Opening' },
       'd4 exd4': { name: 'Abertura do Centro', en: 'Center Game', variants: {
-        'c3': { name: 'Gambito Dinamarquês', en: 'Danish Gambit' },
+        'c3': { name: 'Gambito Dinamarquês', en: 'Danish Gambit', plan: DANISH },
         'Nf3': { name: 'Gambito Escocês: Variante Napoleão', en: 'Scotch Gambit: Napoleon Variation' },
       } },
     } },
@@ -112,21 +112,21 @@ export const BOOK: Book = {
         'e6 d4 cxd4 Nxd4 a6': { name: 'Siciliana Kan', en: 'Sicilian Kan' },
         'Nc6 d4 cxd4 Nxd4 g6': { name: 'Siciliana: Dragão Acelerado', en: 'Sicilian: Accelerated Dragon' },
         'Nc6 d4 cxd4 Nxd4 e5': { name: 'Siciliana: Variante Kalashnikov', en: 'Sicilian: Kalashnikov Variation' },
-        'd6 d4 cxd4 Nxd4 Nf6 Nc3 a6': { name: 'Siciliana Najdorf', en: 'Sicilian Najdorf' },
-        'd6 d4 cxd4 Nxd4 Nf6 Nc3 g6': { name: 'Siciliana Dragão', en: 'Sicilian Dragon' },
+        'd6 d4 cxd4 Nxd4 Nf6 Nc3 a6': { name: 'Siciliana Najdorf', en: 'Sicilian Najdorf', plan: NAJDORF },
+        'd6 d4 cxd4 Nxd4 Nf6 Nc3 g6': { name: 'Siciliana Dragão', en: 'Sicilian Dragon', plan: DRAGON },
         'd6 d4 cxd4 Nxd4 Nf6 Nc3 e6': { name: 'Siciliana Scheveningen', en: 'Sicilian Scheveningen' },
         'Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5': { name: 'Siciliana Sveshnikov', en: 'Sicilian Sveshnikov' },
         'Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6': { name: 'Siciliana: Quatro Cavalos', en: 'Sicilian: Four Knights' },
         'd6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6': { name: 'Siciliana: Defesa Clássica', en: 'Sicilian: Classical Defense' },
       } },
-      'c3': { name: 'Siciliana Alapin', en: 'Sicilian Alapin' },
+      'c3': { name: 'Siciliana Alapin', en: 'Sicilian Alapin', plan: ALAPIN },
       'Nc3': { name: 'Siciliana Fechada', en: 'Closed Sicilian', variants: {
         'Nc6 g3': { name: '*: Variante Clássica', en: '*: Classical Variation' },
         'd6 f4': { name: '*: Ataque Grand Prix', en: '*: Grand Prix Attack' },
       } },
       'f4': { name: 'Siciliana: Ataque Grand Prix', en: 'Sicilian: Grand Prix Attack' },
       'Bc4': { name: 'Siciliana: Ataque Bowdler', en: 'Sicilian: Bowdler Attack' },
-      'd4 cxd4 c3': { name: 'Gambito Smith-Morra', en: 'Smith-Morra Gambit' },
+      'd4 cxd4 c3': { name: 'Gambito Smith-Morra', en: 'Smith-Morra Gambit', plan: SMITH_MORRA },
     } },
     'e6': { name: 'Defesa Francesa', en: 'French Defense', variants: {
       'd4 d5': { name: '*: Linha Principal', en: '*: Main Line', plan: FRENCH, variants: {
@@ -168,7 +168,7 @@ export const BOOK: Book = {
         'd4': { name: 'Defesa Escandinava: Variante Moderna', en: 'Scandinavian: Modern Variation' },
       } },
     } },
-    'Nf6': { name: 'Defesa Alekhine', en: 'Alekhine\'s Defense', variants: {
+    'Nf6': { name: 'Defesa Alekhine', en: 'Alekhine\'s Defense', plan: ALEKHINE, variants: {
       'e5 Nd5 d4 d6': { name: '*: Linha Principal', en: '*: Main Line' },
       'e5 Nd5 c4 Nb6 d4': { name: '*: Ataque dos Quatro Peões', en: '*: Four Pawns Attack' },
     } },
@@ -178,7 +178,7 @@ export const BOOK: Book = {
         'Be3': { name: 'Defesa Pirc: Sistema 150', en: 'Pirc Defense: 150 Attack' },
       } },
     } },
-    'g6': { name: 'Defesa Moderna', en: 'Modern Defense', variants: {
+    'g6': { name: 'Defesa Moderna', en: 'Modern Defense', plan: MODERN, variants: {
       'd4 Bg7 Nc3 d6': { name: '*: Variante Clássica', en: '*: Classical Variation' },
     } },
     'b6': { name: 'Defesa Owen', en: 'Owen\'s Defense' },
@@ -191,8 +191,8 @@ export const BOOK: Book = {
         'e6': { name: '* Recusado', en: '* Declined', variants: {
           'Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7': { name: '*: Ortodoxa', en: '*: Orthodox' },
         } },
-        'dxc4': { name: '* Aceito', en: '* Accepted' },
-        'c6': { name: 'Defesa Eslava', en: 'Slav Defense', variants: {
+        'dxc4': { name: '* Aceito', en: '* Accepted', plan: QGA },
+        'c6': { name: 'Defesa Eslava', en: 'Slav Defense', plan: SLAV, variants: {
           'Nf3 Nf6 Nc3 e6': { name: 'Defesa Semi-Eslava', en: 'Semi-Slav Defense' },
         } },
         'e5': { name: 'Contragambito Albin', en: 'Albin Countergambit', variants: {
@@ -201,29 +201,29 @@ export const BOOK: Book = {
       } },
       'Nf3': { name: '*: 2.Cf3', en: '*: 2.Nf3' },
       'Bf4': { name: 'Sistema Londres', en: 'London System', plan: LONDON },
-      'e4': { name: 'Gambito Blackmar-Diemer', en: 'Blackmar-Diemer Gambit', variants: {
+      'e4': { name: 'Gambito Blackmar-Diemer', en: 'Blackmar-Diemer Gambit', plan: BLACKMAR, variants: {
         'dxe4 Nc3 Nf6 f3': { name: '*: Linha Principal', en: '*: Main Line' },
       } },
     } },
     'Nf6': { name: 'Defesa Índia', en: 'Indian Defense', variants: {
       'Bf4': { name: 'Sistema Londres', en: 'London System', plan: LONDON },
-      'Bg5': { name: 'Ataque Trompowsky', en: 'Trompowsky Attack' },
+      'Bg5': { name: 'Ataque Trompowsky', en: 'Trompowsky Attack', plan: TROMPOWSKY },
       'c4 g6': { name: '* do Rei', en: 'King\'s *', variants: {
-        'Nc3 d5': { name: 'Defesa Grünfeld', en: 'Grünfeld Defense' },
+        'Nc3 d5': { name: 'Defesa Grünfeld', en: 'Grünfeld Defense', plan: GRUNFELD },
         'Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5': { name: 'Índia do Rei: Variante Clássica', en: 'King\'s Indian: Classical Variation', plan: KINGS_INDIAN },
       } },
       'Nf3 g6': { name: 'Índia do Rei: 2.Cf3', en: 'King\'s Indian: 2.Nf3' },
-      'c4 e5': { name: 'Gambito Budapeste', en: 'Budapest Gambit' },
+      'c4 e5': { name: 'Gambito Budapeste', en: 'Budapest Gambit', plan: BUDAPEST },
       'Nf3 e6 Bf4': { name: 'Sistema Londres', en: 'London System' },
-      'c4 e6 g3': { name: 'Abertura Catalã', en: 'Catalan Opening' },
-      'c4 c5 d5': { name: 'Defesa Benoni', en: 'Benoni Defense', variants: {
-        'b5': { name: 'Gambito Benko', en: 'Benko Gambit' },
+      'c4 e6 g3': { name: 'Abertura Catalã', en: 'Catalan Opening', plan: CATALAN },
+      'c4 c5 d5': { name: 'Defesa Benoni', en: 'Benoni Defense', plan: BENONI, variants: {
+        'b5': { name: 'Gambito Benko', en: 'Benko Gambit', plan: BENKO },
       } },
       'Nc3 d5 Bf4': { name: 'Sistema Jobava Londres', en: 'Jobava London System' },
-      'c4 e6 Nc3 Bb4': { name: 'Defesa Nimzo-Índia', en: 'Nimzo-Indian Defense' },
+      'c4 e6 Nc3 Bb4': { name: 'Defesa Nimzo-Índia', en: 'Nimzo-Indian Defense', plan: NIMZO },
       'c4 e6 Nf3 b6': { name: '* da Dama', en: 'Queen\'s *' },
     } },
-    'f5': { name: 'Defesa Holandesa', en: 'Dutch Defense' },
+    'f5': { name: 'Defesa Holandesa', en: 'Dutch Defense', plan: DUTCH },
     'e6': { name: 'Defesa Francesa (Peão da Dama)', en: 'French Defense (Queen\'s Pawn)' },
     'd6': { name: 'Defesa Antiindiana', en: 'Anti-Indian Defense' },
     'e5': { name: 'Gambito Englund', en: 'Englund Gambit', variants: {
@@ -245,7 +245,7 @@ export const BOOK: Book = {
   } },
   'Nf3': { name: 'Abertura Réti', en: 'Réti Opening', variants: {
     'd5': { name: 'Réti: Linha Principal', en: 'Réti: Main Line', variants: {
-      'c4': { name: 'Réti: Gambito da Dama Invertido', en: 'Réti: Reversed Queen\'s Gambit', variants: {
+      'c4': { name: 'Réti: Gambito da Dama Invertido', en: 'Réti: Reversed Queen\'s Gambit', plan: RETI, variants: {
         'd4': { name: 'Réti: Avanço d4', en: 'Réti: d4 Advance' },
       } },
       'g3': { name: 'Réti: Ataque Índia do Rei (g3)', en: 'Réti: King\'s Indian Attack (g3)' },
@@ -253,10 +253,10 @@ export const BOOK: Book = {
     'c5': { name: 'Réti: Variante Siciliana', en: 'Réti: Sicilian Variation' },
     'Nf6 g3': { name: 'Réti: Ataque Índia do Rei', en: 'Réti: King\'s Indian Attack' },
   } },
-  'b3': { name: 'Abertura Larsen', en: 'Larsen\'s Opening', variants: {
+  'b3': { name: 'Abertura Larsen', en: 'Larsen\'s Opening', plan: LARSEN, variants: {
     'e5 Bb2 Nc6 e3': { name: '*: Linha Principal', en: '*: Main Line' },
   } },
-  'f4': { name: 'Abertura Bird', en: 'Bird\'s Opening', variants: {
+  'f4': { name: 'Abertura Bird', en: 'Bird\'s Opening', plan: BIRD, variants: {
     'e5': { name: 'Gambito From', en: 'From\'s Gambit' },
     'd5 Nf3 Nf6 e3': { name: '*: Linha Principal', en: '*: Main Line' },
   } },

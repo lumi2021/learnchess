@@ -27,7 +27,8 @@ function possible(move, pieces) {
 test('caminhos e alvos de todos os planos', async () => {
   const engine = await enginePort();
   const done = new Set();
-  for (const line of OPENINGS.flatMap((o) => [o.seq, ...o.lines])) {
+  /* todo começo de linha, para não pular um plano coberto por outro mais específico */
+  for (const line of OPENINGS.flatMap((o) => [o.seq, ...o.lines]).flatMap((l) => l.map((_, n) => l.slice(0, n + 1)))) {
     const found = planAt(line);
     if (!found) continue;
     const seq = line.slice(0, found.ply), id = seq.join(' ');
@@ -52,7 +53,8 @@ test('caminhos e alvos de todos os planos', async () => {
       }
     });
   }
-  assert.ok(done.size >= 15);
+  const plans = (await import('../src/training/texts.pt.ts')).default.plans;
+  assert.ok(done.size >= Object.keys(plans).length, `${done.size} planos alcançados`);
 });
 
 test('os dois idiomas têm os mesmos textos', async () => {

@@ -4,7 +4,7 @@ import type { Text } from '../layers/types';
 import EN from './texts.en.ts';
 import PT from './texts.pt.ts';
 
-export type PlanId = 'CARO_KANN' | 'ENGLISH' | 'FRENCH' | 'ITALIAN' | 'KINGS_GAMBIT' | 'KINGS_INDIAN' | 'LONDON' | 'PIRC' | 'QUEENS_GAMBIT' | 'RUY_LOPEZ' | 'SCANDINAVIAN' | 'SCOTCH' | 'SICILIAN' | 'VIENNA';
+export type PlanId = 'CARO_KANN' | 'ENGLISH' | 'FRENCH' | 'ITALIAN' | 'KINGS_GAMBIT' | 'KINGS_INDIAN' | 'LONDON' | 'PIRC' | 'QUEENS_GAMBIT' | 'RUY_LOPEZ' | 'SCANDINAVIAN' | 'SCOTCH' | 'SICILIAN' | 'VIENNA' | 'FRIED_LIVER' | 'EVANS' | 'PETROV' | 'PHILIDOR' | 'FOUR_KNIGHTS' | 'DANISH' | 'ALEKHINE' | 'MODERN' | 'SLAV' | 'QGA' | 'GRUNFELD' | 'NIMZO' | 'CATALAN' | 'BENONI' | 'BENKO' | 'DUTCH' | 'BUDAPEST' | 'TROMPOWSKY' | 'BLACKMAR' | 'RETI' | 'LARSEN' | 'BIRD' | 'SMITH_MORRA' | 'ALAPIN' | 'NAJDORF' | 'DRAGON';
 export interface Texts {
   notes: Record<string, [why: string, counter: string]>;
   plans: Record<PlanId, [title: string, text: string][]>;
@@ -550,4 +550,180 @@ export const VIENNA = plan('VIENNA', 'w', [
     step('', 'c3e4'),
     step('f2f4', 'f4e5'),
     step('f1c4 g1f3', 'c4f7 f3e5'),
+]);
+
+export const FRIED_LIVER = plan('FRIED_LIVER', 'w', [
+    step('', 'g5f7 c4d5'),
+    step('g5f7', 'f7d8 f7h8'),
+    step('e8f7 d1f3', 'f3f7 f3d5 c4d5'),
+    step('f7e6 b1c3', 'c3d5 c4d5'),
+]);
+
+export const EVANS = plan('EVANS', 'w', [
+    step('c5b4', ''),
+    step('c2c3 b4a5 d2d4', 'd4e5 c4f7'),
+    step('d1b3', 'b3f7 c4f7'),
+    step('c1a3', 'a3f8'),
+]);
+
+export const PETROV = plan('PETROV', 'b', [
+    step('', 'f6e4'),
+    step('f3e5 d7d6 e5f3 f6e4', 'e4f2'),
+    step('d6d5 f8d6', 'd6h2'),
+    step('e8g8 f8e8', 'e8e1'),
+]);
+
+export const PHILIDOR = plan('PHILIDOR', 'b', [
+    step('', 'd6e5'),
+    step('d2d4 b8d7 g8f6', 'd7e5 f6e4'),
+    step('f8e7 e8g8', ''),
+    step('c7c6', 'c6d5 c6b5'),
+]);
+
+export const FOUR_KNIGHTS = plan('FOUR_KNIGHTS', 'w', [
+    step('f1b5', 'b5c6'),
+    step('e1g1 d2d3', 'd3e4'),
+    step('c1g5', 'g5f6'),
+    step('c3d5', 'd5f6'),
+]);
+
+export const DANISH = plan('DANISH', 'w', [
+    step('d4c3', ''),
+    step('f1c4', 'c4f7'),
+    step('c3b2 c1b2', 'b2g7'),
+    step('g1f3 d1b3', 'b3f7 c4f7'),
+]);
+
+export const ALEKHINE = plan('ALEKHINE', 'b', [
+    step('', 'f6e4'),
+    step('e4e5 f6d5', ''),
+    step('d2d4 d7d6', 'd6e5'),
+    step('g1f3 c8g4 b8c6', 'g4f3 c6e5'),
+]);
+
+export const MODERN = plan('MODERN', 'b', [
+    step('d2d4 f8g7', 'g7d4'),
+    step('d7d6 b8c6', 'c6d4 g7d4'),
+    step('e7e5', 'e5d4'),
+]);
+
+export const SLAV = plan('SLAV', 'b', [
+    step('', 'c6d5'),
+    step('g8f6 c8f5', 'f5b1'),
+    step('d5c4 b7b5', 'b5c4 c6b5'),
+    step('b1c3 e7e6 f8b4', 'b4c3'),
+]);
+
+export const QGA = plan('QGA', 'w', [
+    step('e2e3 f1c4', 'c4f7'),
+    step('g1f3 e1g1', ''),
+    step('e3e4', 'e4d5'),
+    step('e2e3 b7b5 a2a4 c7c6 a4b5 c6b5 d1f3', 'f3a8', true),
+]);
+
+export const GRUNFELD = plan('GRUNFELD', 'b', [
+    step('', 'd5c4'),
+    step('c4d5 f6d5 e2e4 d5c3 b2c3', ''),
+    step('f8g7 c7c5', 'g7d4 c5d4'),
+    step('g1f3 b8c6 c8g4', 'c6d4 g4f3'),
+]);
+
+export const NIMZO = plan('NIMZO', 'b', [
+    step('', 'b4c3'),
+    step('b4c3 b2c3', ''),
+    step('b7b6 c8a6', 'a6c4'),
+    step('b8c6 c6a5', 'a5c4 a6c4'),
+]);
+
+export const CATALAN = plan('CATALAN', 'w', [
+    step('f1g2', 'g2d5'),
+    step('d7d5 g1f3 e1g1', ''),
+    step('d5c4 d1a4', 'a4c4'),
+    step('f3e5', 'g2b7'),
+]);
+
+export const BENONI = plan('BENONI', 'b', [
+    step('e7e6 b1c3 e6d5 c4d5', ''),
+    step('d7d6 g7g6 f8g7', 'g7c3'),
+    step('e8g8 f8e8', 'e8e4'),
+    step('a7a6 b7b5', 'b5c4'),
+]);
+
+export const BENKO = plan('BENKO', 'b', [
+    step('c4b5 a7a6 b5a6 c8a6', ''),
+    step('g7g6 f8g7', 'g7b2'),
+    step('d7d6 b8d7 d8b6', 'b6b2'),
+    step('e8g8 f8b8', 'b8b2 a8a2'),
+]);
+
+export const DUTCH = plan('DUTCH', 'b', [
+    step('', 'f5e4'),
+    step('g8f6 e7e6 f8e7 e8g8', ''),
+    step('d7d5 f6e4', 'e4c3'),
+    step('d8e8 e8h5', 'h5h2'),
+]);
+
+export const BUDAPEST = plan('BUDAPEST', 'b', [
+    step('d4e5 f6g4', 'g4e5'),
+    step('g1f3 b8c6 f8c5', 'c6e5 g4e5 c5f2'),
+    step('d4e5 f6g4 c1f4 b8c6 g1f3 f8b4 b1d2 d8e7 a2a3 g4e5 a3b4 e5d3', 'd3e1', true),
+]);
+
+export const TROMPOWSKY = plan('TROMPOWSKY', 'w', [
+    step('', 'g5f6'),
+    step('e7e6 e2e4', 'e4d5'),
+    step('b1c3 d1d2 e1c1', ''),
+]);
+
+export const BLACKMAR = plan('BLACKMAR', 'w', [
+    step('d5e4 b1c3', 'c3e4'),
+    step('g8f6 f2f3', 'f3e4 c3e4'),
+    step('e4f3 g1f3 f1c4', 'c4f7'),
+    step('e1g1 f3e5', 'e5f7 c4f7'),
+]);
+
+export const RETI = plan('RETI', 'w', [
+    step('', 'c4d5'),
+    step('g2g3 f1g2', 'g2d5'),
+    step('e1g1 b2b3 c1b2', 'b2g7'),
+]);
+
+export const LARSEN = plan('LARSEN', 'w', [
+    step('c1b2 e7e5 b8c6', 'b2e5'),
+    step('e2e3 f1b5', 'b5c6'),
+    step('g1f3', 'f3e5 b2e5'),
+]);
+
+export const BIRD = plan('BIRD', 'w', [
+    step('g1f3 e2e3', 'f3e5'),
+    step('b2b3 c1b2', 'b2g7'),
+    step('f1d3 e1g1 f3e5', 'd3h7'),
+    step('d1h5', 'h5h7 d3h7'),
+]);
+
+export const SMITH_MORRA = plan('SMITH_MORRA', 'w', [
+    step('d4c3 b1c3', ''),
+    step('g1f3 f1c4', 'c4f7'),
+    step('e1g1 d1e2 f1d1', 'd1d7'),
+    step('e4e5', 'e5d6'),
+]);
+
+export const ALAPIN = plan('ALAPIN', 'w', [
+    step('d2d4', 'd4c5'),
+    step('c5d4 c3d4', ''),
+    step('b1c3 g1f3 f1d3', 'd3h7'),
+]);
+
+export const NAJDORF = plan('NAJDORF', 'b', [
+    step('', 'a6b5'),
+    step('e7e5', 'e5d4'),
+    step('b7b5 b5b4', 'b4c3'),
+    step('c8e6 b8d7 a8c8', 'c8c3'),
+]);
+
+export const DRAGON = plan('DRAGON', 'b', [
+    step('f8g7', 'g7d4'),
+    step('e8g8 b8c6', 'c6d4 g7d4'),
+    step('c8d7 a8c8', 'c8c3'),
+    step('c6e5 e5c4', 'c8c4'),
 ]);
