@@ -11,6 +11,8 @@ test('um lance por passo, extras na posição da abertura, e o plano não é her
   assert.equal(steps[0].ply, 5);
   assert.equal(steps.length, 1 + PLANS['italian-game'].steps.length);
   assert.deepEqual(lessonOf(openingById('kings-pawn-opening'))[0], { ply: 1 });
+  /* vindo da Italiana, o Evans começa em ...Bc5, o lance seguinte */
+  assert.deepEqual(lessonOf(openingById('evans-gambit'), 5).slice(0, 2), [{ ply: 6 }, { ply: 7 }]);
   for (const o of ALL) {
     const before = parentOf(o)?.seq.length ?? 0;
     if (!explained(o)) assert.deepEqual(lessonOf(o), mainLine(o).slice(before).map((_, i) => ({ ply: before + i + 1 })), o.id);

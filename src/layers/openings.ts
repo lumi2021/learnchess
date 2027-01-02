@@ -117,8 +117,10 @@ export function parentOf(opening: Opening): Opening | undefined {
   }
 }
 
-export function lessonOf(opening: Opening): LessonStep[] {
-  const plan = PLANS[opening.id], from = parentOf(opening)?.seq.length ?? 0;
+/* `after`: quantos lances já foram vistos, quando se chega vindo de outra abertura */
+export function lessonOf(opening: Opening, after?: number): LessonStep[] {
+  const plan = PLANS[opening.id];
+  const from = after !== undefined && after >= 0 && after < opening.seq.length ? after : parentOf(opening)?.seq.length ?? 0;
   return mainLine(opening).flatMap((_, i) => {
     const ply = i + 1;
     if (ply <= from) return [];

@@ -7,8 +7,8 @@ import { StrategyTraining } from './TrainStrategy';
 
 export const TRAININGS = ['openings', 'read', 'strategy'] as const;
 
-export function TrainingPage({ engine, lang, sound, mode, item }: { engine: Engine; lang: Lang; sound: boolean; mode: string; item?: string }) {
+export function TrainingPage({ engine, lang, sound, mode, item, from }: { engine: Engine; lang: Lang; sound: boolean; mode: string; item?: string; from?: string }) {
   if (mode === 'read') return <ReadTraining engine={engine} lang={lang} sound={sound} />;
   if (mode === 'strategy') return <StrategyTraining engine={engine} lang={lang} sound={sound} />;
-  return <OpeningTraining key={item ?? ''} engine={engine} lang={lang} sound={sound} id={item} />;
+  return <OpeningTraining key={`${item ?? ''}/${from ?? ''}`} engine={engine} lang={lang} sound={sound} id={item} from={from ? Number(from) : undefined} />;
 }

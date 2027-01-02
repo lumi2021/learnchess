@@ -18,14 +18,14 @@ const numbered = (sans: string[]) => sans.map((s, i) => (i % 2 ? '' : i / 2 + 1 
 const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const nextLine = (o: Opening, current: string[] | null) => pickLine(o, current, lineDue, (l) => mastered().has(l.join(' ')), Math.random);
 
-export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; lang: Lang; sound: boolean; id?: string }) {
+export function OpeningTraining({ engine, lang, sound, id, from }: { engine: Engine; lang: Lang; sound: boolean; id?: string; from?: number }) {
   const opening = id ? openingById(id) : undefined;
   /* por padrão você vê o tabuleiro do lado que fez o lance que dá nome à abertura */
   const [side, setSide] = useState(opening ? (opening.seq.length + 1) % 2 : 0);
   const [practice, setPractice] = useState(false);
   return (
     <main className="play train">
-      {opening && !practice && <Lesson key={opening.id} engine={engine} lang={lang} opening={opening} flipped={side === 1} onPractice={() => setPractice(true)} />}
+      {opening && !practice && <Lesson key={opening.id} from={from} engine={engine} lang={lang} opening={opening} flipped={side === 1} onPractice={() => setPractice(true)} />}
       {opening && practice && <Practice engine={engine} lang={lang} sound={sound} opening={opening} side={side} onLeave={() => setPractice(false)} />}
       {!opening && <Start engine={engine} lang={lang} />}
       <aside className="panel side">

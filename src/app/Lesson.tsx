@@ -27,11 +27,11 @@ function variationsOf(opening: Opening) {
   return own.filter((o) => !own.some((m) => m.seq.length < o.seq.length && starts(o.seq, m.seq)));
 }
 
-export function Lesson({ engine, lang, opening, flipped, onPractice }: {
-  engine: Engine; lang: Lang; opening: Opening; flipped: boolean; onPractice: () => void;
+export function Lesson({ engine, lang, opening, from, flipped, onPractice }: {
+  engine: Engine; lang: Lang; opening: Opening; from?: number; flipped: boolean; onPractice: () => void;
 }) {
-  const line = mainLine(opening), steps = lessonOf(opening), plan = PLANS[opening.id];
-  const [index, setIndex] = useState(() => steps.findIndex((s) => s.ply === opening.seq.length));
+  const line = mainLine(opening), steps = lessonOf(opening, from), plan = PLANS[opening.id];
+  const [index, setIndex] = useState(() => (from === undefined ? steps.findIndex((s) => s.ply === opening.seq.length) : 0));
   /* lances anteriores ao primeiro passo são de outra abertura: o toque leva até ela */
   const first = steps[0].ply, openingOf = (ply: number) => {
     let found = parentOf(opening);
@@ -94,7 +94,7 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
     <div className="branches">
       <h2>{t(lang, title)}</h2>
       {list.map(({ moves: path, opening: o }) => (
-        <a key={o.id} href={href(o)}>
+        <a key={o.id} href={`${href(o)}/${base(path)}`}>
           <b>{label(path, base(path))} <em>{o.name[lang]}</em></b>
           {(whyOf(path, lang) ?? whyOf(o.seq, lang)) && <span>{whyOf(path, lang) ?? whyOf(o.seq, lang)}</span>}
           <small>{facts(path)}</small>

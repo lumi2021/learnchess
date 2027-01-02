@@ -235,7 +235,7 @@ function Play({ engine, bot, lang, sound }: { engine: Engine; bot: BotDescriptor
 }
 
 export function App() {
-  const [page, id, item] = useRoute();
+  const [page, id, item, from] = useRoute();
   const [lang, setLang] = useStored('lc-lang', navigator.language.startsWith('pt') ? 'pt' : 'en');
   const [theme, setTheme] = useStored('lc-theme', 'brown');
   const [sound, setSound] = useStored('lc-sound', 'on');
@@ -253,7 +253,7 @@ export function App() {
         : page === 'puzzles' && engine ? <PuzzlesPage engine={engine} lang={language} sound={sound === 'on'} kind={KINDS.includes(id as Kind) ? (id as Kind) : 'mine'} />
         : !BOTS.length && (page === 'custom' || !['analysis', 'puzzles', 'train'].includes(page)) ? <NoBots lang={language} />
         : page === 'custom' ? <CustomBotPage lang={language} />
-        : page === 'train' && engine ? <TrainingPage engine={engine} lang={language} sound={sound === 'on'} mode={id ?? 'openings'} item={item} />
+        : page === 'train' && engine ? <TrainingPage engine={engine} lang={language} sound={sound === 'on'} mode={id ?? 'openings'} item={item} from={from} />
         : page !== 'analysis' && page !== 'puzzles' && page !== 'train' && !bot ? <Lobby lang={language} />
         : engine && bot ? <Play key={bot.id} engine={engine} bot={bot} lang={language} sound={sound === 'on'} />
           : <p className="status">{error ? `${t(language, 'app.failed')}: ${error}` : t(language, 'app.loading')}</p>}
