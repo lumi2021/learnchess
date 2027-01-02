@@ -1,11 +1,15 @@
 name: Build
-# Todo push (qualquer branch) e todo PR é compilado e testado.
-# Só uma tag de versão (v1.2.3) publica no GitHub Pages:  git tag v2.0.0 && git push origin v2.0.0
+
 on:
+  # Todo push, em qualquer branch ou tag.
   push:
     branches: ['**']
     tags: ['v*']
+
+  # PRs compilam e testam, mas não publicam.
   pull_request:
+
+  # Execução manual compila e testa, mas não publica.
   workflow_dispatch:
 
 permissions:
@@ -19,21 +23,27 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
-      # o engine.wasm não fica no repositório: é compilado aqui e guardado no cache.
-      # Só recompila (e testa o Rust) quando algo da engine muda.
+
+      # Cache do WASM compilado.
       - id: engine
         uses: actions/cache@v6
         with:
           path: src/engine/engine.wasm
           key: engine-wasm-${{ runner.os }}-${{ hashFiles('engine/Cargo.toml', 'engine/Cargo.lock', 'engine/.cargo/**', 'engine/src/**', 'engine/tests/**', 'scripts/build-wasm.sh') }}
+
+      # Instala o target WASM quando necessário.
       - if: steps.engine.outputs.cache-hit != 'true'
         run: rustup target add wasm32-unknown-unknown
+
+      # Cache das dependências Rust.
       - if: steps.engine.outputs.cache-hit != 'true'
         uses: actions/cache@v6
         with:
@@ -41,35 +51,54 @@ jobs:
             ~/.cargo/registry
             engine/target
           key: cargo-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/src/**') }}
-          restore-keys: cargo-${{ runner.os }}-
+          restore-keys: |
+            cargo-${{ runner.os }}-
+
+      # Testes Rust.
       - if: steps.engine.outputs.cache-hit != 'true'
         run: cargo test --release --manifest-path engine/Cargo.toml
+
+      # Dependências JS.
       - run: npm ci
+
+      # Compilação WASM.
       - if: steps.engine.outputs.cache-hit != 'true'
         run: npm run wasm
+
+      # Testes e build.
       - run: npm test
       - run: npm run build
+
+      # Artefato de build.
       - uses: actions/upload-artifact@v7
         with:
           name: learnchess
           path: dist
           if-no-files-found: error
+
+      # Todo push publica no GitHub Pages.
+      - if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
+
     permissions:
       pages: write
       id-token: write
+
     concurrency:
       group: pages
       cancel-in-progress: false
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
