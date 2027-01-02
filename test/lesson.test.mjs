@@ -2,15 +2,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { bookOptions } from '../src/layers/behaviour.ts';
-import { ALL, explained, lessonOf, mainLine, openingAt, openingById, planView } from '../src/layers/openings.ts';
+import { ALL, explained, lessonOf, mainLine, openingAt, openingById, parentOf, planView } from '../src/layers/openings.ts';
 import { PLANS } from '../src/openings/lessons.ts';
 
 test('um lance por passo, extras na posição da abertura, e o plano não é herdado', () => {
   const italian = openingById('italian-game'), steps = lessonOf(italian);
-  assert.deepEqual(steps.slice(0, 5).map((s) => s.ply), [1, 2, 3, 4, 5]);
-  assert.equal(steps.length, 5 + PLANS['italian-game'].steps.length);
+  /* só o que é da Italiana: os quatro lances antes de Bc4 são das aberturas anteriores */
+  assert.equal(steps[0].ply, 5);
+  assert.equal(steps.length, 1 + PLANS['italian-game'].steps.length);
+  assert.deepEqual(lessonOf(openingById('kings-pawn-opening'))[0], { ply: 1 });
   for (const o of ALL) {
-    if (!explained(o)) assert.deepEqual(lessonOf(o), mainLine(o).map((_, i) => ({ ply: i + 1 })), o.id);
+    const before = parentOf(o)?.seq.length ?? 0;
+    if (!explained(o)) assert.deepEqual(lessonOf(o), mainLine(o).slice(before).map((_, i) => ({ ply: before + i + 1 })), o.id);
     /* a linha nunca entra em outra abertura */
     const line = mainLine(o);
     for (let n = o.seq.length + 1; n <= line.length; n++) assert.equal(openingAt(line.slice(0, n)), undefined, o.id);

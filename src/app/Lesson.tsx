@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { effects } from '../layers/branches';
 import type { Placed } from '../layers/explain';
-import { bare, lessonOf, mainLine, nameAt, openingAt, openingById, OPENINGS, openingsBelow, planView, repliesAt, type Opening } from '../layers/openings';
+import { bare, lessonOf, mainLine, openingAt, openingById, OPENINGS, openingsBelow, parentOf, planView, repliesAt, type Opening } from '../layers/openings';
 import type { Lang } from '../layers/types';
 import { NOTES, PLANS, REPLY_WHY } from '../openings/lessons';
 import { t, type Key } from '../i18n';
@@ -32,6 +32,12 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
 }) {
   const line = mainLine(opening), steps = lessonOf(opening), plan = PLANS[opening.id];
   const [index, setIndex] = useState(() => steps.findIndex((s) => s.ply === opening.seq.length));
+  /* lances anteriores ao primeiro passo são de outra abertura: o toque leva até ela */
+  const first = steps[0].ply, openingOf = (ply: number) => {
+    let found = parentOf(opening);
+    while (found && (parentOf(found)?.seq.length ?? 0) >= ply) found = parentOf(found);
+    return found!;
+  };
   const [hover, setHover] = useState<string | null>(null);
 
   const step = steps[Math.max(0, index)], { ply, extra } = step;
@@ -79,7 +85,7 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
     ].filter(Boolean).join(' · ');
   };
 
-  const title = extra !== undefined ? plan!.steps[extra].title[lang] : openingAt(sans)?.name[lang] ?? nameAt(sans)?.[lang] ?? '';
+  const title = extra !== undefined ? plan!.steps[extra].title[lang] : openingAt(sans)?.name[lang] ?? opening.name[lang];
   const text = extra !== undefined ? plan!.steps[extra].text[lang] : whyOf(sans, lang);
   /* os lances que levam à resposta, a partir de onde ela se separa */
   const label = (path: string[], base: number) =>
@@ -107,11 +113,12 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
         <p className="tags">{t(lang, `lesson.type.${opening.type}`)}{!opening.official && ` · ${t(lang, 'lesson.unofficial')}`}</p>
         <hr />
         <p className="pgn">
-          {line.map((san, i) => (
-            <button key={i} className={i === ply - 1 ? 'on' : ''} onClick={() => go(steps.findIndex((s) => s.ply === i + 1))}>
-              {i % 2 === 0 && `${i / 2 + 1}. `}{san}
-            </button>
-          ))}
+          {line.map((san, i) => {
+            const label = `${i % 2 === 0 ? `${i / 2 + 1}. ` : ''}${san}`;
+            return i + 1 < first
+              ? <a key={i} href={href(openingOf(i + 1))} title={openingOf(i + 1).name[lang]}>{label}</a>
+              : <button key={i} className={i === ply - 1 ? 'on' : ''} onClick={() => go(steps.findIndex((s) => s.ply === i + 1))}>{label}</button>;
+          })}
         </p>
         <div className="explain" aria-live="polite">
           <h3>{t(lang, plan ? 'lesson.plan' : 'lesson.study')}</h3>

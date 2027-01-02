@@ -1,14 +1,16 @@
-/* O que o treino explica: cada posição do livro (NOTES), o plano de cada abertura (PLANS, por id)
-   e por que cada resposta documentada funciona (REPLY_WHY, por id). Os textos ficam em texts.*.ts. */
+/* O que o treino explica: os textos ficam em texts.*.ts, dentro da abertura dona deles. Aqui: cada posição do livro (NOTES), o plano de cada abertura (PLANS, por id)
+   e por que cada resposta documentada funciona (REPLY_WHY, por id). */
 import type { Text } from '../layers/types.ts';
 import EN from './texts.en.ts';
 import PT from './texts.pt.ts';
 
-export interface Texts {
-  notes: Record<string, [why: string, counter: string]>;
-  plans: Record<string, [title: string, text: string][]>;
-  replies: Record<string, string>;
+export interface OpeningTexts {
+  why?: string;                                        // por que ela funciona como resposta
+  moves?: Record<string, [why: string, counter: string]>;  // por posição (lances em SAN)
+  replies?: Record<string, string>;                    // respostas sem id próprio, por posição
+  plan?: [title: string, text: string][];
 }
+export interface Texts { openings: Record<string, OpeningTexts> }
 export interface Note { why: Text; replies: string[]; counter: Text }
 export interface Step {
   title: Text; text: Text;
@@ -444,16 +446,26 @@ const REPLIES: Record<string, string> = {
   'h4': 'd5 e5',
 };
 
-export const NOTES: ReadonlyMap<string, Note> = new Map(Object.entries(REPLIES).map(([key, replies]) =>
-  [key, { why: both(PT.notes[key][0], EN.notes[key][0]), replies: words(replies), counter: both(PT.notes[key][1], EN.notes[key][1]) }]));
+/* os textos de todas as aberturas, juntos para procurar por posição ou por id */
+const gather = <T>(texts: Texts, pick: (t: OpeningTexts) => Record<string, T> | undefined): Record<string, T> =>
+  Object.assign({}, ...Object.values(texts.openings).map(pick));
+const moveTexts = { pt: gather(PT, (t) => t.moves), en: gather(EN, (t) => t.moves) };
+const whys = (texts: Texts): Record<string, string> => ({
+  ...gather(texts, (t) => t.replies),
+  ...Object.fromEntries(Object.entries(texts.openings).flatMap(([id, t]) => (t.why ? [[id, t.why]] : []))),
+});
+const replyTexts = { pt: whys(PT), en: whys(EN) };
 
-export const REPLY_WHY: ReadonlyMap<string, Text> = new Map(Object.keys(PT.replies).map((id) => [id, both(PT.replies[id], EN.replies[id])]));
+export const NOTES: ReadonlyMap<string, Note> = new Map(Object.entries(REPLIES).map(([key, replies]) =>
+  [key, { why: both(moveTexts.pt[key][0], moveTexts.en[key][0]), replies: words(replies), counter: both(moveTexts.pt[key][1], moveTexts.en[key][1]) }]));
+
+export const REPLY_WHY: ReadonlyMap<string, Text> = new Map(Object.keys(replyTexts.pt).map((id) => [id, both(replyTexts.pt[id], replyTexts.en[id])]));
 
 type Moves = Pick<Step, 'path' | 'aim' | 'reset'>;
 const step = (path = '', aim = '', reset = false): Moves => ({ path: words(path), aim: words(aim), reset });
 const plan = (id: string, side: Plan['side'], steps: Moves[]): Plan => ({
   side,
-  steps: steps.map((s, i) => ({ ...s, title: both(PT.plans[id][i][0], EN.plans[id][i][0]), text: both(PT.plans[id][i][1], EN.plans[id][i][1]) })),
+  steps: steps.map((s, i) => ({ ...s, title: both(PT.openings[id].plan![i][0], EN.openings[id].plan![i][0]), text: both(PT.openings[id].plan![i][1], EN.openings[id].plan![i][1]) })),
 });
 
 const ALIEN = plan('caro-kann-alien-gambit', 'w', [

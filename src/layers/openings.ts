@@ -109,12 +109,19 @@ export function mainLine(opening: Opening): string[] {
 
 /* um passo da explicação: um lance da linha, ou algo a mais sobre a posição em que a abertura se forma */
 export type LessonStep = { ply: number; extra?: number };
+/* a abertura anterior: a mais funda pela qual esta passa; os lances até ela são explicados lá */
+export function parentOf(opening: Opening): Opening | undefined {
+  for (let n = opening.seq.length - 1; n > 0; n--) {
+    const found = openingAt(opening.seq.slice(0, n));
+    if (found) return found;
+  }
+}
+
 export function lessonOf(opening: Opening): LessonStep[] {
-  /* o porquê de cada lance é da posição, então vale para toda abertura que passa por ela;
-     os passos extras são do plano e nunca são herdados */
-  const plan = PLANS[opening.id];
+  const plan = PLANS[opening.id], from = parentOf(opening)?.seq.length ?? 0;
   return mainLine(opening).flatMap((_, i) => {
     const ply = i + 1;
+    if (ply <= from) return [];
     return plan && ply === opening.seq.length ? [{ ply }, ...plan.steps.map((_, extra) => ({ ply, extra }))] : [{ ply }];
   });
 }

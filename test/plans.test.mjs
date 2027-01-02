@@ -51,6 +51,11 @@ test('caminhos e alvos de todos os planos', async () => {
 test('os dois idiomas têm os mesmos textos', async () => {
   const pt = (await import('../src/openings/texts.pt.ts')).default;
   const en = (await import('../src/openings/texts.en.ts')).default;
-  for (const part of ['notes', 'plans', 'replies']) assert.deepEqual(Object.keys(pt[part]), Object.keys(en[part]));
-  for (const id of Object.keys(pt.plans)) assert.equal(pt.plans[id].length, en.plans[id].length, id);
+  assert.deepEqual(Object.keys(pt.openings), Object.keys(en.openings));
+  for (const [id, texts] of Object.entries(pt.openings)) {
+    const other = en.openings[id];
+    assert.deepEqual(Object.keys(texts), Object.keys(other), id);
+    for (const part of ['moves', 'replies']) assert.deepEqual(Object.keys(texts[part] ?? {}), Object.keys(other[part] ?? {}), id);
+    assert.equal(texts.plan?.length, other.plan?.length, id);
+  }
 });
