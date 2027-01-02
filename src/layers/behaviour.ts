@@ -1,6 +1,7 @@
 /* Camada de Comportamento: pega as notas da engine e decide como ESTE jogador as enxerga.
    Os traços distorcem a nota (o que ele não vê, o que ele gosta) e o maior valor percebido é jogado.
    Todos os pesos estão em centipeões, para calibrar num lugar só. */
+import { expandBook } from './openings.ts';
 import type { Game, Line } from '../engine/protocol';
 import type { BlindSpots, Book, BookNode, BotEvent, Decision, Mind, MoveInfo, Persona, Theme, ThemeName, Traits, Turn, Color, Facts } from './types';
 
@@ -30,6 +31,7 @@ const plain = (san: string) => san.replace(/[+#!?]/g, '');
 /* os lances que o livro oferece depois de "sans", com os pesos. "*" vale para o que não está listado. */
 export function bookOptions(book: Book, sans: string[]): { san: string; weight: number }[] {
   const played = sans.map(plain), options = new Map<string, number>();
+  book = expandBook(book);
   const walk = (node: Book, from: number) => {
     const named = new Set(Object.keys(node).filter((k) => k !== '*').map((k) => plain(k.split(' ')[0])));
     for (const [key, child] of Object.entries(node) as [string, BookNode][]) {

@@ -1,0 +1,143 @@
+/* A explicação de uma abertura: PGN, o plano passo a passo, variações e defesas. */
+import { useState } from 'react';
+import { effects } from '../layers/branches';
+import type { Placed } from '../layers/explain';
+import { bare, lessonOf, mainLine, nameAt, openingAt, openingById, OPENINGS, openingsBelow, planView, repliesAt, type Opening } from '../layers/openings';
+import type { Lang } from '../layers/types';
+import { NOTES, PLANS, REPLY_WHY } from '../openings/lessons';
+import { t, type Key } from '../i18n';
+import { Board } from './Board';
+import type { Engine } from './game';
+import { kinds, Legend, PlanArrows } from './Plan';
+import { piecesAfter } from './position';
+import { ReachArrows } from './Reach';
+import { useIdeas, usePosition, useUci } from './use-position';
+
+const moveLabel = (ply: number, san: string) => Math.ceil(ply / 2) + (ply % 2 ? '.' : '...') + san;
+const href = (o: Opening) => '#/train/openings/' + o.id;
+const starts = (seq: string[], prefix: string[]) => prefix.every((x, i) => seq[i] === x);
+const whyOf = (sans: string[], lang: Lang) =>
+  REPLY_WHY.get(openingAt(sans)?.id ?? sans.join(' '))?.[lang] ?? NOTES.get(sans.join(' '))?.why[lang];
+
+/* sub-aberturas diretas: sem outra abertura oficial no meio */
+function variationsOf(opening: Opening) {
+  const inside = OPENINGS.filter((o) => o.seq.length > opening.seq.length && starts(o.seq, opening.seq));
+  return inside.filter((o) => !inside.some((m) => m.seq.length < o.seq.length && starts(o.seq, m.seq)));
+}
+
+export function Lesson({ engine, lang, opening, flipped, onPractice }: {
+  engine: Engine; lang: Lang; opening: Opening; flipped: boolean; onPractice: () => void;
+}) {
+  const line = mainLine(opening), lesson = lessonOf(opening), plan = PLANS[opening.id];
+  /* sem explicação dá para percorrer os lances, mas não há passos */
+  const steps = lesson.length ? lesson : line.map((_, i) => ({ ply: i + 1, extra: undefined }));
+  const [index, setIndex] = useState(() => steps.findIndex((s) => s.ply === opening.seq.length));
+  const [panel, setPanel] = useState<'variations' | 'defenses' | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
+
+  const step = steps[Math.max(0, index)], { ply, extra } = step;
+  const uci = useUci(engine, line);
+  const sans = line.slice(0, ply), moves = uci.slice(0, ply);
+  const view = plan && extra !== undefined ? planView(plan, extra) : null;
+  const drawing = view && { path: view.route, aim: plan!.steps[extra!].aim };
+  const shown = view ? [...moves, ...view.before] : moves;
+  const ready = moves.length === ply;
+  const position = usePosition(engine, moves);
+
+  /* quem é o dono da abertura joga o último lance que a forma */
+  const owner = (opening.seq.length - 1) % 2;
+  const ownerToMove = ply % 2 === owner;
+  const opponentAt = ownerToMove ? sans.slice(0, -1) : sans;
+
+  /* cada resposta leva à abertura com nome mais próxima; sem nome, é a própria linha */
+  const options = (from: string[]) => repliesAt(from).flatMap((r) =>
+    (r.opening ? [r.opening] : openingsBelow([...from, r.san])).filter((o) => o.id !== opening.id).map((o) => ({ san: r.san, opening: o })));
+  const defenses = ply > 0 ? options(opponentAt) : [];
+  const variations = [...(ownerToMove ? options(sans) : []), ...variationsOf(opening).map((o) => ({ san: o.seq[opening.seq.length], opening: o }))]
+    .filter((v, i, all) => all.findIndex((x) => x.opening.id === v.opening.id) === i && !defenses.some((d) => d.opening.id === v.opening.id));
+  const list = panel === 'defenses' ? defenses : variations;
+  const ideas = useIdeas(engine, moves, panel !== null && !list.length && position?.status === 'playing');
+
+  /* o que a primeira jogada da resposta faz no tabuleiro */
+  const from = panel === 'defenses' ? opponentAt : sans;
+  const facts = (san: string) => {
+    const at = uci.slice(0, from.length), move = from.length === ply ? position?.legal.find((m) => bare(m.san) === san)?.uci : undefined;
+    if (!move) return '';
+    const found = effects(move, piecesAfter(at), piecesAfter([...at, move]));
+    const name = (p: Placed) => `${t(lang, `explain.piece.${p.type}` as Key)} ${p.square}`;
+    return [
+      found.captures && `${t(lang, 'branches.captures')} ${name(found.captures)}`,
+      found.hits.length > 0 && `${t(lang, 'branches.hits')} ${found.hits.map(name).join(', ')}`,
+      found.pins.length > 0 && `${t(lang, 'branches.pins')} ${found.pins.map(name).join(', ')}`,
+      found.saves.length > 0 && `${t(lang, 'branches.saves')} ${found.saves.map(name).join(', ')}`,
+      found.centre.length > 0 && `${t(lang, 'explain.centre')} ${found.centre.join(', ')}`,
+    ].filter(Boolean).join(' · ');
+  };
+
+  const title = extra !== undefined ? plan!.steps[extra].title[lang] : openingAt(sans)?.name[lang] ?? nameAt(sans)?.[lang] ?? '';
+  const text = extra !== undefined ? plan!.steps[extra].text[lang] : whyOf(sans, lang);
+  const go = (i: number) => { setIndex(Math.max(0, Math.min(i, steps.length - 1))); setHover(null); };
+  const drawn = drawing && ready ? kinds(drawing, shown) : null;
+
+  return (
+    <>
+      <aside className="panel info lesson">
+        <h1>{opening.name[lang]}</h1>
+        <p className="tags">{t(lang, `lesson.type.${opening.type}`)}{!opening.official && ` · ${t(lang, 'lesson.unofficial')}`}</p>
+        <hr />
+        <p className="pgn">
+          {line.map((san, i) => (
+            <button key={i} className={i === ply - 1 ? 'on' : ''} onClick={() => go(steps.findIndex((s) => s.ply === i + 1))}>
+              {i % 2 === 0 && `${i / 2 + 1}. `}{san}
+            </button>
+          ))}
+        </p>
+        {lesson.length > 0 ? (
+          <div className="explain" aria-live="polite">
+            <h3>{t(lang, 'lesson.plan')}</h3>
+            <h2><small>{index + 1}/{steps.length}</small> {moveLabel(ply, sans.at(-1)!)} - {title}</h2>
+            <p>{text}</p>
+            {view && (view.before.length > 0 || view.route.length > 0) && <p className="caption">{t(lang, 'lesson.preview')}</p>}
+            {drawn && <Legend kinds={[...drawn.path, ...drawn.aim].map((a) => a.kind)} lang={lang} />}
+          </div>
+        ) : <p className="caption">{t(lang, 'lesson.noLesson')}</p>}
+        <div className="replies">
+          <button disabled={index <= 0} onClick={() => go(index - 1)}>{t(lang, 'lesson.prev')}</button>
+          <button disabled={index >= steps.length - 1} onClick={() => go(index + 1)}>{t(lang, 'lesson.next')}</button>
+        </div>
+        <div className="replies">
+          {(['variations', 'defenses'] as const).map((p) => (
+            <button key={p} className={panel === p ? 'on' : ''} aria-expanded={panel === p} onClick={() => setPanel(panel === p ? null : p)}>
+              {t(lang, `lesson.${p}`)} ({(p === 'defenses' ? defenses : variations).length})
+            </button>
+          ))}
+        </div>
+        {panel && (
+          <div className="branches">
+            {list.map(({ san, opening: o }) => (
+              <a key={o.id} href={href(o)}>
+                <b>{moveLabel(from.length + 1, san)} <em>{o.name[lang]}</em></b>
+                {(whyOf([...from, san], lang) ?? whyOf(o.seq, lang)) && <span>{whyOf([...from, san], lang) ?? whyOf(o.seq, lang)}</span>}
+                <small>{facts(san)}</small>
+              </a>
+            ))}
+            {!list.length && (ideas ? (
+              <>
+                <p className="caption">{t(lang, 'lesson.engine')}</p>
+                {ideas.options.slice(0, 3).map((i) => (
+                  <button key={i.uci} onClick={() => setHover(i.uci)}><b>{i.sans[0] ?? '…'}</b><small>{i.sans.slice(1).join(' ')}</small></button>
+                ))}
+              </>
+            ) : <p className="caption">{t(lang, 'lesson.none')}</p>)}
+          </div>
+        )}
+        <button className="main-button" onClick={onPractice}>{t(lang, 'openings.mode.practice')}</button>
+      </aside>
+      <section className="middle">
+        <Board moves={ready ? shown : []} legal={[]} flipped={flipped} check={!view && !!position?.check} onMove={() => {}} hint={hover}>
+          {ready && (drawing ? <PlanArrows step={drawing} moves={shown} flipped={flipped} /> : <ReachArrows moves={moves} flipped={flipped} />)}
+        </Board>
+      </section>
+    </>
+  );
+}

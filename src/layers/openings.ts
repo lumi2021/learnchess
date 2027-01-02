@@ -1,77 +1,151 @@
-/* Livro de aberturas e regras do treino. O livro é uma árvore:
-   "lances em SAN": { name, en, variants }, e "*" é o nome do nó pai. */
-import { BOOK, type Book } from '../training/book.ts';
-import type { Plan } from '../training/lessons.ts';
-import type { Text } from './types';
+/* Consultas ao livro de aberturas (src/openings/book.ts) e as regras do treino. */
+import { BOOK, type OpeningBook, type OpeningType } from '../openings/book.ts';
+import { PLANS, type Plan } from '../openings/lessons.ts';
+import EN from '../openings/names.en.ts';
+import PT from '../openings/names.pt.ts';
+import type { Book, BookNode, Text } from './types.ts';
 
 export interface Opening {
-  id: string; seq: string[]; name: Text;
+  id: string; type: OpeningType; official: boolean;
+  seq: string[]; name: Text;
   depth: number;          // quantas aberturas "mães" ele tem, para recuar na lista
-  lines: string[][];      // linhas completas dentro dele
+  lines: string[][];      // linhas completas dentro dele, para praticar
 }
 
 export const bare = (san: string) => san.replace(/[+#]/g, '');
 const starts = (seq: string[], prefix: string[]) => prefix.length <= seq.length && prefix.every((x, i) => seq[i] === x);
-const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f’']/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const ENTRIES: { seq: string[]; name: Text; plan?: Plan }[] = [];
-(function walk(nodes: Book, seq: string[], parent: Text) {
-  for (const [moves, node] of Object.entries(nodes)) {
-    const full = [...seq, ...moves.split(' ').map(bare)];
-    const name = { pt: node.name.replace('*', parent.pt), en: node.en.replace('*', parent.en) };
-    ENTRIES.push({ seq: full, name, plan: node.plan });
-    if (node.variants) walk(node.variants, full, name);
+/* uma posição do livro */
+interface Position { next: Map<string, Position>; id?: string }
+const ROOT: Position = { next: new Map() };
+const FOUND: { id: string; type: OpeningType; official: boolean; seq: string[] }[] = [];
+const LINES: string[][] = [];       // linhas oficiais completas
+
+(function walk(book: OpeningBook, from: Position, seq: string[], official: boolean) {
+  for (const [moves, entry] of Object.entries(book)) {
+    let node = from;
+    const full = [...seq];
+    for (const san of moves.split(' ').map(bare)) {
+      let next = node.next.get(san);
+      if (!next) node.next.set(san, (next = { next: new Map() }));
+      node = next;
+      full.push(san);
+    }
+    const ok = official && entry.official !== false;
+    if (entry.id) { node.id = entry.id; FOUND.push({ id: entry.id, type: entry.type!, official: ok, seq: full }); }
+    if (entry.next) walk(entry.next, node, full, ok);
+    if (ok && !Object.values(entry.next ?? {}).some((child) => child.official !== false)) LINES.push(full);
   }
-})(BOOK, [], { pt: '', en: '' });
+})(BOOK, ROOT, [], true);
 
-export const OPENINGS: Opening[] = (() => {
-  const leaves = ENTRIES.filter((l) => !ENTRIES.some((o) => o.seq.length > l.seq.length && starts(o.seq, l.seq)));
-  const out: Opening[] = [], used = new Set<string>();
-  for (const e of ENTRIES) {
-    const parents = out.filter((o) => e.seq.length > o.seq.length && starts(e.seq, o.seq));
-    if (parents.some((o) => o.name.en === e.name.en)) continue;     // só estende a mãe: já está nela
-    let id = slug(e.name.en);
-    for (let n = 2; used.has(id); n++) id = slug(e.name.en) + '-' + n;
-    used.add(id);
-    out.push({ id, seq: e.seq, name: e.name, depth: parents.length, lines: leaves.filter((l) => starts(l.seq, e.seq)).map((l) => l.seq) });
-  }
-  return out;
-})();
+const nameOf = (id: string): Text => ({ pt: PT[id], en: EN[id] });
 
-/* a abertura mais específica que já está no tabuleiro */
+export const ALL: Opening[] = FOUND.map(({ id, type, official, seq }) => {
+  const lines = official ? LINES.filter((l) => starts(l, seq)) : [];
+  return {
+    id, type, official, seq, name: nameOf(id),
+    depth: FOUND.filter((o) => o.official && o.seq.length < seq.length && starts(seq, o.seq)).length,
+    lines: lines.length ? lines : [seq],
+  };
+});
+const BY_ID = new Map(ALL.map((o) => [o.id, o]));
+export const OPENINGS = ALL.filter((o) => o.official);
+export const openingById = (id: string) => BY_ID.get(id);
+
+const positionAt = (sans: string[]) => sans.reduce<Position | undefined>((n, san) => n?.next.get(bare(san)), ROOT);
+/* a abertura que começa exatamente nesta posição */
+export const openingAt = (sans: string[]) => BY_ID.get(positionAt(sans)?.id ?? '');
+
+/* a abertura oficial mais específica que já está no tabuleiro */
 export function nameAt(sans: string[]): Text | null {
   const played = sans.map(bare);
-  let best: (typeof ENTRIES)[number] | null = null;
-  for (const e of ENTRIES) if (starts(played, e.seq) && e.seq.length > (best?.seq.length ?? 0)) best = e;
+  let best: Opening | undefined;
+  for (const o of OPENINGS) if (starts(played, o.seq) && o.seq.length > (best?.seq.length ?? 0)) best = o;
   return best?.name ?? null;
 }
 
-/* o plano da abertura mais específica que tem um, e em quantos lances ela se forma */
-export function planAt(sans: string[]): { plan: Plan; ply: number; seq: string[]; name: Text } | null {
-  const played = sans.map(bare);
-  let best: (typeof ENTRIES)[number] | null = null;
-  for (const e of ENTRIES) if (e.plan && starts(played, e.seq) && e.seq.length > (best?.seq.length ?? 0)) best = e;
-  return best ? { plan: best.plan!, ply: best.seq.length, seq: best.seq, name: best.name } : null;
-}
-
-/* os lances já feitos no plano até o passo: os dos passos anteriores, voltando à base nas alternativas */
-export function planMoves(plan: Plan, index: number): string[] {
-  let moves: string[] = [];
-  plan.steps.slice(0, index).forEach((s) => { moves = s.reset ? [...s.path] : [...moves, ...s.path]; });
-  return plan.steps[index].reset ? [] : moves;
-}
-
-/* a partida ainda está dentro de alguma linha do livro? */
+/* a partida ainda está dentro de alguma linha conhecida? */
 export function inBook(sans: string[]) {
   const played = sans.map(bare);
-  return ENTRIES.some((e) => starts(e.seq, played));
+  return LINES.some((l) => starts(l, played));
 }
 
-/* os lances do livro a partir daqui, do mais estudado ao menos */
+/* os lances oficiais a partir daqui, do mais estudado ao menos */
 export function bookMoves(sans: string[]): { san: string; name: Text; lines: number }[] {
-  const played = sans.map(bare), next = new Map<string, number>();
-  for (const e of ENTRIES) if (e.seq.length > played.length && starts(e.seq, played)) next.set(e.seq[played.length], (next.get(e.seq[played.length]) ?? 0) + 1);
-  return [...next].map(([san, lines]) => ({ san, lines, name: nameAt([...played, san]) ?? ENTRIES.find((e) => starts(e.seq, [...played, san]))!.name })).sort((a, b) => b.lines - a.lines);
+  const played = sans.map(bare), next = new Map<string, string[][]>();
+  for (const l of LINES) if (l.length > played.length && starts(l, played)) next.set(l[played.length], [...(next.get(l[played.length]) ?? []), l]);
+  return [...next].map(([san, lines]) => ({
+    san, lines: lines.length,
+    name: nameAt([...played, san]) ?? OPENINGS.find((o) => starts(o.seq, [...played, san]))!.name,
+  })).sort((a, b) => b.lines - a.lines);
+}
+
+/* tudo o que o livro documenta a partir daqui, oficial ou não */
+export const repliesAt = (sans: string[]) =>
+  [...(positionAt(sans)?.next ?? [])].map(([san, node]) => ({ san, opening: BY_ID.get(node.id ?? '') }));
+
+const leadsToName = (node: Position): boolean => !!node.id || [...node.next.values()].some(leadsToName);
+
+/* as aberturas com nome mais próximas abaixo de uma posição */
+export function openingsBelow(sans: string[]): Opening[] {
+  const out: Opening[] = [];
+  const walk = (node: Position) => { for (const n of node.next.values()) { const o = BY_ID.get(n.id ?? ''); if (o) out.push(o); else walk(n); } };
+  const from = positionAt(sans);
+  if (from) walk(from);
+  return out;
+}
+
+/* os lances que a explicação percorre: os que formam a abertura e a continuação que não vira outra */
+export function mainLine(opening: Opening): string[] {
+  const line = [...opening.seq];
+  for (let node = positionAt(line)!; ;) {
+    const next = [...node.next].find(([, n]) => !leadsToName(n));
+    if (!next) return line;
+    line.push(next[0]);
+    node = next[1];
+  }
+}
+
+/* um passo da explicação: um lance da linha, ou algo a mais sobre a posição em que a abertura se forma */
+export type LessonStep = { ply: number; extra?: number };
+export function lessonOf(opening: Opening): LessonStep[] {
+  const plan = PLANS[opening.id];
+  if (!plan) return [];       // sem explicação: nunca herda os passos de outra abertura
+  return mainLine(opening).flatMap((_, i) => {
+    const ply = i + 1;
+    return ply === opening.seq.length ? [{ ply }, ...plan.steps.map((_, extra) => ({ ply, extra }))] : [{ ply }];
+  });
+}
+export const explained = (opening: Opening) => !!PLANS[opening.id];
+
+/* o que desenhar num passo extra: os lances já supostos e o trajeto de uma única peça */
+export function planView(plan: Plan, index: number): { before: string[]; route: string[] } {
+  let done: string[] = [];
+  plan.steps.slice(0, index).forEach((s) => { done = s.reset ? [...s.path] : [...done, ...s.path]; });
+  const { path, reset } = plan.steps[index];
+  let from = path.length - 1;
+  while (from > 0 && path[from - 1].slice(2, 4) === path[from].slice(0, 2)) from--;
+  from = Math.max(from, 0);
+  return { before: [...(reset ? [] : done), ...path.slice(0, from)], route: path.slice(from) };
+}
+
+/* livros de bot aceitam ids: o id vira os lances da abertura, com o peso nos lances do lado dono dela */
+export function expandBook(book: Book): Book {
+  const ids = Object.keys(book).filter((k) => BY_ID.has(k));
+  if (!ids.length) return book;
+  const clone = (b: Book): Book => Object.fromEntries(Object.entries(b).map(([k, n]) => [k, { ...n, next: n.next && clone(n.next) }]));
+  const out = clone(Object.fromEntries(Object.entries(book).filter(([k]) => !BY_ID.has(k))));
+  for (const id of ids) {
+    const { seq } = BY_ID.get(id)!, weight = book[id].weight ?? 1, owner = (seq.length - 1) % 2;
+    let level = out;
+    seq.forEach((san, ply) => {
+      const node: BookNode = (level[san] ??= { weight: 0 });
+      if (ply % 2 === owner) node.weight = Math.max(node.weight ?? 1, weight);
+      if (ply < seq.length - 1) level = node.next ??= {};
+      else if (book[id].next) node.next = { ...node.next, ...book[id].next };
+    });
+  }
+  return out;
 }
 
 /* a linha que continua valendo depois do lance: a atual, ou outra da mesma abertura */

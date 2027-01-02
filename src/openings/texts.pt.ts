@@ -1,4 +1,4 @@
-/* Textos das aberturas em português. notes: [porquê, como quebrar] por posição; plans: [título, explicação] por passo. */
+/* Textos das aberturas em português. notes: [porquê, como combater] por posição; plans e replies por id. */
 import type { Texts } from './lessons.ts';
 
 const TEXTS: Texts = {
@@ -1262,37 +1262,7 @@ const TEXTS: Texts = {
       'Jogue no centro: o ataque de ala não tem peças atrás.'],
   },
   plans: {
-    CARO_KANN: [
-      ['d5 com apoio de c6',
-       'Como na Francesa, ataca e4, mas sem prender o bispo de c8.'],
-      ['Bispo sai antes',
-       'Com o centro fechado por e5, leve o bispo a f5 antes de jogar ...e6.'],
-      ['Firmar e romper',
-       '...e6 sustenta a estrutura e ...c5 ataca d4, a base de e5.'],
-      ['Segundo atacante em d4',
-       'A casa c6 ficou livre para o cavalo.'],
-    ],
-    ENGLISH: [
-      ['Controlar d5 de lado',
-       'c4 disputa d5 sem ocupar o centro.'],
-      ['Somar em d5',
-       'Cc3, g3 e Bg2 põem três peças olhando para a mesma casa.'],
-      ['Avançar a ala da dama',
-       'Tb1 e b4–b5 ganham espaço com o bispo varrendo a diagonal.'],
-    ],
-    FRENCH: [
-      ['Bater em e4',
-       '...d5 desafia e4 com o apoio de e6. As brancas precisam trocar, defender ou avançar.'],
-      ['Atacar a base: d4',
-       'Se e4–e5, a cadeia branca se apoia em d4. É lá que se bate, com ...c5.'],
-      ['Somar atacantes em d4',
-       'Cc6 e Db6 aumentam a pressão; a dama ainda olha b2.'],
-      ['O cavalo do rei vai a f5',
-       'Por e7 até f5, é mais um atacante de d4.'],
-      ['O bispo ruim',
-       'O bispo c8 fica preso atrás de e6. Com ...b6 e ...Ba6 você o troca pelo bom bispo branco.'],
-    ],
-    ITALIAN: [
+    'italian-game': [
       ['O alvo: f7',
        'O tema é o bispo em c4 pressionando f7, o peão que só o rei defende. Um atacante sozinho não ganha nada: é preciso trazer o segundo.'],
       ['Segundo atacante: o cavalo',
@@ -1304,57 +1274,27 @@ const TEXTS: Texts = {
       ['Romper no centro',
        'Com c3 e d4 você ataca e5 e abre linhas para o bispo. Faça isso com o rei já seguro.'],
     ],
-    KINGS_GAMBIT: [
-      ['Oferecer o peão f',
-       'A ideia é desviar o peão e5 do centro para jogar d4, e abrir a coluna f contra f7.'],
-      ['Impedir o xeque e tomar o centro',
-       'Cf3 impede ...Dh4+ e d4 ocupa o centro.'],
-      ['Recuperar e atacar f7',
-       'Bxf4 recupera o peão; Bc4, roque e a torre em f1 miram f7.'],
+    'evans-gambit': [
+      ['Desviar o bispo',
+       'O peão b é uma isca: aceitando, o bispo sai da diagonal de f2 e você ganha tempo.'],
+      ['Centro com tempo',
+       'c3 ataca o bispo e prepara d4.'],
+      ['Bateria em f7',
+       'Db3 atrás do bispo coloca dois atacantes em f7.'],
+      ['Impedir o roque',
+       'Ba3 controla f8: enquanto a diagonal estiver aberta, o rei fica no centro.'],
     ],
-    KINGS_INDIAN: [
-      ['Desafiar d4',
-       '...e5, com o bispo de g7 atrás, força as brancas a decidir o centro.'],
-      ['Centro fechou: preparar ...f5',
-       'Após d5, tire o cavalo de f6 e avance o peão f contra e4.'],
-      ['Avalanche no rei',
-       '...f4 e ...g5 ganham espaço onde está o rei branco.'],
-      ['Abrir o roque',
-       'O cavalo volta a f6 e ...g4 abre linhas.'],
+    'two-knights-knight-attack-ng5': [
+      ['O garfo em f7',
+       'O cavalo em g5 e o bispo em c4 olham para f7 e d5. Cxf7 ameaçaria dama e torre ao mesmo tempo.'],
+      ['Sacrificar para puxar o rei',
+       'Cxf7 obriga o rei a capturar e sair da proteção.'],
+      ['Df3+: ataque duplo',
+       'A dama dá xeque em f7 e soma um atacante no cavalo d5.'],
+      ['Terceiro atacante',
+       'O rei precisa ir a e6 para defender d5. Cc3 ataca a peça cravada de novo.'],
     ],
-    LONDON: [
-      ['Bispo fora da cadeia',
-       'O bispo sai antes de e3 e mira c7.'],
-      ['Pirâmide',
-       'e3 e c3 seguram d4; o esquema serve contra quase tudo.'],
-      ['Cavalo em e5',
-       'Apoiado por d4 e pelo bispo, o cavalo se instala em e5 e olha f7.'],
-      ['Apontar para h7',
-       'Bd3 mira o roque preto.'],
-      ['Reforços',
-       'Cd2 e Df3 trazem mais peças para o ataque.'],
-    ],
-    PIRC: [
-      ['Provocar o centro',
-       'As pretas deixam as brancas avançar e atacam depois. Cf6 começa batendo em e4.'],
-      ['Bispo na diagonal longa',
-       '...g6 e ...Bg7 pressionam d4.'],
-      ['Roque e ruptura',
-       'Com o rei seguro, ...e5 (ou ...c5) ataca d4.'],
-    ],
-    QUEENS_GAMBIT: [
-      ['Desviar o peão d5',
-       'c4 ataca d5. Se as pretas capturam, cedem o centro.'],
-      ['Segundo atacante',
-       'Cc3 soma pressão em d5.'],
-      ['Cravar o defensor',
-       'O cavalo f6 defende d5. Bg5 o prende à dama.'],
-      ['Torre na coluna c',
-       'Depois de cxd5 exd5, a torre pressiona c7.'],
-      ['Ataque da minoria',
-       'b4–b5 ataca c6 e deixa um peão fraco nas pretas.'],
-    ],
-    RUY_LOPEZ: [
+    'ruy-lopez-spanish-opening': [
       ['Pressionar o defensor',
        'O bispo ataca o cavalo c6, que defende e5. A ameaça é indireta: tirar o defensor para depois ganhar o peão.'],
       ['Rei seguro e e4 guardado',
@@ -1366,15 +1306,7 @@ const TEXTS: Texts = {
       ['Cavalo até f5',
        'O cavalo da dama faz d2–f1–g3–f5 e passa a atacar o roque.'],
     ],
-    SCANDINAVIAN: [
-      ['Trocar e4 no lance 1',
-       '...d5 elimina o peão central; a dama recaptura.'],
-      ['Tirar a dama do ataque',
-       'Quando Cc3 atacar, ...Da5 mantém a dama ativa, olhando para c3.'],
-      ['Estrutura sólida',
-       '...c6 dá um refúgio à dama e ...Bf5 desenvolve antes de ...e6.'],
-    ],
-    SCOTCH: [
+    'scotch-opening': [
       ['Abrir o centro já',
        'd4 força a troca em vez de preparar devagar. As brancas ficam com mais espaço e peças livres.'],
       ['Apoiar o centro',
@@ -1382,7 +1314,63 @@ const TEXTS: Texts = {
       ['Roque grande',
        'Dd2 e O-O-O colocam a torre na coluna d e liberam os peões do rei para avançar.'],
     ],
-    SICILIAN: [
+    'four-knights-game': [
+      ['Pressionar o defensor',
+       'Bb5 ataca o cavalo que guarda e5.'],
+      ['Preparar',
+       'Rei seguro e e4 sustentado.'],
+      ['Cravar o outro cavalo',
+       'Bg5 prende o cavalo f6 à dama.'],
+      ['Somar no cravado',
+       'Cd5 é o segundo atacante de f6 e pode estragar os peões do rei.'],
+    ],
+    'petrovs-russian-defense': [
+      ['Contra-atacar',
+       'Em vez de defender e5, as pretas atacam e4.'],
+      ['Primeiro expulsar, depois capturar',
+       'Jogue ...d6 antes de ...Cxe4. Capturar direto permite De2, que crava na coluna e.'],
+      ['Apoiar o cavalo e mirar h2',
+       '...d5 firma o cavalo e o bispo aponta para o roque.'],
+      ['Torre na coluna aberta',
+       'A torre apoia o cavalo e pressiona a coluna e.'],
+    ],
+    'philidor-defense': [
+      ['Segurar e5 com peão',
+       'As pretas defendem e5 sem expor peças.'],
+      ['Manter o centro',
+       'Cbd7 dá um segundo defensor a e5 e Cf6 ataca e4.'],
+      ['Roque antes de tudo',
+       'f7 é o ponto fraco; tire o rei do centro cedo.'],
+      ['Tirar casas das brancas',
+       'c6 nega d5 e b5 às peças brancas.'],
+    ],
+    'kings-gambit': [
+      ['Oferecer o peão f',
+       'A ideia é desviar o peão e5 do centro para jogar d4, e abrir a coluna f contra f7.'],
+      ['Impedir o xeque e tomar o centro',
+       'Cf3 impede ...Dh4+ e d4 ocupa o centro.'],
+      ['Recuperar e atacar f7',
+       'Bxf4 recupera o peão; Bc4, roque e a torre em f1 miram f7.'],
+    ],
+    'vienna-game': [
+      ['Guardar e4 primeiro',
+       'Cc3 protege e4 e deixa o peão f livre para avançar, o que Cf3 impediria.'],
+      ['Atacar e5 pelo flanco',
+       'f4 desafia e5 e, se for trocado, abre a coluna f.'],
+      ['Mirar f7',
+       'Bc4 e Cf3 desenvolvem apontando para o lado do rei.'],
+    ],
+    'danish-gambit': [
+      ['Oferecer peões',
+       'O objetivo é abrir diagonais, não ganhar material.'],
+      ['Primeiro bispo',
+       'Bc4 mira f7.'],
+      ['Os dois bispos',
+       'O bispo em b2 varre até g7, ao lado do rei.'],
+      ['Bateria',
+       'Db3 soma o segundo atacante em f7.'],
+    ],
+    'sicilian-defense': [
       ['Disputar d4 pela ala',
        'O peão c controla d4. Se for trocado por um peão central, as pretas ficam com um centro a mais e a coluna c.'],
       ['Abrir a coluna c',
@@ -1394,243 +1382,7 @@ const TEXTS: Texts = {
       ['Bater em e4',
        'Cf6 ataca e4 e obriga as brancas a defender antes de atacar.'],
     ],
-    VIENNA: [
-      ['Guardar e4 primeiro',
-       'Cc3 protege e4 e deixa o peão f livre para avançar, o que Cf3 impediria.'],
-      ['Atacar e5 pelo flanco',
-       'f4 desafia e5 e, se for trocado, abre a coluna f.'],
-      ['Mirar f7',
-       'Bc4 e Cf3 desenvolvem apontando para o lado do rei.'],
-    ],
-    FRIED_LIVER: [
-      ['O garfo em f7',
-       'O cavalo em g5 e o bispo em c4 olham para f7 e d5. Cxf7 ameaçaria dama e torre ao mesmo tempo.'],
-      ['Sacrificar para puxar o rei',
-       'Cxf7 obriga o rei a capturar e sair da proteção.'],
-      ['Df3+: ataque duplo',
-       'A dama dá xeque em f7 e soma um atacante no cavalo d5.'],
-      ['Terceiro atacante',
-       'O rei precisa ir a e6 para defender d5. Cc3 ataca a peça cravada de novo.'],
-    ],
-    EVANS: [
-      ['Desviar o bispo',
-       'O peão b é uma isca: aceitando, o bispo sai da diagonal de f2 e você ganha tempo.'],
-      ['Centro com tempo',
-       'c3 ataca o bispo e prepara d4.'],
-      ['Bateria em f7',
-       'Db3 atrás do bispo coloca dois atacantes em f7.'],
-      ['Impedir o roque',
-       'Ba3 controla f8: enquanto a diagonal estiver aberta, o rei fica no centro.'],
-    ],
-    PETROV: [
-      ['Contra-atacar',
-       'Em vez de defender e5, as pretas atacam e4.'],
-      ['Primeiro expulsar, depois capturar',
-       'Jogue ...d6 antes de ...Cxe4. Capturar direto permite De2, que crava na coluna e.'],
-      ['Apoiar o cavalo e mirar h2',
-       '...d5 firma o cavalo e o bispo aponta para o roque.'],
-      ['Torre na coluna aberta',
-       'A torre apoia o cavalo e pressiona a coluna e.'],
-    ],
-    PHILIDOR: [
-      ['Segurar e5 com peão',
-       'As pretas defendem e5 sem expor peças.'],
-      ['Manter o centro',
-       'Cbd7 dá um segundo defensor a e5 e Cf6 ataca e4.'],
-      ['Roque antes de tudo',
-       'f7 é o ponto fraco; tire o rei do centro cedo.'],
-      ['Tirar casas das brancas',
-       'c6 nega d5 e b5 às peças brancas.'],
-    ],
-    FOUR_KNIGHTS: [
-      ['Pressionar o defensor',
-       'Bb5 ataca o cavalo que guarda e5.'],
-      ['Preparar',
-       'Rei seguro e e4 sustentado.'],
-      ['Cravar o outro cavalo',
-       'Bg5 prende o cavalo f6 à dama.'],
-      ['Somar no cravado',
-       'Cd5 é o segundo atacante de f6 e pode estragar os peões do rei.'],
-    ],
-    DANISH: [
-      ['Oferecer peões',
-       'O objetivo é abrir diagonais, não ganhar material.'],
-      ['Primeiro bispo',
-       'Bc4 mira f7.'],
-      ['Os dois bispos',
-       'O bispo em b2 varre até g7, ao lado do rei.'],
-      ['Bateria',
-       'Db3 soma o segundo atacante em f7.'],
-    ],
-    ALEKHINE: [
-      ['Provocar',
-       'O cavalo ataca e4 e convida o peão a avançar.'],
-      ['Deixar avançar',
-       'Cada avanço cria um alvo.'],
-      ['Atacar a ponta',
-       '...d6 desafia e5.'],
-      ['Tirar o defensor',
-       'Bg4 crava o cavalo que apoia e5 e Cc6 aumenta a pressão.'],
-    ],
-    MODERN: [
-      ['Bispo contra o centro',
-       'O bispo em g7 pressiona d4 de longe.'],
-      ['Segundo atacante',
-       'Cc6 soma pressão em d4.'],
-      ['Terceiro golpe',
-       '...e5 força o centro a decidir.'],
-    ],
-    SLAV: [
-      ['Apoiar sem fechar',
-       'c6 defende d5 e deixa o bispo c8 livre.'],
-      ['Bispo para fora',
-       'Desenvolva o bispo antes de ...e6.'],
-      ['Capturar e segurar',
-       'Com c6 no lugar, ...b5 pode defender o peão c4.'],
-      ['Cravar c3',
-       'Bb4 prende o cavalo que quer jogar e4.'],
-    ],
-    QGA: [
-      ['Recuperar o peão',
-       'e3 abre o bispo, que recupera em c4 mirando f7.'],
-      ['Desenvolver',
-       'Rei seguro antes de avançar.'],
-      ['Centro grande',
-       'e4 toma espaço.'],
-      ['Armadilha se segurarem o peão',
-       'Com ...b5 e ...c6, troque em b5: Df3 ataca a torre em a8 pela diagonal.'],
-    ],
-    GRUNFELD: [
-      ['Atacar o centro já',
-       '...d5 desafia c4.'],
-      ['Deixar o centro crescer',
-       'As brancas ganham um centro grande, que vira alvo.'],
-      ['Dois atacantes em d4',
-       'Bg7 e c5 miram a mesma casa.'],
-      ['Terceiro atacante e cravada',
-       'Cc6 ataca d4 e Bg4 crava o defensor.'],
-    ],
-    NIMZO: [
-      ['A cravada',
-       'O bispo crava c3 e impede e4.'],
-      ['Dobrar os peões',
-       'Trocando em c3, as brancas ficam com peões dobrados.'],
-      ['Atacar o peão fraco',
-       'O bispo em a6 mira c4, que não pode ser defendido por peão.'],
-      ['Segundo atacante em c4',
-       'O cavalo vai por c6 até a5.'],
-    ],
-    CATALAN: [
-      ['Bispo na diagonal longa',
-       'Bg2 pressiona o centro e a ala da dama.'],
-      ['Rei seguro',
-       'Termine o desenvolvimento.'],
-      ['Recuperar o peão',
-       'Se ...dxc4, Da4 vai buscá-lo.'],
-      ['Ataque descoberto',
-       'Tirar o cavalo de f3 abre o bispo até b7.'],
-    ],
-    BENONI: [
-      ['Desequilibrar',
-       'A troca dá às pretas maioria de peões na ala da dama.'],
-      ['Bispo ativo',
-       'Bg7 pressiona c3, defensor de e4.'],
-      ['Pressionar e4',
-       'A torre é o segundo atacante de e4.'],
-      ['Avançar a maioria',
-       '...b5 ganha espaço.'],
-    ],
-    BENKO: [
-      ['Peão por colunas abertas',
-       'As pretas trocam um peão por pressão duradoura.'],
-      ['Diagonal contra b2',
-       'Bg7 mira b2.'],
-      ['Segundo atacante em b2',
-       'A dama entra pela coluna b.'],
-      ['Torres em a e b',
-       'As duas torres pressionam a2 e b2.'],
-    ],
-    DUTCH: [
-      ['Controlar e4',
-       'f5 impede o avanço branco no centro.'],
-      ['Desenvolver e rocar',
-       'A torre já fica na coluna f.'],
-      ['Cavalo em e4',
-       'Apoiado por d5 e f5, o cavalo domina o centro.'],
-      ['Dama para o ataque',
-       'De8–h5 aponta para h2.'],
-    ],
-    BUDAPEST: [
-      ['Recuperar o peão',
-       'O cavalo vai a g4 atacar e5.'],
-      ['Somar atacantes',
-       'Cc6 ataca e5 outra vez e Bc5 mira f2.'],
-      ['Armadilha do mate sufocado',
-       'Se as brancas capturam o bispo com axb4, ...Cd3 é mate: o peão e2 está cravado pela dama.'],
-    ],
-    TROMPOWSKY: [
-      ['Ameaçar dobrar',
-       'Bxf6 estragaria a estrutura preta.'],
-      ['Aproveitar a cravada',
-       'Com f6 preso à dama, e4 entra.'],
-      ['Roque grande',
-       'Torre na coluna d e peões do rei livres.'],
-    ],
-    BLACKMAR: [
-      ['Oferecer o peão e',
-       'Cc3 pressiona e4.'],
-      ['Abrir a coluna f',
-       'f3 desafia o peão.'],
-      ['Desenvolvimento por um peão',
-       'Peças saem rápido e miram f7.'],
-      ['Segundo atacante em f7',
-       'O cavalo vai de f3 a e5.'],
-    ],
-    RETI: [
-      ['Atacar de lado',
-       'c4 desafia d5 sem ocupar o centro.'],
-      ['Segundo atacante',
-       'Bg2 olha para d5 através de f3.'],
-      ['Fianqueto duplo',
-       'Os dois bispos cruzam o centro.'],
-    ],
-    LARSEN: [
-      ['Bispo contra e5',
-       'O bispo em b2 ataca e5 desde o começo.'],
-      ['Atacar o defensor',
-       'Bb5 pressiona o cavalo que guarda e5.'],
-      ['Segundo atacante',
-       'Cf3 soma em e5.'],
-    ],
-    BIRD: [
-      ['Dominar e5',
-       'f4 e Cf3 controlam e5.'],
-      ['Reforçar pela diagonal',
-       'Bb2 apoia e5 e mira g7.'],
-      ['Cavalo na casa forte',
-       'Instale o cavalo em e5.'],
-      ['Dois atacantes em h7',
-       'Dama e bispo miram h7.'],
-    ],
-    SMITH_MORRA: [
-      ['Peão por tempo',
-       'As brancas dão um peão e abrem as colunas c e d.'],
-      ['Peças ativas',
-       'Bc4 mira f7.'],
-      ['Torre contra a dama',
-       'A torre em d1 pressiona a coluna onde está a dama preta.'],
-      ['Romper',
-       'e5 abre linhas no momento certo.'],
-    ],
-    ALAPIN: [
-      ['Centro com apoio',
-       'c3 prepara d4 para recapturar com peão.'],
-      ['Dois peões centrais',
-       'd4 e e4 lado a lado.'],
-      ['Desenvolver para o ataque',
-       'Bd3 mira o roque.'],
-    ],
-    NAJDORF: [
+    'sicilian-najdorf': [
       ['Controlar b5',
        'a6 impede peças brancas em b5.'],
       ['Ganhar espaço',
@@ -1640,7 +1392,7 @@ const TEXTS: Texts = {
       ['Torre contra c3',
        'A torre na coluna c ameaça Txc3, sacrifício que arruína a ala da dama.'],
     ],
-    DRAGON: [
+    'sicilian-dragon': [
       ['O bispo do dragão',
        'Bg7 domina a diagonal longa.'],
       ['Segundo atacante em d4',
@@ -1650,152 +1402,400 @@ const TEXTS: Texts = {
       ['Cavalo em c4',
        'Por e5 até c4, apoiado pela torre.'],
     ],
+    'sicilian-alapin': [
+      ['Centro com apoio',
+       'c3 prepara d4 para recapturar com peão.'],
+      ['Dois peões centrais',
+       'd4 e e4 lado a lado.'],
+      ['Desenvolver para o ataque',
+       'Bd3 mira o roque.'],
+    ],
+    'smith-morra-gambit': [
+      ['Peão por tempo',
+       'As brancas dão um peão e abrem as colunas c e d.'],
+      ['Peças ativas',
+       'Bc4 mira f7.'],
+      ['Torre contra a dama',
+       'A torre em d1 pressiona a coluna onde está a dama preta.'],
+      ['Romper',
+       'e5 abre linhas no momento certo.'],
+    ],
+    'french-defense-main-line': [
+      ['Bater em e4',
+       '...d5 desafia e4 com o apoio de e6. As brancas precisam trocar, defender ou avançar.'],
+      ['Atacar a base: d4',
+       'Se e4–e5, a cadeia branca se apoia em d4. É lá que se bate, com ...c5.'],
+      ['Somar atacantes em d4',
+       'Cc6 e Db6 aumentam a pressão; a dama ainda olha b2.'],
+      ['O cavalo do rei vai a f5',
+       'Por e7 até f5, é mais um atacante de d4.'],
+      ['O bispo ruim',
+       'O bispo c8 fica preso atrás de e6. Com ...b6 e ...Ba6 você o troca pelo bom bispo branco.'],
+    ],
+    'caro-kann-defense-main-line': [
+      ['d5 com apoio de c6',
+       'Como na Francesa, ataca e4, mas sem prender o bispo de c8.'],
+      ['Bispo sai antes',
+       'Com o centro fechado por e5, leve o bispo a f5 antes de jogar ...e6.'],
+      ['Firmar e romper',
+       '...e6 sustenta a estrutura e ...c5 ataca d4, a base de e5.'],
+      ['Segundo atacante em d4',
+       'A casa c6 ficou livre para o cavalo.'],
+    ],
+    'scandinavian-defense': [
+      ['Trocar e4 no lance 1',
+       '...d5 elimina o peão central; a dama recaptura.'],
+      ['Tirar a dama do ataque',
+       'Quando Cc3 atacar, ...Da5 mantém a dama ativa, olhando para c3.'],
+      ['Estrutura sólida',
+       '...c6 dá um refúgio à dama e ...Bf5 desenvolve antes de ...e6.'],
+    ],
+    'alekhines-defense': [
+      ['Provocar',
+       'O cavalo ataca e4 e convida o peão a avançar.'],
+      ['Deixar avançar',
+       'Cada avanço cria um alvo.'],
+      ['Atacar a ponta',
+       '...d6 desafia e5.'],
+      ['Tirar o defensor',
+       'Bg4 crava o cavalo que apoia e5 e Cc6 aumenta a pressão.'],
+    ],
+    'pirc-defense': [
+      ['Provocar o centro',
+       'As pretas deixam as brancas avançar e atacam depois. Cf6 começa batendo em e4.'],
+      ['Bispo na diagonal longa',
+       '...g6 e ...Bg7 pressionam d4.'],
+      ['Roque e ruptura',
+       'Com o rei seguro, ...e5 (ou ...c5) ataca d4.'],
+    ],
+    'modern-defense': [
+      ['Bispo contra o centro',
+       'O bispo em g7 pressiona d4 de longe.'],
+      ['Segundo atacante',
+       'Cc6 soma pressão em d4.'],
+      ['Terceiro golpe',
+       '...e5 força o centro a decidir.'],
+    ],
+    'queens-gambit': [
+      ['Desviar o peão d5',
+       'c4 ataca d5. Se as pretas capturam, cedem o centro.'],
+      ['Segundo atacante',
+       'Cc3 soma pressão em d5.'],
+      ['Cravar o defensor',
+       'O cavalo f6 defende d5. Bg5 o prende à dama.'],
+      ['Torre na coluna c',
+       'Depois de cxd5 exd5, a torre pressiona c7.'],
+      ['Ataque da minoria',
+       'b4–b5 ataca c6 e deixa um peão fraco nas pretas.'],
+    ],
+    'queens-gambit-accepted': [
+      ['Recuperar o peão',
+       'e3 abre o bispo, que recupera em c4 mirando f7.'],
+      ['Desenvolver',
+       'Rei seguro antes de avançar.'],
+      ['Centro grande',
+       'e4 toma espaço.'],
+      ['Armadilha se segurarem o peão',
+       'Com ...b5 e ...c6, troque em b5: Df3 ataca a torre em a8 pela diagonal.'],
+    ],
+    'slav-defense': [
+      ['Apoiar sem fechar',
+       'c6 defende d5 e deixa o bispo c8 livre.'],
+      ['Bispo para fora',
+       'Desenvolva o bispo antes de ...e6.'],
+      ['Capturar e segurar',
+       'Com c6 no lugar, ...b5 pode defender o peão c4.'],
+      ['Cravar c3',
+       'Bb4 prende o cavalo que quer jogar e4.'],
+    ],
+    'london-system': [
+      ['Bispo fora da cadeia',
+       'O bispo sai antes de e3 e mira c7.'],
+      ['Pirâmide',
+       'e3 e c3 seguram d4; o esquema serve contra quase tudo.'],
+      ['Cavalo em e5',
+       'Apoiado por d4 e pelo bispo, o cavalo se instala em e5 e olha f7.'],
+      ['Apontar para h7',
+       'Bd3 mira o roque preto.'],
+      ['Reforços',
+       'Cd2 e Df3 trazem mais peças para o ataque.'],
+    ],
+    'blackmar-diemer-gambit': [
+      ['Oferecer o peão e',
+       'Cc3 pressiona e4.'],
+      ['Abrir a coluna f',
+       'f3 desafia o peão.'],
+      ['Desenvolvimento por um peão',
+       'Peças saem rápido e miram f7.'],
+      ['Segundo atacante em f7',
+       'O cavalo vai de f3 a e5.'],
+    ],
+    'trompowsky-attack': [
+      ['Ameaçar dobrar',
+       'Bxf6 estragaria a estrutura preta.'],
+      ['Aproveitar a cravada',
+       'Com f6 preso à dama, e4 entra.'],
+      ['Roque grande',
+       'Torre na coluna d e peões do rei livres.'],
+    ],
+    'grunfeld-defense': [
+      ['Atacar o centro já',
+       '...d5 desafia c4.'],
+      ['Deixar o centro crescer',
+       'As brancas ganham um centro grande, que vira alvo.'],
+      ['Dois atacantes em d4',
+       'Bg7 e c5 miram a mesma casa.'],
+      ['Terceiro atacante e cravada',
+       'Cc6 ataca d4 e Bg4 crava o defensor.'],
+    ],
+    'kings-indian-classical-variation': [
+      ['Desafiar d4',
+       '...e5, com o bispo de g7 atrás, força as brancas a decidir o centro.'],
+      ['Centro fechou: preparar ...f5',
+       'Após d5, tire o cavalo de f6 e avance o peão f contra e4.'],
+      ['Avalanche no rei',
+       '...f4 e ...g5 ganham espaço onde está o rei branco.'],
+      ['Abrir o roque',
+       'O cavalo volta a f6 e ...g4 abre linhas.'],
+    ],
+    'budapest-gambit': [
+      ['Recuperar o peão',
+       'O cavalo vai a g4 atacar e5.'],
+      ['Somar atacantes',
+       'Cc6 ataca e5 outra vez e Bc5 mira f2.'],
+      ['Armadilha do mate sufocado',
+       'Se as brancas capturam o bispo com axb4, ...Cd3 é mate: o peão e2 está cravado pela dama.'],
+    ],
+    'catalan-opening': [
+      ['Bispo na diagonal longa',
+       'Bg2 pressiona o centro e a ala da dama.'],
+      ['Rei seguro',
+       'Termine o desenvolvimento.'],
+      ['Recuperar o peão',
+       'Se ...dxc4, Da4 vai buscá-lo.'],
+      ['Ataque descoberto',
+       'Tirar o cavalo de f3 abre o bispo até b7.'],
+    ],
+    'benoni-defense': [
+      ['Desequilibrar',
+       'A troca dá às pretas maioria de peões na ala da dama.'],
+      ['Bispo ativo',
+       'Bg7 pressiona c3, defensor de e4.'],
+      ['Pressionar e4',
+       'A torre é o segundo atacante de e4.'],
+      ['Avançar a maioria',
+       '...b5 ganha espaço.'],
+    ],
+    'benko-gambit': [
+      ['Peão por colunas abertas',
+       'As pretas trocam um peão por pressão duradoura.'],
+      ['Diagonal contra b2',
+       'Bg7 mira b2.'],
+      ['Segundo atacante em b2',
+       'A dama entra pela coluna b.'],
+      ['Torres em a e b',
+       'As duas torres pressionam a2 e b2.'],
+    ],
+    'nimzo-indian-defense': [
+      ['A cravada',
+       'O bispo crava c3 e impede e4.'],
+      ['Dobrar os peões',
+       'Trocando em c3, as brancas ficam com peões dobrados.'],
+      ['Atacar o peão fraco',
+       'O bispo em a6 mira c4, que não pode ser defendido por peão.'],
+      ['Segundo atacante em c4',
+       'O cavalo vai por c6 até a5.'],
+    ],
+    'dutch-defense': [
+      ['Controlar e4',
+       'f5 impede o avanço branco no centro.'],
+      ['Desenvolver e rocar',
+       'A torre já fica na coluna f.'],
+      ['Cavalo em e4',
+       'Apoiado por d5 e f5, o cavalo domina o centro.'],
+      ['Dama para o ataque',
+       'De8–h5 aponta para h2.'],
+    ],
+    'english-opening': [
+      ['Controlar d5 de lado',
+       'c4 disputa d5 sem ocupar o centro.'],
+      ['Somar em d5',
+       'Cc3, g3 e Bg2 põem três peças olhando para a mesma casa.'],
+      ['Avançar a ala da dama',
+       'Tb1 e b4–b5 ganham espaço com o bispo varrendo a diagonal.'],
+    ],
+    'reti-reversed-queens-gambit': [
+      ['Atacar de lado',
+       'c4 desafia d5 sem ocupar o centro.'],
+      ['Segundo atacante',
+       'Bg2 olha para d5 através de f3.'],
+      ['Fianqueto duplo',
+       'Os dois bispos cruzam o centro.'],
+    ],
+    'larsens-opening': [
+      ['Bispo contra e5',
+       'O bispo em b2 ataca e5 desde o começo.'],
+      ['Atacar o defensor',
+       'Bb5 pressiona o cavalo que guarda e5.'],
+      ['Segundo atacante',
+       'Cf3 soma em e5.'],
+    ],
+    'birds-opening': [
+      ['Dominar e5',
+       'f4 e Cf3 controlam e5.'],
+      ['Reforçar pela diagonal',
+       'Bb2 apoia e5 e mira g7.'],
+      ['Cavalo na casa forte',
+       'Instale o cavalo em e5.'],
+      ['Dois atacantes em h7',
+       'Dama e bispo miram h7.'],
+    ],
   },
-  counters: {
-    'e4 e5 Nf3 Nc6 Bc4|Nf6':
-      'Ataca e4, que está sem defesa: as brancas precisam gastar um lance ou entrar em linhas agudas com Cg5.',
-    'e4 e5 Nf3 Nc6 Bc4|Bc5':
-      'Coloca o bispo na mesma diagonal agressiva, mirando f2, e cobre d4.',
-    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5|d5':
-      'Fecha a diagonal do bispo até f7 com um peão e abre o bispo de c8.',
-    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5|Na5':
-      'Ataca o bispo, o principal atacante de f7, e evita o sacrifício que vem após ...Cxd5. Custa um peão, mas ganha tempo.',
-    'e4 e5 Nf3 Nc6 Bc4 Bc5 b4|Bxb4':
-      'Aceita o peão. É bom se depois você devolver o tempo com cuidado, recuando o bispo.',
-    'e4 e5 Nf3 Nc6 Bc4 Bc5 b4|Bb6':
-      'Recusa o gambito: o bispo segue mirando f2 e as brancas não ganham tempo.',
-    'e4 e5 Nf3 Nc6 Bb5|a6':
-      'Pergunta ao bispo o que ele quer: trocar perde a pressão, recuar permite ganhar espaço com ...b5.',
-    'e4 e5 Nf3 Nc6 Bb5|Nf6':
-      'Em vez de defender e5, ataca e4 e devolve o problema às brancas.',
-    'e4 e5 Nf3 Nc6 d4 exd4 Nxd4|Nf6':
-      'Desenvolve atacando e4, então as brancas precisam responder.',
-    'e4 e5 Nf3 Nc6 d4 exd4 Nxd4|Bc5':
-      'Ataca o cavalo centralizado em d4 e obriga as brancas a defendê-lo.',
-    'e4 e5 Nc3|Nf6':
-      'Ataca e4 e prepara ...d5, a melhor resposta se vier f4.',
-    'e4 e5 Nc3|Nc6':
-      'Reforça e5 antes de f4 e controla d4.',
-    'e4 e5 f4|d5':
-      'Contragambito: ataca e4 e abre linhas enquanto o rei branco está mais exposto.',
-    'e4 e5 f4|exf4':
-      'Aceita o peão e abre a diagonal para ...Dh4, explorando o rei sem o peão f.',
-    'e4 e5 Nf3 Nf6|Nxe5':
-      'Ganha o peão por um momento; as pretas precisam expulsar o cavalo antes de recuperar.',
-    'e4 e5 Nf3 Nf6|d4':
-      'Abre o centro enquanto o rei preto ainda não rocou.',
-    'e4 e5 Nf3 d6|d4':
-      'Ataca e5 duas vezes e força as pretas a trocar ou se apertar.',
-    'e4 e5 Nf3 Nc6 Nc3 Nf6|Bb5':
-      'Pressiona o cavalo que defende e5, sem abrir linhas para as pretas.',
-    'e4 e5 Nf3 Nc6 Nc3 Nf6|d4':
-      'Rompe já no centro, antes que as pretas copiem o desenvolvimento.',
-    'e4 e5 d4 exd4 c3|d5':
-      'Devolve o peão para abrir suas próprias peças e tirar a força do ataque.',
-    'e4 c5|Nf3':
-      'Prepara d4 e desenvolve sem se comprometer.',
-    'e4 c5|c3':
-      'Prepara d4 para recapturar com peão, mantendo dois peões centrais.',
-    'e4 e6 d4 d5|e5':
-      'Ganha espaço e prende o bispo de c8 atrás de e6.',
-    'e4 e6 d4 d5|Nc3':
-      'Defende e4 desenvolvendo e mantém a tensão.',
-    'e4 e6 d4 d5|Nd2':
-      'Defende e4 sem permitir a cravada com ...Bb4, porque c3 fica livre.',
-    'e4 c6 d4 d5|e5':
-      'Ganha espaço antes que as pretas aliviem a posição.',
-    'e4 c6 d4 d5|Nc3':
-      'Defende e4 com desenvolvimento e aceita a troca em boas condições.',
-    'e4 d5|exd5':
-      'Ganha tempo depois: a dama preta que recapturar será atacada por Cc3.',
-    'e4 d6|d4':
-      'Ocupa o centro inteiro enquanto as pretas jogam devagar.',
-    'e4 Nf6|e5':
-      'Expulsa o cavalo e ganha espaço.',
-    'e4 Nf6|Nc3':
-      'Defende e4 com calma e evita entregar alvos.',
-    'e4 g6|d4':
-      'Toma o centro: o fianqueto demora a pressioná-lo.',
-    'd4 d5 c4|e6':
-      'Sustenta d5 com peão: se houver troca, outro peão recaptura.',
-    'd4 d5 c4|c6':
-      'Sustenta d5 sem prender o bispo de c8.',
-    'd4 d5 c4|e5':
-      'Albin: contra-ataca d4 e cria um peão avançado que incomoda.',
-    'd4 d5 c4 dxc4|Nf3':
-      'Desenvolve e impede ...e5 antes de recuperar o peão.',
-    'd4 d5 c4 dxc4|e3':
-      'Abre o bispo para recapturar em c4 imediatamente.',
-    'd4 d5 c4 c6|Nf3':
-      'Desenvolve e protege d4 antes de decidir o centro.',
-    'd4 d5 Bf4|c5':
-      'Ataca d4, a base do esquema Londres, antes que fique confortável.',
-    'd4 d5 Bf4|Nf6':
-      'Desenvolve e controla e4, mantendo as opções.',
-    'd4 Nf6 Bf4|c5':
-      'Ataca d4 cedo; a dama pode depois mirar b2, que o bispo deixou.',
-    'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5|O-O':
-      'Guarda o rei e mantém a tensão, sem liberar o bispo de g7.',
-    'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5|d5':
-      'Fecha o centro, cala o bispo de g7 e dá espaço na ala da dama.',
-    'd4 Nf6 c4 g6 Nc3 d5|cxd5':
-      'Troca o peão c por um central e permite montar d4 e e4.',
-    'd4 Nf6 c4 e6 Nc3 Bb4|Qc2':
-      'Defende c3 com a dama: se houver troca, os peões não dobram.',
-    'd4 Nf6 c4 e6 Nc3 Bb4|e3':
-      'Termina o desenvolvimento e apoia d4, aceitando peões dobrados.',
-    'd4 Nf6 c4 e6 g3|d5':
-      'Ocupa o centro antes que o bispo de g2 o domine.',
-    'd4 Nf6 c4 e6 g3|c5':
-      'Ataca d4 e tira apoio da estrutura branca.',
-    'd4 Nf6 c4 c5 d5|e6':
-      'Ataca a ponta d5 imediatamente.',
-    'd4 Nf6 c4 c5 d5|b5':
-      'Benko: oferece um peão para abrir as colunas a e b.',
-    'd4 Nf6 c4 c5 d5 b5|cxb5':
-      'Aceita o peão e obriga as pretas a provarem a compensação.',
-    'd4 Nf6 c4 c5 d5 b5|Nf3':
-      'Recusa a abertura das colunas e desenvolve.',
-    'd4 f5|g3':
-      'O bispo em g2 disputa e4, a casa que a Holandesa quer.',
-    'd4 Nf6 c4 e5|dxe5':
-      'Aceita o peão; devolvê-lo na hora certa dá jogo melhor.',
-    'd4 Nf6 Bg5|Ne4':
-      'Foge da troca em f6 e ataca o bispo, ganhando tempo.',
-    'd4 Nf6 Bg5|e6':
-      'A dama passa a proteger f6, então não há peões dobrados.',
-    'd4 d5 e4|dxe4':
-      'Aceita o peão: com cuidado, o material extra conta no final.',
-    'c4|e5':
+  replies: {
+    'english-reversed-sicilian':
       'Toma o centro que as brancas deixaram livre.',
-    'c4|c5':
+    'symmetrical-english':
       'Copia o controle de d4 e impede um avanço fácil.',
-    'Nf3 d5 c4|d4':
-      'Ganha espaço e tira casas do cavalo da dama.',
-    'Nf3 d5 c4|e6':
-      'Sustenta d5 com peão e desenvolve com segurança.',
-    'b3|e5':
+    'b3 e5':
       'Toma o centro e limita o bispo que vai a b2.',
-    'f4|d5':
+    'f4 d5':
       'Controla e4, a casa que as brancas querem depois de e5.',
-    'f4|e5':
+    'froms-gambit':
       'Gambito From: abre a diagonal da dama contra o rei enfraquecido por f4.',
-    'e4 c5 d4 cxd4 c3|dxc3':
-      'Aceita o peão; exige cuidado com f7 e a coluna d.',
-    'e4 c5 d4 cxd4 c3|Nf6':
-      'Recusa e ataca e4, transpondo para posições mais calmas.',
-    'e4 c5 c3|d5':
+    'sicilian-2-nf3':
+      'Prepara d4 e desenvolve sem se comprometer.',
+    'sicilian-alapin':
+      'Prepara d4 para recapturar com peão, mantendo dois peões centrais.',
+    'e4 d5 exd5':
+      'Ganha tempo depois: a dama preta que recapturar será atacada por Cc3.',
+    'e4 d6 d4':
+      'Ocupa o centro inteiro enquanto as pretas jogam devagar.',
+    'e4 Nf6 e5':
+      'Expulsa o cavalo e ganha espaço.',
+    'alekhines-defense-nc3':
+      'Defende e4 com calma e evita entregar alvos.',
+    'e4 g6 d4':
+      'Toma o centro: o fianqueto demora a pressioná-lo.',
+    'dutch-defense-g3':
+      'O bispo em g2 disputa e4, a casa que a Holandesa quer.',
+    'e4 e5 Nc3 Nf6':
+      'Ataca e4 e prepara ...d5, a melhor resposta se vier f4.',
+    'e4 e5 Nc3 Nc6':
+      'Reforça e5 antes de f4 e controla d4.',
+    'kings-gambit-d5':
+      'Contragambito: ataca e4 e abre linhas enquanto o rei branco está mais exposto.',
+    'e4 e5 f4 exf4':
+      'Aceita o peão e abre a diagonal para ...Dh4, explorando o rei sem o peão f.',
+    'queens-gambit-declined':
+      'Sustenta d5 com peão: se houver troca, outro peão recaptura.',
+    'slav-defense':
+      'Sustenta d5 sem prender o bispo de c8.',
+    'albin-countergambit':
+      'Albin: contra-ataca d4 e cria um peão avançado que incomoda.',
+    'london-system-c5':
+      'Ataca d4, a base do esquema Londres, antes que fique confortável.',
+    'london-system-nf6':
+      'Desenvolve e controla e4, mantendo as opções.',
+    'london-system-2-c5':
+      'Ataca d4 cedo; a dama pode depois mirar b2, que o bispo deixou.',
+    'trompowsky-attack-ne4':
+      'Foge da troca em f6 e ataca o bispo, ganhando tempo.',
+    'trompowsky-attack-e6':
+      'A dama passa a proteger f6, então não há peões dobrados.',
+    'd4 d5 e4 dxe4':
+      'Aceita o peão: com cuidado, o material extra conta no final.',
+    'reti-d4-advance':
+      'Ganha espaço e tira casas do cavalo da dama.',
+    'reti-reversed-queens-gambit-e6':
+      'Sustenta d5 com peão e desenvolve com segurança.',
+    'sicilian-alapin-d5':
       'Ataca e4 já: como c3 ocupa a casa do cavalo, a dama recaptura sem ser chutada.',
-    'e4 c5 c3|Nf6':
+    'sicilian-alapin-nf6':
       'Ataca e4 e força e5, que vira um alvo.',
-    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|Bg5':
+    'e4 e5 Nf3 Nf6 Nxe5':
+      'Ganha o peão por um momento; as pretas precisam expulsar o cavalo antes de recuperar.',
+    'petrovs-russian-defense-d4':
+      'Abre o centro enquanto o rei preto ainda não rocou.',
+    'e4 e5 Nf3 d6 d4':
+      'Ataca e5 duas vezes e força as pretas a trocar ou se apertar.',
+    'french-defense-advance-variation':
+      'Ganha espaço e prende o bispo de c8 atrás de e6.',
+    'e4 e6 d4 d5 Nc3':
+      'Defende e4 desenvolvendo e mantém a tensão.',
+    'french-defense-tarrasch':
+      'Defende e4 sem permitir a cravada com ...Bb4, porque c3 fica livre.',
+    'e4 c6 d4 d5 e5':
+      'Ganha espaço antes que as pretas aliviem a posição.',
+    'e4 c6 d4 d5 Nc3':
+      'Defende e4 com desenvolvimento e aceita a troca em boas condições.',
+    'queens-gambit-accepted-nf3':
+      'Desenvolve e impede ...e5 antes de recuperar o peão.',
+    'queens-gambit-accepted-e3':
+      'Abre o bispo para recapturar em c4 imediatamente.',
+    'd4 d5 c4 c6 Nf3':
+      'Desenvolve e protege d4 antes de decidir o centro.',
+    'budapest-gambit-dxe5':
+      'Aceita o peão; devolvê-lo na hora certa dá jogo melhor.',
+    'two-knights-defense':
+      'Ataca e4, que está sem defesa: as brancas precisam gastar um lance ou entrar em linhas agudas com Cg5.',
+    'giuoco-piano':
+      'Coloca o bispo na mesma diagonal agressiva, mirando f2, e cobre d4.',
+    'ruy-lopez-morphy-defense':
+      'Pergunta ao bispo o que ele quer: trocar perde a pressão, recuar permite ganhar espaço com ...b5.',
+    'e4 e5 Nf3 Nc6 Bb5 Nf6':
+      'Em vez de defender e5, ataca e4 e devolve o problema às brancas.',
+    'danish-gambit-d5':
+      'Devolve o peão para abrir suas próprias peças e tirar a força do ataque.',
+    'catalan-opening-d5':
+      'Ocupa o centro antes que o bispo de g2 o domine.',
+    'catalan-opening-c5':
+      'Ataca d4 e tira apoio da estrutura branca.',
+    'benoni-defense-e6':
+      'Ataca a ponta d5 imediatamente.',
+    'benko-gambit':
+      'Benko: oferece um peão para abrir as colunas a e b.',
+    'smith-morra-gambit-dxc3':
+      'Aceita o peão; exige cuidado com f7 e a coluna d.',
+    'smith-morra-gambit-nf6':
+      'Recusa e ataca e4, transpondo para posições mais calmas.',
+    'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5':
+      'Pressiona o cavalo que defende e5, sem abrir linhas para as pretas.',
+    'four-knights-game-d4':
+      'Rompe já no centro, antes que as pretas copiem o desenvolvimento.',
+    'grunfeld-defense-cxd5':
+      'Troca o peão c por um central e permite montar d4 e e4.',
+    'nimzo-indian-defense-qc2':
+      'Defende c3 com a dama: se houver troca, os peões não dobram.',
+    'nimzo-indian-defense-e3':
+      'Termina o desenvolvimento e apoia d4, aceitando peões dobrados.',
+    'benko-gambit-cxb5':
+      'Aceita o peão e obriga as pretas a provarem a compensação.',
+    'benko-gambit-nf3':
+      'Recusa a abertura das colunas e desenvolve.',
+    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5':
+      'Fecha a diagonal do bispo até f7 com um peão e abre o bispo de c8.',
+    'e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4':
+      'Aceita o peão. É bom se depois você devolver o tempo com cuidado, recuando o bispo.',
+    'evans-gambit-bb6':
+      'Recusa o gambito: o bispo segue mirando f2 e as brancas não ganham tempo.',
+    'scotch-game-schmidt-variation':
+      'Desenvolve atacando e4, então as brancas precisam responder.',
+    'scotch-game-classical-variation':
+      'Ataca o cavalo centralizado em d4 e obriga as brancas a defendê-lo.',
+    'two-knights-defense-na5':
+      'Ataca o bispo, o principal atacante de f7, e evita o sacrifício que vem após ...Cxd5. Custa um peão, mas ganha tempo.',
+    'sicilian-najdorf-bg5':
       'Crava o cavalo f6, que defende d5 e pressiona e4.',
-    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|Be3':
+    'sicilian-najdorf-be3':
       'Apoia d4 e prepara Dd2 e roque grande.',
-    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|Be3':
+    'sicilian-dragon-be3':
       'Reforça d4, o alvo do bispo de g7, e prepara o ataque com roque grande.',
-    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|Be2':
+    'sicilian-dragon-be2':
       'Caminho calmo: roque curto e d4 bem defendido.',
+    'kings-indian-classical-variation-castle':
+      'Guarda o rei e mantém a tensão, sem liberar o bispo de g7.',
+    'kings-indian-classical-variation-d5':
+      'Fecha o centro, cala o bispo de g7 e dá espaço na ala da dama.',
   },
 };
 export default TEXTS;

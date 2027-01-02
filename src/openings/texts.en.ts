@@ -1,4 +1,4 @@
-/* Opening texts in English. notes: [why, how to break it] per position; plans: [title, explanation] per step. */
+/* Opening texts in English. notes: [why, how to fight it] per position; plans by id; replies by id or position. */
 import type { Texts } from './lessons.ts';
 
 const TEXTS: Texts = {
@@ -1262,37 +1262,7 @@ const TEXTS: Texts = {
       'Play in the centre: the wing attack has no pieces behind it.'],
   },
   plans: {
-    CARO_KANN: [
-      ['d5 backed by c6',
-       'Like the French it hits e4, but without locking in the c8 bishop.'],
-      ['Bishop out first',
-       'Once e5 closes the centre, get the bishop to f5 before playing ...e6.'],
-      ['Consolidate, then break',
-       '...e6 holds the structure and ...c5 hits d4, the base of e5.'],
-      ['Second attacker on d4',
-       'The c6 square is now free for the knight.'],
-    ],
-    ENGLISH: [
-      ['Control d5 from the side',
-       'c4 fights for d5 without occupying the centre.'],
-      ['Add to d5',
-       'Nc3, g3 and Bg2 put three units on the same square.'],
-      ['Push the queenside',
-       'Rb1 and b4–b5 gain space with the bishop raking the diagonal.'],
-    ],
-    FRENCH: [
-      ['Hit e4',
-       '...d5 challenges e4 with e6 behind it. White must trade, defend or push.'],
-      ['Attack the base: d4',
-       'If e4–e5, the white chain rests on d4. Hit it there with ...c5.'],
-      ['Pile up on d4',
-       'Nc6 and Qb6 add pressure; the queen also eyes b2.'],
-      ['King knight to f5',
-       'Via e7 to f5, one more attacker on d4.'],
-      ['The bad bishop',
-       'The c8 bishop is stuck behind e6. With ...b6 and ...Ba6 you trade it for White\'s good bishop.'],
-    ],
-    ITALIAN: [
+    'italian-game': [
       ['The target: f7',
        'The theme is the c4 bishop pressing f7, the pawn only the king defends. One attacker wins nothing: you need a second one.'],
       ['Second attacker: the knight',
@@ -1304,57 +1274,27 @@ const TEXTS: Texts = {
       ['Break in the centre',
        'With c3 and d4 you hit e5 and open lines for the bishop. Do it with your king already safe.'],
     ],
-    KINGS_GAMBIT: [
-      ['Offer the f-pawn',
-       'The idea is to lure the e5 pawn out of the centre to play d4, and open the f-file against f7.'],
-      ['Stop the check, take the centre',
-       'Nf3 stops ...Qh4+ and d4 occupies the centre.'],
-      ['Win it back, attack f7',
-       'Bxf4 regains the pawn; Bc4, castling and the f1 rook aim at f7.'],
+    'evans-gambit': [
+      ['Deflect the bishop',
+       'The b-pawn is bait: by taking it the bishop leaves the f2 diagonal and you gain time.'],
+      ['A centre with tempo',
+       'c3 hits the bishop and prepares d4.'],
+      ['Battery on f7',
+       'Qb3 behind the bishop puts two attackers on f7.'],
+      ['Stop castling',
+       'Ba3 controls f8: while the diagonal is open the king stays in the centre.'],
     ],
-    KINGS_INDIAN: [
-      ['Challenge d4',
-       '...e5, with the g7 bishop behind, forces White to commit in the centre.'],
-      ['Centre closed: prepare ...f5',
-       'After d5, move the f6 knight and push the f-pawn at e4.'],
-      ['Kingside storm',
-       '...f4 and ...g5 gain space where the white king lives.'],
-      ['Crack the king open',
-       'The knight returns to f6 and ...g4 opens lines.'],
+    'two-knights-knight-attack-ng5': [
+      ['The fork on f7',
+       'The g5 knight and c4 bishop look at f7 and d5. Nxf7 would hit queen and rook at once.'],
+      ['Sacrifice to drag the king out',
+       'Nxf7 forces the king to take and leave its shelter.'],
+      ['Qf3+: double attack',
+       'The queen checks along the f-file and adds an attacker on the d5 knight.'],
+      ['Third attacker',
+       'The king must go to e6 to defend d5. Nc3 hits the pinned piece again.'],
     ],
-    LONDON: [
-      ['Bishop outside the chain',
-       'The bishop comes out before e3 and eyes c7.'],
-      ['Pyramid',
-       'e3 and c3 hold d4; the setup works against almost anything.'],
-      ['Knight to e5',
-       'Backed by d4 and the bishop, the knight settles on e5 and eyes f7.'],
-      ['Point at h7',
-       'Bd3 aims at the black castled king.'],
-      ['Reinforcements',
-       'Nd2 and Qf3 bring more pieces into the attack.'],
-    ],
-    PIRC: [
-      ['Invite the centre',
-       'Black lets White advance and strikes later. Nf6 starts by hitting e4.'],
-      ['Bishop on the long diagonal',
-       '...g6 and ...Bg7 press d4.'],
-      ['Castle and break',
-       'With the king safe, ...e5 (or ...c5) attacks d4.'],
-    ],
-    QUEENS_GAMBIT: [
-      ['Deflect the d5 pawn',
-       'c4 attacks d5. If Black takes, the centre is yours.'],
-      ['Second attacker',
-       'Nc3 adds pressure on d5.'],
-      ['Pin the defender',
-       'The f6 knight defends d5. Bg5 ties it to the queen.'],
-      ['Rook to the c-file',
-       'After cxd5 exd5, the rook presses c7.'],
-      ['Minority attack',
-       'b4–b5 attacks c6 and leaves Black a weak pawn.'],
-    ],
-    RUY_LOPEZ: [
+    'ruy-lopez-spanish-opening': [
       ['Pressure the defender',
        'The bishop attacks the c6 knight, which defends e5. The threat is indirect: remove the defender, then win the pawn.'],
       ['King safe, e4 covered',
@@ -1366,15 +1306,7 @@ const TEXTS: Texts = {
       ['Knight to f5',
        'The queen knight goes d2–f1–g3–f5 and starts hitting the castled king.'],
     ],
-    SCANDINAVIAN: [
-      ['Trade e4 at move 1',
-       '...d5 removes the central pawn; the queen recaptures.'],
-      ['Step the queen aside',
-       'When Nc3 hits, ...Qa5 keeps the queen active, looking at c3.'],
-      ['Solid setup',
-       '...c6 gives the queen a retreat and ...Bf5 develops before ...e6.'],
-    ],
-    SCOTCH: [
+    'scotch-opening': [
       ['Open the centre now',
        'd4 forces the exchange instead of preparing slowly. White gets space and free pieces.'],
       ['Support the centre',
@@ -1382,7 +1314,63 @@ const TEXTS: Texts = {
       ['Castle long',
        'Qd2 and O-O-O put a rook on the d-file and free the kingside pawns to advance.'],
     ],
-    SICILIAN: [
+    'four-knights-game': [
+      ['Pressure the defender',
+       'Bb5 hits the knight guarding e5.'],
+      ['Prepare',
+       'King safe and e4 supported.'],
+      ['Pin the other knight',
+       'Bg5 ties the f6 knight to the queen.'],
+      ['Pile on the pin',
+       'Nd5 is a second attacker on f6 and can wreck the king pawns.'],
+    ],
+    'petrovs-russian-defense': [
+      ['Counterattack',
+       'Instead of defending e5, Black attacks e4.'],
+      ['Chase first, then take',
+       'Play ...d6 before ...Nxe4. Taking at once allows Qe2, pinning on the e-file.'],
+      ['Support the knight, eye h2',
+       '...d5 secures the knight and the bishop points at the castled king.'],
+      ['Rook on the open file',
+       'The rook backs the knight and presses the e-file.'],
+    ],
+    'philidor-defense': [
+      ['Hold e5 with a pawn',
+       'Black defends e5 without exposing pieces.'],
+      ['Keep the centre',
+       'Nbd7 adds a second defender to e5 and Nf6 hits e4.'],
+      ['Castle first',
+       'f7 is the weak spot; get the king out of the centre early.'],
+      ['Deny squares',
+       'c6 takes d5 and b5 away from White.'],
+    ],
+    'kings-gambit': [
+      ['Offer the f-pawn',
+       'The idea is to lure the e5 pawn out of the centre to play d4, and open the f-file against f7.'],
+      ['Stop the check, take the centre',
+       'Nf3 stops ...Qh4+ and d4 occupies the centre.'],
+      ['Win it back, attack f7',
+       'Bxf4 regains the pawn; Bc4, castling and the f1 rook aim at f7.'],
+    ],
+    'vienna-game': [
+      ['Guard e4 first',
+       'Nc3 protects e4 and leaves the f-pawn free to advance, which Nf3 would block.'],
+      ['Hit e5 from the side',
+       'f4 challenges e5 and, if traded, opens the f-file.'],
+      ['Aim at f7',
+       'Bc4 and Nf3 develop while pointing at the kingside.'],
+    ],
+    'danish-gambit': [
+      ['Offer pawns',
+       'The goal is open diagonals, not material.'],
+      ['First bishop',
+       'Bc4 aims at f7.'],
+      ['Both bishops',
+       'The b2 bishop sweeps all the way to g7.'],
+      ['Battery',
+       'Qb3 adds the second attacker on f7.'],
+    ],
+    'sicilian-defense': [
       ['Contest d4 from the flank',
        'The c-pawn controls d4. If traded for a central pawn, Black keeps an extra centre pawn and the c-file.'],
       ['Open the c-file',
@@ -1394,243 +1382,7 @@ const TEXTS: Texts = {
       ['Hit e4',
        'Nf6 attacks e4 and makes White defend before attacking.'],
     ],
-    VIENNA: [
-      ['Guard e4 first',
-       'Nc3 protects e4 and leaves the f-pawn free to advance, which Nf3 would block.'],
-      ['Hit e5 from the side',
-       'f4 challenges e5 and, if traded, opens the f-file.'],
-      ['Aim at f7',
-       'Bc4 and Nf3 develop while pointing at the kingside.'],
-    ],
-    FRIED_LIVER: [
-      ['The fork on f7',
-       'The g5 knight and c4 bishop look at f7 and d5. Nxf7 would hit queen and rook at once.'],
-      ['Sacrifice to drag the king out',
-       'Nxf7 forces the king to take and leave its shelter.'],
-      ['Qf3+: double attack',
-       'The queen checks along the f-file and adds an attacker on the d5 knight.'],
-      ['Third attacker',
-       'The king must go to e6 to defend d5. Nc3 hits the pinned piece again.'],
-    ],
-    EVANS: [
-      ['Deflect the bishop',
-       'The b-pawn is bait: by taking it the bishop leaves the f2 diagonal and you gain time.'],
-      ['A centre with tempo',
-       'c3 hits the bishop and prepares d4.'],
-      ['Battery on f7',
-       'Qb3 behind the bishop puts two attackers on f7.'],
-      ['Stop castling',
-       'Ba3 controls f8: while the diagonal is open the king stays in the centre.'],
-    ],
-    PETROV: [
-      ['Counterattack',
-       'Instead of defending e5, Black attacks e4.'],
-      ['Chase first, then take',
-       'Play ...d6 before ...Nxe4. Taking at once allows Qe2, pinning on the e-file.'],
-      ['Support the knight, eye h2',
-       '...d5 secures the knight and the bishop points at the castled king.'],
-      ['Rook on the open file',
-       'The rook backs the knight and presses the e-file.'],
-    ],
-    PHILIDOR: [
-      ['Hold e5 with a pawn',
-       'Black defends e5 without exposing pieces.'],
-      ['Keep the centre',
-       'Nbd7 adds a second defender to e5 and Nf6 hits e4.'],
-      ['Castle first',
-       'f7 is the weak spot; get the king out of the centre early.'],
-      ['Deny squares',
-       'c6 takes d5 and b5 away from White.'],
-    ],
-    FOUR_KNIGHTS: [
-      ['Pressure the defender',
-       'Bb5 hits the knight guarding e5.'],
-      ['Prepare',
-       'King safe and e4 supported.'],
-      ['Pin the other knight',
-       'Bg5 ties the f6 knight to the queen.'],
-      ['Pile on the pin',
-       'Nd5 is a second attacker on f6 and can wreck the king pawns.'],
-    ],
-    DANISH: [
-      ['Offer pawns',
-       'The goal is open diagonals, not material.'],
-      ['First bishop',
-       'Bc4 aims at f7.'],
-      ['Both bishops',
-       'The b2 bishop sweeps all the way to g7.'],
-      ['Battery',
-       'Qb3 adds the second attacker on f7.'],
-    ],
-    ALEKHINE: [
-      ['Provoke',
-       'The knight hits e4 and invites the pawn forward.'],
-      ['Let it advance',
-       'Every advance creates a target.'],
-      ['Hit the spearhead',
-       '...d6 challenges e5.'],
-      ['Remove the defender',
-       'Bg4 pins the knight supporting e5 and Nc6 adds pressure.'],
-    ],
-    MODERN: [
-      ['Bishop against the centre',
-       'The g7 bishop presses d4 from afar.'],
-      ['Second attacker',
-       'Nc6 adds pressure on d4.'],
-      ['Third blow',
-       '...e5 forces the centre to commit.'],
-    ],
-    SLAV: [
-      ['Support without locking in',
-       'c6 defends d5 and keeps the c8 bishop free.'],
-      ['Bishop out',
-       'Develop the bishop before ...e6.'],
-      ['Take and hold',
-       'With c6 in place, ...b5 can defend the c4 pawn.'],
-      ['Pin c3',
-       'Bb4 pins the knight that wants to support e4.'],
-    ],
-    QGA: [
-      ['Win the pawn back',
-       'e3 frees the bishop, which recaptures on c4 eyeing f7.'],
-      ['Develop',
-       'King safe before advancing.'],
-      ['Big centre',
-       'e4 takes space.'],
-      ['Trap if they hold the pawn',
-       'After ...b5 and ...c6, trade on b5: Qf3 hits the a8 rook along the diagonal.'],
-    ],
-    GRUNFELD: [
-      ['Strike at once',
-       '...d5 challenges c4.'],
-      ['Let the centre grow',
-       'White gets a big centre, which becomes a target.'],
-      ['Two attackers on d4',
-       'Bg7 and c5 aim at the same square.'],
-      ['Third attacker and pin',
-       'Nc6 hits d4 and Bg4 pins its defender.'],
-    ],
-    NIMZO: [
-      ['The pin',
-       'The bishop pins c3 and stops e4.'],
-      ['Double the pawns',
-       'Taking on c3 leaves White with doubled pawns.'],
-      ['Attack the weak pawn',
-       'The a6 bishop aims at c4, which no pawn can defend.'],
-      ['Second attacker on c4',
-       'The knight travels via c6 to a5.'],
-    ],
-    CATALAN: [
-      ['Long diagonal',
-       'Bg2 presses the centre and queenside.'],
-      ['King safe',
-       'Finish developing.'],
-      ['Regain the pawn',
-       'After ...dxc4, Qa4 goes to collect it.'],
-      ['Discovered attack',
-       'Moving the f3 knight opens the bishop to b7.'],
-    ],
-    BENONI: [
-      ['Unbalance',
-       'The trade gives Black a queenside majority.'],
-      ['Active bishop',
-       'Bg7 presses c3, a defender of e4.'],
-      ['Press e4',
-       'The rook is another attacker on e4.'],
-      ['Push the majority',
-       '...b5 gains space.'],
-    ],
-    BENKO: [
-      ['A pawn for open files',
-       'Black trades a pawn for lasting pressure.'],
-      ['Diagonal on b2',
-       'Bg7 targets b2.'],
-      ['Second attacker on b2',
-       'The queen joins on the b-file.'],
-      ['Rooks on a and b',
-       'Both rooks press a2 and b2.'],
-    ],
-    DUTCH: [
-      ['Control e4',
-       'f5 stops White advancing in the centre.'],
-      ['Develop and castle',
-       'The rook lands on the f-file.'],
-      ['Knight on e4',
-       'Backed by d5 and f5, the knight rules the centre.'],
-      ['Queen to the attack',
-       'Qe8–h5 points at h2.'],
-    ],
-    BUDAPEST: [
-      ['Regain the pawn',
-       'The knight goes to g4 to hit e5.'],
-      ['Add attackers',
-       'Nc6 hits e5 again and Bc5 eyes f2.'],
-      ['Smothered mate trap',
-       'If White takes the bishop with axb4, ...Nd3 is mate: the e2 pawn is pinned by the queen.'],
-    ],
-    TROMPOWSKY: [
-      ['Threaten to double',
-       'Bxf6 would damage Black’s structure.'],
-      ['Use the pin',
-       'With f6 tied to the queen, e4 gets in.'],
-      ['Castle long',
-       'Rook on the d-file and kingside pawns free.'],
-    ],
-    BLACKMAR: [
-      ['Offer the e-pawn',
-       'Nc3 presses e4.'],
-      ['Open the f-file',
-       'f3 challenges the pawn.'],
-      ['Development for a pawn',
-       'Pieces come out fast, aiming at f7.'],
-      ['Second attacker on f7',
-       'The knight goes from f3 to e5.'],
-    ],
-    RETI: [
-      ['Strike from the side',
-       'c4 challenges d5 without occupying the centre.'],
-      ['Second attacker',
-       'Bg2 looks at d5 through f3.'],
-      ['Double fianchetto',
-       'Both bishops cross the centre.'],
-    ],
-    LARSEN: [
-      ['Bishop against e5',
-       'The b2 bishop hits e5 from the start.'],
-      ['Attack the defender',
-       'Bb5 presses the knight guarding e5.'],
-      ['Second attacker',
-       'Nf3 adds to e5.'],
-    ],
-    BIRD: [
-      ['Own e5',
-       'f4 and Nf3 control e5.'],
-      ['Reinforce on the diagonal',
-       'Bb2 backs e5 and eyes g7.'],
-      ['Knight to the outpost',
-       'Plant the knight on e5.'],
-      ['Two attackers on h7',
-       'Queen and bishop aim at h7.'],
-    ],
-    SMITH_MORRA: [
-      ['A pawn for time',
-       'White gives a pawn and opens the c- and d-files.'],
-      ['Active pieces',
-       'Bc4 aims at f7.'],
-      ['Rook against the queen',
-       'The d1 rook presses the file where the black queen sits.'],
-      ['Break through',
-       'e5 opens lines at the right moment.'],
-    ],
-    ALAPIN: [
-      ['A supported centre',
-       'c3 prepares d4 so a pawn recaptures.'],
-      ['Two centre pawns',
-       'd4 and e4 side by side.'],
-      ['Develop to attack',
-       'Bd3 aims at the castled king.'],
-    ],
-    NAJDORF: [
+    'sicilian-najdorf': [
       ['Control b5',
        'a6 keeps White pieces off b5.'],
       ['Gain space',
@@ -1640,7 +1392,7 @@ const TEXTS: Texts = {
       ['Rook against c3',
        'The c-file rook threatens Rxc3, a sacrifice that wrecks the queenside.'],
     ],
-    DRAGON: [
+    'sicilian-dragon': [
       ['The dragon bishop',
        'Bg7 rules the long diagonal.'],
       ['Second attacker on d4',
@@ -1650,152 +1402,400 @@ const TEXTS: Texts = {
       ['Knight to c4',
        'Via e5 to c4, backed by the rook.'],
     ],
+    'sicilian-alapin': [
+      ['A supported centre',
+       'c3 prepares d4 so a pawn recaptures.'],
+      ['Two centre pawns',
+       'd4 and e4 side by side.'],
+      ['Develop to attack',
+       'Bd3 aims at the castled king.'],
+    ],
+    'smith-morra-gambit': [
+      ['A pawn for time',
+       'White gives a pawn and opens the c- and d-files.'],
+      ['Active pieces',
+       'Bc4 aims at f7.'],
+      ['Rook against the queen',
+       'The d1 rook presses the file where the black queen sits.'],
+      ['Break through',
+       'e5 opens lines at the right moment.'],
+    ],
+    'french-defense-main-line': [
+      ['Hit e4',
+       '...d5 challenges e4 with e6 behind it. White must trade, defend or push.'],
+      ['Attack the base: d4',
+       'If e4–e5, the white chain rests on d4. Hit it there with ...c5.'],
+      ['Pile up on d4',
+       'Nc6 and Qb6 add pressure; the queen also eyes b2.'],
+      ['King knight to f5',
+       'Via e7 to f5, one more attacker on d4.'],
+      ['The bad bishop',
+       'The c8 bishop is stuck behind e6. With ...b6 and ...Ba6 you trade it for White\'s good bishop.'],
+    ],
+    'caro-kann-defense-main-line': [
+      ['d5 backed by c6',
+       'Like the French it hits e4, but without locking in the c8 bishop.'],
+      ['Bishop out first',
+       'Once e5 closes the centre, get the bishop to f5 before playing ...e6.'],
+      ['Consolidate, then break',
+       '...e6 holds the structure and ...c5 hits d4, the base of e5.'],
+      ['Second attacker on d4',
+       'The c6 square is now free for the knight.'],
+    ],
+    'scandinavian-defense': [
+      ['Trade e4 at move 1',
+       '...d5 removes the central pawn; the queen recaptures.'],
+      ['Step the queen aside',
+       'When Nc3 hits, ...Qa5 keeps the queen active, looking at c3.'],
+      ['Solid setup',
+       '...c6 gives the queen a retreat and ...Bf5 develops before ...e6.'],
+    ],
+    'alekhines-defense': [
+      ['Provoke',
+       'The knight hits e4 and invites the pawn forward.'],
+      ['Let it advance',
+       'Every advance creates a target.'],
+      ['Hit the spearhead',
+       '...d6 challenges e5.'],
+      ['Remove the defender',
+       'Bg4 pins the knight supporting e5 and Nc6 adds pressure.'],
+    ],
+    'pirc-defense': [
+      ['Invite the centre',
+       'Black lets White advance and strikes later. Nf6 starts by hitting e4.'],
+      ['Bishop on the long diagonal',
+       '...g6 and ...Bg7 press d4.'],
+      ['Castle and break',
+       'With the king safe, ...e5 (or ...c5) attacks d4.'],
+    ],
+    'modern-defense': [
+      ['Bishop against the centre',
+       'The g7 bishop presses d4 from afar.'],
+      ['Second attacker',
+       'Nc6 adds pressure on d4.'],
+      ['Third blow',
+       '...e5 forces the centre to commit.'],
+    ],
+    'queens-gambit': [
+      ['Deflect the d5 pawn',
+       'c4 attacks d5. If Black takes, the centre is yours.'],
+      ['Second attacker',
+       'Nc3 adds pressure on d5.'],
+      ['Pin the defender',
+       'The f6 knight defends d5. Bg5 ties it to the queen.'],
+      ['Rook to the c-file',
+       'After cxd5 exd5, the rook presses c7.'],
+      ['Minority attack',
+       'b4–b5 attacks c6 and leaves Black a weak pawn.'],
+    ],
+    'queens-gambit-accepted': [
+      ['Win the pawn back',
+       'e3 frees the bishop, which recaptures on c4 eyeing f7.'],
+      ['Develop',
+       'King safe before advancing.'],
+      ['Big centre',
+       'e4 takes space.'],
+      ['Trap if they hold the pawn',
+       'After ...b5 and ...c6, trade on b5: Qf3 hits the a8 rook along the diagonal.'],
+    ],
+    'slav-defense': [
+      ['Support without locking in',
+       'c6 defends d5 and keeps the c8 bishop free.'],
+      ['Bishop out',
+       'Develop the bishop before ...e6.'],
+      ['Take and hold',
+       'With c6 in place, ...b5 can defend the c4 pawn.'],
+      ['Pin c3',
+       'Bb4 pins the knight that wants to support e4.'],
+    ],
+    'london-system': [
+      ['Bishop outside the chain',
+       'The bishop comes out before e3 and eyes c7.'],
+      ['Pyramid',
+       'e3 and c3 hold d4; the setup works against almost anything.'],
+      ['Knight to e5',
+       'Backed by d4 and the bishop, the knight settles on e5 and eyes f7.'],
+      ['Point at h7',
+       'Bd3 aims at the black castled king.'],
+      ['Reinforcements',
+       'Nd2 and Qf3 bring more pieces into the attack.'],
+    ],
+    'blackmar-diemer-gambit': [
+      ['Offer the e-pawn',
+       'Nc3 presses e4.'],
+      ['Open the f-file',
+       'f3 challenges the pawn.'],
+      ['Development for a pawn',
+       'Pieces come out fast, aiming at f7.'],
+      ['Second attacker on f7',
+       'The knight goes from f3 to e5.'],
+    ],
+    'trompowsky-attack': [
+      ['Threaten to double',
+       'Bxf6 would damage Black’s structure.'],
+      ['Use the pin',
+       'With f6 tied to the queen, e4 gets in.'],
+      ['Castle long',
+       'Rook on the d-file and kingside pawns free.'],
+    ],
+    'grunfeld-defense': [
+      ['Strike at once',
+       '...d5 challenges c4.'],
+      ['Let the centre grow',
+       'White gets a big centre, which becomes a target.'],
+      ['Two attackers on d4',
+       'Bg7 and c5 aim at the same square.'],
+      ['Third attacker and pin',
+       'Nc6 hits d4 and Bg4 pins its defender.'],
+    ],
+    'kings-indian-classical-variation': [
+      ['Challenge d4',
+       '...e5, with the g7 bishop behind, forces White to commit in the centre.'],
+      ['Centre closed: prepare ...f5',
+       'After d5, move the f6 knight and push the f-pawn at e4.'],
+      ['Kingside storm',
+       '...f4 and ...g5 gain space where the white king lives.'],
+      ['Crack the king open',
+       'The knight returns to f6 and ...g4 opens lines.'],
+    ],
+    'budapest-gambit': [
+      ['Regain the pawn',
+       'The knight goes to g4 to hit e5.'],
+      ['Add attackers',
+       'Nc6 hits e5 again and Bc5 eyes f2.'],
+      ['Smothered mate trap',
+       'If White takes the bishop with axb4, ...Nd3 is mate: the e2 pawn is pinned by the queen.'],
+    ],
+    'catalan-opening': [
+      ['Long diagonal',
+       'Bg2 presses the centre and queenside.'],
+      ['King safe',
+       'Finish developing.'],
+      ['Regain the pawn',
+       'After ...dxc4, Qa4 goes to collect it.'],
+      ['Discovered attack',
+       'Moving the f3 knight opens the bishop to b7.'],
+    ],
+    'benoni-defense': [
+      ['Unbalance',
+       'The trade gives Black a queenside majority.'],
+      ['Active bishop',
+       'Bg7 presses c3, a defender of e4.'],
+      ['Press e4',
+       'The rook is another attacker on e4.'],
+      ['Push the majority',
+       '...b5 gains space.'],
+    ],
+    'benko-gambit': [
+      ['A pawn for open files',
+       'Black trades a pawn for lasting pressure.'],
+      ['Diagonal on b2',
+       'Bg7 targets b2.'],
+      ['Second attacker on b2',
+       'The queen joins on the b-file.'],
+      ['Rooks on a and b',
+       'Both rooks press a2 and b2.'],
+    ],
+    'nimzo-indian-defense': [
+      ['The pin',
+       'The bishop pins c3 and stops e4.'],
+      ['Double the pawns',
+       'Taking on c3 leaves White with doubled pawns.'],
+      ['Attack the weak pawn',
+       'The a6 bishop aims at c4, which no pawn can defend.'],
+      ['Second attacker on c4',
+       'The knight travels via c6 to a5.'],
+    ],
+    'dutch-defense': [
+      ['Control e4',
+       'f5 stops White advancing in the centre.'],
+      ['Develop and castle',
+       'The rook lands on the f-file.'],
+      ['Knight on e4',
+       'Backed by d5 and f5, the knight rules the centre.'],
+      ['Queen to the attack',
+       'Qe8–h5 points at h2.'],
+    ],
+    'english-opening': [
+      ['Control d5 from the side',
+       'c4 fights for d5 without occupying the centre.'],
+      ['Add to d5',
+       'Nc3, g3 and Bg2 put three units on the same square.'],
+      ['Push the queenside',
+       'Rb1 and b4–b5 gain space with the bishop raking the diagonal.'],
+    ],
+    'reti-reversed-queens-gambit': [
+      ['Strike from the side',
+       'c4 challenges d5 without occupying the centre.'],
+      ['Second attacker',
+       'Bg2 looks at d5 through f3.'],
+      ['Double fianchetto',
+       'Both bishops cross the centre.'],
+    ],
+    'larsens-opening': [
+      ['Bishop against e5',
+       'The b2 bishop hits e5 from the start.'],
+      ['Attack the defender',
+       'Bb5 presses the knight guarding e5.'],
+      ['Second attacker',
+       'Nf3 adds to e5.'],
+    ],
+    'birds-opening': [
+      ['Own e5',
+       'f4 and Nf3 control e5.'],
+      ['Reinforce on the diagonal',
+       'Bb2 backs e5 and eyes g7.'],
+      ['Knight to the outpost',
+       'Plant the knight on e5.'],
+      ['Two attackers on h7',
+       'Queen and bishop aim at h7.'],
+    ],
   },
-  counters: {
-    'e4 e5 Nf3 Nc6 Bc4|Nf6':
-      'Hits the undefended e4 pawn: White must spend a move or enter sharp Ng5 lines.',
-    'e4 e5 Nf3 Nc6 Bc4|Bc5':
-      'Puts the bishop on an equally active diagonal aiming at f2, and covers d4.',
-    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5|d5':
-      'Blocks the bishop’s path to f7 with a pawn and frees the c8 bishop.',
-    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5|Na5':
-      'Hits the bishop, the main attacker of f7, and avoids the sacrifice that follows ...Nxd5. It costs a pawn but gains time.',
-    'e4 e5 Nf3 Nc6 Bc4 Bc5 b4|Bxb4':
-      'Takes the pawn. It works if you then retreat the bishop carefully.',
-    'e4 e5 Nf3 Nc6 Bc4 Bc5 b4|Bb6':
-      'Declines the gambit: the bishop still aims at f2 and White gains no time.',
-    'e4 e5 Nf3 Nc6 Bb5|a6':
-      'Asks the bishop its intentions: trading drops the pressure, retreating lets you gain space with ...b5.',
-    'e4 e5 Nf3 Nc6 Bb5|Nf6':
-      'Instead of defending e5, hits e4 and hands the problem back.',
-    'e4 e5 Nf3 Nc6 d4 exd4 Nxd4|Nf6':
-      'Develops while hitting e4, so White must respond.',
-    'e4 e5 Nf3 Nc6 d4 exd4 Nxd4|Bc5':
-      'Hits the centralised d4 knight and forces White to defend it.',
-    'e4 e5 Nc3|Nf6':
-      'Hits e4 and prepares ...d5, the best answer to f4.',
-    'e4 e5 Nc3|Nc6':
-      'Reinforces e5 before f4 and controls d4.',
-    'e4 e5 f4|d5':
-      'Countergambit: hits e4 and opens lines while White’s king is more exposed.',
-    'e4 e5 f4|exf4':
-      'Takes the pawn and opens the way for ...Qh4, exploiting the king without its f-pawn.',
-    'e4 e5 Nf3 Nf6|Nxe5':
-      'Wins the pawn for a moment; Black must chase the knight before regaining it.',
-    'e4 e5 Nf3 Nf6|d4':
-      'Opens the centre before Black has castled.',
-    'e4 e5 Nf3 d6|d4':
-      'Attacks e5 twice and forces Black to trade or get cramped.',
-    'e4 e5 Nf3 Nc6 Nc3 Nf6|Bb5':
-      'Pressures the knight defending e5 without opening lines for Black.',
-    'e4 e5 Nf3 Nc6 Nc3 Nf6|d4':
-      'Breaks in the centre before Black can keep mirroring.',
-    'e4 e5 d4 exd4 c3|d5':
-      'Returns the pawn to free your pieces and take the sting out of the attack.',
-    'e4 c5|Nf3':
-      'Prepares d4 and develops without committing.',
-    'e4 c5|c3':
-      'Prepares d4 so a pawn can recapture, keeping two centre pawns.',
-    'e4 e6 d4 d5|e5':
-      'Gains space and locks the c8 bishop behind e6.',
-    'e4 e6 d4 d5|Nc3':
-      'Defends e4 while developing and keeps the tension.',
-    'e4 e6 d4 d5|Nd2':
-      'Defends e4 while avoiding the ...Bb4 pin, since c3 stays free.',
-    'e4 c6 d4 d5|e5':
-      'Gains space before Black can ease the position.',
-    'e4 c6 d4 d5|Nc3':
-      'Defends e4 with development and welcomes the trade on good terms.',
-    'e4 d5|exd5':
-      'Gains time later: the black queen that recaptures will be hit by Nc3.',
-    'e4 d6|d4':
-      'Takes the whole centre while Black plays slowly.',
-    'e4 Nf6|e5':
-      'Kicks the knight and gains space.',
-    'e4 Nf6|Nc3':
-      'Calmly defends e4 and gives Black no targets.',
-    'e4 g6|d4':
-      'Takes the centre: the fianchetto is slow to pressure it.',
-    'd4 d5 c4|e6':
-      'Holds d5 with a pawn: after a trade another pawn recaptures.',
-    'd4 d5 c4|c6':
-      'Holds d5 without locking in the c8 bishop.',
-    'd4 d5 c4|e5':
-      'Albin: strikes d4 and creates an annoying advanced pawn.',
-    'd4 d5 c4 dxc4|Nf3':
-      'Develops and stops ...e5 before winning the pawn back.',
-    'd4 d5 c4 dxc4|e3':
-      'Frees the bishop to recapture on c4 at once.',
-    'd4 d5 c4 c6|Nf3':
-      'Develops and protects d4 before resolving the centre.',
-    'd4 d5 Bf4|c5':
-      'Hits d4, the base of the London setup, before it settles.',
-    'd4 d5 Bf4|Nf6':
-      'Develops and controls e4 while keeping options open.',
-    'd4 Nf6 Bf4|c5':
-      'Hits d4 early; the queen can later aim at b2, left behind by the bishop.',
-    'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5|O-O':
-      'Shelters the king and keeps the tension, without freeing the g7 bishop.',
-    'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5|d5':
-      'Closes the centre, silences the g7 bishop and gains queenside space.',
-    'd4 Nf6 c4 g6 Nc3 d5|cxd5':
-      'Trades the c-pawn for a centre pawn and allows d4 plus e4.',
-    'd4 Nf6 c4 e6 Nc3 Bb4|Qc2':
-      'Guards c3 with the queen, so a trade does not double the pawns.',
-    'd4 Nf6 c4 e6 Nc3 Bb4|e3':
-      'Finishes development and supports d4, accepting doubled pawns.',
-    'd4 Nf6 c4 e6 g3|d5':
-      'Occupies the centre before the g2 bishop rules it.',
-    'd4 Nf6 c4 e6 g3|c5':
-      'Attacks d4 and undermines White’s structure.',
-    'd4 Nf6 c4 c5 d5|e6':
-      'Attacks the d5 spearhead at once.',
-    'd4 Nf6 c4 c5 d5|b5':
-      'Benko: offers a pawn to open the a- and b-files.',
-    'd4 Nf6 c4 c5 d5 b5|cxb5':
-      'Takes the pawn and makes Black prove compensation.',
-    'd4 Nf6 c4 c5 d5 b5|Nf3':
-      'Declines to open the files and develops.',
-    'd4 f5|g3':
-      'The g2 bishop fights for e4, the square the Dutch wants.',
-    'd4 Nf6 c4 e5|dxe5':
-      'Takes the pawn; returning it at the right moment gives a good game.',
-    'd4 Nf6 Bg5|Ne4':
-      'Avoids the trade on f6 and hits the bishop, gaining time.',
-    'd4 Nf6 Bg5|e6':
-      'The queen now guards f6, so no doubled pawns.',
-    'd4 d5 e4|dxe4':
-      'Takes the pawn: with care, the extra material counts later.',
-    'c4|e5':
+  replies: {
+    'english-reversed-sicilian':
       'Takes the centre White left free.',
-    'c4|c5':
+    'symmetrical-english':
       'Mirrors the control of d4 and stops an easy advance.',
-    'Nf3 d5 c4|d4':
-      'Gains space and takes squares from the queen knight.',
-    'Nf3 d5 c4|e6':
-      'Holds d5 with a pawn and develops safely.',
-    'b3|e5':
+    'b3 e5':
       'Takes the centre and limits the bishop headed to b2.',
-    'f4|d5':
+    'f4 d5':
       'Controls e4, a square White wants besides e5.',
-    'f4|e5':
+    'froms-gambit':
       'From Gambit: opens the queen’s diagonal against the king weakened by f4.',
-    'e4 c5 d4 cxd4 c3|dxc3':
-      'Takes the pawn; watch out for f7 and the d-file.',
-    'e4 c5 d4 cxd4 c3|Nf6':
-      'Declines and hits e4, steering into calmer positions.',
-    'e4 c5 c3|d5':
+    'sicilian-2-nf3':
+      'Prepares d4 and develops without committing.',
+    'sicilian-alapin':
+      'Prepares d4 so a pawn can recapture, keeping two centre pawns.',
+    'e4 d5 exd5':
+      'Gains time later: the black queen that recaptures will be hit by Nc3.',
+    'e4 d6 d4':
+      'Takes the whole centre while Black plays slowly.',
+    'e4 Nf6 e5':
+      'Kicks the knight and gains space.',
+    'alekhines-defense-nc3':
+      'Calmly defends e4 and gives Black no targets.',
+    'e4 g6 d4':
+      'Takes the centre: the fianchetto is slow to pressure it.',
+    'dutch-defense-g3':
+      'The g2 bishop fights for e4, the square the Dutch wants.',
+    'e4 e5 Nc3 Nf6':
+      'Hits e4 and prepares ...d5, the best answer to f4.',
+    'e4 e5 Nc3 Nc6':
+      'Reinforces e5 before f4 and controls d4.',
+    'kings-gambit-d5':
+      'Countergambit: hits e4 and opens lines while White’s king is more exposed.',
+    'e4 e5 f4 exf4':
+      'Takes the pawn and opens the way for ...Qh4, exploiting the king without its f-pawn.',
+    'queens-gambit-declined':
+      'Holds d5 with a pawn: after a trade another pawn recaptures.',
+    'slav-defense':
+      'Holds d5 without locking in the c8 bishop.',
+    'albin-countergambit':
+      'Albin: strikes d4 and creates an annoying advanced pawn.',
+    'london-system-c5':
+      'Hits d4, the base of the London setup, before it settles.',
+    'london-system-nf6':
+      'Develops and controls e4 while keeping options open.',
+    'london-system-2-c5':
+      'Hits d4 early; the queen can later aim at b2, left behind by the bishop.',
+    'trompowsky-attack-ne4':
+      'Avoids the trade on f6 and hits the bishop, gaining time.',
+    'trompowsky-attack-e6':
+      'The queen now guards f6, so no doubled pawns.',
+    'd4 d5 e4 dxe4':
+      'Takes the pawn: with care, the extra material counts later.',
+    'reti-d4-advance':
+      'Gains space and takes squares from the queen knight.',
+    'reti-reversed-queens-gambit-e6':
+      'Holds d5 with a pawn and develops safely.',
+    'sicilian-alapin-d5':
       'Strikes e4 now: with c3 taking the knight’s square, the queen recaptures safely.',
-    'e4 c5 c3|Nf6':
+    'sicilian-alapin-nf6':
       'Hits e4 and provokes e5, which becomes a target.',
-    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|Bg5':
+    'e4 e5 Nf3 Nf6 Nxe5':
+      'Wins the pawn for a moment; Black must chase the knight before regaining it.',
+    'petrovs-russian-defense-d4':
+      'Opens the centre before Black has castled.',
+    'e4 e5 Nf3 d6 d4':
+      'Attacks e5 twice and forces Black to trade or get cramped.',
+    'french-defense-advance-variation':
+      'Gains space and locks the c8 bishop behind e6.',
+    'e4 e6 d4 d5 Nc3':
+      'Defends e4 while developing and keeps the tension.',
+    'french-defense-tarrasch':
+      'Defends e4 while avoiding the ...Bb4 pin, since c3 stays free.',
+    'e4 c6 d4 d5 e5':
+      'Gains space before Black can ease the position.',
+    'e4 c6 d4 d5 Nc3':
+      'Defends e4 with development and welcomes the trade on good terms.',
+    'queens-gambit-accepted-nf3':
+      'Develops and stops ...e5 before winning the pawn back.',
+    'queens-gambit-accepted-e3':
+      'Frees the bishop to recapture on c4 at once.',
+    'd4 d5 c4 c6 Nf3':
+      'Develops and protects d4 before resolving the centre.',
+    'budapest-gambit-dxe5':
+      'Takes the pawn; returning it at the right moment gives a good game.',
+    'two-knights-defense':
+      'Hits the undefended e4 pawn: White must spend a move or enter sharp Ng5 lines.',
+    'giuoco-piano':
+      'Puts the bishop on an equally active diagonal aiming at f2, and covers d4.',
+    'ruy-lopez-morphy-defense':
+      'Asks the bishop its intentions: trading drops the pressure, retreating lets you gain space with ...b5.',
+    'e4 e5 Nf3 Nc6 Bb5 Nf6':
+      'Instead of defending e5, hits e4 and hands the problem back.',
+    'danish-gambit-d5':
+      'Returns the pawn to free your pieces and take the sting out of the attack.',
+    'catalan-opening-d5':
+      'Occupies the centre before the g2 bishop rules it.',
+    'catalan-opening-c5':
+      'Attacks d4 and undermines White’s structure.',
+    'benoni-defense-e6':
+      'Attacks the d5 spearhead at once.',
+    'benko-gambit':
+      'Benko: offers a pawn to open the a- and b-files.',
+    'smith-morra-gambit-dxc3':
+      'Takes the pawn; watch out for f7 and the d-file.',
+    'smith-morra-gambit-nf6':
+      'Declines and hits e4, steering into calmer positions.',
+    'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5':
+      'Pressures the knight defending e5 without opening lines for Black.',
+    'four-knights-game-d4':
+      'Breaks in the centre before Black can keep mirroring.',
+    'grunfeld-defense-cxd5':
+      'Trades the c-pawn for a centre pawn and allows d4 plus e4.',
+    'nimzo-indian-defense-qc2':
+      'Guards c3 with the queen, so a trade does not double the pawns.',
+    'nimzo-indian-defense-e3':
+      'Finishes development and supports d4, accepting doubled pawns.',
+    'benko-gambit-cxb5':
+      'Takes the pawn and makes Black prove compensation.',
+    'benko-gambit-nf3':
+      'Declines to open the files and develops.',
+    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5':
+      'Blocks the bishop’s path to f7 with a pawn and frees the c8 bishop.',
+    'e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4':
+      'Takes the pawn. It works if you then retreat the bishop carefully.',
+    'evans-gambit-bb6':
+      'Declines the gambit: the bishop still aims at f2 and White gains no time.',
+    'scotch-game-schmidt-variation':
+      'Develops while hitting e4, so White must respond.',
+    'scotch-game-classical-variation':
+      'Hits the centralised d4 knight and forces White to defend it.',
+    'two-knights-defense-na5':
+      'Hits the bishop, the main attacker of f7, and avoids the sacrifice that follows ...Nxd5. It costs a pawn but gains time.',
+    'sicilian-najdorf-bg5':
       'Pins the f6 knight, which guards d5 and presses e4.',
-    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|Be3':
+    'sicilian-najdorf-be3':
       'Supports d4 and prepares Qd2 and long castling.',
-    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|Be3':
+    'sicilian-dragon-be3':
       'Reinforces d4, the g7 bishop’s target, and prepares long-castling attack.',
-    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|Be2':
+    'sicilian-dragon-be2':
       'The calm route: short castling with d4 well defended.',
+    'kings-indian-classical-variation-castle':
+      'Shelters the king and keeps the tension, without freeing the g7 bishop.',
+    'kings-indian-classical-variation-d5':
+      'Closes the centre, silences the g7 bishop and gains queenside space.',
   },
 };
 export default TEXTS;

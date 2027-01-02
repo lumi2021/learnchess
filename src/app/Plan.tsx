@@ -1,37 +1,15 @@
-/* A proposta da abertura, passo a passo, e o desenho dos caminhos no tabuleiro. */
+/* O desenho de um passo do plano no tabuleiro e a legenda das cores. */
 import { aimKind, centreOf, moveKind, pinnedTo, route, type ArrowKind } from '../layers/arrows';
 import type { Lang } from '../layers/types';
-import { planMoves } from '../layers/openings';
-import type { Plan, Step } from '../training/lessons';
+import type { Step } from '../openings/lessons';
 import { t } from '../i18n';
 import { Arrow } from './Arrow';
 import { piecesAfter } from './position';
 
-/* o plano fica sempre à vista; tocar num passo mostra o caminho no tabuleiro */
-export function PlanSteps({ plan, moves, name, lang, step, onStep }: {
-  plan: Plan; moves: string[];          // a posição em que a abertura se forma
-  name: string; lang: Lang;
-  step: number | null;                  // passo mostrado no tabuleiro; null = a posição atual
-  onStep: (step: number | null) => void;
-}) {
-  const index = step ?? 0, current = plan.steps[index];
-  const drawn = moves.length ? kinds(current, [...moves, ...planMoves(plan, index)]) : null;
-  return (
-    <div className="explain" aria-live="polite">
-      <h3>{name} · {t(lang, `color.${plan.side === 'w' ? 'white' : 'black'}`)}</h3>
-      <h2>{current.title[lang]}</h2>
-      <p>{current.text[lang]}</p>
-      {drawn && <Legend kinds={[...drawn.path, ...drawn.aim].map((a) => a.kind)} lang={lang} />}
-      <div className="replies">
-        {plan.steps.map((s, i) => <button key={i} className={i === index ? 'on' : ''} aria-label={s.title[lang]} onClick={() => onStep(i)}>{i + 1}</button>)}
-        {step !== null && <button onClick={() => onStep(null)}>{t(lang, 'plan.close')}</button>}
-      </div>
-    </div>
-  );
-}
+type Drawing = Pick<Step, 'path' | 'aim'>;
 
 /* a posição que o passo deixa e o tipo de cada seta dele */
-function kinds(step: Step, moves: string[]) {
+export function kinds(step: Drawing, moves: string[]) {
   const path = step.path.map((move, i) => ({ move, kind: moveKind(move, piecesAfter([...moves, ...step.path.slice(0, i)])) }));
   const after = piecesAfter([...moves, ...step.path]);
   const aim = step.aim.map((move) => {
@@ -42,7 +20,7 @@ function kinds(step: Step, moves: string[]) {
 }
 
 /* setas cheias numeradas no caminho; tracejadas no que a peça mira, com a cor do tipo */
-export function PlanArrows({ step, moves, flipped }: { step: Step; moves: string[]; flipped: boolean }) {
+export function PlanArrows({ step, moves, flipped }: { step: Drawing; moves: string[]; flipped: boolean }) {
   const { path, aim } = kinds(step, moves);
   return (
     <svg className="plan-arrows" viewBox="0 0 8 8" aria-hidden="true">

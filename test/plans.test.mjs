@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { piecesAfter } from '../src/app/position.ts';
 import { controlled } from '../src/layers/explain.ts';
-import { bare, OPENINGS, planAt, planMoves } from '../src/layers/openings.ts';
+import { bare, openingById, planView } from '../src/layers/openings.ts';
+import { PLANS } from '../src/openings/lessons.ts';
 import { enginePort } from '../scripts/engine-port.mjs';
 
 const fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -26,20 +27,17 @@ function possible(move, pieces) {
 
 test('caminhos e alvos de todos os planos', async () => {
   const engine = await enginePort();
-  const done = new Set();
-  /* todo começo de linha, para não pular um plano coberto por outro mais específico */
-  for (const line of OPENINGS.flatMap((o) => [o.seq, ...o.lines]).flatMap((l) => l.map((_, n) => l.slice(0, n + 1)))) {
-    const found = planAt(line);
-    if (!found) continue;
-    const seq = line.slice(0, found.ply), id = seq.join(' ');
-    if (done.has(id)) continue;
-    done.add(id);
+  for (const [key, plan] of Object.entries(PLANS)) {
+    const opening = openingById(key);
+    assert.ok(opening, `plano sem abertura: ${key}`);
+    const id = opening.seq.join(' ');
     const base = [];
-    for (const san of seq) base.push((await engine.legal({ fen, moves: base })).find((m) => bare(m.san) === san).uci);
+    for (const san of opening.seq) base.push((await engine.legal({ fen, moves: base })).find((m) => bare(m.san) === san).uci);
 
-    found.plan.steps.forEach((step, i) => {
-      const moves = [...base, ...planMoves(found.plan, i)];
-      for (const move of step.path) {
+    plan.steps.forEach((step, i) => {
+      const { before, route } = planView(plan, i);
+      const moves = [...base];
+      for (const move of [...before, ...route]) {
         assert.ok(possible(move, piecesAfter(moves)), `${id} passo ${i + 1}: ${move}`);
         moves.push(move);
       }
@@ -53,14 +51,11 @@ test('caminhos e alvos de todos os planos', async () => {
       }
     });
   }
-  const plans = (await import('../src/training/texts.pt.ts')).default.plans;
-  assert.ok(done.size >= Object.keys(plans).length, `${done.size} planos alcançados`);
 });
 
 test('os dois idiomas têm os mesmos textos', async () => {
-  const pt = (await import('../src/training/texts.pt.ts')).default;
-  const en = (await import('../src/training/texts.en.ts')).default;
-  assert.deepEqual(Object.keys(pt.notes), Object.keys(en.notes));
-  const steps = (t) => Object.entries(t.plans).map(([id, s]) => [id, s.length]);
-  assert.deepEqual(steps(pt), steps(en));
+  const pt = (await import('../src/openings/texts.pt.ts')).default;
+  const en = (await import('../src/openings/texts.en.ts')).default;
+  for (const part of ['notes', 'plans', 'replies']) assert.deepEqual(Object.keys(pt[part]), Object.keys(en[part]));
+  for (const id of Object.keys(pt.plans)) assert.equal(pt.plans[id].length, en.plans[id].length, id);
 });

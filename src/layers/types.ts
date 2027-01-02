@@ -152,8 +152,8 @@ export interface Portrait {
 export type SpeechTree = Lines | Phased;
 export type LoadSpeech = (lang: Lang) => Promise<SpeechTree>;
 
-/* Repertório em árvore, como o book.ts. A chave é um ou mais lances em SAN ("e4", "Bxb4 c3 Ba5 d4")
-   ou "*", que vale para qualquer lance não listado ao lado dele. */
+/* Repertório de bot, em árvore. A chave é um ou mais lances em SAN ("e4", "Bxb4 c3 Ba5 d4"),
+   o id de uma abertura (só na raiz: "italian-game") ou "*", que vale para qualquer lance não listado ao lado dele. */
 export interface BookNode {
   weight?: number;        // chance em relação aos irmãos, quando é a vez do bot (padrão 1; 0 = não escolhe)
   next?: Book;
