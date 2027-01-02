@@ -19,10 +19,11 @@ const starts = (seq: string[], prefix: string[]) => prefix.every((x, i) => seq[i
 const whyOf = (sans: string[], lang: Lang) =>
   REPLY_WHY.get(openingAt(sans)?.id ?? sans.join(' '))?.[lang] ?? NOTES.get(sans.join(' '))?.why[lang];
 
-/* sub-aberturas diretas: sem outra abertura oficial no meio */
+/* variações: as primeiras sub-aberturas, em cada ramo, que o próprio dono da abertura escolhe */
 function variationsOf(opening: Opening) {
-  const inside = OPENINGS.filter((o) => o.seq.length > opening.seq.length && starts(o.seq, opening.seq));
-  return inside.filter((o) => !inside.some((m) => m.seq.length < o.seq.length && starts(o.seq, m.seq)));
+  const owner = opening.seq.length % 2;
+  const own = OPENINGS.filter((o) => o.seq.length > opening.seq.length && o.seq.length % 2 === owner && starts(o.seq, opening.seq));
+  return own.filter((o) => !own.some((m) => m.seq.length < o.seq.length && starts(o.seq, m.seq)));
 }
 
 export function Lesson({ engine, lang, opening, flipped, onPractice }: {
@@ -32,7 +33,6 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
   /* sem explicação dá para percorrer os lances, mas não há passos */
   const steps = lesson.length ? lesson : line.map((_, i) => ({ ply: i + 1, extra: undefined }));
   const [index, setIndex] = useState(() => steps.findIndex((s) => s.ply === opening.seq.length));
-  const [panel, setPanel] = useState<'variations' | 'defenses' | null>(null);
   const [hover, setHover] = useState<string | null>(null);
 
   const step = steps[Math.max(0, index)], { ply, extra } = step;
@@ -51,17 +51,20 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
 
   /* cada resposta leva à abertura com nome mais próxima; sem nome, é a própria linha */
   const options = (from: string[]) => repliesAt(from).flatMap((r) =>
-    (r.opening ? [r.opening] : openingsBelow([...from, r.san])).filter((o) => o.id !== opening.id).map((o) => ({ san: r.san, opening: o })));
+    (r.opening ? [r.opening] : openingsBelow([...from, r.san])).filter((o) => o.id !== opening.id)
+      .map((o) => ({ moves: [...from, r.san], opening: o })));
   const defenses = ply > 0 ? options(opponentAt) : [];
-  const variations = [...(ownerToMove ? options(sans) : []), ...variationsOf(opening).map((o) => ({ san: o.seq[opening.seq.length], opening: o }))]
-    .filter((v, i, all) => all.findIndex((x) => x.opening.id === v.opening.id) === i && !defenses.some((d) => d.opening.id === v.opening.id));
-  const list = panel === 'defenses' ? defenses : variations;
-  const ideas = useIdeas(engine, moves, panel !== null && !list.length && position?.status === 'playing');
+  const variations = [
+    ...(ownerToMove ? options(sans) : []),
+    ...variationsOf(opening).map((o) => ({ moves: o.seq, opening: o })),
+  ].filter((v, i, all) => all.findIndex((x) => x.opening.id === v.opening.id) === i && !defenses.some((d) => d.opening.id === v.opening.id));
+  const ended = !defenses.length && !variations.length;
+  const ideas = useIdeas(engine, moves, ended && position?.status === 'playing');
 
-  /* o que a primeira jogada da resposta faz no tabuleiro */
-  const from = panel === 'defenses' ? opponentAt : sans;
-  const facts = (san: string) => {
-    const at = uci.slice(0, from.length), move = from.length === ply ? position?.legal.find((m) => bare(m.san) === san)?.uci : undefined;
+  /* o que a resposta imediata faz no tabuleiro */
+  const facts = (path: string[]) => {
+    const at = uci.slice(0, ply), immediate = path.length === ply + 1 && starts(path, sans);
+    const move = immediate ? position?.legal.find((m) => bare(m.san) === path[ply])?.uci : undefined;
     if (!move) return '';
     const found = effects(move, piecesAfter(at), piecesAfter([...at, move]));
     const name = (p: Placed) => `${t(lang, `explain.piece.${p.type}` as Key)} ${p.square}`;
@@ -76,6 +79,22 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
 
   const title = extra !== undefined ? plan!.steps[extra].title[lang] : openingAt(sans)?.name[lang] ?? nameAt(sans)?.[lang] ?? '';
   const text = extra !== undefined ? plan!.steps[extra].text[lang] : whyOf(sans, lang);
+  /* os lances que levam à resposta, a partir de onde ela se separa */
+  const label = (path: string[], base: number) =>
+    path.slice(base).map((san, i) => (i && (base + i) % 2 ? san : moveLabel(base + i + 1, san))).join(' ');
+  const branch = (title: Key, list: typeof defenses, base: (path: string[]) => number) => (
+    <div className="branches">
+      <h2>{t(lang, title)}</h2>
+      {list.map(({ moves: path, opening: o }) => (
+        <a key={o.id} href={href(o)}>
+          <b>{label(path, base(path))} <em>{o.name[lang]}</em></b>
+          {(whyOf(path, lang) ?? whyOf(o.seq, lang)) && <span>{whyOf(path, lang) ?? whyOf(o.seq, lang)}</span>}
+          <small>{facts(path)}</small>
+        </a>
+      ))}
+      {!list.length && <p className="caption">{t(lang, 'lesson.none')}</p>}
+    </div>
+  );
   const go = (i: number) => { setIndex(Math.max(0, Math.min(i, steps.length - 1))); setHover(null); };
   const drawn = drawing && ready ? kinds(drawing, shown) : null;
 
@@ -105,30 +124,14 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
           <button disabled={index <= 0} onClick={() => go(index - 1)}>{t(lang, 'lesson.prev')}</button>
           <button disabled={index >= steps.length - 1} onClick={() => go(index + 1)}>{t(lang, 'lesson.next')}</button>
         </div>
-        <div className="replies">
-          {(['variations', 'defenses'] as const).map((p) => (
-            <button key={p} className={panel === p ? 'on' : ''} aria-expanded={panel === p} onClick={() => setPanel(panel === p ? null : p)}>
-              {t(lang, `lesson.${p}`)} ({(p === 'defenses' ? defenses : variations).length})
-            </button>
-          ))}
-        </div>
-        {panel && (
+        {branch('lesson.variations', variations, (path) => Math.min(opening.seq.length, path.length - 1))}
+        {branch('lesson.defenses', defenses, (path) => path.length - 1)}
+        {ended && ideas && (
           <div className="branches">
-            {list.map(({ san, opening: o }) => (
-              <a key={o.id} href={href(o)}>
-                <b>{moveLabel(from.length + 1, san)} <em>{o.name[lang]}</em></b>
-                {(whyOf([...from, san], lang) ?? whyOf(o.seq, lang)) && <span>{whyOf([...from, san], lang) ?? whyOf(o.seq, lang)}</span>}
-                <small>{facts(san)}</small>
-              </a>
+            <p className="caption">{t(lang, 'lesson.engine')}</p>
+            {ideas.options.slice(0, 3).map((i) => (
+              <button key={i.uci} onClick={() => setHover(i.uci)}><b>{i.sans[0] ?? '…'}</b><small>{i.sans.slice(1).join(' ')}</small></button>
             ))}
-            {!list.length && (ideas ? (
-              <>
-                <p className="caption">{t(lang, 'lesson.engine')}</p>
-                {ideas.options.slice(0, 3).map((i) => (
-                  <button key={i.uci} onClick={() => setHover(i.uci)}><b>{i.sans[0] ?? '…'}</b><small>{i.sans.slice(1).join(' ')}</small></button>
-                ))}
-              </>
-            ) : <p className="caption">{t(lang, 'lesson.none')}</p>)}
           </div>
         )}
         <button className="main-button" onClick={onPractice}>{t(lang, 'openings.mode.practice')}</button>
