@@ -146,7 +146,7 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
             {waiting && <button className="main-button" onClick={() => setRead(line.moves.length)}>{t(lang, 'explain.next')}</button>}
           </div>
         )}
-        {planned && <PlanSteps plan={planned.plan} name={planned.name[lang]} lang={lang} step={step} onStep={(index) => setPlanStep(index === null ? null : { key, index })} />}
+        {planned && <PlanSteps plan={planned.plan} moves={moves.slice(0, planned.ply)} name={planned.name[lang]} lang={lang} step={step} onStep={(index) => setPlanStep(index === null ? null : { key, index })} />}
         <Explanation moves={moves} sans={sans} lang={lang} breaking={mode !== 'practice' || exploring || done} onReply={exploring ? playBook : undefined} />
         {exploring && (
           <>
@@ -171,7 +171,7 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
       <section className="middle">
         {shown ? (
           <Board moves={[...moves.slice(0, planned!.ply), ...planMoves(planned!.plan, step!)]} legal={[]} flipped={side === 1} check={false} onMove={attempt}>
-            <PlanArrows step={shown} flipped={side === 1} />
+            <PlanArrows step={shown} moves={[...moves.slice(0, planned!.ply), ...planMoves(planned!.plan, step!)]} flipped={side === 1} />
           </Board>
         ) : (
           <Board moves={moves} legal={exploring || yours ? position?.legal ?? [] : []} flipped={side === 1} check={!!position?.check} onMove={attempt}

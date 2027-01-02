@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { correct, keyOf, parseRelations, RELATIONS, score, type Item, type Relation } from '../layers/reading';
 import type { Lang } from '../layers/types';
+import { Arrow } from './Arrow';
 import { Board } from './Board';
 import { START, type Engine } from './game';
 import { t } from '../i18n';
@@ -136,16 +137,12 @@ export function ReadTraining({ engine, lang, sound }: { engine: Engine; lang: La
               onPointerUp={(e) => { const end = squareAt(e); if (solving && press.current && end) draw(press.current, end); press.current = null; }}>
               {from && <rect className="from" x={centre(from, flip).x - 0.5} y={centre(from, flip).y - 0.5} width="1" height="1" />}
               {shown.map((x) => {
-                const a = centre(x.from, flip), b = centre(x.to, flip), color = x.state === 'wrong' ? '#111' : COLOR[x.type];
+                const a = centre(x.from, flip), color = x.state === 'wrong' ? '#111' : COLOR[x.type];
                 const cls = 'rel ' + (x.state ?? '');
                 if (x.type === 'loose') return <circle key={keyOf(x)} className={cls} cx={a.x} cy={a.y} r=".43" stroke={color} />;
-                const length = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / length, uy = (b.y - a.y) / length;
-                /* um pouco para o lado, para ida e volta não se sobreporem */
-                const ox = -uy * 0.09, oy = ux * 0.09, tip = { x: b.x - ux * 0.22 + ox, y: b.y - uy * 0.22 + oy }, base = { x: tip.x - ux * 0.24, y: tip.y - uy * 0.24 };
                 return (
                   <g key={keyOf(x)} className={cls} stroke={color} fill={color}>
-                    <line x1={a.x + ux * 0.2 + ox} y1={a.y + uy * 0.2 + oy} x2={base.x} y2={base.y} />
-                    <polygon stroke="none" points={`${tip.x},${tip.y} ${base.x - uy * 0.14},${base.y + ux * 0.14} ${base.x + uy * 0.14},${base.y - ux * 0.14}`} />
+                    <Arrow from={x.from} to={x.to} flipped={flip} start={0.2} end={0.22} head={0.24} shift={0.09} />
                   </g>
                 );
               })}

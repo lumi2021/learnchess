@@ -1,9 +1,11 @@
 /* O porquê de um lance de abertura: o que o livro diz, o que a peça faz dali e como o outro lado combate. */
+import { aimKind, centreOf, pinnedTo } from '../layers/arrows';
 import { reach, type Reach } from '../layers/explain';
 import { bare } from '../layers/openings';
 import type { Lang } from '../layers/types';
 import { NOTES } from '../training/lessons';
 import { t, type Key } from '../i18n';
+import { Arrow } from './Arrow';
 import { piecesAfter } from './position';
 
 export const noteFor = (sans: string[]) => NOTES.get(sans.map(bare).join(' '));
@@ -58,24 +60,21 @@ function Doing({ found, list, lang }: { found: Reach; list: (squares: string[]) 
   );
 }
 
-/* no tabuleiro: vermelho no que a peça ataca, verde no que protege */
+/* no tabuleiro: o que a peça que acabou de jogar ataca, crava, protege e controla no centro */
 export function ReachArrows({ moves, flipped }: { moves: string[]; flipped: boolean }) {
   const found = reachOf(moves), uci = moves.at(-1);
   if (!found || !uci) return null;
-  const at = (s: string) => {
-    const f = s.charCodeAt(0) - 97, r = 8 - +s[1];
-    return { x: (flipped ? 7 - f : f) + 0.5, y: (flipped ? 7 - r : r) + 0.5 };
-  };
-  const from = at(uci.slice(2, 4));
-  const arrows = [...found.attacks.map((s) => ['attack', s]), ...found.defends.map((s) => ['defend', s])];
+  const from = uci.slice(2, 4), pieces = piecesAfter(moves);
+  const squares = [...new Set([...found.attacks, ...found.defends, ...found.centre])];
   return (
     <svg className="reach" viewBox="0 0 8 8" aria-hidden="true">
-      {arrows.map(([kind, s]) => {
-        const to = at(s), length = Math.hypot(to.x - from.x, to.y - from.y), ux = (to.x - from.x) / length, uy = (to.y - from.y) / length;
+      {squares.map((s) => {
+        const to = centreOf(s, flipped), behind = pinnedTo(from, s, pieces);
         return (
-          <g key={s} className={kind}>
-            <line x1={from.x + ux * 0.3} y1={from.y + uy * 0.3} x2={to.x - ux * 0.42} y2={to.y - uy * 0.42} />
+          <g key={s} className={'a-' + aimKind(from, s, pieces)}>
+            <Arrow from={from} to={s} flipped={flipped} end={0.42} head={0} />
             <circle cx={to.x} cy={to.y} r={0.42} />
+            {behind && <Arrow from={s} to={behind} flipped={flipped} start={0.42} end={0.3} head={0} />}
           </g>
         );
       })}

@@ -144,6 +144,14 @@ export const EN: Dictionary = {
     quiet: 'Nothing urgent in this position.',
     help: 'Play both sides and follow what the engine sees.',
   },
+  arrows: {
+    move: 'Move',
+    capture: 'Capture',
+    attack: 'Attack',
+    defend: 'Defence',
+    control: 'Control',
+    pin: 'Pin',
+  },
   plan: {
     show: 'See the opening plan',
     close: 'Back to the line',

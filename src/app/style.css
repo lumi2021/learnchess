@@ -141,8 +141,8 @@ a.button { font-weight: 800; color: var(--strong); background: var(--soft); bord
 .evalbar.flipped span.low { bottom: auto; top: 3px; }
 .evalbar.flipped span.high { top: auto; bottom: 3px; }
 .arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; opacity: .75; }
-.arrow line { stroke: #f0953f; stroke-width: .16; stroke-linecap: round; }
-.arrow polygon { fill: #f0953f; }
+.arrow polyline { stroke: var(--arrow); stroke-width: .16; stroke-linecap: round; stroke-linejoin: round; }
+.arrow polygon { fill: var(--arrow); }
 .cls { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 900; line-height: 1; letter-spacing: -.05em; vertical-align: middle; }
 .cls svg { width: 62%; height: 62%; fill: #fff; }
 .summary th .cls { margin-right: 6px; }
@@ -354,21 +354,31 @@ a.back { display: block; text-align: center; padding: 8px; }
 .explain ul { margin: 2px 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.5; }
 .explain li.attack b { color: #ef6a5a; }
 .explain li.defend b { color: #7fbf6a; }
+.explain li.centre b { color: #6fb0f5; }
 .replies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .replies button { padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 800; }
 .engine { flex: none; }
 .engine summary { cursor: pointer; font-size: 13px; color: var(--accent); }
 .verdict .main-button { width: 100%; margin-top: 6px; }
 .reach { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; opacity: .7; }
-.reach line { stroke-width: .08; stroke-linecap: round; }
-.reach circle { fill: none; stroke-width: .06; }
-.reach .attack line, .reach .attack circle { stroke: #e0483a; }
-.reach .defend line, .reach .defend circle { stroke: #4f9e45; }
+.reach polyline { stroke: var(--arrow); stroke-width: .08; stroke-linecap: round; stroke-linejoin: round; }
+.reach circle { fill: none; stroke: var(--arrow); stroke-width: .06; }
 
 /* plano da abertura */
 .plan-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
-.plan-arrows .aim line, .plan-arrows .aim circle { fill: none; stroke: #e0483a; stroke-width: .07; stroke-dasharray: .18 .12; }
-.plan-arrows .path line { stroke: #f0953f; stroke-width: .11; opacity: .85; }
-.plan-arrows .path polygon { fill: #f0953f; }
+.plan-arrows .aim polyline, .plan-arrows .aim circle { fill: none; stroke: var(--arrow); stroke-width: .07; stroke-dasharray: .18 .12; stroke-linejoin: round; }
+.plan-arrows .path polyline { stroke: var(--arrow); stroke-width: .11; stroke-linejoin: round; opacity: .85; }
+.plan-arrows .path polygon { fill: var(--arrow); }
 .plan-arrows .path circle { fill: #26211d; }
 .plan-arrows .path text { fill: #fff; font-size: .26px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+
+/* tipos de seta */
+.a-move { --arrow: #f0953f; }
+.a-capture { --arrow: #f2569b; }
+.a-attack { --arrow: #e0483a; }
+.a-defend { --arrow: #4f9e45; }
+.a-control { --arrow: #3b8eea; }
+.a-pin { --arrow: #9b59d0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 12px; }
+.legend li { display: flex; align-items: center; gap: 5px; }
+.legend i { width: 14px; height: 4px; border-radius: 2px; background: var(--arrow); }

@@ -142,6 +142,14 @@ export const PT = {
     quiet: 'Nada urgente nesta posição.',
     help: 'Jogue pelos dois lados e acompanhe o que a engine vê.',
   },
+  arrows: {
+    move: 'Movimento',
+    capture: 'Captura',
+    attack: 'Ataque',
+    defend: 'Defesa',
+    control: 'Controle',
+    pin: 'Cravada',
+  },
   plan: {
     show: 'Ver o plano da abertura',
     close: 'Voltar à linha',

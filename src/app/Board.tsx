@@ -1,6 +1,7 @@
 /* Tabuleiro: clicar ou arrastar. As peças animam porque mantêm o id enquanto andam. */
 import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import type { LegalMove } from '../engine/protocol';
+import { Arrow } from './Arrow';
 import { Piece } from './pieces';
 import { piecesAfter } from './position';
 
@@ -93,16 +94,11 @@ export function Board({ moves, legal, flipped, check, onMove, hint, badge, fen, 
           </div>
         );
       })}
-      {hint && (() => {
-        const a = place(hint.slice(0, 2)), b = place(hint.slice(2, 4)), length = Math.hypot(b.x - a.x, b.y - a.y);
-        const ux = (b.x - a.x) / length, uy = (b.y - a.y) / length, tip = { x: b.x + 0.5, y: b.y + 0.5 }, base = { x: tip.x - ux * 0.4, y: tip.y - uy * 0.4 };
-        return (
-          <svg className="arrow" viewBox="0 0 8 8" aria-hidden="true">
-            <line x1={a.x + 0.5 + ux * 0.3} y1={a.y + 0.5 + uy * 0.3} x2={base.x} y2={base.y} />
-            <polygon points={`${tip.x},${tip.y} ${base.x - uy * 0.25},${base.y + ux * 0.25} ${base.x + uy * 0.25},${base.y - ux * 0.25}`} />
-          </svg>
-        );
-      })()}
+      {hint && (
+        <svg className="arrow a-move" viewBox="0 0 8 8" aria-hidden="true">
+          <Arrow from={hint.slice(0, 2)} to={hint.slice(2, 4)} flipped={flipped} head={0.42} />
+        </svg>
+      )}
       {children}
       {badge && <div className="badge" style={{ left: place(badge.square).x * 12.5 + 8 + '%', top: place(badge.square).y * 12.5 + '%' }}>{badge.icon}</div>}
       {promotion && (
