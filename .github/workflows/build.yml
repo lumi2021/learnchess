@@ -1,9 +1,9 @@
 name: Build
-# Todo push na ai/v2 e todo PR é compilado e testado.
+# Todo push (qualquer branch) e todo PR é compilado e testado.
 # Só uma tag de versão (v1.2.3) publica no GitHub Pages:  git tag v2.0.0 && git push origin v2.0.0
 on:
   push:
-    branches: [ai/v2]
+    branches: ['**']
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
   workflow_dispatch:
@@ -24,18 +24,28 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-      # o engine.wasm não fica no repositório: é compilado aqui
-      - run: rustup target add wasm32-unknown-unknown
-      - uses: actions/cache@v6
+      # o engine.wasm não fica no repositório: é compilado aqui e guardado no cache.
+      # Só recompila (e testa o Rust) quando algo da engine muda.
+      - id: engine
+        uses: actions/cache@v6
+        with:
+          path: src/engine/engine.wasm
+          key: engine-wasm-${{ runner.os }}-${{ hashFiles('engine/Cargo.toml', 'engine/Cargo.lock', 'engine/.cargo/**', 'engine/src/**', 'engine/tests/**', 'scripts/build-wasm.sh') }}
+      - if: steps.engine.outputs.cache-hit != 'true'
+        run: rustup target add wasm32-unknown-unknown
+      - if: steps.engine.outputs.cache-hit != 'true'
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
             engine/target
           key: cargo-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/src/**') }}
           restore-keys: cargo-${{ runner.os }}-
-      - run: cargo test --release --manifest-path engine/Cargo.toml
+      - if: steps.engine.outputs.cache-hit != 'true'
+        run: cargo test --release --manifest-path engine/Cargo.toml
       - run: npm ci
-      - run: npm run wasm
+      - if: steps.engine.outputs.cache-hit != 'true'
+        run: npm run wasm
       - run: npm test
       - run: npm run build
       - uses: actions/upload-artifact@v7
