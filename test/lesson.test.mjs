@@ -5,12 +5,12 @@ import { bookOptions } from '../src/layers/behaviour.ts';
 import { ALL, explained, lessonOf, mainLine, openingAt, openingById, planView } from '../src/layers/openings.ts';
 import { PLANS } from '../src/openings/lessons.ts';
 
-test('um lance por passo, extras na posição da abertura, e nada herdado', () => {
+test('um lance por passo, extras na posição da abertura, e o plano não é herdado', () => {
   const italian = openingById('italian-game'), steps = lessonOf(italian);
   assert.deepEqual(steps.slice(0, 5).map((s) => s.ply), [1, 2, 3, 4, 5]);
   assert.equal(steps.length, 5 + PLANS['italian-game'].steps.length);
   for (const o of ALL) {
-    if (!explained(o)) assert.deepEqual(lessonOf(o), [], o.id);
+    if (!explained(o)) assert.deepEqual(lessonOf(o), mainLine(o).map((_, i) => ({ ply: i + 1 })), o.id);
     /* a linha nunca entra em outra abertura */
     const line = mainLine(o);
     for (let n = o.seq.length + 1; n <= line.length; n++) assert.equal(openingAt(line.slice(0, n)), undefined, o.id);

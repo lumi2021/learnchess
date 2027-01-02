@@ -110,11 +110,12 @@ export function mainLine(opening: Opening): string[] {
 /* um passo da explicação: um lance da linha, ou algo a mais sobre a posição em que a abertura se forma */
 export type LessonStep = { ply: number; extra?: number };
 export function lessonOf(opening: Opening): LessonStep[] {
+  /* o porquê de cada lance é da posição, então vale para toda abertura que passa por ela;
+     os passos extras são do plano e nunca são herdados */
   const plan = PLANS[opening.id];
-  if (!plan) return [];       // sem explicação: nunca herda os passos de outra abertura
   return mainLine(opening).flatMap((_, i) => {
     const ply = i + 1;
-    return ply === opening.seq.length ? [{ ply }, ...plan.steps.map((_, extra) => ({ ply, extra }))] : [{ ply }];
+    return plan && ply === opening.seq.length ? [{ ply }, ...plan.steps.map((_, extra) => ({ ply, extra }))] : [{ ply }];
   });
 }
 export const explained = (opening: Opening) => !!PLANS[opening.id];

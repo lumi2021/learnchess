@@ -30,9 +30,7 @@ function variationsOf(opening: Opening) {
 export function Lesson({ engine, lang, opening, flipped, onPractice }: {
   engine: Engine; lang: Lang; opening: Opening; flipped: boolean; onPractice: () => void;
 }) {
-  const line = mainLine(opening), lesson = lessonOf(opening), plan = PLANS[opening.id];
-  /* sem explicação dá para percorrer os lances, mas não há passos */
-  const steps = lesson.length ? lesson : line.map((_, i) => ({ ply: i + 1, extra: undefined }));
+  const line = mainLine(opening), steps = lessonOf(opening), plan = PLANS[opening.id];
   const [index, setIndex] = useState(() => steps.findIndex((s) => s.ply === opening.seq.length));
   const [hover, setHover] = useState<string | null>(null);
 
@@ -115,15 +113,14 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
             </button>
           ))}
         </p>
-        {lesson.length > 0 ? (
-          <div className="explain" aria-live="polite">
-            <h3>{t(lang, 'lesson.plan')}</h3>
-            <h2><small>{index + 1}/{steps.length}</small> {moveLabel(ply, sans.at(-1)!)} - {title}</h2>
-            <p>{text}</p>
-            {view && (view.before.length > 0 || view.route.length > 0) && <p className="caption">{t(lang, 'lesson.preview')}</p>}
-            {drawn && <Legend kinds={[...drawn.path, ...drawn.aim].map((a) => a.kind)} lang={lang} />}
-          </div>
-        ) : <p className="caption">{t(lang, 'lesson.noLesson')}</p>}
+        <div className="explain" aria-live="polite">
+          <h3>{t(lang, plan ? 'lesson.plan' : 'lesson.study')}</h3>
+          <h2><small>{index + 1}/{steps.length}</small> {moveLabel(ply, sans.at(-1)!)} - {title}</h2>
+          <p>{text}</p>
+          {view && (view.before.length > 0 || view.route.length > 0) && <p className="caption">{t(lang, 'lesson.preview')}</p>}
+          {drawn && <Legend kinds={[...drawn.path, ...drawn.aim].map((a) => a.kind)} lang={lang} />}
+        </div>
+        {!plan && <p className="caption">{t(lang, 'lesson.noLesson')}</p>}
         <div className="replies">
           <button disabled={index <= 0} onClick={() => go(index - 1)}>{t(lang, 'lesson.prev')}</button>
           <button disabled={index >= steps.length - 1} onClick={() => go(index + 1)}>{t(lang, 'lesson.next')}</button>
