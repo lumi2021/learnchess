@@ -25,7 +25,7 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
   const [practice, setPractice] = useState(false);
   return (
     <main className="play train">
-      {opening && !practice && <Lesson engine={engine} lang={lang} opening={opening} flipped={side === 1} onPractice={() => setPractice(true)} />}
+      {opening && !practice && <Lesson key={opening.id} engine={engine} lang={lang} opening={opening} flipped={side === 1} onPractice={() => setPractice(true)} />}
       {opening && practice && <Practice engine={engine} lang={lang} sound={sound} opening={opening} side={side} onLeave={() => setPractice(false)} />}
       {!opening && <Start engine={engine} lang={lang} />}
       <aside className="panel side">

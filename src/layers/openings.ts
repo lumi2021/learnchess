@@ -1,5 +1,6 @@
 /* Consultas ao livro de aberturas (src/openings/book.ts) e as regras do treino. */
 import { BOOK, type OpeningBook, type OpeningType } from '../openings/book.ts';
+import { PREVIEWS } from '../openings/previews.ts';
 import { PLANS, type Plan } from '../openings/lessons.ts';
 import EN from '../openings/names.en.ts';
 import PT from '../openings/names.pt.ts';
@@ -118,15 +119,13 @@ export function lessonOf(opening: Opening): LessonStep[] {
 }
 export const explained = (opening: Opening) => !!PLANS[opening.id];
 
-/* o que desenhar num passo extra: os lances já supostos e o trajeto de uma única peça */
-export function planView(plan: Plan, index: number): { before: string[]; route: string[] } {
-  let done: string[] = [];
-  plan.steps.slice(0, index).forEach((s) => { done = s.reset ? [...s.path] : [...done, ...s.path]; });
-  const { path, reset } = plan.steps[index];
+/* o que desenhar num passo extra: os lances já jogados (dos dois lados) e o trajeto de uma única peça */
+export function planView(id: string, index: number): { before: string[]; route: string[] } {
+  const { path } = PLANS[id].steps[index];
   let from = path.length - 1;
   while (from > 0 && path[from - 1].slice(2, 4) === path[from].slice(0, 2)) from--;
-  from = Math.max(from, 0);
-  return { before: [...(reset ? [] : done), ...path.slice(0, from)], route: path.slice(from) };
+  const route = path.slice(Math.max(from, 0)), line = PREVIEWS[id][index].split(' ').filter(Boolean);
+  return { before: route.length ? line.slice(0, line.lastIndexOf(route[0])) : line, route };
 }
 
 /* livros de bot aceitam ids: o id vira os lances da abertura, com o peso nos lances do lado dono dela */

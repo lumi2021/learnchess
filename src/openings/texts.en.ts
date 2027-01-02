@@ -1262,6 +1262,46 @@ const TEXTS: Texts = {
       'Play in the centre: the wing attack has no pieces behind it.'],
   },
   plans: {
+    'caro-kann-alien-gambit': [
+      ['Bc4+: no rest for the king', 'Black takes with ...Kxf7, which is correct. Bc4+ checks along the diagonal and forces a choice of how to cover f7.'],
+      ['Develop with tempo', '...e6 blocks the diagonal. Nf3 joins in and eyes e5, from where the knight bothers the king again.'],
+      ['Pressure on e6', 'Castle and Qe2: the queen aims at e6, the pawn that keeps the c4 bishop out. The compensation is a black king that cannot castle.'],
+      ['Honestly: it is a bluff', 'Ne5 keeps attacking, but it is a piece for a pawn. If Black defends calmly, Black is better; the gambit lives on mistakes.'],
+    ],
+    'intercontinental-ballistic-missile-opening': [
+      ['What the missile won', 'A queen for knight, bishop and a pawn. The queen already hits c7 and c8 before Black is organised.'],
+      ['Do not get the queen trapped', 'Drop back to d3: the queen leaves enemy ground and aims at the king on g6 again.'],
+      ['Finish developing', 'Nc3 and Bf4 come out. Uncoordinated minor pieces lose to an active queen.'],
+      ['Castle long', 'The king gets safe and the rook comes to the d-file. The trap only works against ...h6; against ...Nc6 or ...e6 White is worse.'],
+    ],
+    'tennison-gambit': [
+      ['Ng5 after the pawn', 'The knight hits e4 and already looks at f7, the square only the king defends.'],
+      ['Open the bishop', 'd3 offers a second pawn so the f1 bishop comes out with tempo.'],
+      ['The missile launch pad', 'The bishop aims at h7 and the knight at f7. If ...h6??, Nxf7! Kxf7 Bg6+ wins the queen.'],
+    ],
+    'french-defense-advance-variation': [
+      ['Hold the base', 'Black hits d4 with ...c5; c3 supports the pawn chain.'],
+      ['One more defender', 'Nf3 protects d4 and e5, the two pawns that cramp Black.'],
+      ['Bishop for the attack', 'On d3 the bishop points at h7, where the black king usually castles.'],
+    ],
+    'caro-kann-advance-variation': [
+      ['...e6 after the bishop', 'With the bishop already out, ...e6 builds the chain without shutting anything in.'],
+      ['Hit the base', '...c5 strikes d4, the pawn that supports e5.'],
+      ['Add pressure', 'The c6 knight attacks d4 too; White has to keep defenders there.'],
+    ],
+    'scotch-gambit': [
+      ['c3 opens the centre', 'Offers the pawn to open lines; the c4 bishop already aims at f7.'],
+      ['Kick the knight', 'e5 advances and attacks the f6 knight.'],
+      ['Bb5 instead of retreating', '...d5 attacks the bishop, which steps away pinning the c6 knight.'],
+      ['Win the pawn back', 'cxd4 regains the pawn and hits the bishop: a strong centre and equal development.'],
+    ],
+    'stafford-gambit': [
+      ['Recapture and open lines', '...dxc6 frees the queen and the c8 bishop for a pawn.'],
+      ['Bishop to c5', 'Aims at f2, the weak spot before castling.'],
+      ['The bait', 'If Bg5??, ...Nxe4! leaves the queen hanging.'],
+      ['Check on f2', 'After Bxd8?? comes Bxf2+ and the king is forced to e2.'],
+      ['Mate', '...Bg4 is mate. With Be2 instead of Bg5 there is no trap and Black is a pawn down.'],
+    ],
     'italian-game': [
       ['The target: f7',
        'The theme is the c4 bishop pressing f7, the pawn only the king defends. One attacker wins nothing: you need a second one.'],

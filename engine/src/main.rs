@@ -20,6 +20,8 @@ fn main() {
             "isready" => writeln!(out, "readyok").unwrap(),
             "quit" => break,
             "setoption" => {}
+            // várias linhas de uma vez (scripts/gen-previews.mjs)
+            "go" if words.contains(&"multipv") => writeln!(out, "{}", e.command(&line)).unwrap(),
             "go" => {
                 let get = |k: &str| words.iter().position(|&w| w == k).and_then(|i| words.get(i + 1)).and_then(|v| v.parse::<u64>().ok());
                 let time = get("movetime");

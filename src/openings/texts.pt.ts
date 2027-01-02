@@ -1262,6 +1262,46 @@ const TEXTS: Texts = {
       'Jogue no centro: o ataque de ala não tem peças atrás.'],
   },
   plans: {
+    'caro-kann-alien-gambit': [
+      ['Bc4+: o rei não descansa', 'As pretas aceitam com ...Kxf7, que é o certo. Bc4+ dá xeque pela diagonal e obriga a decidir como cobrir f7.'],
+      ['Desenvolver com tempo', '...e6 tapa a diagonal. Nf3 entra no jogo e já olha para e5, de onde o cavalo volta a incomodar o rei.'],
+      ['Pressão em e6', 'Roque e Qe2: a dama mira e6, o peão que segura o bispo de c4. A compensação é o rei preto sem roque.'],
+      ['Honestamente: é um blefe', 'Ne5 mantém o ataque, mas são uma peça por um peão. Se as pretas se defendem com calma, ficam melhor; o gambito vive de erros.'],
+    ],
+    'intercontinental-ballistic-missile-opening': [
+      ['O saldo do míssil', 'Dama por cavalo, bispo e um peão. A dama já ataca c7 e c8 antes de as pretas se organizarem.'],
+      ['Não deixe a dama presa', 'Recue para d3: a dama escapa do território inimigo e volta a mirar o rei em g6.'],
+      ['Terminar o desenvolvimento', 'Nc3 e Bf4 entram em jogo. Três peças menores não coordenadas perdem para dama ativa.'],
+      ['Roque grande', 'O rei vai para o lado seguro e a torre entra na coluna d. A armadilha só funciona contra ...h6; contra ...Nc6 ou ...e6 as brancas ficam piores.'],
+    ],
+    'tennison-gambit': [
+      ['Ng5 atrás do peão', 'O cavalo ataca e4 e já olha para f7, a casa que só o rei defende.'],
+      ['Abrir o bispo', 'd3 oferece um segundo peão para o bispo de f1 sair com tempo.'],
+      ['A rampa do míssil', 'O bispo mira h7 e o cavalo mira f7. Se vier ...h6??, Nxf7! Kxf7 Bg6+ ganha a dama.'],
+    ],
+    'french-defense-advance-variation': [
+      ['Segurar a base', 'As pretas atacam d4 com ...c5; c3 sustenta a cadeia de peões.'],
+      ['Mais um defensor', 'Nf3 protege d4 e e5, os dois peões que apertam as pretas.'],
+      ['Bispo para o ataque', 'Em d3 o bispo aponta para h7, onde o rei preto costuma rocar.'],
+    ],
+    'caro-kann-advance-variation': [
+      ['...e6 depois do bispo', 'Com o bispo já fora, ...e6 fecha a cadeia sem prender peça nenhuma.'],
+      ['Atacar a base', '...c5 golpeia d4, o peão que sustenta e5.'],
+      ['Somar pressão', 'O cavalo em c6 também ataca d4; as brancas precisam manter defensores ali.'],
+    ],
+    'scotch-gambit': [
+      ['c3 abre o centro', 'Oferece o peão para abrir linhas; o bispo de c4 já mira f7.'],
+      ['Expulsar o cavalo', 'e5 avança com ataque ao cavalo de f6.'],
+      ['Bb5 em vez de recuar', '...d5 ataca o bispo, que sai cravando o cavalo de c6.'],
+      ['Recuperar o peão', 'cxd4 retoma o peão e ataca o bispo: centro forte e desenvolvimento igualado.'],
+    ],
+    'stafford-gambit': [
+      ['Recapturar abrindo linhas', '...dxc6 deixa a dama e o bispo de c8 livres por um peão.'],
+      ['Bispo em c5', 'Mira f2, o ponto fraco antes do roque.'],
+      ['A isca', 'Se Bg5??, ...Nxe4! deixa a dama de graça.'],
+      ['Xeque em f2', 'Depois de Bxd8?? vem Bxf2+ e o rei é obrigado a ir para e2.'],
+      ['Mate', '...Bg4 é mate. Com Be2 no lugar de Bg5 a armadilha não existe e as pretas têm um peão a menos.'],
+    ],
     'italian-game': [
       ['O alvo: f7',
        'O tema é o bispo em c4 pressionando f7, o peão que só o rei defende. Um atacante sozinho não ganha nada: é preciso trazer o segundo.'],

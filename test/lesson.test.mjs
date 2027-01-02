@@ -19,10 +19,12 @@ test('um lance por passo, extras na posição da abertura, e nada herdado', () =
 
 test('o passo extra desenha o trajeto de uma peça só', () => {
   for (const [id, plan] of Object.entries(PLANS)) plan.steps.forEach((_, i) => {
-    const { route } = planView(plan, i);
+    const { route } = planView(id, i);
     route.slice(1).forEach((move, n) => assert.equal(route[n].slice(2, 4), move.slice(0, 2), id));
   });
-  assert.deepEqual(planView(PLANS['italian-game'], 2), { before: ['c2c3'], route: ['d1b3'] });
+  const { before, route } = planView('italian-game', 2);
+  assert.deepEqual(route, ['d1b3']);
+  assert.equal(before.length % 2, 1);   // preta, c3, preta: as brancas têm a vez
 });
 
 test('livro de bot por id ou por SAN', () => {

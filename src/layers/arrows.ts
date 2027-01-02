@@ -1,4 +1,4 @@
-/* Que tipo de indicação uma seta é, e o caminho que ela faz no tabuleiro (o cavalo anda em L). */
+/* Que tipo de indicação uma seta é, e o caminho que ela faz no tabuleiro. */
 import type { Placed } from './explain';
 
 export type ArrowKind = 'move' | 'capture' | 'attack' | 'defend' | 'control' | 'pin';
@@ -42,15 +42,12 @@ export const centreOf = (square: string, flipped: boolean): Point => {
   return { x: (flipped ? 7 - x : x) + 0.5, y: (flipped ? y : 7 - y) + 0.5 };
 };
 
-/* reta, ou em L quando é salto de cavalo (primeiro o lado longo); `start` e `end` encurtam as pontas */
+/* sempre reta, também no salto do cavalo; `start` e `end` encurtam as pontas */
 export function route(from: string, to: string, flipped: boolean, start = 0, end = 0): Point[] {
   const a = centreOf(from, flipped), b = centreOf(to, flipped);
-  const dx = Math.abs(b.x - a.x), dy = Math.abs(b.y - a.y);
-  const points = dx && dy && dx + dy === 3 ? [a, dx > dy ? { x: b.x, y: a.y } : { x: a.x, y: b.y }, b] : [a, b];
   const pull = (p: Point, towards: Point, by: number) => {
     const length = Math.hypot(towards.x - p.x, towards.y - p.y);
     return { x: p.x + ((towards.x - p.x) / length) * by, y: p.y + ((towards.y - p.y) / length) * by };
   };
-  const first = pull(points[0], points[1], start), last = pull(points.at(-1)!, points.at(-2)!, end);
-  return [first, ...points.slice(1, -1), last];
+  return [pull(a, b, start), pull(b, a, end)];
 }

@@ -456,6 +456,53 @@ const plan = (id: string, side: Plan['side'], steps: Moves[]): Plan => ({
   steps: steps.map((s, i) => ({ ...s, title: both(PT.plans[id][i][0], EN.plans[id][i][0]), text: both(PT.plans[id][i][1], EN.plans[id][i][1]) })),
 });
 
+const ALIEN = plan('caro-kann-alien-gambit', 'w', [
+  step('e8f7 f1c4', 'c4f7'),
+  step('e7e6 g1f3', 'f3e5'),
+  step('e1g1 d1e2', 'e2e6'),
+  step('f3e5', 'e5g6'),
+]);
+
+const ICBM = plan('intercontinental-ballistic-missile-opening', 'w', [
+  step('', 'd8c7 d8c8'),
+  step('d8d3', 'd3g6'),
+  step('b1c3 c1f4', 'f4c7'),
+  step('e1c1', ''),
+]);
+
+const TENNISON = plan('tennison-gambit', 'w', [
+  step('d5e4 f3g5', 'g5e4 g5f7'),
+  step('g8f6 d2d3', 'd3e4'),
+  step('e4d3 f1d3', 'd3h7 g5f7'),
+]);
+
+const FRENCH_ADVANCE = plan('french-defense-advance-variation', 'w', [
+  step('c7c5 c2c3', 'c3d4'),
+  step('b8c6 g1f3', 'f3d4 f3e5'),
+  step('f1d3', 'd3h7'),
+]);
+
+const CARO_ADVANCE = plan('caro-kann-advance-variation', 'b', [
+  step('g1f3 e7e6', 'f5c2'),
+  step('f1e2 c6c5', 'c5d4'),
+  step('e1g1 b8c6', 'c6d4'),
+]);
+
+const SCOTCH_GAMBIT = plan('scotch-gambit', 'w', [
+  step('f8c5 c2c3', 'c3d4 c4f7'),
+  step('g8f6 e4e5', 'e5f6'),
+  step('d7d5 c4b5', 'b5c6'),
+  step('f6e4 c3d4', 'd4c5'),
+]);
+
+const STAFFORD = plan('stafford-gambit', 'b', [
+  step('e5c6 d7c6', ''),
+  step('d2d3 f8c5', 'c5f2'),
+  step('c1g5 f6e4', 'c5f2'),
+  step('g5d8 c5f2', 'f2e1'),
+  step('e1e2 c8g4', 'g4e2'),
+]);
+
 const ITALIAN = plan('italian-game', 'w', [
   step('', 'c4f7'),
   step('f3g5', 'g5f7 c4f7'),
@@ -731,6 +778,14 @@ const BIRD = plan('birds-opening', 'w', [
 ]);
 
 export const PLANS: Readonly<Record<string, Plan>> = {
+  'caro-kann-alien-gambit': ALIEN,
+  'intercontinental-ballistic-missile-opening': ICBM,
+  'tennison-gambit': TENNISON,
+  'french-defense-advance-variation': FRENCH_ADVANCE,
+  'caro-kann-advance-variation': CARO_ADVANCE,
+  'scotch-gambit': SCOTCH_GAMBIT,
+  'stafford-gambit': STAFFORD,
+  'caro-kann-alien-gambit-nd2-variation': ALIEN,
   'italian-game': ITALIAN,
   'evans-gambit': EVANS,
   'two-knights-knight-attack-ng5': FRIED_LIVER,

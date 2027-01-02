@@ -11,6 +11,7 @@ import type { Engine } from './game';
 import { kinds, Legend, PlanArrows } from './Plan';
 import { piecesAfter } from './position';
 import { ReachArrows } from './Reach';
+import { useStepped } from './use-stepped';
 import { useIdeas, usePosition, useUci } from './use-position';
 
 const moveLabel = (ply: number, san: string) => Math.ceil(ply / 2) + (ply % 2 ? '.' : '...') + san;
@@ -38,10 +39,13 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
   const step = steps[Math.max(0, index)], { ply, extra } = step;
   const uci = useUci(engine, line);
   const sans = line.slice(0, ply), moves = uci.slice(0, ply);
-  const view = plan && extra !== undefined ? planView(plan, extra) : null;
+  const view = plan && extra !== undefined ? planView(opening.id, extra) : null;
   const drawing = view && { path: view.route, aim: plan!.steps[extra!].aim };
-  const shown = view ? [...moves, ...view.before] : moves;
+  const target = view ? [...moves, ...view.before] : moves;
+  const shown = useStepped(target);
   const ready = moves.length === ply;
+  /* as setas só aparecem quando as peças terminam de andar */
+  const settled = ready && shown.join() === target.join();
   const position = usePosition(engine, moves);
 
   /* quem é o dono da abertura joga o último lance que a forma */
@@ -96,7 +100,7 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
     </div>
   );
   const go = (i: number) => { setIndex(Math.max(0, Math.min(i, steps.length - 1))); setHover(null); };
-  const drawn = drawing && ready ? kinds(drawing, shown) : null;
+  const drawn = drawing && settled ? kinds(drawing, shown) : null;
 
   return (
     <>
@@ -137,8 +141,8 @@ export function Lesson({ engine, lang, opening, flipped, onPractice }: {
         <button className="main-button" onClick={onPractice}>{t(lang, 'openings.mode.practice')}</button>
       </aside>
       <section className="middle">
-        <Board moves={ready ? shown : []} legal={[]} flipped={flipped} check={!view && !!position?.check} onMove={() => {}} hint={hover}>
-          {ready && (drawing ? <PlanArrows step={drawing} moves={shown} flipped={flipped} /> : <ReachArrows moves={moves} flipped={flipped} />)}
+        <Board moves={shown} legal={[]} flipped={flipped} check={!view && !!position?.check} onMove={() => {}} hint={hover}>
+          {settled && (drawing ? <PlanArrows step={drawing} moves={shown} flipped={flipped} /> : <ReachArrows moves={moves} flipped={flipped} />)}
         </Board>
       </section>
     </>
