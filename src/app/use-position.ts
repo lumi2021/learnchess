@@ -62,3 +62,23 @@ export function useIdeas(engine: Engine, moves: string[], on: boolean) {
   }, [engine, key, on]);
   return on && state?.key === key ? state : null;
 }
+
+/* os lances em UCI de uma sequência em SAN (a posição em que a abertura se forma) */
+export function useUci(engine: Engine, sans: string[]) {
+  const key = sans.join(' ');
+  const [state, set] = useState<{ key: string; moves: string[] }>({ key: '', moves: [] });
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      const moves: string[] = [];
+      for (const san of sans) {
+        const found = (await engine.legalMoves({ fen: START, moves })).find((m) => m.san.replace(/[+#]/g, '') === san);
+        if (!found) return;
+        moves.push(found.uci);
+      }
+      if (live) set({ key, moves });
+    })();
+    return () => { live = false; };
+  }, [engine, key]);
+  return state.key === key ? state.moves : [];
+}

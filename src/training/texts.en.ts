@@ -1651,5 +1651,151 @@ const TEXTS: Texts = {
        'Via e5 to c4, backed by the rook.'],
     ],
   },
+  counters: {
+    'e4 e5 Nf3 Nc6 Bc4|Nf6':
+      'Hits the undefended e4 pawn: White must spend a move or enter sharp Ng5 lines.',
+    'e4 e5 Nf3 Nc6 Bc4|Bc5':
+      'Puts the bishop on an equally active diagonal aiming at f2, and covers d4.',
+    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5|d5':
+      'Blocks the bishop’s path to f7 with a pawn and frees the c8 bishop.',
+    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5|Na5':
+      'Hits the bishop, the main attacker of f7, and avoids the sacrifice that follows ...Nxd5. It costs a pawn but gains time.',
+    'e4 e5 Nf3 Nc6 Bc4 Bc5 b4|Bxb4':
+      'Takes the pawn. It works if you then retreat the bishop carefully.',
+    'e4 e5 Nf3 Nc6 Bc4 Bc5 b4|Bb6':
+      'Declines the gambit: the bishop still aims at f2 and White gains no time.',
+    'e4 e5 Nf3 Nc6 Bb5|a6':
+      'Asks the bishop its intentions: trading drops the pressure, retreating lets you gain space with ...b5.',
+    'e4 e5 Nf3 Nc6 Bb5|Nf6':
+      'Instead of defending e5, hits e4 and hands the problem back.',
+    'e4 e5 Nf3 Nc6 d4 exd4 Nxd4|Nf6':
+      'Develops while hitting e4, so White must respond.',
+    'e4 e5 Nf3 Nc6 d4 exd4 Nxd4|Bc5':
+      'Hits the centralised d4 knight and forces White to defend it.',
+    'e4 e5 Nc3|Nf6':
+      'Hits e4 and prepares ...d5, the best answer to f4.',
+    'e4 e5 Nc3|Nc6':
+      'Reinforces e5 before f4 and controls d4.',
+    'e4 e5 f4|d5':
+      'Countergambit: hits e4 and opens lines while White’s king is more exposed.',
+    'e4 e5 f4|exf4':
+      'Takes the pawn and opens the way for ...Qh4, exploiting the king without its f-pawn.',
+    'e4 e5 Nf3 Nf6|Nxe5':
+      'Wins the pawn for a moment; Black must chase the knight before regaining it.',
+    'e4 e5 Nf3 Nf6|d4':
+      'Opens the centre before Black has castled.',
+    'e4 e5 Nf3 d6|d4':
+      'Attacks e5 twice and forces Black to trade or get cramped.',
+    'e4 e5 Nf3 Nc6 Nc3 Nf6|Bb5':
+      'Pressures the knight defending e5 without opening lines for Black.',
+    'e4 e5 Nf3 Nc6 Nc3 Nf6|d4':
+      'Breaks in the centre before Black can keep mirroring.',
+    'e4 e5 d4 exd4 c3|d5':
+      'Returns the pawn to free your pieces and take the sting out of the attack.',
+    'e4 c5|Nf3':
+      'Prepares d4 and develops without committing.',
+    'e4 c5|c3':
+      'Prepares d4 so a pawn can recapture, keeping two centre pawns.',
+    'e4 e6 d4 d5|e5':
+      'Gains space and locks the c8 bishop behind e6.',
+    'e4 e6 d4 d5|Nc3':
+      'Defends e4 while developing and keeps the tension.',
+    'e4 e6 d4 d5|Nd2':
+      'Defends e4 while avoiding the ...Bb4 pin, since c3 stays free.',
+    'e4 c6 d4 d5|e5':
+      'Gains space before Black can ease the position.',
+    'e4 c6 d4 d5|Nc3':
+      'Defends e4 with development and welcomes the trade on good terms.',
+    'e4 d5|exd5':
+      'Gains time later: the black queen that recaptures will be hit by Nc3.',
+    'e4 d6|d4':
+      'Takes the whole centre while Black plays slowly.',
+    'e4 Nf6|e5':
+      'Kicks the knight and gains space.',
+    'e4 Nf6|Nc3':
+      'Calmly defends e4 and gives Black no targets.',
+    'e4 g6|d4':
+      'Takes the centre: the fianchetto is slow to pressure it.',
+    'd4 d5 c4|e6':
+      'Holds d5 with a pawn: after a trade another pawn recaptures.',
+    'd4 d5 c4|c6':
+      'Holds d5 without locking in the c8 bishop.',
+    'd4 d5 c4|e5':
+      'Albin: strikes d4 and creates an annoying advanced pawn.',
+    'd4 d5 c4 dxc4|Nf3':
+      'Develops and stops ...e5 before winning the pawn back.',
+    'd4 d5 c4 dxc4|e3':
+      'Frees the bishop to recapture on c4 at once.',
+    'd4 d5 c4 c6|Nf3':
+      'Develops and protects d4 before resolving the centre.',
+    'd4 d5 Bf4|c5':
+      'Hits d4, the base of the London setup, before it settles.',
+    'd4 d5 Bf4|Nf6':
+      'Develops and controls e4 while keeping options open.',
+    'd4 Nf6 Bf4|c5':
+      'Hits d4 early; the queen can later aim at b2, left behind by the bishop.',
+    'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5|O-O':
+      'Shelters the king and keeps the tension, without freeing the g7 bishop.',
+    'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5|d5':
+      'Closes the centre, silences the g7 bishop and gains queenside space.',
+    'd4 Nf6 c4 g6 Nc3 d5|cxd5':
+      'Trades the c-pawn for a centre pawn and allows d4 plus e4.',
+    'd4 Nf6 c4 e6 Nc3 Bb4|Qc2':
+      'Guards c3 with the queen, so a trade does not double the pawns.',
+    'd4 Nf6 c4 e6 Nc3 Bb4|e3':
+      'Finishes development and supports d4, accepting doubled pawns.',
+    'd4 Nf6 c4 e6 g3|d5':
+      'Occupies the centre before the g2 bishop rules it.',
+    'd4 Nf6 c4 e6 g3|c5':
+      'Attacks d4 and undermines White’s structure.',
+    'd4 Nf6 c4 c5 d5|e6':
+      'Attacks the d5 spearhead at once.',
+    'd4 Nf6 c4 c5 d5|b5':
+      'Benko: offers a pawn to open the a- and b-files.',
+    'd4 Nf6 c4 c5 d5 b5|cxb5':
+      'Takes the pawn and makes Black prove compensation.',
+    'd4 Nf6 c4 c5 d5 b5|Nf3':
+      'Declines to open the files and develops.',
+    'd4 f5|g3':
+      'The g2 bishop fights for e4, the square the Dutch wants.',
+    'd4 Nf6 c4 e5|dxe5':
+      'Takes the pawn; returning it at the right moment gives a good game.',
+    'd4 Nf6 Bg5|Ne4':
+      'Avoids the trade on f6 and hits the bishop, gaining time.',
+    'd4 Nf6 Bg5|e6':
+      'The queen now guards f6, so no doubled pawns.',
+    'd4 d5 e4|dxe4':
+      'Takes the pawn: with care, the extra material counts later.',
+    'c4|e5':
+      'Takes the centre White left free.',
+    'c4|c5':
+      'Mirrors the control of d4 and stops an easy advance.',
+    'Nf3 d5 c4|d4':
+      'Gains space and takes squares from the queen knight.',
+    'Nf3 d5 c4|e6':
+      'Holds d5 with a pawn and develops safely.',
+    'b3|e5':
+      'Takes the centre and limits the bishop headed to b2.',
+    'f4|d5':
+      'Controls e4, a square White wants besides e5.',
+    'f4|e5':
+      'From Gambit: opens the queen’s diagonal against the king weakened by f4.',
+    'e4 c5 d4 cxd4 c3|dxc3':
+      'Takes the pawn; watch out for f7 and the d-file.',
+    'e4 c5 d4 cxd4 c3|Nf6':
+      'Declines and hits e4, steering into calmer positions.',
+    'e4 c5 c3|d5':
+      'Strikes e4 now: with c3 taking the knight’s square, the queen recaptures safely.',
+    'e4 c5 c3|Nf6':
+      'Hits e4 and provokes e5, which becomes a target.',
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|Bg5':
+      'Pins the f6 knight, which guards d5 and presses e4.',
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|Be3':
+      'Supports d4 and prepares Qd2 and long castling.',
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|Be3':
+      'Reinforces d4, the g7 bishop’s target, and prepares long-castling attack.',
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|Be2':
+      'The calm route: short castling with d4 well defended.',
+  },
 };
 export default TEXTS;

@@ -47,11 +47,11 @@ export function nameAt(sans: string[]): Text | null {
 }
 
 /* o plano da abertura mais específica que tem um, e em quantos lances ela se forma */
-export function planAt(sans: string[]): { plan: Plan; ply: number; name: Text } | null {
+export function planAt(sans: string[]): { plan: Plan; ply: number; seq: string[]; name: Text } | null {
   const played = sans.map(bare);
   let best: (typeof ENTRIES)[number] | null = null;
   for (const e of ENTRIES) if (e.plan && starts(played, e.seq) && e.seq.length > (best?.seq.length ?? 0)) best = e;
-  return best ? { plan: best.plan!, ply: best.seq.length, name: best.name } : null;
+  return best ? { plan: best.plan!, ply: best.seq.length, seq: best.seq, name: best.name } : null;
 }
 
 /* os lances já feitos no plano até o passo: os dos passos anteriores, voltando à base nas alternativas */

@@ -382,3 +382,14 @@ a.back { display: block; text-align: center; padding: 8px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 12px; }
 .legend li { display: flex; align-items: center; gap: 5px; }
 .legend i { width: 14px; height: 4px; border-radius: 2px; background: var(--arrow); }
+
+/* ramos: respostas, contra-ataques e continuações */
+.branches { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.branches h2 { font-size: 14px; color: var(--accent); margin: 4px 0 0; }
+.branches p { margin: 0; font-size: 13px; line-height: 1.45; }
+.branches button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px 10px; border-radius: 10px; background: var(--deep); box-shadow: none; text-align: left; }
+.branches b { color: var(--strong); }
+.branches em { font-style: normal; font-size: 12px; color: var(--accent); }
+.branches span { font-size: 13px; font-weight: 500; line-height: 1.4; }
+.branches small { font-size: 11px; font-weight: 500; opacity: .65; }
+.replies button.on { background: var(--accent); color: var(--deep); }

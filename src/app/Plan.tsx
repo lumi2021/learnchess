@@ -7,23 +7,24 @@ import { t } from '../i18n';
 import { Arrow } from './Arrow';
 import { piecesAfter } from './position';
 
+/* o plano fica sempre à vista; tocar num passo mostra o caminho no tabuleiro */
 export function PlanSteps({ plan, moves, name, lang, step, onStep }: {
   plan: Plan; moves: string[];          // a posição em que a abertura se forma
-  name: string; lang: Lang; step: number | null; onStep: (step: number | null) => void;
+  name: string; lang: Lang;
+  step: number | null;                  // passo mostrado no tabuleiro; null = a posição atual
+  onStep: (step: number | null) => void;
 }) {
-  if (step === null) return <button className="main-button" onClick={() => onStep(0)}>{t(lang, 'plan.show')}</button>;
-  const current = plan.steps[step];
-  const drawn = kinds(current, [...moves, ...planMoves(plan, step)]);
+  const index = step ?? 0, current = plan.steps[index];
+  const drawn = moves.length ? kinds(current, [...moves, ...planMoves(plan, index)]) : null;
   return (
     <div className="explain" aria-live="polite">
-      <h2>{current.title[lang]} <small>{step + 1}/{plan.steps.length}</small></h2>
       <h3>{name} · {t(lang, `color.${plan.side === 'w' ? 'white' : 'black'}`)}</h3>
+      <h2>{current.title[lang]}</h2>
       <p>{current.text[lang]}</p>
-      <Legend kinds={[...drawn.path, ...drawn.aim].map((a) => a.kind)} lang={lang} />
+      {drawn && <Legend kinds={[...drawn.path, ...drawn.aim].map((a) => a.kind)} lang={lang} />}
       <div className="replies">
-        <button disabled={!step} onClick={() => onStep(step - 1)}>{t(lang, 'action.previous')}</button>
-        <button disabled={step === plan.steps.length - 1} onClick={() => onStep(step + 1)}>{t(lang, 'action.next')}</button>
-        <button onClick={() => onStep(null)}>{t(lang, 'plan.close')}</button>
+        {plan.steps.map((s, i) => <button key={i} className={i === index ? 'on' : ''} aria-label={s.title[lang]} onClick={() => onStep(i)}>{i + 1}</button>)}
+        {step !== null && <button onClick={() => onStep(null)}>{t(lang, 'plan.close')}</button>}
       </div>
     </div>
   );

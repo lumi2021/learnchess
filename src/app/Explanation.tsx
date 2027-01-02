@@ -3,7 +3,7 @@ import { aimKind, centreOf, pinnedTo } from '../layers/arrows';
 import { reach, type Reach } from '../layers/explain';
 import { bare } from '../layers/openings';
 import type { Lang } from '../layers/types';
-import { NOTES } from '../training/lessons';
+import { COUNTERS, NOTES } from '../training/lessons';
 import { t, type Key } from '../i18n';
 import { Arrow } from './Arrow';
 import { piecesAfter } from './position';
@@ -11,36 +11,23 @@ import { piecesAfter } from './position';
 export const noteFor = (sans: string[]) => NOTES.get(sans.map(bare).join(' '));
 export const reachOf = (moves: string[]) => (moves.length ? reach(moves.at(-1)!, piecesAfter(moves)) : null);
 
-export function Explanation({ moves, sans, lang, breaking, onReply }: {
-  moves: string[]; sans: string[]; lang: Lang;
-  breaking: boolean;                         // praticando, os lances de resposta ficam escondidos
-  onReply?: (san: string) => void;
-}) {
+export function Explanation({ moves, sans, lang }: { moves: string[]; sans: string[]; lang: Lang }) {
   const uci = moves.at(-1);
   if (!uci) return <p className="caption">{t(lang, 'explain.start')}</p>;
   const pieces = piecesAfter(moves), found = reach(uci, pieces), note = noteFor(sans);
   const piece = pieces.find((p) => p.square === uci.slice(2, 4))!;
   const name = (type: string) => t(lang, `explain.piece.${type}` as Key);
   const list = (squares: string[]) => squares.map((s) => `${name(pieces.find((p) => p.square === s)!.type)} ${s}`).join(', ');
+  /* um contra-ataque fora do livro mantém a sua explicação depois de jogado */
+  const chosen = COUNTERS.get(sans.slice(0, -1).map(bare).join(' '))?.find((c) => c.san === bare(sans.at(-1) ?? ''));
   const number = Math.ceil(moves.length / 2) + (moves.length % 2 ? '. ' : '… ');
 
   return (
     <div className="explain" aria-live="polite">
       <h2>{number}{sans.at(-1)} <small>{name(piece.type)} → {piece.square}</small></h2>
       <h3>{t(lang, 'explain.why')}</h3>
-      <p>{note?.why[lang] ?? t(lang, 'explain.noNote')}</p>
+      <p>{note?.why[lang] ?? chosen?.why[lang] ?? t(lang, 'explain.noNote')}</p>
       {found && <Doing found={found} list={list} lang={lang} />}
-      {note && breaking && (
-        <>
-          <h3>{t(lang, 'explain.breaking')}</h3>
-          <p>{note.counter[lang]}</p>
-          {note.replies.length > 0 && (
-            <div className="replies">
-              {note.replies.map((r) => <button key={r} disabled={!onReply} onClick={() => onReply?.(r)}>{r}</button>)}
-            </div>
-          )}
-        </>
-      )}
     </div>
   );
 }

@@ -8,6 +8,7 @@ export type PlanId = 'CARO_KANN' | 'ENGLISH' | 'FRENCH' | 'ITALIAN' | 'KINGS_GAM
 export interface Texts {
   notes: Record<string, [why: string, counter: string]>;
   plans: Record<PlanId, [title: string, text: string][]>;
+  counters: Record<string, string>;          // "posição|lance": por que a resposta funciona
 }
 export interface Note { why: Text; replies: string[]; counter: Text }
 export interface Step {
@@ -446,6 +447,12 @@ const REPLIES: Record<string, string> = {
 
 export const NOTES: ReadonlyMap<string, Note> = new Map(Object.entries(REPLIES).map(([key, replies]) =>
   [key, { why: both(PT.notes[key][0], EN.notes[key][0]), replies: words(replies), counter: both(PT.notes[key][1], EN.notes[key][1]) }]));
+
+/* respostas com o porquê de cada uma, por posição */
+export const COUNTERS: ReadonlyMap<string, { san: string; why: Text }[]> = Object.keys(PT.counters).reduce((map, id) => {
+  const [key, san] = id.split('|');
+  return map.set(key, [...(map.get(key) ?? []), { san, why: both(PT.counters[id], EN.counters[id]) }]);
+}, new Map<string, { san: string; why: Text }[]>());
 
 type Moves = Pick<Step, 'path' | 'aim' | 'reset'>;
 const step = (path = '', aim = '', reset = false): Moves => ({ path: words(path), aim: words(aim), reset });

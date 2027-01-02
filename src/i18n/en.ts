@@ -152,8 +152,16 @@ export const EN: Dictionary = {
     control: 'Control',
     pin: 'Pin',
   },
+  branches: {
+    replies: 'Replies and counterattacks',
+    after: 'The book ends: how to go on',
+    captures: 'Captures:',
+    hits: 'Attacks:',
+    pins: 'Pins:',
+    saves: 'Defends:',
+    plan: 'Advances the plan:',
+  },
   plan: {
-    show: 'See the opening plan',
     close: 'Back to the line',
   },
   openings: {

@@ -150,8 +150,16 @@ export const PT = {
     control: 'Controle',
     pin: 'Cravada',
   },
+  branches: {
+    replies: 'Respostas e contra-ataques',
+    after: 'O livro acabou: como continuar',
+    captures: 'Captura:',
+    hits: 'Ataca:',
+    pins: 'Crava:',
+    saves: 'Defende:',
+    plan: 'Avança o plano:',
+  },
   plan: {
-    show: 'Ver o plano da abertura',
     close: 'Voltar à linha',
   },
   openings: {

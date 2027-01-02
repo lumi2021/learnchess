@@ -1,17 +1,18 @@
 /* Aberturas: explorar o livro, aprender uma linha com a seta e praticar de memória (com revisão espaçada). */
 import { useEffect, useState } from 'react';
-import { bare, bookMoves, follow, nameAt, OPENINGS, pickLine, planAt, planMoves, type Opening } from '../layers/openings';
+import { bare, follow, nameAt, OPENINGS, pickLine, planAt, planMoves, type Opening } from '../layers/openings';
 import type { Lang } from '../layers/types';
 import { Board } from './Board';
 import { Explanation, ReachArrows } from './Explanation';
 import { START, type Engine } from './game';
 import { t } from '../i18n';
 import { Attention, Options } from './Ideas';
+import { Branches, writtenAt } from './Branches';
 import { PlanArrows, PlanSteps } from './Plan';
 import { gradeLine, lineDue, mastered } from './puzzle-store';
 import { sfx } from './sound';
 import { TrainTabs } from './TrainTabs';
-import { useIdeas, usePosition } from './use-position';
+import { useIdeas, usePosition, useUci } from './use-position';
 
 type Mode = 'explore' | 'learn' | 'practice';
 interface Line { moves: string[]; sans: string[] }
@@ -41,17 +42,22 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
   const at = exploring && cursor !== null ? Math.min(cursor, line.moves.length) : line.moves.length;
   const moves = line.moves.slice(0, at), sans = line.sans.slice(0, at);
   const position = usePosition(engine, moves);
-  const ideas = useIdeas(engine, moves, exploring && position?.status === 'playing');
   const done = !exploring && target.length > 0 && line.sans.length >= target.length;
+  /* praticando de memória, plano e ramos só aparecem no fim */
+  const open = exploring || mode === 'learn' || done;
+  const ideas = useIdeas(engine, moves, position?.status === 'playing' && (exploring || (open && !writtenAt(sans).length)));
   const yours = !done && moves.length % 2 === side;
   /* aprendendo, o adversário só responde depois que você leu e pediu */
   const waiting = !exploring && mode === 'learn' && !done && !yours && line.moves.length > 0 && read < line.moves.length;
   const expected = !exploring && !done ? position?.legal.find((m) => bare(m.san) === target[moves.length])?.uci ?? null : null;
 
-  const planned = exploring || mode === 'learn' || done ? planAt(sans) : null;
+  const planned = !open ? null : planAt(!exploring && target.length ? target : sans) ?? (opening ? planAt(opening.seq) : null);
+  const base = useUci(engine, planned?.seq ?? []);
   const key = moves.join(' ');
-  const step = planned && planStep?.key === key ? planStep.index : null;
-  const shown = planned && step !== null ? planned.plan.steps[step] : null;
+  const step = planned && base.length && planStep?.key === key ? planStep.index : null;
+  const before = step === null ? base : [...base, ...planMoves(planned!.plan, step)];
+  /* na posição em que a abertura se forma, o primeiro passo já vem desenhado */
+  const live = step === null && !!planned && base.length > 0 && base.join(' ') === key;
 
   /* explorar uma abertura começa já na posição dela */
   useEffect(() => {
@@ -115,13 +121,13 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
   };
   const go = (n: number) => setCursor(Math.max(0, Math.min(n, line.moves.length)));
 
-  const book = exploring ? bookMoves(sans) : [];
   const name = nameAt(sans)?.[lang];
-  const arrow = exploring ? hover : yours && (mode === 'learn' || help > 1) ? expected : null;
+  const arrow = !exploring && yours && (mode === 'learn' || help > 1) ? expected : null;
   const q = plain(query.trim());
   const list = OPENINGS.filter((o) => !q || plain(o.name[lang]).includes(q) || plain(numbered(o.seq)).includes(q));
   const known = mastered();
-  const playBook = (san: string) => { const m = position?.legal.find((x) => bare(x.san) === san); if (m) push(m.uci); };
+  /* escolher um ramo sai da linha decorada e passa a explorar */
+  const branch = (uci: string) => { setMode('explore'); push(uci); };
 
   return (
     <main className="play train">
@@ -146,20 +152,13 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
             {waiting && <button className="main-button" onClick={() => setRead(line.moves.length)}>{t(lang, 'explain.next')}</button>}
           </div>
         )}
-        {planned && <PlanSteps plan={planned.plan} moves={moves.slice(0, planned.ply)} name={planned.name[lang]} lang={lang} step={step} onStep={(index) => setPlanStep(index === null ? null : { key, index })} />}
-        <Explanation moves={moves} sans={sans} lang={lang} breaking={mode !== 'practice' || exploring || done} onReply={exploring ? playBook : undefined} />
+        {planned && <PlanSteps plan={planned.plan} moves={base} name={planned.name[lang]} lang={lang} step={step} onStep={(index) => setPlanStep(index === null ? null : { key, index })} />}
+        <Explanation moves={moves} sans={sans} lang={lang} />
+        {open && position?.status === 'playing' && (
+          <Branches moves={moves} sans={sans} legal={position.legal} ideas={ideas} plan={planned?.plan ?? null} lang={lang} onPlay={branch} onHover={setHover} />
+        )}
         {exploring && (
           <>
-            {book.length > 0 ? (
-              <div className="ideas">
-                <h2>{t(lang, 'openings.inBook')}</h2>
-                {book.slice(0, 6).map((b) => (
-                  <button key={b.san} onClick={() => playBook(b.san)}>
-                    <b>{b.san}</b><span><em>{b.name[lang]}</em></span><small>{b.lines}</small>
-                  </button>
-                ))}
-              </div>
-            ) : sans.length > 0 && <p className="caption">{t(lang, 'openings.outOfBook')}</p>}
             <details className="engine">
               <summary>{t(lang, 'explain.engine')}</summary>
               {position?.status === 'playing' && <Options ideas={ideas} lang={lang} onPlay={push} onHover={setHover} />}
@@ -169,14 +168,14 @@ export function OpeningTraining({ engine, lang, sound, id }: { engine: Engine; l
         )}
       </aside>
       <section className="middle">
-        {shown ? (
-          <Board moves={[...moves.slice(0, planned!.ply), ...planMoves(planned!.plan, step!)]} legal={[]} flipped={side === 1} check={false} onMove={attempt}>
-            <PlanArrows step={shown} moves={[...moves.slice(0, planned!.ply), ...planMoves(planned!.plan, step!)]} flipped={side === 1} />
+        {step !== null ? (
+          <Board moves={before} legal={[]} flipped={side === 1} check={false} onMove={attempt}>
+            <PlanArrows step={planned!.plan.steps[step]} moves={before} flipped={side === 1} />
           </Board>
         ) : (
           <Board moves={moves} legal={exploring || yours ? position?.legal ?? [] : []} flipped={side === 1} check={!!position?.check} onMove={attempt}
-            hint={arrow} mark={!exploring && yours && help === 1 ? expected?.slice(0, 2) : null}>
-            <ReachArrows moves={moves} flipped={side === 1} />
+            hint={hover ?? arrow} mark={!exploring && yours && help === 1 ? expected?.slice(0, 2) : null}>
+            {live ? <PlanArrows step={planned!.plan.steps[0]} moves={base} flipped={side === 1} /> : <ReachArrows moves={moves} flipped={side === 1} />}
           </Board>
         )}
       </section>

@@ -1651,5 +1651,151 @@ const TEXTS: Texts = {
        'Por e5 até c4, apoiado pela torre.'],
     ],
   },
+  counters: {
+    'e4 e5 Nf3 Nc6 Bc4|Nf6':
+      'Ataca e4, que está sem defesa: as brancas precisam gastar um lance ou entrar em linhas agudas com Cg5.',
+    'e4 e5 Nf3 Nc6 Bc4|Bc5':
+      'Coloca o bispo na mesma diagonal agressiva, mirando f2, e cobre d4.',
+    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5|d5':
+      'Fecha a diagonal do bispo até f7 com um peão e abre o bispo de c8.',
+    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5|Na5':
+      'Ataca o bispo, o principal atacante de f7, e evita o sacrifício que vem após ...Cxd5. Custa um peão, mas ganha tempo.',
+    'e4 e5 Nf3 Nc6 Bc4 Bc5 b4|Bxb4':
+      'Aceita o peão. É bom se depois você devolver o tempo com cuidado, recuando o bispo.',
+    'e4 e5 Nf3 Nc6 Bc4 Bc5 b4|Bb6':
+      'Recusa o gambito: o bispo segue mirando f2 e as brancas não ganham tempo.',
+    'e4 e5 Nf3 Nc6 Bb5|a6':
+      'Pergunta ao bispo o que ele quer: trocar perde a pressão, recuar permite ganhar espaço com ...b5.',
+    'e4 e5 Nf3 Nc6 Bb5|Nf6':
+      'Em vez de defender e5, ataca e4 e devolve o problema às brancas.',
+    'e4 e5 Nf3 Nc6 d4 exd4 Nxd4|Nf6':
+      'Desenvolve atacando e4, então as brancas precisam responder.',
+    'e4 e5 Nf3 Nc6 d4 exd4 Nxd4|Bc5':
+      'Ataca o cavalo centralizado em d4 e obriga as brancas a defendê-lo.',
+    'e4 e5 Nc3|Nf6':
+      'Ataca e4 e prepara ...d5, a melhor resposta se vier f4.',
+    'e4 e5 Nc3|Nc6':
+      'Reforça e5 antes de f4 e controla d4.',
+    'e4 e5 f4|d5':
+      'Contragambito: ataca e4 e abre linhas enquanto o rei branco está mais exposto.',
+    'e4 e5 f4|exf4':
+      'Aceita o peão e abre a diagonal para ...Dh4, explorando o rei sem o peão f.',
+    'e4 e5 Nf3 Nf6|Nxe5':
+      'Ganha o peão por um momento; as pretas precisam expulsar o cavalo antes de recuperar.',
+    'e4 e5 Nf3 Nf6|d4':
+      'Abre o centro enquanto o rei preto ainda não rocou.',
+    'e4 e5 Nf3 d6|d4':
+      'Ataca e5 duas vezes e força as pretas a trocar ou se apertar.',
+    'e4 e5 Nf3 Nc6 Nc3 Nf6|Bb5':
+      'Pressiona o cavalo que defende e5, sem abrir linhas para as pretas.',
+    'e4 e5 Nf3 Nc6 Nc3 Nf6|d4':
+      'Rompe já no centro, antes que as pretas copiem o desenvolvimento.',
+    'e4 e5 d4 exd4 c3|d5':
+      'Devolve o peão para abrir suas próprias peças e tirar a força do ataque.',
+    'e4 c5|Nf3':
+      'Prepara d4 e desenvolve sem se comprometer.',
+    'e4 c5|c3':
+      'Prepara d4 para recapturar com peão, mantendo dois peões centrais.',
+    'e4 e6 d4 d5|e5':
+      'Ganha espaço e prende o bispo de c8 atrás de e6.',
+    'e4 e6 d4 d5|Nc3':
+      'Defende e4 desenvolvendo e mantém a tensão.',
+    'e4 e6 d4 d5|Nd2':
+      'Defende e4 sem permitir a cravada com ...Bb4, porque c3 fica livre.',
+    'e4 c6 d4 d5|e5':
+      'Ganha espaço antes que as pretas aliviem a posição.',
+    'e4 c6 d4 d5|Nc3':
+      'Defende e4 com desenvolvimento e aceita a troca em boas condições.',
+    'e4 d5|exd5':
+      'Ganha tempo depois: a dama preta que recapturar será atacada por Cc3.',
+    'e4 d6|d4':
+      'Ocupa o centro inteiro enquanto as pretas jogam devagar.',
+    'e4 Nf6|e5':
+      'Expulsa o cavalo e ganha espaço.',
+    'e4 Nf6|Nc3':
+      'Defende e4 com calma e evita entregar alvos.',
+    'e4 g6|d4':
+      'Toma o centro: o fianqueto demora a pressioná-lo.',
+    'd4 d5 c4|e6':
+      'Sustenta d5 com peão: se houver troca, outro peão recaptura.',
+    'd4 d5 c4|c6':
+      'Sustenta d5 sem prender o bispo de c8.',
+    'd4 d5 c4|e5':
+      'Albin: contra-ataca d4 e cria um peão avançado que incomoda.',
+    'd4 d5 c4 dxc4|Nf3':
+      'Desenvolve e impede ...e5 antes de recuperar o peão.',
+    'd4 d5 c4 dxc4|e3':
+      'Abre o bispo para recapturar em c4 imediatamente.',
+    'd4 d5 c4 c6|Nf3':
+      'Desenvolve e protege d4 antes de decidir o centro.',
+    'd4 d5 Bf4|c5':
+      'Ataca d4, a base do esquema Londres, antes que fique confortável.',
+    'd4 d5 Bf4|Nf6':
+      'Desenvolve e controla e4, mantendo as opções.',
+    'd4 Nf6 Bf4|c5':
+      'Ataca d4 cedo; a dama pode depois mirar b2, que o bispo deixou.',
+    'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5|O-O':
+      'Guarda o rei e mantém a tensão, sem liberar o bispo de g7.',
+    'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5|d5':
+      'Fecha o centro, cala o bispo de g7 e dá espaço na ala da dama.',
+    'd4 Nf6 c4 g6 Nc3 d5|cxd5':
+      'Troca o peão c por um central e permite montar d4 e e4.',
+    'd4 Nf6 c4 e6 Nc3 Bb4|Qc2':
+      'Defende c3 com a dama: se houver troca, os peões não dobram.',
+    'd4 Nf6 c4 e6 Nc3 Bb4|e3':
+      'Termina o desenvolvimento e apoia d4, aceitando peões dobrados.',
+    'd4 Nf6 c4 e6 g3|d5':
+      'Ocupa o centro antes que o bispo de g2 o domine.',
+    'd4 Nf6 c4 e6 g3|c5':
+      'Ataca d4 e tira apoio da estrutura branca.',
+    'd4 Nf6 c4 c5 d5|e6':
+      'Ataca a ponta d5 imediatamente.',
+    'd4 Nf6 c4 c5 d5|b5':
+      'Benko: oferece um peão para abrir as colunas a e b.',
+    'd4 Nf6 c4 c5 d5 b5|cxb5':
+      'Aceita o peão e obriga as pretas a provarem a compensação.',
+    'd4 Nf6 c4 c5 d5 b5|Nf3':
+      'Recusa a abertura das colunas e desenvolve.',
+    'd4 f5|g3':
+      'O bispo em g2 disputa e4, a casa que a Holandesa quer.',
+    'd4 Nf6 c4 e5|dxe5':
+      'Aceita o peão; devolvê-lo na hora certa dá jogo melhor.',
+    'd4 Nf6 Bg5|Ne4':
+      'Foge da troca em f6 e ataca o bispo, ganhando tempo.',
+    'd4 Nf6 Bg5|e6':
+      'A dama passa a proteger f6, então não há peões dobrados.',
+    'd4 d5 e4|dxe4':
+      'Aceita o peão: com cuidado, o material extra conta no final.',
+    'c4|e5':
+      'Toma o centro que as brancas deixaram livre.',
+    'c4|c5':
+      'Copia o controle de d4 e impede um avanço fácil.',
+    'Nf3 d5 c4|d4':
+      'Ganha espaço e tira casas do cavalo da dama.',
+    'Nf3 d5 c4|e6':
+      'Sustenta d5 com peão e desenvolve com segurança.',
+    'b3|e5':
+      'Toma o centro e limita o bispo que vai a b2.',
+    'f4|d5':
+      'Controla e4, a casa que as brancas querem depois de e5.',
+    'f4|e5':
+      'Gambito From: abre a diagonal da dama contra o rei enfraquecido por f4.',
+    'e4 c5 d4 cxd4 c3|dxc3':
+      'Aceita o peão; exige cuidado com f7 e a coluna d.',
+    'e4 c5 d4 cxd4 c3|Nf6':
+      'Recusa e ataca e4, transpondo para posições mais calmas.',
+    'e4 c5 c3|d5':
+      'Ataca e4 já: como c3 ocupa a casa do cavalo, a dama recaptura sem ser chutada.',
+    'e4 c5 c3|Nf6':
+      'Ataca e4 e força e5, que vira um alvo.',
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|Bg5':
+      'Crava o cavalo f6, que defende d5 e pressiona e4.',
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|Be3':
+      'Apoia d4 e prepara Dd2 e roque grande.',
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|Be3':
+      'Reforça d4, o alvo do bispo de g7, e prepara o ataque com roque grande.',
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|Be2':
+      'Caminho calmo: roque curto e d4 bem defendido.',
+  },
 };
 export default TEXTS;
