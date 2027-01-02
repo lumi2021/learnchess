@@ -10,6 +10,10 @@ const TEXTS: Texts = {
           'Takes the centre, controls d5 and f5 and frees queen and bishop at once.',
           'Contest d4 and d5 with ...e5, ...c5, ...e6 or ...c6.'],
       },
+      plan: [
+        ['Open lines', 'e4 frees the queen and the f1 bishop at once. Bc4 and the queen already look at the kingside.'],
+        ['The ideal: two central pawns', 'If Black allows it, d4 next to e4 takes squares from Black\'s pieces.'],
+      ],
     },
     'open-game': {
       moves: {
@@ -17,6 +21,10 @@ const TEXTS: Texts = {
           'Meets the centre head on and frees queen and bishop.',
           'Nf3 attacks e5 while developing.'],
       },
+      plan: [
+        ['A shared centre', 'e5 stops a free d4 and opens the queen and f8 bishop.'],
+        ['Watch d4, aim at f2', 'The knight defends e5 and watches d4; the bishop looks at f2, White\'s weak spot.'],
+      ],
     },
     'kings-knight-opening': {
       moves: {
@@ -24,6 +32,10 @@ const TEXTS: Texts = {
           'Attacks e5, develops and nears castling.',
           '...Nc6 defends by developing; ...Nf6 counterattacks e4.'],
       },
+      plan: [
+        ['Develop with a threat', 'Nf3 attacks e5 and forces Black to answer first.'],
+        ['Bring the other knight', 'Nc3 protects e4 and fights for d5.'],
+      ],
     },
     'kings-knight-normal-variation': {
       moves: {
@@ -31,6 +43,10 @@ const TEXTS: Texts = {
           'Defends e5 with development and watches d4.',
           'Bb5 goes after the defender; d4 opens; Bc4 aims at f7.'],
       },
+      plan: [
+        ['Hit back at e4', 'With e5 defended, ...Nf6 returns pressure on White\'s centre.'],
+        ['Active bishop, safe king', '...Bc5 aims at f2 and Black castles quickly.'],
+      ],
     },
     'italian-game': {
       moves: {
@@ -53,6 +69,10 @@ const TEXTS: Texts = {
           'The bishop eyes f2 and controls d4.',
           'c3 prepares d4 with tempo on the bishop.'],
       },
+      plan: [
+        ['Press e4', 'With the bishop aiming at f2, ...Nf6 attacks White\'s pawn.'],
+        ['Hold e5', '...d6 supports the pawn, frees the c8 bishop, and castling completes development.'],
+      ],
     },
     'evans-gambit': {
       moves: {
@@ -137,6 +157,10 @@ const TEXTS: Texts = {
           'Two Knights: counterattacks e4.',
           'Ng5 attacks f7; d3 is quiet.'],
       },
+      plan: [
+        ['The answer to Ng5', 'If the knight goes after f7, ...d5 blocks the c4 bishop and opens the game.'],
+        ['The quiet option', '...Be7 controls g5 and prepares castling, avoiding sharp lines.'],
+      ],
     },
     'italian-giuoco-pianissimo': {
       moves: {
@@ -144,6 +168,10 @@ const TEXTS: Texts = {
           'Defends e4 and avoids complications.',
           '...Bc5 or ...Be7 finishes development.'],
       },
+      plan: [
+        ['Prepare d4 slowly', 'd3 secures e4; c3 takes d4 away and gives the bishop a retreat.'],
+        ['The knight tour', 'Castle, rook to e1 and the queen\'s knight travels to g3, eyeing f5 near the king.'],
+      ],
     },
     'two-knights-traxler-counterattack': {
       moves: {
@@ -154,6 +182,10 @@ const TEXTS: Texts = {
           'Traxler: ignores f7 and counterattacks f2.',
           'Bxf7+ is safer than Nxf7.'],
       },
+      plan: [
+        ['Ignore the threat', 'If Nxf7, ...Bxf2+ drags the white king out.'],
+        ['The knights join', '...Nxe4+ keeps attacking. It is sharp: accurate play keeps White fine.'],
+      ],
     },
     'two-knights-knight-attack-ng5': {
       moves: {
@@ -183,6 +215,10 @@ const TEXTS: Texts = {
           'Fegatello: sacrifices to pull the king into the centre.',
           'After Qf3+, guard d5 with ...Ke6 and ...Ncb4.'],
       },
+      plan: [
+        ['Queen to f3 with check', 'After ...Kxf7, Qf3+ forces the king to e6 to save the d5 knight.'],
+        ['Pile up on d5', 'Nc3 attacks the pinned piece. The exposed king is the compensation for the piece.'],
+      ],
     },
     'two-knights-defense-na5': {
       why: 'Hits the bishop, the main attacker of f7, and avoids the sacrifice that follows ...Nxd5. It costs a pawn but gains time.',
@@ -193,6 +229,10 @@ const TEXTS: Texts = {
           'Blackburne Shilling: bait for Nxe5.',
           'Leave e5 alone: Nxd4 or O-O leaves White better.'],
       },
+      plan: [
+        ['The bait', 'If Nxe5??, ...Qg5 hits the knight and g2 at once.'],
+        ['Collect the rook', 'The queen enters on g2 and wins material. If White simply takes on d4, there is no trap.'],
+      ],
     },
     'italian-rousseau-gambit': {
       moves: {
@@ -207,6 +247,10 @@ const TEXTS: Texts = {
           'Hungarian: a quiet defence that avoids Ng5 and tactics.',
           'd4 uses the passivity to take space.'],
       },
+      plan: [
+        ['Develop safely', 'With the bishop on e7, Ng5 is impossible and ...Nf6 calmly hits e4.'],
+        ['A solid setup', 'Castle and ...d6: a bit cramped but without weaknesses.'],
+      ],
     },
     'ruy-lopez-spanish-opening': {
       moves: {
@@ -229,6 +273,10 @@ const TEXTS: Texts = {
           'Morphy: asks the bishop to trade or retreat.',
           'Ba4 keeps the tension; Bxc6 trades.'],
       },
+      plan: [
+        ['Chase the bishop', '...a6 asks the question; ...b5 gains space when it suits.'],
+        ['Develop and castle', '...Nf6 hits e4, ...Be7 shields the e-file and the king leaves the centre.'],
+      ],
     },
     'ruy-lopez-exchange-variation': {
       moves: {
@@ -239,6 +287,10 @@ const TEXTS: Texts = {
           'Recaptures, freeing queen and bishop and keeping the bishop pair.',
           'O-O and d4: trading queens suits White.'],
       },
+      plan: [
+        ['Use the bishop pair', 'The doubled pawns hurt in endgames, but two bishops compensate in the middlegame.'],
+        ['Reinforce e5', '...f6 supports the pawn and lets the knight go via e7.'],
+      ],
     },
     'ruy-lopez-marshall-attack': {
       moves: {
@@ -273,6 +325,10 @@ const TEXTS: Texts = {
           'Marshall: a pawn for a strong king attack.',
           'Take with exd5 and defend with d4, or sidestep with d4.'],
       },
+      plan: [
+        ['Give up the pawn', 'After exd5 Nxd5 Black gives a pawn for lines and initiative.'],
+        ['Everything at the king', '...c6, ...Bd6 and ...Qh4 build the attack on h2.'],
+      ],
     },
     'ruy-lopez-closed-variation': {
       moves: {
@@ -289,6 +345,10 @@ const TEXTS: Texts = {
           'Prevents ...Bg4 so d4 comes in peace.',
           '...Na5 or ...Nb8-d7 regroups for ...c5.'],
       },
+      plan: [
+        ['Keep the bishop', 'h3 stops ...Bg4; on c2 the bishop guards e4 and aims at the king again.'],
+        ['Centre and knight to g3', 'd4 takes the centre and the knight heads d2–f1–g3 towards f5.'],
+      ],
     },
     'ruy-lopez-schliemann-gambit': {
       moves: {
@@ -359,6 +419,10 @@ const TEXTS: Texts = {
           'Regains the pawn with a central knight.',
           '...Nf6 or ...Bc5 pressure the centre at once.'],
       },
+      plan: [
+        ['Develop in the open centre', 'The d4 knight is strong; Nc3 guards e4 and eyes d5.'],
+        ['Castle long', 'Be3, Qd2 and long castling put a rook straight on the d-file.'],
+      ],
     },
     'scotch-game-schmidt-variation': {
       why: 'Develops while hitting e4, so White must respond.',
@@ -402,6 +466,10 @@ const TEXTS: Texts = {
           'Three Knights: guards e4 without committing the bishop.',
           '...Nf6 makes it Four Knights; ...Bb4 presses.'],
       },
+      plan: [
+        ['Press the defender', 'Bb5 attacks the defender of e5, as in the Ruy Lopez.'],
+        ['Open the centre', 'd4 turns it into a Scotch with the knights already out.'],
+      ],
     },
     'four-knights-game': {
       moves: {
@@ -432,6 +500,10 @@ const TEXTS: Texts = {
           'Gains the centre with tempo.',
           '...Ng6 or ...Nc6, then ...d5, holds the attack.'],
       },
+      plan: [
+        ['Chase the knights', 'The d and e pawns advance with tempo on the black knights.'],
+        ['The pawn roller', 'f4 makes three pawns. You are a piece down: if Black gives back at the right time, Black is better.'],
+      ],
     },
     'four-knights-spanish-variation': {
       moves: {
@@ -479,6 +551,10 @@ const TEXTS: Texts = {
           'Ponziani: prepares d4 but takes c3 from the knight.',
           '...d5 or ...Nf6 hit e4 at once.'],
       },
+      plan: [
+        ['c3 prepares d4', 'The idea is two central pawns. The price is that the queen\'s knight loses c3.'],
+        ['Pin the defender', 'Qa4 pins the c6 knight once the d-pawn moves.'],
+      ],
     },
     'konstantinopolsky-opening': {
       moves: {
@@ -529,6 +605,10 @@ const TEXTS: Texts = {
           'Cochrane: a knight for two pawns and an exposed king.',
           'Take and develop fast with ...Be7 and ...Re8.'],
       },
+      plan: [
+        ['A piece for two pawns and the king', 'After ...Kxf7, d4 takes the centre while the black king cannot castle.'],
+        ['Attack the king', 'Nc3 and Bc4+ keep the pressure. With accurate defence the piece is worth more.'],
+      ],
     },
     'petrovs-defense-main-line': {
       moves: {
@@ -605,6 +685,10 @@ const TEXTS: Texts = {
           'Elephant Gambit: counterattacks e4, ignoring e5.',
           'exd5 leaves Black with unclear compensation.'],
       },
+      plan: [
+        ['Bishop backs the centre', 'If exd5, ...e4 or ...Bd6 keep the initiative instead of recapturing.'],
+        ['Calm recovery', '...Nf6 eyes d5. Objectively White is better.'],
+      ],
     },
     'latvian-gambit': {
       moves: {
@@ -612,6 +696,10 @@ const TEXTS: Texts = {
           'Latvian Gambit: a risky counterattack that weakens the king.',
           'Nxe5 or Bc4 punish the open diagonal.'],
       },
+      plan: [
+        ['Counter at once', '...f5 attacks e4; the pieces come out to support it.'],
+        ['Recover with the queen', 'After Nxe5, ...Qf6 is the queen\'s square. It is risky: the king is loose.'],
+      ],
     },
     'kings-gambit': {
       moves: {
@@ -644,6 +732,9 @@ const TEXTS: Texts = {
       replies: {
         'e4 e5 f4 exf4': 'Takes the pawn and opens the way for ...Qh4, exploiting the king without its f-pawn.',
       },
+      plan: [
+        ['Centre and regain f4', 'd4 takes the centre and the bishop collects the f4 pawn.'],
+      ],
     },
     'kings-gambit-kieseritzky-gambit': {
       moves: {
@@ -654,6 +745,10 @@ const TEXTS: Texts = {
           'Kieseritzky: attacks the pawn chain before it rolls.',
           '...g4, met by a central Ne5.'],
       },
+      plan: [
+        ['Knight to e5', 'h4 breaks the chain; after ...g4 the knight jumps to e5, eyeing g4 and f7.'],
+        ['Win back f4', 'd4 and Bxf4 regain material with centre and development.'],
+      ],
     },
     'kings-gambit-muzio-gambit': {
       moves: {
@@ -736,6 +831,10 @@ const TEXTS: Texts = {
           'The bishop aims at f7, Black\'s weakest point.',
           '...Nf6 hits e4 and keeps the queen out of h5.'],
       },
+      plan: [
+        ['Keep the knight back', 'Bc4 aims at f7; d3 holds e4 and keeps the f-pawn free.'],
+        ['Battery on f7', 'Queen and bishop aim at f7. ...Nf6 stops it easily.'],
+      ],
     },
     'scholars-mate': {
       moves: {
@@ -780,6 +879,10 @@ const TEXTS: Texts = {
           'The queen comes out early, hitting e5 (Wayward Queen).',
           '...Nc6 defends; then ...g6 gains time.'],
       },
+      plan: [
+        ['Two threats', 'The queen hits e5 and eyes f7. ...Nc6 defends e5.'],
+        ['Threaten mate', 'Bc4 threatens Qxf7#. With ...g6 Black chases the queen and gains time.'],
+      ],
     },
     'portuguese-opening': {
       moves: {
@@ -797,6 +900,10 @@ const TEXTS: Texts = {
           'Removes the central pawn.',
           'Qxd4 exposes the queen; c3 is the Danish Gambit.'],
       },
+      plan: [
+        ['Tempo on the queen', 'If Qxd4, ...Nc6 hits the queen and develops for free.'],
+        ['Fast development', '...Nf6, ...Be7 and castle; then ...d5 or ...Re8 against e4.'],
+      ],
     },
     'danish-gambit': {
       moves: {
@@ -842,6 +949,10 @@ const TEXTS: Texts = {
           'Develops and prepares d4.',
           'Each reply handles d4 differently: ...d6, ...Nc6 or ...e6.'],
       },
+      plan: [
+        ['Prepare d4', 'Nf3 develops and supports d4, opening the position where White is better developed.'],
+        ['Develop before deciding', 'Nc3 guards e4 and keeps the central choice open.'],
+      ],
     },
     'sicilian-hyperaccelerated-dragon': {
       moves: {
@@ -866,6 +977,10 @@ const TEXTS: Texts = {
           'Rossolimo: threatens to take on c6 and double the pawns without opening up.',
           '...g6, or ...e6 with ...Nge7, recaptures without doubling.'],
       },
+      plan: [
+        ['Castle quickly', 'No need to open the centre: castle and Re1 support e4.'],
+        ['Prepare d4 later', 'c3 allows d4 recapturing with a pawn; Bxc6 may double the pawns first.'],
+      ],
     },
     'sicilian-accelerated-dragon': {
       moves: {
@@ -882,6 +997,10 @@ const TEXTS: Texts = {
           'Accelerated Dragon: a fast fianchetto to play ...d5 in one go.',
           'c4 (Maroczy) stops ...d5 for good.'],
       },
+      plan: [
+        ['Bishop on the diagonal', 'Bg7 presses d4 before ...d6.'],
+        ['...d5 in one go', 'Without ...d6 played, Black can break with ...d5 without losing time.'],
+      ],
     },
     'sicilian-kalashnikov-variation': {
       moves: {
@@ -902,6 +1021,10 @@ const TEXTS: Texts = {
           'Sveshnikov: kicks the knight for time, accepting the hole on d5.',
           'Ndb5 targets d6; then plant a knight on d5.'],
       },
+      plan: [
+        ['Support e5', 'The knight goes to b5 and ...d6 holds the pawn. d5 is weak, but Black gets activity.'],
+        ['Kick the knight', '...a6 sends the knight to a3 and ...b5 takes space.'],
+      ],
     },
     'sicilian-four-knights': {
       moves: {
@@ -979,6 +1102,10 @@ const TEXTS: Texts = {
           'Scheveningen: a d6-e6 wall controlling d5 and f5.',
           'g4 (Keres Attack) grabs space before Black castles.'],
       },
+      plan: [
+        ['The small centre', 'Pawns on d6 and e6 control d5 and e5; the king goes to g8.'],
+        ['Queenside play', '...a6, ...Qc7 and ...b5 counterattack along the c-file.'],
+      ],
     },
     'sicilian-classical-defense': {
       moves: {
@@ -1005,6 +1132,9 @@ const TEXTS: Texts = {
           'Taimanov: presses d4 and minds the dark squares.',
           'Nb5 targets d6, the line\'s weak spot.'],
       },
+      plan: [
+        ['Bishop against e4', '...a6, ...b5 and ...Bb7 attack e4 along the diagonal.'],
+      ],
     },
     'sicilian-taimanov-main-line': {
       moves: {
@@ -1022,6 +1152,10 @@ const TEXTS: Texts = {
           'Kan: denies b5 to knight and bishop and keeps options.',
           'c4 stops ...d5 and takes space; Bd3 aims at the king.'],
       },
+      plan: [
+        ['Flexibility', '...a6 takes b5 away; ...Qc7 takes the c-file.'],
+        ['Expand', '...b5 and ...Bb7 press e4 without committing the knights.'],
+      ],
     },
     'sicilian-alapin': {
       why: 'Prepares d4 so a pawn can recapture, keeping two centre pawns.',
@@ -1048,6 +1182,9 @@ const TEXTS: Texts = {
           'Closed Sicilian: supports e4 and keeps the centre shut.',
           '...g6 and ...Bg7 target d4, then ...b5 advances on the queenside.'],
       },
+      plan: [
+        ['Kingside attack', 'd3 holds the centre and f4 gains space to attack.'],
+      ],
     },
     'closed-sicilian-classical-variation': {
       moves: {
@@ -1075,6 +1212,10 @@ const TEXTS: Texts = {
           'Direct Grand Prix: kingside space.',
           '...d5 exploits the missing knight on c3.'],
       },
+      plan: [
+        ['Pieces for the attack', 'With f4 in, Nf3 and Bc4 aim at f7.'],
+        ['Break with f5', 'f5 opens the f-file. Watch for ...d5 in the centre.'],
+      ],
     },
     'sicilian-bowdler-attack': {
       moves: {
@@ -1114,6 +1255,9 @@ const TEXTS: Texts = {
           'French: prepares ...d5 with firm support, shutting in the c8 bishop.',
           'd4 takes the whole centre.'],
       },
+      plan: [
+        ['Preparing ...d5', '...e6 supports ...d5: Black hits e4 next move, at the price of shutting in the c8 bishop.'],
+      ],
     },
     'french-defense-main-line': {
       moves: {
@@ -1152,6 +1296,10 @@ const TEXTS: Texts = {
           'Tarrasch: defends e4 without allowing the pin.',
           '...c5 exploits the lack of pressure on d5.'],
       },
+      plan: [
+        ['No pin to worry about', 'Nd2 avoids ...Bb4 and keeps c3 free to support d4.'],
+        ['Hold d4', 'c3 recaptures on d4 if Black plays ...c5.'],
+      ],
     },
     'french-defense-tarrasch-advance-variation': {
       moves: {
@@ -1175,6 +1323,10 @@ const TEXTS: Texts = {
       replies: {
         'e4 e6 d4 d5 Nc3': 'Defends e4 while developing and keeps the tension.',
       },
+      plan: [
+        ['Pin plus ...c5', 'The bishop pins c3, e4\'s defender, and ...c5 attacks d4.'],
+        ['Add to c3', '...Ne7 and ...Qa5 pile on the pinned knight.'],
+      ],
     },
     'french-defense-winawer-advance-variation': {
       moves: {
@@ -1189,6 +1341,10 @@ const TEXTS: Texts = {
           'Classical: the knight attacks e4.',
           'Bg5 pins; e5 kicks.'],
       },
+      plan: [
+        ['After e5, strike', 'If White advances, the knight retreats and ...c5 hits d4.'],
+        ['More pressure', '...Nc6 attacks d4 and the e7 bishop breaks the pin.'],
+      ],
     },
     'french-defense-exchange-variation': {
       moves: {
@@ -1199,6 +1355,10 @@ const TEXTS: Texts = {
           'Recaptures, freeing the c8 bishop.',
           'c4 unbalances by pressing d5.'],
       },
+      plan: [
+        ['Develop freely', 'With no chain, the c8 bishop is free; ...Bd6 aims at h2.'],
+        ['Active pieces', '...Bf5 and ...Nc6 fight for e4 and d4.'],
+      ],
     },
     'french-defense-exchange-variation-with-c4': {
       moves: {
@@ -1213,6 +1373,9 @@ const TEXTS: Texts = {
           'Caro-Kann: prepares ...d5 without shutting in the c8 bishop.',
           'd4 takes the whole centre before ...d5.'],
       },
+      plan: [
+        ['Preparing ...d5', 'c6 lets a pawn recapture on d5 and the c8 bishop stays free.'],
+      ],
     },
     'caro-kann-defense-hillbilly-attack': {
       moves: {
@@ -1264,6 +1427,10 @@ const TEXTS: Texts = {
           'Recaptures, opening the c-file.',
           'c4 (Panov) presses d5; Bd3 plays quietly.'],
       },
+      plan: [
+        ['Develop', 'Symmetrical structure: ...Nc6 eyes d4.'],
+        ['Pin, then e6', '...Bg4 comes out before ...e6, staying active.'],
+      ],
     },
     'caro-kann-panov-botvinnik-attack': {
       moves: {
@@ -1271,6 +1438,10 @@ const TEXTS: Texts = {
           'Panov Attack: challenges d5, accepting an isolated d-pawn for activity.',
           '...Nf6 and ...e6; then blockade d5 and attack the isolani.'],
       },
+      plan: [
+        ['Press d5', 'Nc3 joins c4 against d5.'],
+        ['Play the isolated pawn', 'An isolated d-pawn gives the pieces room: bishop at h7 and castle.'],
+      ],
     },
     'caro-kann-classical': {
       moves: {
@@ -1296,6 +1467,10 @@ const TEXTS: Texts = {
       replies: {
         'e4 c6 d4 d5 Nc3': 'Defends e4 with development and welcomes the trade on good terms.',
       },
+      plan: [
+        ['Prepare ...Ngf6', '...Nd7 allows recapturing on f6 without doubled pawns.'],
+        ['Close the structure', 'With the bishop already out, ...e6 is safe.'],
+      ],
     },
     'caro-kann-classical-attack': {
       moves: {
@@ -1433,6 +1608,10 @@ const TEXTS: Texts = {
       replies: {
         'e4 d5 exd5': 'Gains time later: the black queen that recaptures will be hit by Nc3.',
       },
+      plan: [
+        ['Recover with the knight', '...Nxd5 regains the pawn without exposing the queen.'],
+        ['Bring the bishop out', '...Bg4 comes out early and disturbs White.'],
+      ],
     },
     'scandinavian-icelandic-gambit': {
       moves: {
@@ -1453,6 +1632,10 @@ const TEXTS: Texts = {
           'The queen stays active and will pin the knight once d4 is played.',
           'd4 and Bd2 set up a discovered attack on the queen.'],
       },
+      plan: [
+        ['A home for the queen', '...c6 gives the queen a retreat; ...Bf5 activates the bishop.'],
+        ['Pin c3', 'The a5 queen and ...Bb4 hit the knight.'],
+      ],
     },
     'scandinavian-modern-variation': {
       moves: {
@@ -1612,6 +1795,10 @@ const TEXTS: Texts = {
           'Takes the centre, controls e5 and c5 and frees the c1 bishop, already defended by the queen.',
           '...d5 or ...Nf6 stop e4 and contest the centre.'],
       },
+      plan: [
+        ['A protected centre', 'd4 controls e5 and c5 and is already defended by the queen.'],
+        ['Bishop out first', 'The c1 bishop comes out before e3.'],
+      ],
     },
     'queens-pawn-game': {
       moves: {
@@ -1619,6 +1806,10 @@ const TEXTS: Texts = {
           'Stops e4 and claims the centre symmetrically.',
           'c4 attacks d5 to win the centre.'],
       },
+      plan: [
+        ['Control e4', '...d5 and ...Nf6 prevent e4.'],
+        ['Answer in the centre', '...c5 is how Black challenges d4.'],
+      ],
     },
     'queens-gambit': {
       moves: {
@@ -1641,6 +1832,10 @@ const TEXTS: Texts = {
           'Queen\'s Gambit Declined: holds d5 with a pawn and frees the f8 bishop.',
           'cxd5 exd5 fixes the structure and allows a b4-b5 minority attack.'],
       },
+      plan: [
+        ['Develop and castle', '...e6 holds d5; the price is a shut-in c8 bishop.'],
+        ['Free yourself with ...c5', 'When ready, ...c5 challenges d4 and opens the game.'],
+      ],
     },
     'queens-gambit-declined-orthodox': {
       moves: {
@@ -1721,6 +1916,10 @@ const TEXTS: Texts = {
       replies: {
         'd4 d5 c4 c6 Nf3': 'Develops and protects d4 before resolving the centre.',
       },
+      plan: [
+        ['Take and keep', 'The threat is to take on c4 and hold it with ...b5.'],
+        ['Unleash the bishop', '...Bb7 and ...c5 activate everything at once.'],
+      ],
     },
     'albin-countergambit': {
       why: 'Albin: strikes d4 and creates an annoying advanced pawn.',
@@ -1729,6 +1928,10 @@ const TEXTS: Texts = {
           'Albin Countergambit: gives a pawn to wedge one on d4.',
           'Take with dxe5, but avoid an early e3.'],
       },
+      plan: [
+        ['A wedge pawn', '...d4 takes squares from White in return for the pawn.'],
+        ['Regain the pawn', '...Nc6 hits e5 and the bishop supports the attack.'],
+      ],
     },
     'albin-countergambit-lasker-trap': {
       moves: {
@@ -1829,6 +2032,9 @@ const TEXTS: Texts = {
           'Stops e4 and keeps every Indian defence available.',
           'c4 takes space and prepares Nc3 with e4.'],
       },
+      plan: [
+        ['Control e4 with pieces', '...Nf6 already stops e4; Black chooses the system later.'],
+      ],
     },
     'london-system-2': {
       moves: {
@@ -1867,6 +2073,10 @@ const TEXTS: Texts = {
           'Lets White build the centre, to attack it later with the g7 bishop.',
           'Take the centre but keep d4 defended.'],
       },
+      plan: [
+        ['Centre later', 'The king gets safe before attacking White\'s pawns.'],
+        ['The ...e5 strike', '...d6 and ...e5 challenge d4 with the bishop behind.'],
+      ],
     },
     'grunfeld-defense': {
       moves: {
@@ -1992,6 +2202,10 @@ const TEXTS: Texts = {
           'Queen\'s Indian: the bishop goes to b7 or a6 to control e4.',
           'g3 and Bg2 oppose a bishop on the same diagonal.'],
       },
+      plan: [
+        ['Bishop owns e4', 'The b7 bishop controls the square White wants.'],
+        ['Occupy e4', 'After castling the knight jumps to e4.'],
+      ],
     },
     'benoni-defense': {
       moves: {
@@ -2101,6 +2315,9 @@ const TEXTS: Texts = {
           'Englund Gambit: hits d4 on move one, betting on traps.',
           'Take it and be willing to give the pawn back.'],
       },
+      plan: [
+        ['Attack e5', '...Nc6 and ...Qe7 win the pawn back.'],
+      ],
     },
     'englund-gambit-trap': {
       moves: {
@@ -2143,6 +2360,10 @@ const TEXTS: Texts = {
           'A reversed Sicilian: takes the centre and denies White d4.',
           'White plays a tempo up: g3 and Bg2 target d5.'],
       },
+      plan: [
+        ['Reversed Sicilian', 'Black plays a Sicilian with colours reversed, a tempo down.'],
+        ['Break now', '...d5 takes the centre.'],
+      ],
     },
     'english-four-knights': {
       moves: {
@@ -2189,6 +2410,9 @@ const TEXTS: Texts = {
           'Copies the idea, controlling d4 so White cannot own the centre.',
           'A well timed d4 breaks the symmetry a tempo up.'],
       },
+      plan: [
+        ['Watch d4', 'Black mirrors and controls d4.'],
+      ],
     },
     'symmetrical-english-double-fianchetto-variation': {
       moves: {
@@ -2261,6 +2485,9 @@ const TEXTS: Texts = {
           'Develops, stops ...e5 and prepares castling while keeping the pawns flexible.',
           'Claim the centre with ...d5 and ...c5 before White picks a setup.'],
       },
+      plan: [
+        ['Attack from the side', 'c4 challenges d5 without occupying the centre.'],
+      ],
     },
     'reti-main-line': {
       moves: {
@@ -2393,6 +2620,10 @@ const TEXTS: Texts = {
           'Prepares Bg2 and flexible play on the long diagonal.',
           'Occupy the centre and back it with ...c6.'],
       },
+      plan: [
+        ['Fianchetto first', 'The bishop aims at d5 and b7; central pawns come later.'],
+        ['Early king safety', 'Nf3 and castle: flexible against any setup.'],
+      ],
     },
     'polish-opening': {
       moves: {
@@ -2400,6 +2631,10 @@ const TEXTS: Texts = {
           'Grabs wing space and prepares Bb2, offering the pawn to the f8 bishop (Polish).',
           '...e5 opens the line to b4: after Bb2 Black can play ...Bxb4.'],
       },
+      plan: [
+        ['Bishop to b2', 'b4 gains space and opens the long diagonal.'],
+        ['Push the pawn', 'b5 takes c6 from the black knight.'],
+      ],
     },
     'vant-kruijs-opening': {
       moves: {

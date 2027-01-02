@@ -5,7 +5,7 @@ import { writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { piecesAfter } from '../src/app/position.ts';
 import { controlled } from '../src/layers/explain.ts';
-import { bare, openingById, repliesAt } from '../src/layers/openings.ts';
+import { bare, openingAt, openingById, repliesAt } from '../src/layers/openings.ts';
 import { PLANS } from '../src/openings/lessons.ts';
 import { possible } from './possible.mjs';
 
@@ -68,7 +68,10 @@ for (const [id, plan] of Object.entries(PLANS)) {
         const placed = new Set(line.filter((_, k) => (base.length + k) % 2 === (plan.side === 'w' ? 0 : 1)).map((uci) => uci.slice(2, 4)));
         const safe = (uci) => !placed.has(uci.slice(2, 4)) && uci.length === 4;
         const good = [...book.filter((uci) => natural.includes(uci)), ...natural].filter(safe);
-        const tries = [[good, later, step.aim], [good, later, []], [scored.map((m) => m.uci).filter(safe), later, []], [good, [], []],
+        /* resposta que forma outra abertura é uma variante, não um passo: só em último caso */
+        const named = (uci) => openingAt([...sans, ...names, bare(list.find(([u]) => u === uci)[1])])?.official;
+        const quiet = scored.map((m) => m.uci).filter((uci) => safe(uci) && !named(uci));
+        const tries = [[good.filter((uci) => !named(uci)), later, step.aim], [quiet, later, []], [good, later, step.aim], [good, later, []], [scored.map((m) => m.uci).filter(safe), later, []], [good, [], []],
           [scored.map((m) => m.uci), [], []]];
         let reply, level = 0;
         for (; level < tries.length && !reply; level++) {
@@ -79,7 +82,7 @@ for (const [id, plan] of Object.entries(PLANS)) {
           }
         }
         if (!reply) throw new Error(`${id} passo ${i + 1}: sem resposta antes de ${move}`);
-        if (level > 2) console.log(`  aviso (nível ${level}): ${id} passo ${i + 1}, ${move}`);
+        if (level > 3) console.log(`  aviso (nível ${level}): ${id} passo ${i + 1}, ${move}`);
         names.push(bare(list.find(([uci]) => uci === reply)[1])); line.push(reply);
         moves = [...base, ...line]; list = await legal(moves);
       }

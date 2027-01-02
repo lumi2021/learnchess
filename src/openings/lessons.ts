@@ -798,6 +798,241 @@ export const PLANS: Readonly<Record<string, Plan>> = {
   'scotch-gambit': SCOTCH_GAMBIT,
   'stafford-gambit': STAFFORD,
   'caro-kann-alien-gambit-nd2-variation': ALIEN,
+  'kings-pawn-opening': plan('kings-pawn-opening', 'w', [
+    step('', 'd1h5 f1c4'),
+    step('d2d4', 'd4e5 d4c5'),
+  ]),
+  'open-game': plan('open-game', 'b', [
+    step('', 'd8h4 f8c5'),
+    step('b8c6 f8c5', 'c6d4 c5f2'),
+  ]),
+  'kings-knight-opening': plan('kings-knight-opening', 'w', [
+    step('', 'f3e5 f3d4'),
+    step('b1c3', 'c3d5 c3e4'),
+  ]),
+  'kings-knight-normal-variation': plan('kings-knight-normal-variation', 'b', [
+    step('g8f6', 'f6e4'),
+    step('f8c5 e8g8', 'c5f2'),
+  ]),
+  'giuoco-piano': plan('giuoco-piano', 'b', [
+    step('g8f6', 'f6e4'),
+    step('d7d6 e8g8', 'd6e5'),
+  ]),
+  'two-knights-defense': plan('two-knights-defense', 'b', [
+    step('d7d5', 'd5c4 d5e4'),
+    step('f8e7 e8g8', 'e7g5'),
+  ]),
+  'italian-giuoco-pianissimo': plan('italian-giuoco-pianissimo', 'w', [
+    step('c2c3', 'c3d4'),
+    step('e1g1 f1e1 b1d2 d2f1 f1g3', 'g3f5'),
+  ]),
+  'two-knights-fried-liver-attack': plan('two-knights-fried-liver-attack', 'w', [
+    step('d1f3', 'f3f7 f3d5'),
+    step('b1c3', 'c3d5 c4d5'),
+  ]),
+  'two-knights-traxler-counterattack': plan('two-knights-traxler-counterattack', 'b', [
+    step('c5f2', 'f2e1'),
+    step('f6e4', 'e4g5 e4f2'),
+  ]),
+  'blackburne-shilling-gambit': plan('blackburne-shilling-gambit', 'b', [
+    step('d8g5', 'g5g2 g5e5'),
+    step('g5g2', 'g2h1'),
+  ]),
+  'hungarian-defense': plan('hungarian-defense', 'b', [
+    step('g8f6', 'f6e4'),
+    step('e8g8 d7d6', 'd6e5'),
+  ]),
+  'ruy-lopez-morphy-defense': plan('ruy-lopez-morphy-defense', 'b', [
+    step('b5a4 b7b5', 'b5a4'),
+    step('g8f6 f8e7 e8g8', 'f6e4'),
+  ]),
+  'ruy-lopez-exchange-variation': plan('ruy-lopez-exchange-variation', 'b', [
+    step('f8d6', 'd6h2'),
+    step('f7f6', 'f6e5'),
+  ]),
+  'ruy-lopez-marshall-attack': plan('ruy-lopez-marshall-attack', 'b', [
+    step('e4d5 f6d5', 'd5c3'),
+    step('f3e5 c6e5 e1e5 c7c6 e7d6 d8h4', 'h4h2'),
+  ]),
+  'ruy-lopez-closed-variation': plan('ruy-lopez-closed-variation', 'w', [
+    step('b3c2', 'c2e4'),
+    step('d2d4 b1d2 d2f1 f1g3', 'g3f5'),
+  ]),
+  'scotch-game': plan('scotch-game', 'w', [
+    step('b1c3', 'c3d5'),
+    step('c1e3 d1d2 e1c1', 'd2d6'),
+  ]),
+  'three-knights-opening': plan('three-knights-opening', 'w', [
+    step('f1b5', 'b5c6'),
+    step('d2d4', 'd4e5 d4c5'),
+  ]),
+  'ponziani-opening': plan('ponziani-opening', 'w', [
+    step('d2d4', 'd4e5 d4c5'),
+    step('d1a4', 'a4c6'),
+  ]),
+  'cochrane-gambit': plan('cochrane-gambit', 'w', [
+    step('d2d4', 'd4e5 d4c5'),
+    step('b1c3 f1c4', 'c4f7'),
+  ]),
+  'halloween-gambit': plan('halloween-gambit', 'w', [
+    step('d4d5', 'd5c6 d5e6'),
+    step('f2f4', 'f4e5'),
+  ]),
+  'latvian-gambit': plan('latvian-gambit', 'b', [
+    step('b8c6 g8f6', 'f6e4'),
+    step('f3e5 d8f6', 'f6e5', true),
+  ]),
+  'elephant-gambit': plan('elephant-gambit', 'b', [
+    step('f8d6', 'd6e5'),
+    step('g8f6', 'f6d5'),
+  ]),
+  'kings-gambit-accepted': plan('kings-gambit-accepted', 'w', [
+    step('d2d4 c1f4', 'f4c7'),
+  ]),
+  'kings-gambit-kieseritzky-gambit': plan('kings-gambit-kieseritzky-gambit', 'w', [
+    step('f3e5', 'e5f7 e5g4'),
+    step('d2d4 c1f4', 'f4e5'),
+  ]),
+  'bishops-opening': plan('bishops-opening', 'w', [
+    step('d2d3', 'd3e4'),
+    step('d1f3', 'f3f7'),
+  ]),
+  'wayward-queen-attack': plan('wayward-queen-attack', 'w', [
+    step('', 'h5e5 h5f7'),
+    step('f1c4', 'c4f7 h5f7'),
+  ]),
+  'center-game': plan('center-game', 'b', [
+    step('b8c6', 'c6d4'),
+    step('g8f6 f8e7 e8g8', 'f6e4'),
+  ]),
+  'sicilian-2-nf3': plan('sicilian-2-nf3', 'w', [
+    step('', 'f3d4'),
+    step('b1c3', 'c3d5 c3e4'),
+  ]),
+  'sicilian-rossolimo-attack': plan('sicilian-rossolimo-attack', 'w', [
+    step('e1g1 f1e1', 'e1e4'),
+    step('c2c3', 'c3d4'),
+  ]),
+  'sicilian-accelerated-dragon': plan('sicilian-accelerated-dragon', 'b', [
+    step('f8g7', 'g7d4'),
+    step('g8f6 e8g8 d7d5', 'd5e4'),
+  ]),
+  'sicilian-sveshnikov': plan('sicilian-sveshnikov', 'b', [
+    step('d7d6', 'd6e5'),
+    step('a7a6 b7b5', 'b5c4'),
+  ]),
+  'sicilian-scheveningen': plan('sicilian-scheveningen', 'b', [
+    step('f8e7 e8g8', 'e7g5'),
+    step('a7a6 d8c7 b7b5', 'b5c4'),
+  ]),
+  'sicilian-taimanov': plan('sicilian-taimanov', 'b', [
+    step('a7a6 b7b5 c8b7', 'b7e4'),
+  ]),
+  'sicilian-kan': plan('sicilian-kan', 'b', [
+    step('d8c7', 'c7c3'),
+    step('b7b5 c8b7', 'b7e4'),
+  ]),
+  'closed-sicilian': plan('closed-sicilian', 'w', [
+    step('d2d3 f2f4', 'f4e5'),
+  ]),
+  'sicilian-grand-prix-attack': plan('sicilian-grand-prix-attack', 'w', [
+    step('g1f3 f1c4', 'c4f7'),
+    step('f4f5', 'f5e6'),
+  ]),
+  'french-defense': plan('french-defense', 'b', [
+    step('', 'e6d5'),
+  ]),
+  'french-defense-tarrasch': plan('french-defense-tarrasch', 'w', [
+    step('g1f3 f1d3', 'd3h7'),
+    step('c2c3', 'c3d4'),
+  ]),
+  'french-defense-winawer': plan('french-defense-winawer', 'b', [
+    step('c7c5', 'c5d4'),
+    step('g8e7 d8a5', 'a5c3'),
+  ]),
+  'french-defense-classical': plan('french-defense-classical', 'b', [
+    step('c7c5', 'c5d4'),
+    step('b8c6 f8e7', 'c6d4'),
+  ]),
+  'french-defense-exchange-variation': plan('french-defense-exchange-variation', 'b', [
+    step('f8d6 g8e7', 'd6h2'),
+    step('c8f5 b8c6', 'c6d4'),
+  ]),
+  'caro-kann-defense': plan('caro-kann-defense', 'b', [
+    step('', 'c6d5'),
+  ]),
+  'caro-kann-exchange-variation': plan('caro-kann-exchange-variation', 'b', [
+    step('b8c6 g8f6', 'c6d4'),
+    step('c8g4 e7e6', 'g4f3'),
+  ]),
+  'caro-kann-panov-botvinnik-attack': plan('caro-kann-panov-botvinnik-attack', 'w', [
+    step('b1c3 g1f3', 'c3d5'),
+    step('f1d3 e1g1', 'd3h7'),
+  ]),
+  'caro-kann-classical': plan('caro-kann-classical', 'b', [
+    step('b8d7', 'd7f6 d7e5'),
+    step('e7e6 g8f6', 'f6e4'),
+  ]),
+  'modern-scandinavian-defense': plan('modern-scandinavian-defense', 'b', [
+    step('f6d5', 'd5c3'),
+    step('c8g4', 'g4e2'),
+  ]),
+  'scandinavian-defense-main-line': plan('scandinavian-defense-main-line', 'b', [
+    step('c7c6 g8f6 c8f5', 'f5c2'),
+    step('e7e6 f8b4', 'b4c3'),
+  ]),
+  'queens-pawn-opening': plan('queens-pawn-opening', 'w', [
+    step('', 'd4e5 d4c5'),
+    step('c1f4', 'f4c7'),
+  ]),
+  'queens-pawn-game': plan('queens-pawn-game', 'b', [
+    step('g8f6', 'f6e4'),
+    step('c7c5', 'c5d4'),
+  ]),
+  'queens-gambit-declined': plan('queens-gambit-declined', 'b', [
+    step('g8f6 f8e7 e8g8', 'f6e4'),
+    step('c7c5', 'c5d4'),
+  ]),
+  'semi-slav-defense': plan('semi-slav-defense', 'b', [
+    step('d5c4 b7b5', 'b5c4'),
+    step('c8b7 c6c5', 'b7f3 c5d4'),
+  ]),
+  'albin-countergambit': plan('albin-countergambit', 'b', [
+    step('d4e5 d5d4', 'd4c3 d4e3'),
+    step('b8c6 c8f5', 'c6e5'),
+  ]),
+  'indian-defense': plan('indian-defense', 'b', [
+    step('e7e6 f8b4', 'b4d2'),
+  ]),
+  'kings-indian-defense': plan('kings-indian-defense', 'b', [
+    step('f8g7 e8g8', 'g7d4'),
+    step('d7d6 e7e5', 'e5d4'),
+  ]),
+  'queens-indian-defense': plan('queens-indian-defense', 'b', [
+    step('c8b7', 'b7e4'),
+    step('f8e7 e8g8 f6e4', 'e4c3'),
+  ]),
+  'englund-gambit': plan('englund-gambit', 'b', [
+    step('b8c6 d8e7', 'e7e5 c6e5'),
+  ]),
+  'symmetrical-english': plan('symmetrical-english', 'b', [
+    step('b8c6', 'c6d4'),
+  ]),
+  'english-reversed-sicilian': plan('english-reversed-sicilian', 'b', [
+    step('g8f6', 'f6d5 f6e4'),
+    step('d7d5', 'd5c4'),
+  ]),
+  'reti-opening': plan('reti-opening', 'w', [
+    step('c2c4', 'c4d5'),
+  ]),
+  'polish-opening': plan('polish-opening', 'w', [
+    step('c1b2', 'b2e5'),
+    step('b4b5', 'b5c6'),
+  ]),
+  'benkos-opening': plan('benkos-opening', 'w', [
+    step('f1g2', 'g2d5'),
+    step('g1f3 e1g1', 'f3e5'),
+  ]),
   'italian-game': ITALIAN,
   'evans-gambit': EVANS,
   'two-knights-knight-attack-ng5': FRIED_LIVER,

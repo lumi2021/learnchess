@@ -10,6 +10,10 @@ const TEXTS: Texts = {
           'Ocupa o centro, controla d5 e f5 e abre dama e bispo de uma vez.',
           'Dispute d4 e d5: ...e5, ...c5, ...e6 ou ...c6.'],
       },
+      plan: [
+        ['Linhas abertas', 'e4 solta a dama e o bispo de f1 num lance só. Bc4 e a dama já miram o lado do rei.'],
+        ['O ideal: dois peões no centro', 'Se as pretas deixarem, d4 ao lado de e4 tira casas das peças delas.'],
+      ],
     },
     'open-game': {
       moves: {
@@ -17,6 +21,10 @@ const TEXTS: Texts = {
           'Disputa o centro de igual para igual e abre dama e bispo.',
           'Nf3 ataca e5 desenvolvendo.'],
       },
+      plan: [
+        ['Centro dividido', 'e5 impede d4 de graça e abre a dama e o bispo de f8.'],
+        ['Vigiar d4 e mirar f2', 'O cavalo defende e5 e vigia d4; o bispo olha f2, o ponto fraco branco.'],
+      ],
     },
     'kings-knight-opening': {
       moves: {
@@ -24,6 +32,10 @@ const TEXTS: Texts = {
           'Ataca e5, desenvolve e aproxima o roque.',
           '...Nc6 defende desenvolvendo; ...Nf6 contra-ataca e4.'],
       },
+      plan: [
+        ['Atacar desenvolvendo', 'Nf3 ataca e5 e obriga as pretas a responder antes de fazerem o que queriam.'],
+        ['Somar o cavalo da dama', 'Nc3 protege e4 e disputa d5.'],
+      ],
     },
     'kings-knight-normal-variation': {
       moves: {
@@ -31,6 +43,10 @@ const TEXTS: Texts = {
           'Defende e5 com desenvolvimento e olha para d4.',
           'Bb5 ataca o defensor; d4 abre; Bc4 mira f7.'],
       },
+      plan: [
+        ['Contra-atacar e4', 'Com e5 defendido, ...Nf6 devolve a pressão no centro branco.'],
+        ['Bispo ativo e rei seguro', '...Bc5 mira f2 e o roque sai rápido.'],
+      ],
     },
     'italian-game': {
       moves: {
@@ -53,6 +69,10 @@ const TEXTS: Texts = {
           'O bispo mira f2 e controla d4.',
           'c3 prepara d4 ganhando tempo no bispo.'],
       },
+      plan: [
+        ['Pressionar e4', 'Com o bispo em c5 mirando f2, ...Nf6 ataca o outro peão branco.'],
+        ['Sustentar e5', '...d6 firma o peão, abre o bispo de c8 e o roque completa o desenvolvimento.'],
+      ],
     },
     'evans-gambit': {
       moves: {
@@ -137,6 +157,10 @@ const TEXTS: Texts = {
           'Dois Cavalos: contra-ataca e4.',
           'Ng5 ataca f7; d3 joga calmo.'],
       },
+      plan: [
+        ['A resposta a Ng5', 'Se o cavalo atacar f7, ...d5 bloqueia o bispo de c4 e abre jogo.'],
+        ['Alternativa calma', '...Be7 controla g5 e prepara o roque, sem linhas afiadas.'],
+      ],
     },
     'italian-giuoco-pianissimo': {
       moves: {
@@ -144,6 +168,10 @@ const TEXTS: Texts = {
           'Defende e4 e evita complicações.',
           '...Bc5 ou ...Be7 completam o desenvolvimento.'],
       },
+      plan: [
+        ['Preparar d4 sem pressa', 'd3 já segura e4; c3 tira d4 das peças pretas e abre caminho para o bispo recuar.'],
+        ['A manobra do cavalo', 'Roque, torre em e1 e o cavalo da dama viaja até g3, mirando f5 ao lado do rei.'],
+      ],
     },
     'two-knights-traxler-counterattack': {
       moves: {
@@ -154,6 +182,10 @@ const TEXTS: Texts = {
           'Traxler: ignora f7 e contra-ataca f2.',
           'Bxf7+ é mais seguro que Nxf7.'],
       },
+      plan: [
+        ['Ignorar a ameaça', 'Se Cxf7, vem ...Bxf2+ tirando o rei branco do abrigo.'],
+        ['Os cavalos entram', '...Nxe4+ continua o ataque. É afiado: com precisão, as brancas ficam bem.'],
+      ],
     },
     'two-knights-knight-attack-ng5': {
       moves: {
@@ -183,6 +215,10 @@ const TEXTS: Texts = {
           'Fegatello: sacrifica para puxar o rei ao centro.',
           'Após Qf3+, defenda d5 com ...Ke6 e ...Ncb4.'],
       },
+      plan: [
+        ['Dama em f3 com xeque', 'Depois de ...Kxf7, Qf3+ obriga o rei a ir para e6 para salvar o cavalo de d5.'],
+        ['Empilhar em d5', 'Nc3 ataca a peça cravada. O rei preto no centro é a compensação pela peça dada.'],
+      ],
     },
     'two-knights-defense-na5': {
       why: 'Ataca o bispo, o principal atacante de f7, e evita o sacrifício que vem após ...Cxd5. Custa um peão, mas ganha tempo.',
@@ -193,6 +229,10 @@ const TEXTS: Texts = {
           'Blackburne Shilling: isca para Nxe5.',
           'Não capture e5: jogue Nxd4 ou O-O e fique melhor.'],
       },
+      plan: [
+        ['A isca', 'Se Nxe5??, ...Qg5 ataca o cavalo e g2 ao mesmo tempo.'],
+        ['Colher a torre', 'A dama entra em g2 e a torre não escapa. Se as brancas só capturarem em d4, a armadilha não existe.'],
+      ],
     },
     'italian-rousseau-gambit': {
       moves: {
@@ -207,6 +247,10 @@ const TEXTS: Texts = {
           'Húngara: defesa discreta que evita Ng5 e táticas.',
           'd4 aproveita a passividade para ganhar espaço.'],
       },
+      plan: [
+        ['Desenvolver sem riscos', 'Com o bispo em e7, Ng5 não existe e ...Nf6 ataca e4 com calma.'],
+        ['Posição sólida', 'Roque e ...d6: apertado, porém sem fraquezas.'],
+      ],
     },
     'ruy-lopez-spanish-opening': {
       moves: {
@@ -229,6 +273,10 @@ const TEXTS: Texts = {
           'Morphy: pergunta ao bispo se vai trocar ou recuar.',
           'Ba4 mantém a pressão; Bxc6 troca.'],
       },
+      plan: [
+        ['Expulsar o bispo', '...a6 faz a pergunta; ...b5 ganha espaço quando convier.'],
+        ['Desenvolver e rocar', '...Nf6 ataca e4, ...Be7 tapa a coluna e o rei sai do centro.'],
+      ],
     },
     'ruy-lopez-exchange-variation': {
       moves: {
@@ -239,6 +287,10 @@ const TEXTS: Texts = {
           'Recaptura abrindo dama e bispo, mantendo o par de bispos.',
           'O-O e d4: trocar damas favorece as brancas.'],
       },
+      plan: [
+        ['Usar o par de bispos', 'Os peões dobrados custam caro no final, mas os dois bispos compensam no meio-jogo.'],
+        ['Reforçar e5', '...f6 sustenta o peão e deixa o cavalo ir por e7.'],
+      ],
     },
     'ruy-lopez-marshall-attack': {
       moves: {
@@ -273,6 +325,10 @@ const TEXTS: Texts = {
           'Marshall: entrega um peão por um ataque forte ao rei.',
           'Aceite com exd5 e defenda com d4, ou fuja com d4 antes.'],
       },
+      plan: [
+        ['Aceitar dar o peão', 'Após exd5 Nxd5 as pretas entregam um peão por linhas e iniciativa.'],
+        ['Todas as peças no rei', '...c6, ...Bd6 e ...Qh4 montam o ataque contra h2.'],
+      ],
     },
     'ruy-lopez-closed-variation': {
       moves: {
@@ -289,6 +345,10 @@ const TEXTS: Texts = {
           'Evita ...Bg4 para jogar d4 em paz.',
           '...Na5 ou ...Nb8-d7 reagrupam para ...c5.'],
       },
+      plan: [
+        ['Guardar o bispo', 'h3 já impediu ...Bg4; o bispo em c2 protege e4 e volta a mirar o rei.'],
+        ['Centro e cavalo para g3', 'd4 toma o centro e o cavalo vai por d2–f1–g3 rumo a f5.'],
+      ],
     },
     'ruy-lopez-schliemann-gambit': {
       moves: {
@@ -359,6 +419,10 @@ const TEXTS: Texts = {
           'Recupera o peão com o cavalo no centro.',
           '...Nf6 ou ...Bc5 atacam logo o centro.'],
       },
+      plan: [
+        ['Desenvolver no centro aberto', 'O cavalo em d4 é forte; Nc3 protege e4 e olha d5.'],
+        ['Roque grande', 'Be3, Qd2 e roque longo colocam a torre direto na coluna d.'],
+      ],
     },
     'scotch-game-schmidt-variation': {
       why: 'Desenvolve atacando e4, então as brancas precisam responder.',
@@ -402,6 +466,10 @@ const TEXTS: Texts = {
           'Três Cavalos: defende e4 sem definir o bispo.',
           '...Nf6 forma os Quatro Cavalos; ...Bb4 pressiona.'],
       },
+      plan: [
+        ['Pressionar o defensor', 'Bb5 ataca quem defende e5, como na Ruy Lopez.'],
+        ['Abrir o centro', 'd4 transforma em uma Escocesa com cavalos já desenvolvidos.'],
+      ],
     },
     'four-knights-game': {
       moves: {
@@ -432,6 +500,10 @@ const TEXTS: Texts = {
           'Ganha centro com tempo.',
           '...Ng6 ou ...Nc6 e depois ...d5 seguram o ataque.'],
       },
+      plan: [
+        ['Perseguir os cavalos', 'Os peões d e e avançam com tempo nos cavalos pretos.'],
+        ['Rolo central', 'f4 forma três peões. É uma peça a menos: se as pretas devolverem no momento certo, ficam melhor.'],
+      ],
     },
     'four-knights-spanish-variation': {
       moves: {
@@ -479,6 +551,10 @@ const TEXTS: Texts = {
           'Ponziani: prepara d4, mas tira c3 do cavalo.',
           '...d5 ou ...Nf6 atacam e4 na hora.'],
       },
+      plan: [
+        ['c3 prepara d4', 'A ideia é formar dois peões centrais. Em troca, o cavalo da dama perde a casa c3.'],
+        ['Cravar o defensor', 'Qa4 crava o cavalo de c6 se o peão d sair.'],
+      ],
     },
     'konstantinopolsky-opening': {
       moves: {
@@ -529,6 +605,10 @@ const TEXTS: Texts = {
           'Cochrane: troca um cavalo por dois peões e o rei exposto.',
           'Capture e desenvolva rápido com ...Be7 e ...Re8.'],
       },
+      plan: [
+        ['Peça por dois peões e o rei', 'Depois de ...Kxf7, d4 toma o centro com o rei preto sem roque.'],
+        ['Atacar o rei', 'Nc3 e Bc4+ mantêm a pressão. Com defesa precisa, a peça vale mais.'],
+      ],
     },
     'petrovs-defense-main-line': {
       moves: {
@@ -605,6 +685,10 @@ const TEXTS: Texts = {
           'Gambito do Elefante: contra-ataca e4 ignorando e5.',
           'exd5 deixa as pretas sem compensação clara.'],
       },
+      plan: [
+        ['Bispo apoiando o centro', 'Se exd5, ...e4 ou ...Bd6 seguem com iniciativa em vez de recapturar.'],
+        ['Recuperar com calma', '...Nf6 olha d5. Objetivamente as brancas ficam melhor.'],
+      ],
     },
     'latvian-gambit': {
       moves: {
@@ -612,6 +696,10 @@ const TEXTS: Texts = {
           'Gambito Letão: um contra-ataque arriscado que enfraquece o rei.',
           'Nxe5 ou Bc4 punem a diagonal aberta.'],
       },
+      plan: [
+        ['Contra-atacar já', '...f5 ataca e4; as peças saem apoiando essa pressão.'],
+        ['Recuperar com a dama', 'Após Nxe5, ...Qf6 é a casa da dama. O gambito é arriscado: o rei fica aberto.'],
+      ],
     },
     'kings-gambit': {
       moves: {
@@ -644,6 +732,9 @@ const TEXTS: Texts = {
       replies: {
         'e4 e5 f4 exf4': 'Aceita o peão e abre a diagonal para ...Dh4, explorando o rei sem o peão f.',
       },
+      plan: [
+        ['Centro e recuperar f4', 'd4 toma o centro e o bispo captura o peão de f4.'],
+      ],
     },
     'kings-gambit-kieseritzky-gambit': {
       moves: {
@@ -654,6 +745,10 @@ const TEXTS: Texts = {
           'Kieseritzky: ataca a base dos peões antes que avancem.',
           '...g4 e depois Ne5 centralizado.'],
       },
+      plan: [
+        ['Cavalo para e5', 'h4 quebra a cadeia; se ...g4, o cavalo salta para e5 olhando g4 e f7.'],
+        ['Atrás do peão f4', 'd4 e Bxf4 recuperam material com centro e desenvolvimento.'],
+      ],
     },
     'kings-gambit-muzio-gambit': {
       moves: {
@@ -736,6 +831,10 @@ const TEXTS: Texts = {
           'O bispo mira f7, o ponto mais fraco das pretas.',
           '...Nf6 ataca e4 e bloqueia a ida da dama a h5.'],
       },
+      plan: [
+        ['Sem comprometer o cavalo', 'Bc4 mira f7; d3 segura e4 e deixa o peão f livre.'],
+        ['Bateria contra f7', 'Dama e bispo miram f7. É fácil de parar com ...Nf6.'],
+      ],
     },
     'scholars-mate': {
       moves: {
@@ -780,6 +879,10 @@ const TEXTS: Texts = {
           'A dama sai cedo atacando e5 (Wayward Queen).',
           '...Nc6 defende; depois ...g6 ganha tempo.'],
       },
+      plan: [
+        ['Duas ameaças', 'A dama ataca e5 e olha f7. ...Nc6 defende e5.'],
+        ['Ameaçar mate', 'Bc4 ameaça Qxf7#. Com ...g6 as pretas expulsam a dama e ganham tempo.'],
+      ],
     },
     'portuguese-opening': {
       moves: {
@@ -797,6 +900,10 @@ const TEXTS: Texts = {
           'Elimina o peão central.',
           'Qxd4 expõe a dama; c3 é o Gambito Dinamarquês.'],
       },
+      plan: [
+        ['Ganhar tempo na dama', 'Se Qxd4, ...Nc6 ataca a dama e desenvolve de graça.'],
+        ['Desenvolvimento rápido', '...Nf6, ...Be7 e roque; depois ...d5 ou ...Re8 contra e4.'],
+      ],
     },
     'danish-gambit': {
       moves: {
@@ -842,6 +949,10 @@ const TEXTS: Texts = {
           'Desenvolve e prepara d4.',
           'Cada resposta disputa d4 de um jeito: ...d6, ...Nc6 ou ...e6.'],
       },
+      plan: [
+        ['Preparar d4', 'Nf3 desenvolve e apoia d4, o lance que abre a posição a favor do desenvolvimento branco.'],
+        ['Desenvolver antes de decidir', 'Nc3 protege e4 e mantém a escolha de como jogar no centro.'],
+      ],
     },
     'sicilian-hyperaccelerated-dragon': {
       moves: {
@@ -866,6 +977,10 @@ const TEXTS: Texts = {
           'Rossolimo: ameaça trocar em c6 e dobrar os peões, sem abrir o centro.',
           '...g6 ou ...e6 com ...Nge7 recapturam sem dobrar peões.'],
       },
+      plan: [
+        ['Rocar rápido', 'Sem abrir o centro: roque e torre em e1 apoiam e4.'],
+        ['Preparar d4 depois', 'c3 permite d4 com recaptura de peão; Bxc6 pode dobrar os peões antes.'],
+      ],
     },
     'sicilian-accelerated-dragon': {
       moves: {
@@ -882,6 +997,10 @@ const TEXTS: Texts = {
           'Dragão Acelerado: fianqueto imediato para jogar ...d5 num só lance.',
           'c4 (Maroczy) trava ...d5 para sempre.'],
       },
+      plan: [
+        ['Bispo na diagonal', 'Bg7 pressiona d4 antes de jogar ...d6.'],
+        ['...d5 num lance só', 'Por não ter jogado ...d6, as pretas podem romper com ...d5 sem perder tempo.'],
+      ],
     },
     'sicilian-kalashnikov-variation': {
       moves: {
@@ -902,6 +1021,10 @@ const TEXTS: Texts = {
           'Sveshnikov: chuta o cavalo e ganha tempo, aceitando o buraco em d5.',
           'Ndb5 mira d6; depois instale um cavalo em d5.'],
       },
+      plan: [
+        ['Apoiar e5', 'O cavalo vai a b5 e ...d6 segura o peão. A casa d5 fica fraca, mas as pretas ganham atividade.'],
+        ['Expulsar o cavalo', '...a6 manda o cavalo para a3 e ...b5 toma espaço.'],
+      ],
     },
     'sicilian-four-knights': {
       moves: {
@@ -979,6 +1102,10 @@ const TEXTS: Texts = {
           'Scheveningen: muralha em d6 e e6 que controla d5 e f5.',
           'g4 (Ataque Keres) ganha espaço antes do roque preto.'],
       },
+      plan: [
+        ['Muro pequeno', 'Peões em d6 e e6 controlam d5 e e5; rei vai para g8.'],
+        ['Jogo na ala da dama', '...a6, ...Qc7 e ...b5 contra-atacam na coluna c.'],
+      ],
     },
     'sicilian-classical-defense': {
       moves: {
@@ -1005,6 +1132,9 @@ const TEXTS: Texts = {
           'Taimanov: pressiona d4 e guarda as casas pretas.',
           'Nb5 mira d6, a fraqueza da linha.'],
       },
+      plan: [
+        ['Bispo contra e4', '...a6, ...b5 e ...Bb7 atacam e4 pela diagonal.'],
+      ],
     },
     'sicilian-taimanov-main-line': {
       moves: {
@@ -1022,6 +1152,10 @@ const TEXTS: Texts = {
           'Kan: tira b5 do cavalo e do bispo e mantém tudo em aberto.',
           'c4 trava ...d5 e ganha espaço; Bd3 mira o roque.'],
       },
+      plan: [
+        ['Flexibilidade', '...a6 tira b5 das peças brancas; ...Qc7 ocupa a coluna c.'],
+        ['Expandir', '...b5 e ...Bb7 pressionam e4 sem definir os cavalos.'],
+      ],
     },
     'sicilian-alapin': {
       why: 'Prepara d4 para recapturar com peão, mantendo dois peões centrais.',
@@ -1048,6 +1182,9 @@ const TEXTS: Texts = {
           'Siciliana Fechada: apoia e4 e evita abrir o centro.',
           '...g6 e ...Bg7 miram d4; depois ...b5 avança na ala da dama.'],
       },
+      plan: [
+        ['Ataque no rei', 'd3 segura o centro e f4 ganha espaço para atacar.'],
+      ],
     },
     'closed-sicilian-classical-variation': {
       moves: {
@@ -1075,6 +1212,10 @@ const TEXTS: Texts = {
           'Grand Prix direto: espaço na ala do rei.',
           '...d5 aproveita que o cavalo ainda não está em c3.'],
       },
+      plan: [
+        ['Peças para o ataque', 'f4 já está; Nf3 e Bc4 miram f7.'],
+        ['Romper com f5', 'f5 abre a coluna f. Cuidado com ...d5, que contra-ataca no centro.'],
+      ],
     },
     'sicilian-bowdler-attack': {
       moves: {
@@ -1114,6 +1255,9 @@ const TEXTS: Texts = {
           'Francesa: prepara ...d5 com apoio firme, fechando o bispo de c8.',
           'd4 toma o centro inteiro.'],
       },
+      plan: [
+        ['Preparar ...d5', '...e6 apoia ...d5: as pretas vão bater em e4 no lance seguinte, em troca de fechar o bispo de c8.'],
+      ],
     },
     'french-defense-main-line': {
       moves: {
@@ -1152,6 +1296,10 @@ const TEXTS: Texts = {
           'Tarrasch: defende e4 sem permitir a cravada.',
           '...c5 aproveita que d2 não pressiona d5.'],
       },
+      plan: [
+        ['Peças sem cravada', 'Nd2 evita ...Bb4 e deixa c3 livre para apoiar d4.'],
+        ['Segurar d4', 'c3 recaptura em d4 se as pretas jogarem ...c5.'],
+      ],
     },
     'french-defense-tarrasch-advance-variation': {
       moves: {
@@ -1175,6 +1323,10 @@ const TEXTS: Texts = {
       replies: {
         'e4 e6 d4 d5 Nc3': 'Defende e4 desenvolvendo e mantém a tensão.',
       },
+      plan: [
+        ['Cravada e ...c5', 'O bispo crava c3, tirando o defensor de e4, e ...c5 ataca d4.'],
+        ['Somar em c3', '...Ne7 e ...Qa5 aumentam a pressão sobre o cavalo cravado.'],
+      ],
     },
     'french-defense-winawer-advance-variation': {
       moves: {
@@ -1189,6 +1341,10 @@ const TEXTS: Texts = {
           'Clássica: ataca e4 com o cavalo.',
           'Bg5 crava; e5 chuta.'],
       },
+      plan: [
+        ['Depois de e5, atacar', 'Se as brancas avançarem, o cavalo recua e ...c5 golpeia d4.'],
+        ['Mais pressão', '...Nc6 ataca d4 e o bispo em e7 desfaz a cravada.'],
+      ],
     },
     'french-defense-exchange-variation': {
       moves: {
@@ -1199,6 +1355,10 @@ const TEXTS: Texts = {
           'Recaptura liberando o bispo de c8.',
           'c4 desequilibra pressionando d5.'],
       },
+      plan: [
+        ['Desenvolver simétrico', 'Sem a cadeia, o bispo de c8 fica livre; ...Bd6 mira h2.'],
+        ['Peças ativas', '...Bf5 e ...Nc6 disputam e4 e d4.'],
+      ],
     },
     'french-defense-exchange-variation-with-c4': {
       moves: {
@@ -1213,6 +1373,9 @@ const TEXTS: Texts = {
           'Caro-Kann: prepara ...d5 sem fechar o bispo de c8.',
           'd4 toma o centro inteiro antes de ...d5.'],
       },
+      plan: [
+        ['Preparar ...d5', 'c6 permite recapturar em d5 com peão, e o bispo de c8 continua livre.'],
+      ],
     },
     'caro-kann-defense-hillbilly-attack': {
       moves: {
@@ -1264,6 +1427,10 @@ const TEXTS: Texts = {
           'Recaptura abrindo a coluna c.',
           'c4 (Panov) pressiona d5; Bd3 joga calmo.'],
       },
+      plan: [
+        ['Desenvolver', 'Estrutura simétrica: ...Nc6 olha d4.'],
+        ['Cravar e só depois e6', '...Bg4 sai antes de ...e6, mantendo o bispo ativo.'],
+      ],
     },
     'caro-kann-panov-botvinnik-attack': {
       moves: {
@@ -1271,6 +1438,10 @@ const TEXTS: Texts = {
           'Ataque Panov: desafia d5 aceitando um peão d isolado com peças ativas.',
           '...Nf6 e ...e6; depois bloqueie d5 e ataque o isolado.'],
       },
+      plan: [
+        ['Pressionar d5', 'Nc3 soma ao peão c4 contra d5.'],
+        ['Jogar com o isolado', 'Se sobrar um peão d isolado, as peças ganham casas: bispo para h7 e roque.'],
+      ],
     },
     'caro-kann-classical': {
       moves: {
@@ -1296,6 +1467,10 @@ const TEXTS: Texts = {
       replies: {
         'e4 c6 d4 d5 Nc3': 'Defende e4 com desenvolvimento e aceita a troca em boas condições.',
       },
+      plan: [
+        ['Preparar ...Ngf6', '...Nd7 permite recapturar em f6 sem dobrar peões.'],
+        ['Fechar a estrutura', 'Com o bispo já fora, ...e6 é seguro.'],
+      ],
     },
     'caro-kann-classical-attack': {
       moves: {
@@ -1433,6 +1608,10 @@ const TEXTS: Texts = {
       replies: {
         'e4 d5 exd5': 'Ganha tempo depois: a dama preta que recapturar será atacada por Cc3.',
       },
+      plan: [
+        ['Recuperar com o cavalo', '...Nxd5 recupera o peão sem expor a dama.'],
+        ['Desenvolver o bispo', '...Bg4 sai cedo e atrapalha o desenvolvimento branco.'],
+      ],
     },
     'scandinavian-icelandic-gambit': {
       moves: {
@@ -1453,6 +1632,10 @@ const TEXTS: Texts = {
           'A dama crava de longe o cavalo quando d4 sair e fica segura.',
           'd4 e Bd2 descobrem um ataque contra a dama.'],
       },
+      plan: [
+        ['Casa para a dama', '...c6 abre o recuo para a dama; ...Bf5 ativa o bispo.'],
+        ['Cravar c3', 'A dama em a5 e ...Bb4 atacam o cavalo.'],
+      ],
     },
     'scandinavian-modern-variation': {
       moves: {
@@ -1612,6 +1795,10 @@ const TEXTS: Texts = {
           'Ocupa o centro, controla e5 e c5 e abre o bispo de c1. O peão já nasce defendido pela dama.',
           '...d5 ou ...Nf6 impedem e4 e disputam o centro.'],
       },
+      plan: [
+        ['Centro protegido', 'd4 controla e5 e c5 e já nasce defendido pela dama.'],
+        ['Desenvolver o bispo', 'O bispo de c1 sai antes de e3.'],
+      ],
     },
     'queens-pawn-game': {
       moves: {
@@ -1619,6 +1806,10 @@ const TEXTS: Texts = {
           'Impede e4 e ocupa o centro de forma simétrica.',
           'c4 ataca d5 para ganhar o centro.'],
       },
+      plan: [
+        ['Controlar e4', '...d5 e ...Nf6 impedem e4.'],
+        ['Responder no centro', '...c5 é a forma das pretas desafiarem d4.'],
+      ],
     },
     'queens-gambit': {
       moves: {
@@ -1641,6 +1832,10 @@ const TEXTS: Texts = {
           'Gambito da Dama Recusado: segura d5 com um peão e abre o bispo de f8.',
           'cxd5 exd5 define a estrutura e permite o ataque de minoria com b4-b5.'],
       },
+      plan: [
+        ['Desenvolver e rocar', '...e6 mantém d5; o preço é o bispo de c8 fechado.'],
+        ['Libertar com ...c5', 'Quando prontas, ...c5 desafia d4 e abre a posição.'],
+      ],
     },
     'queens-gambit-declined-orthodox': {
       moves: {
@@ -1721,6 +1916,10 @@ const TEXTS: Texts = {
       replies: {
         'd4 d5 c4 c6 Nf3': 'Desenvolve e protege d4 antes de decidir o centro.',
       },
+      plan: [
+        ['Pegar e segurar', 'A ameaça é capturar em c4 e guardar o peão com ...b5.'],
+        ['Soltar o bispo', '...Bb7 e ...c5 ativam tudo de uma vez.'],
+      ],
     },
     'albin-countergambit': {
       why: 'Albin: contra-ataca d4 e cria um peão avançado que incomoda.',
@@ -1729,6 +1928,10 @@ const TEXTS: Texts = {
           'Contragambito Albin: cede o peão para cravar um peão em d4.',
           'Capture com dxe5, mas evite e3 cedo demais.'],
       },
+      plan: [
+        ['Peão cravado no campo branco', '...d4 tira casas das brancas em troca do peão.'],
+        ['Recuperar o peão', '...Nc6 ataca e5 e o bispo apoia o ataque.'],
+      ],
     },
     'albin-countergambit-lasker-trap': {
       moves: {
@@ -1829,6 +2032,9 @@ const TEXTS: Texts = {
           'Impede e4 e deixa em aberto qual defesa índia jogar.',
           'c4 toma espaço e prepara Nc3 com e4.'],
       },
+      plan: [
+        ['Controlar e4 com peças', '...Nf6 já impede e4; as pretas escolhem o sistema depois.'],
+      ],
     },
     'london-system-2': {
       moves: {
@@ -1867,6 +2073,10 @@ const TEXTS: Texts = {
           'Deixa as brancas montarem o centro para atacá-lo depois com o bispo em g7.',
           'Ocupe o centro, mas mantenha d4 defendido.'],
       },
+      plan: [
+        ['Deixar o centro para depois', 'O rei sai do centro antes de atacar os peões brancos.'],
+        ['O golpe ...e5', '...d6 e ...e5 desafiam d4, com o bispo atrás.'],
+      ],
     },
     'grunfeld-defense': {
       moves: {
@@ -1992,6 +2202,10 @@ const TEXTS: Texts = {
           'Índia da Dama: o bispo vai a b7 ou a6 para controlar e4.',
           'g3 e Bg2 opõem um bispo na mesma diagonal.'],
       },
+      plan: [
+        ['Bispo domina e4', 'O bispo em b7 controla a casa que as brancas querem.'],
+        ['Ocupar e4', 'Depois do roque, o cavalo salta para e4.'],
+      ],
     },
     'benoni-defense': {
       moves: {
@@ -2101,6 +2315,9 @@ const TEXTS: Texts = {
           'Gambito Englund: ataca d4 já no primeiro lance, apostando em armadilhas.',
           'Capture e depois devolva o peão em vez de se agarrar a ele.'],
       },
+      plan: [
+        ['Atacar e5', '...Nc6 e ...Qe7 recuperam o peão.'],
+      ],
     },
     'englund-gambit-trap': {
       moves: {
@@ -2143,6 +2360,10 @@ const TEXTS: Texts = {
           'Siciliana invertida: ocupa o centro e tira d4 das brancas.',
           'As brancas jogam com um tempo a mais: g3 e Bg2 miram d5.'],
       },
+      plan: [
+        ['Siciliana invertida', 'As pretas têm a Siciliana com cores trocadas, um tempo atrás.'],
+        ['Romper já', '...d5 ocupa o centro.'],
+      ],
     },
     'english-four-knights': {
       moves: {
@@ -2189,6 +2410,9 @@ const TEXTS: Texts = {
           'Copia a ideia: controla d4 para as brancas não dominarem o centro.',
           'd4 na hora certa rompe a simetria com um tempo a mais.'],
       },
+      plan: [
+        ['Vigiar d4', 'As pretas copiam e controlam d4.'],
+      ],
     },
     'symmetrical-english-double-fianchetto-variation': {
       moves: {
@@ -2261,6 +2485,9 @@ const TEXTS: Texts = {
           'Desenvolve, impede ...e5 e prepara o roque mantendo toda a flexibilidade nos peões.',
           'Ocupe o centro com ...d5 e ...c5 antes que as brancas escolham a formação.'],
       },
+      plan: [
+        ['Atacar de lado', 'c4 desafia d5 sem ocupar o centro.'],
+      ],
     },
     'reti-main-line': {
       moves: {
@@ -2393,6 +2620,10 @@ const TEXTS: Texts = {
           'Prepara Bg2 e um jogo flexível pela grande diagonal.',
           'Ocupe o centro e apoie-o com ...c6.'],
       },
+      plan: [
+        ['Fianqueto primeiro', 'O bispo mira d5 e b7; os peões centrais vêm depois.'],
+        ['Rei seguro cedo', 'Nf3 e roque: flexível contra qualquer formação.'],
+      ],
     },
     'polish-opening': {
       moves: {
@@ -2400,6 +2631,10 @@ const TEXTS: Texts = {
           'Ganha espaço na ala e prepara Bb2; o peão é oferecido ao bispo de f8 (Polonesa).',
           '...e5 ataca b4 e abre linha: depois de Bb2 as pretas podem jogar ...Bxb4.'],
       },
+      plan: [
+        ['Bispo em b2', 'b4 ganha espaço e abre a grande diagonal.'],
+        ['Avançar o peão', 'b5 tira a casa c6 do cavalo preto.'],
+      ],
     },
     'vant-kruijs-opening': {
       moves: {
